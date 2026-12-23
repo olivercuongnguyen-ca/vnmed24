@@ -1,64 +1,69 @@
 # VNMED24
 
-VNMED24 là đồ án xây dựng hệ thống quản lý đơn hàng (OMS) cho nhà thuốc. Khách hàng gửi ảnh đơn thuốc qua chatbot trên web, nhận báo giá đã được dược sĩ kiểm tra và theo dõi đơn đến khi giao xong.
+VNMED24 là hệ thống quản lý đơn thuốc (OMS) cho nhà thuốc. Khách hàng có thể tải lên ảnh hoặc PDF đơn thuốc để AI trích xuất bản nháp, dược sĩ đối chiếu và định giá, theo dõi giao hàng, xử lý hoàn hàng và hỏi đáp thông tin thuốc dựa trên *Dược Thư Quốc Gia Việt Nam*.
 
-**Trạng thái hiện tại** · Đã khởi tạo web, API, cơ sở dữ liệu và kho tài liệu mẫu. Các chức năng nghiệp vụ và AI đang ở giai đoạn thiết kế. Toàn bộ kịch bản sử dụng dữ liệu giả lập và giao hàng mô phỏng.
+Môi trường phát triển sử dụng dữ liệu giả lập và giao hàng mô phỏng.
 
-[Khởi động dự án](docs/setup.md) · [Xem và chia sẻ database](docs/database.md) · [Đặc tả MVP](specs/001-prescription-oms/spec.md) · [Kế hoạch 6 tuần](specs/001-prescription-oms/plan.md) · [Danh sách công việc](specs/001-prescription-oms/tasks.md)
+## Tính năng và vai trò chính
 
-## Database dùng chung
+- **Khách hàng (`BUYER`):** tải đơn thuốc (JPEG, PNG, WEBP, PDF), xem bản nháp, xác nhận hoặc hủy đơn, theo dõi giao hàng và gửi yêu cầu hoàn hàng.
+- **Dược sĩ (`PHARMACIST`):** kiểm tra tài liệu gốc, chỉnh sửa dòng thuốc, chọn nguồn cung nội bộ hoặc đại lý đối tác, định giá (áp trần +30% cho thuốc ngoài danh mục niêm yết), duyệt xuất kho, từ chối đơn và duyệt hoàn hàng.
+- **Giao hàng (`SHIPPER`):** cập nhật trạng thái vận chuyển (`SHIPPING`, `DELIVERED`).
+- **Hỏi đáp thuốc (RAG):** tra cứu thông tin chung từ kho *Dược Thư Quốc Gia Việt Nam* đã duyệt, kèm trích dẫn nguồn; từ chối kê đơn hoặc đổi liều và hướng dẫn gặp dược sĩ khi cần.
 
-[Hướng dẫn Supabase Free](docs/supabase.md) · [Dự toán sáu tuần](docs/costs.md)
+## Cấu trúc dự án
 
-Docker local vẫn là mặc định. Cấu hình staging dùng compose.supabase.yaml riêng. Dự án Supabase tại Singapore đã được khởi tạo. Thành viên mới làm theo mục 2 và 4 của hướng dẫn, không cần tạo dự án khác. Không đưa mật khẩu vào Git.
+```text
+├── backend/    # FastAPI, SQLAlchemy Core, Alembic, pgvector, services/ai/
+├── frontend/   # React 19, Vite, TypeScript
+├── fixtures/   # Tài khoản mẫu (accounts.json)
+├── tests/      # Bộ kiểm thử backend (pytest)
+└── docs/       # Hướng dẫn cài đặt, database, Supabase và chi phí
+```
 
-## Từ ảnh đơn thuốc đến giao hàng
+## Hướng dẫn khởi động nhanh (Docker Local)
 
-1. **Khách hàng** gửi ảnh đơn thuốc. Nếu ảnh quá mờ, hệ thống hướng dẫn chụp lại.
-2. **Mô hình thị giác và ngôn ngữ (VLM)** đọc ảnh, tạo bản nháp và đánh dấu các trường chưa đọc được.
-3. **Dược sĩ** đối chiếu ảnh gốc, sửa và duyệt đơn hoặc nêu lý do từ chối, yêu cầu bổ sung.
-4. **Dược sĩ** xác nhận tình trạng còn hàng và nhập đơn giá. Hệ thống tính thành tiền từng dòng và tổng báo giá.
-5. **Khách hàng** xác nhận hoặc hủy. Dược sĩ cập nhật từng mốc giao hàng để khách theo dõi trên web. Khách có thể hủy trước khi đơn chuyển sang trạng thái Đang giao.
+Yêu cầu Docker Desktop (Linux containers). Tại thư mục gốc của repo:
 
-MVP có hai vai trò với tài khoản tạo sẵn. Quản lý tồn kho, giữ hàng, thanh toán và kết nối đơn vị vận chuyển thật nằm ngoài phạm vi.
+1. **Tạo file `.env`** từ [`.env.example`](.env.example) và điền `POSTGRES_PASSWORD` (hoặc tạo ngẫu nhiên bằng Python). Nếu đã có `.env`, giữ nguyên để khớp với volume database hiện tại.
+2. **Khởi chạy hệ thống** (PostgreSQL `pgvector/pgvector:pg16`, migrate + seed mẫu, API và Web):
 
-## Đề xuất hỏi đáp về thuốc
+```powershell
+docker compose up --build -d
+```
 
-Ngoài 10 câu chuyện người dùng trong kế hoạch của Product Owner (PO), nhóm đề xuất thêm **M-11** trong cùng 6 tuần. Phần này đang chờ PO duyệt.
+3. **Truy cập dịch vụ:**
+   - Web: `http://127.0.0.1:3000`
+   - OpenAPI (Swagger): `http://127.0.0.1:8000/docs`
+   - Health check: `http://127.0.0.1:8000/api/v1/health`
+4. **Dừng hệ thống:**
 
-Ví dụ, khách có thể hỏi “Thuốc thứ hai bảo quản thế nào?”. Chatbot xác định dòng thuốc đã được dược sĩ duyệt, truy xuất tài liệu đúng sản phẩm rồi diễn giải kèm nguồn để khách kiểm tra. Cách kết hợp truy xuất tài liệu và tạo câu trả lời này gọi là RAG.
+```powershell
+docker compose down
+```
 
-Bản đề xuất giới hạn ở công dụng chung và cách bảo quản của 10 sản phẩm mẫu. Khi chưa xác định được thuốc, chatbot hỏi lại. Nếu thiếu nguồn hoặc khách cần tư vấn cá nhân, chatbot hướng khách đến dược sĩ.
+### Tài khoản mẫu
 
-## Lộ trình MVP
+Sau khi khởi chạy, dữ liệu mẫu được nạp sẵn (idempotent) gồm:
 
-| Tuần | Kết quả dự kiến |
-|---|---|
-| 1 | Chốt quy tắc, phác thảo giao diện và đăng nhập theo vai trò |
-| 2 | Gửi ảnh và tạo đơn nháp bằng VLM |
-| 3 | Dược sĩ sửa, duyệt, từ chối hoặc yêu cầu bổ sung |
-| 4 | Lập báo giá, xác nhận đơn và thử hỏi đáp có nguồn nếu được duyệt |
-| 5 | Hủy đơn, cập nhật và theo dõi giao hàng, đóng băng tính năng |
-| 6 | Sửa lỗi, kiểm thử nghiệm thu với người dùng và demo cuối |
+- `buyer_a`, `buyer_b` (`BUYER`)
+- `pharmacist` (`PHARMACIST`)
 
-## Tiêu chí nghiệm thu của PO
+## Chạy kiểm thử
 
-- 100% báo giá được lập sau khi dược sĩ duyệt đúng phiên bản đơn.
-- Không tạo đơn trùng khi khách xác nhận nhiều lần.
-- Độ chính xác trích xuất trước khi sửa đạt ít nhất 95% **cho từng trường** trên tối thiểu 100 ảnh giả lập.
-- Không còn lỗi nghiêm trọng mức Critical.
+```powershell
+docker compose --profile test run --rm --build tests
+```
 
-Đây là mục tiêu nghiệm thu. Chưa có kết quả đo thực tế.
+## Phát triển AI và Database dùng chung
 
-## Tài liệu Spec Kit
+- **Tích hợp AI (VLM / RAG):** mặc định chạy với `AI_PROVIDER_MODE=mock`. Xem hướng dẫn cắm adapter thật và pipeline embedding `vector(768)` tại [backend/app/services/ai/README.md](backend/app/services/ai/README.md).
+- **Supabase staging:** cấu hình dùng chung nằm trong [`compose.supabase.yaml`](compose.supabase.yaml). Xem hướng dẫn kết nối tại [docs/supabase.md](docs/supabase.md). Không đưa mật khẩu, `.env` hoặc thư mục `.local/` vào Git.
 
-| Tài liệu | Nội dung |
-|---|---|
-| [Đối chiếu yêu cầu PO](specs/001-prescription-oms/po-mapping.md) | Phạm vi gốc, đề xuất M-11 và các quyết định cần duyệt |
-| [Cơ sở lựa chọn giải pháp](specs/001-prescription-oms/research.md) | Phương án kỹ thuật và rủi ro cần kiểm chứng |
-| [Mô hình dữ liệu](specs/001-prescription-oms/data-model.md) | Thực thể, quyền sở hữu và trạng thái đơn |
-| [Hợp đồng API](specs/001-prescription-oms/contracts/oms.md) | Giao diện dự kiến cho khách hàng và dược sĩ |
-| [Kịch bản nghiệm thu](specs/001-prescription-oms/quickstart.md) | Các ca kiểm thử và cách đo độ chính xác |
-| [Checklist đặc tả](specs/001-prescription-oms/checklists/requirements.md) | Nội dung đã rà soát và các điểm chờ duyệt |
+## Tài liệu liên quan
 
-[Bản lưu trước khi đối chiếu PO](specs/001-prescription-oms/archive/pre-po/spec.md) chỉ dùng để tham khảo lịch sử thiết kế.
+- [Hướng dẫn cài đặt chi tiết](docs/setup.md)
+- [Xem, migrate và chia sẻ PostgreSQL local](docs/database.md)
+- [Kết nối Supabase Free staging](docs/supabase.md)
+- [Dự toán chi phí 6 tuần](docs/costs.md)
+- [Đặc tả MVP v1 (tham khảo lịch sử)](specs/001-prescription-oms/spec.md)
