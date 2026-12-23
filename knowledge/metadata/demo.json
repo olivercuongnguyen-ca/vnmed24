@@ -1,0 +1,132 @@
+[
+  {
+    "code": "DEMO-1",
+    "name": "Sản phẩm mẫu A",
+    "strength": "Giả lập",
+    "form": "Viên mẫu",
+    "unit": "viên",
+    "version": "1",
+    "title": "Tài liệu giả lập 1",
+    "sections": {
+      "usage": "Mục công dụng mẫu 1. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 1. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-2",
+    "name": "Sản phẩm mẫu B",
+    "strength": "Giả lập",
+    "form": "Hộp mẫu",
+    "unit": "hộp",
+    "version": "1",
+    "title": "Tài liệu giả lập 2",
+    "sections": {
+      "usage": "Mục công dụng mẫu 2. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 2. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-3",
+    "name": "Sản phẩm mẫu C",
+    "strength": "Giả lập",
+    "form": "Viên mẫu",
+    "unit": "viên",
+    "version": "1",
+    "title": "Tài liệu giả lập 3",
+    "sections": {
+      "usage": "Mục công dụng mẫu 3. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 3. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-4",
+    "name": "Sản phẩm mẫu D",
+    "strength": "Giả lập",
+    "form": "Hộp mẫu",
+    "unit": "hộp",
+    "version": "1",
+    "title": "Tài liệu giả lập 4",
+    "sections": {
+      "usage": "Mục công dụng mẫu 4. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 4. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-5",
+    "name": "Sản phẩm mẫu E",
+    "strength": "Giả lập",
+    "form": "Viên mẫu",
+    "unit": "viên",
+    "version": "1",
+    "title": "Tài liệu giả lập 5",
+    "sections": {
+      "usage": "Mục công dụng mẫu 5. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 5. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-6",
+    "name": "Sản phẩm mẫu F",
+    "strength": "Giả lập",
+    "form": "Hộp mẫu",
+    "unit": "hộp",
+    "version": "1",
+    "title": "Tài liệu giả lập 6",
+    "sections": {
+      "usage": "Mục công dụng mẫu 6. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 6. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-7",
+    "name": "Sản phẩm mẫu G",
+    "strength": "Giả lập",
+    "form": "Viên mẫu",
+    "unit": "viên",
+    "version": "1",
+    "title": "Tài liệu giả lập 7",
+    "sections": {
+      "usage": "Mục công dụng mẫu 7. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 7. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-8",
+    "name": "Sản phẩm mẫu H",
+    "strength": "Giả lập",
+    "form": "Hộp mẫu",
+    "unit": "hộp",
+    "version": "1",
+    "title": "Tài liệu giả lập 8",
+    "sections": {
+      "usage": "Mục công dụng mẫu 8. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 8. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-9",
+    "name": "Sản phẩm mẫu I",
+    "strength": "Giả lập",
+    "form": "Viên mẫu",
+    "unit": "viên",
+    "version": "1",
+    "title": "Tài liệu giả lập 9",
+    "sections": {
+      "usage": "Mục công dụng mẫu 9. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 9. Chỉ dùng để thử truy xuất."
+    }
+  },
+  {
+    "code": "DEMO-10",
+    "name": "Sản phẩm mẫu J",
+    "strength": "Giả lập",
+    "form": "Hộp mẫu",
+    "unit": "hộp",
+    "version": "1",
+    "title": "Tài liệu giả lập 10",
+    "sections": {
+      "usage": "Mục công dụng mẫu 10. Không có chỉ định y tế.",
+      "storage": "Mục bảo quản mẫu 10. Chỉ dùng để thử truy xuất."
+    }
+  }
+]

@@ -1,0 +1,64 @@
+name: vnmed24-cloud
+
+x-connection: &connection
+  DB_TARGET: supabase
+  SUPABASE_PROJECT_REF: ${SUPABASE_PROJECT_REF:?Set SUPABASE_PROJECT_REF}
+  SUPABASE_HOST: ${SUPABASE_HOST:?Set SUPABASE_HOST}
+  SUPABASE_CA_FILE: /run/secrets/ca
+  SUPABASE_PASSWORD_FILE: /run/secrets/password
+
+services:
+  setup:
+    profiles: [admin]
+    build: ./backend
+    environment:
+      <<: *connection
+      SUPABASE_ROLE: postgres
+    secrets:
+      - ca
+      - source: admin_password
+        target: password
+      - app_password
+    volumes:
+      - ./fixtures:/srv/fixtures:ro
+      - ./knowledge/metadata:/srv/knowledge/metadata:ro
+    command: python -m app.cloud_init
+
+  api:
+    build: ./backend
+    environment:
+      <<: *connection
+      SUPABASE_ROLE: vnmed24_api
+    secrets:
+      - ca
+      - source: app_password
+        target: password
+    volumes:
+      - images:/storage/prescriptions
+    ports:
+      - "127.0.0.1:${CLOUD_API_PORT:-8001}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=10)"]
+      interval: 30s
+      start_period: 15s
+      timeout: 12s
+      retries: 3
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${CLOUD_WEB_PORT:-3001}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+secrets:
+  ca:
+    file: ./.local/supabase/ca.crt
+  admin_password:
+    file: ./.local/supabase/admin_password
+  app_password:
+    file: ./.local/supabase/app_password
+
+volumes:
+  images:

@@ -1,0 +1,14 @@
+[
+  [
+    "a@example.test",
+    "BUYER"
+  ],
+  [
+    "b@example.test",
+    "BUYER"
+  ],
+  [
+    "pharmacist@example.test",
+    "PHARMACIST"
+  ]
+]

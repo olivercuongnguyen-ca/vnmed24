@@ -1,0 +1,88 @@
+name: vnmed24
+
+x-db: &database
+  image: postgres:16-alpine
+  environment:
+    POSTGRES_USER: vnmed24
+    POSTGRES_DB: vnmed24
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U vnmed24 -d $$POSTGRES_DB"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+x-api: &backend
+  build: ./backend
+  environment:
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  volumes:
+    - ./fixtures:/srv/fixtures:ro
+    - ./knowledge/metadata:/srv/knowledge/metadata:ro
+    - images:/storage/prescriptions
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    <<: *database
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  init:
+    <<: *backend
+    command: sh -ec "alembic upgrade head && python -m app.seed_demo"
+
+  api:
+    <<: *backend
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  test-db:
+    <<: *database
+    profiles: [test]
+    environment:
+      POSTGRES_USER: vnmed24
+      POSTGRES_DB: vnmed24_test
+      POSTGRES_PASSWORD: test-only
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  tests:
+    <<: *backend
+    profiles: [test]
+    environment:
+      POSTGRES_HOST: test-db
+      POSTGRES_DB: vnmed24_test
+      POSTGRES_PASSWORD: test-only
+      PYTHONPATH: /srv
+    depends_on:
+      test-db:
+        condition: service_healthy
+    volumes:
+      - ./fixtures:/srv/fixtures:ro
+      - ./knowledge/metadata:/srv/knowledge/metadata:ro
+      - ./tests:/srv/tests:ro
+    entrypoint: ["sh", "-ec", "alembic upgrade head && exec \"$$@\"", "--"]
+    command: ["pytest", "-q", "-p", "no:cacheprovider", "tests"]
+
+volumes:
+  postgres:
+  images:

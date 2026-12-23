@@ -1,0 +1,40 @@
+* { box-sizing: border-box }
+body { background: #f2f7f7; color: #153747; font: 16px/1.5 "Segoe UI", system-ui, sans-serif }
+header { background: white; border-bottom: 1px solid #dae5e6 }
+header div, main { width: min(940px, 91%); margin: auto }
+header div, .row, .ok, .waiting { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+header div { min-height: 74px }
+b { font-size: 22px; letter-spacing: -.6px }
+i { display: inline-grid; place-items: center; width: 35px; height: 35px; vertical-align: middle; color: white; background: #007765; border-radius: 11px; font: bold 30px/1 Arial; margin-right: 6px }
+span, .label { color: #007765 }
+small, p, footer, time, .stats { color: #516972 }
+main { padding: 6vh 0 }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 1.6px }
+h1 { font-size: clamp(30px,5vw,44px); line-height: 1.15; letter-spacing: -1.5px; margin: 9px 0 }
+p { margin: 8px 0 25px }
+.label { margin-bottom: 0 }
+section { background: white; border: 1px solid #dbe7e6; border-radius: 18px; padding: clamp(18px,3vw,30px); margin: 18px 0; box-shadow: 0 4px 16px #204d6005 }
+h2 { font-size: 20px; margin: 0 }
+button { line-height: 1.4; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; cursor: pointer; color: #006656; background: #edf7f5; border: 0; border-radius: 9px }
+button:hover { background: #daefeb }
+button:disabled { opacity: .6 }
+.ok, .waiting { margin: 18px 0 24px; border-radius: 10px; padding: 14px; font-size: 15px }
+.ok { background: #eaf8f0; color: #146547 }
+.waiting { background: #fff6e5; color: #80530b }
+time { font-size: 13px }
+.stats, ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; font-size: 15px }
+.stats div + div { border-left: 1px solid #dbe7e6; padding-left: 22px }
+strong { display: block; font-size: 30px; color: #143746 }
+.switch { background: #edf7f5; padding: 3px; border-radius: 11px }
+button[aria-pressed=true] { background: #006656; color: white }
+ol { padding: 0; list-style: none; counter-reset: step; margin: 22px 0 0 }
+li { display:flex; align-items:center; gap:10px }
+li:before { counter-increment: step; content: counter(step); color: #006656; font-weight: 600; border: 1px solid #acd9d2; border-radius: 50%; min-width: 28px; text-align:center; line-height: 26px }
+footer { font-size: 14px; margin: 24px 0 }
+@media(max-width:640px) {
+  ol { grid-template-columns: 1fr }
+  .stats { font-size: 13px; gap: 9px }
+  .stats div + div { padding-left: 10px }
+  small { font-size: 11px }
+  main { padding-top: 30px }
+}

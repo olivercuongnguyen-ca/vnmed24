@@ -2,7 +2,7 @@
 
 Kịch bản dự kiến sau khi triển khai. Chưa có kết quả chạy. Dùng môi trường cô lập với hai khách A, B và một dược sĩ D. Chuẩn bị ảnh giả lập, tài khoản tạo sẵn, bản nháp, yêu cầu đã duyệt, báo giá chờ và đơn ở từng trạng thái để chạy độc lập.
 
-Dự kiến khởi động bằng `docker compose up --build -d`, nạp mẫu bằng `docker compose exec api python -m app.seed_demo`, mở http://localhost:3000. Chạy `docker compose run --rm tests pytest` và `docker compose run --rm e2e npx playwright test`. Các lệnh này là mục tiêu thiết kế, chưa khả dụng trong kho hiện tại.
+Xem [hướng dẫn khởi động và kiểm thử nền tảng](../../docs/setup.md). Các kiểm thử hiện tại chỉ xác minh hạ tầng và màn hình giới thiệu. Kịch bản U01–U11 dưới đây dành cho các giai đoạn tiếp theo.
 
 ## Ca UAT
 

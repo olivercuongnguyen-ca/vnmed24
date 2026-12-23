@@ -1,6 +1,6 @@
 # VNMED24 · Công việc theo MVP sáu tuần
 
-Chờ duyệt trước khi triển khai. [P] có thể làm song song khi đủ đầu vào. US1–US11 tương ứng M-01–M-11. Số nhiệm vụ nhóm theo story, lịch thực hiện theo tuần ghi tại từng nhóm và [kế hoạch](plan.md). Đường dẫn là dự kiến.
+Người dùng đã duyệt khởi tạo nền tảng T003 và dữ liệu mẫu. Các quyết định nghiệp vụ và M-11 vẫn chờ PO. [P] có thể làm song song khi đủ đầu vào. US1–US11 tương ứng M-01–M-11. Số nhiệm vụ nhóm theo story, lịch thực hiện theo tuần ghi tại từng nhóm và [kế hoạch](plan.md). Đường dẫn là dự kiến.
 
 ## Phase 1 · Chuẩn bị tuần 1
 
@@ -9,7 +9,7 @@ Chờ duyệt trước khi triển khai. [P] có thể làm song song khi đủ 
 
 ## Phase 2 · Nền tảng tuần 1
 
-- [ ] T003 Tạo compose.yaml, backend/app/main.py, frontend/src/App.tsx và backend/migrations/ cho hai giao diện, dịch vụ ảnh, cơ sở dữ liệu và môi trường thử riêng.
+- [X] T003 Tạo compose.yaml, backend/app/main.py, frontend/src/App.tsx và backend/migrations/ cho hai giao diện, dịch vụ ảnh, cơ sở dữ liệu và môi trường thử riêng.
 
 ## Phase 3 · US1 / M-01 · Tuần 1 · Đăng nhập đúng quyền, U01
 

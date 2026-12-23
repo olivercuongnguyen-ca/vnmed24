@@ -2,9 +2,15 @@
 
 VNMED24 là đồ án xây dựng hệ thống quản lý đơn hàng (OMS) cho nhà thuốc. Khách hàng gửi ảnh đơn thuốc qua chatbot trên web, nhận báo giá đã được dược sĩ kiểm tra và theo dõi đơn đến khi giao xong.
 
-**Trạng thái hiện tại** · Kho mã chứa tài liệu đặc tả và kế hoạch MVP trong 6 tuần. Ứng dụng chưa được triển khai. Toàn bộ kịch bản sử dụng dữ liệu giả lập và giao hàng mô phỏng.
+**Trạng thái hiện tại** · Đã khởi tạo web, API, cơ sở dữ liệu và kho tài liệu mẫu. Các chức năng nghiệp vụ và AI đang ở giai đoạn thiết kế. Toàn bộ kịch bản sử dụng dữ liệu giả lập và giao hàng mô phỏng.
 
-[Đặc tả MVP](specs/001-prescription-oms/spec.md) · [Kế hoạch 6 tuần](specs/001-prescription-oms/plan.md) · [Danh sách công việc](specs/001-prescription-oms/tasks.md)
+[Khởi động dự án](docs/setup.md) · [Xem và chia sẻ database](docs/database.md) · [Đặc tả MVP](specs/001-prescription-oms/spec.md) · [Kế hoạch 6 tuần](specs/001-prescription-oms/plan.md) · [Danh sách công việc](specs/001-prescription-oms/tasks.md)
+
+## Database dùng chung
+
+[Hướng dẫn Supabase Free](docs/supabase.md) · [Dự toán sáu tuần](docs/costs.md)
+
+Docker local vẫn là mặc định. Cấu hình staging dùng compose.supabase.yaml riêng. Dự án Supabase tại Singapore đã được khởi tạo. Thành viên mới làm theo mục 2 và 4 của hướng dẫn, không cần tạo dự án khác. Không đưa mật khẩu vào Git.
 
 ## Từ ảnh đơn thuốc đến giao hàng
 
