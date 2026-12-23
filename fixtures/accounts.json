@@ -1,14 +1,17 @@
 [
-  [
-    "a@example.test",
-    "BUYER"
-  ],
-  [
-    "b@example.test",
-    "BUYER"
-  ],
-  [
-    "pharmacist@example.test",
-    "PHARMACIST"
-  ]
+  {
+    "username": "buyer_a",
+    "display_name": "Khách hàng mẫu A",
+    "role": "BUYER"
+  },
+  {
+    "username": "buyer_b",
+    "display_name": "Khách hàng mẫu B",
+    "role": "BUYER"
+  },
+  {
+    "username": "pharmacist",
+    "display_name": "Dược sĩ mẫu VNMED24",
+    "role": "PHARMACIST"
+  }
 ]

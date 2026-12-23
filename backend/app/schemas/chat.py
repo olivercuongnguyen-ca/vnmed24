@@ -1,0 +1,40 @@
+"""Drug QA chat and knowledge source citation schemas."""
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+DrugQAOutcome = Literal["ANSWERED", "NO_EVIDENCE", "REFER_PHARMACIST"]
+
+
+class DrugQARequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=1000)
+    order_id: str | None = None
+    order_drug_names: list[str] = Field(default_factory=list)
+
+
+class DrugQACitationRead(BaseModel):
+    chunk_id: int
+    document_title: str
+    section_title: str
+    page_ref: str | None = None
+    similarity_score: float
+
+
+class DrugQAResponse(BaseModel):
+    outcome: DrugQAOutcome
+    answer: str
+    citations: list[DrugQACitationRead] = Field(default_factory=list)
+    disclaimer: str
+
+
+class KnowledgeChunkSourceRead(BaseModel):
+    chunk_id: int
+    document_id: int
+    document_title: str
+    active_ingredient: str
+    source_name: str
+    version: str
+    section_title: str
+    page_ref: str | None = None
+    content: str
+    metadata: dict[str, Any] = Field(default_factory=dict)

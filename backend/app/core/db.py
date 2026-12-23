@@ -1,19 +1,22 @@
+"""SQLAlchemy Core database engine and transaction helpers."""
+from collections.abc import Iterator
+from contextlib import contextmanager
 import os
-import re
 from pathlib import Path
+import re
 
-from sqlalchemy import URL, create_engine, event
+from sqlalchemy import URL, Connection, create_engine, event
 
 
-def configure_schema(target):
-    # Never fall back to public when a project has not yet been initialized.
+def configure_schema(target) -> None:
+    # Prioritize vnmed24 schema, then extensions (pgvector on Supabase), then public.
     @event.listens_for(target, "connect")
     def set_path(connection, _):
         previous = connection.autocommit
         connection.autocommit = True
         try:
             with connection.cursor() as cursor:
-                cursor.execute("SET search_path TO vnmed24")
+                cursor.execute("SET search_path TO vnmed24, extensions, public")
         finally:
             connection.autocommit = previous
 
@@ -21,11 +24,18 @@ def configure_schema(target):
 def build_engine():
     target = os.getenv("DB_TARGET", "local")
     if target == "local":
-        return create_engine(URL.create(
-            "postgresql+psycopg", username="vnmed24", password=os.environ["POSTGRES_PASSWORD"],
-            port=int(os.getenv("POSTGRES_PORT", "5432")),
-            host=os.getenv("POSTGRES_HOST", "db"), database=os.getenv("POSTGRES_DB", "vnmed24")
-        ), pool_pre_ping=True, connect_args={"connect_timeout": 3})
+        return create_engine(
+            URL.create(
+                "postgresql+psycopg",
+                username="vnmed24",
+                password=os.environ["POSTGRES_PASSWORD"],
+                port=int(os.getenv("POSTGRES_PORT", "5432")),
+                host=os.getenv("POSTGRES_HOST", "db"),
+                database=os.getenv("POSTGRES_DB", "vnmed24"),
+            ),
+            pool_pre_ping=True,
+            connect_args={"connect_timeout": 3},
+        )
     if target != "supabase":
         raise ValueError("Unknown DB_TARGET")
 
@@ -47,14 +57,38 @@ def build_engine():
         raise ValueError("Database password cannot be empty")
 
     url = URL.create(
-        "postgresql+psycopg", username=f"{role}.{ref}", password=secret,
-        host=host, port=5432, database="postgres",
+        "postgresql+psycopg",
+        username=f"{role}.{ref}",
+        password=secret,
+        host=host,
+        port=5432,
+        database="postgres",
         query={"sslmode": "verify-full", "sslrootcert": str(ca)},
     )
-    remote = create_engine(url, pool_pre_ping=True, pool_size=2, max_overflow=1,
-                           connect_args={"connect_timeout": 8}, hide_parameters=True)
+    remote = create_engine(
+        url,
+        pool_pre_ping=True,
+        pool_size=2,
+        max_overflow=1,
+        connect_args={"connect_timeout": 8},
+        hide_parameters=True,
+    )
     configure_schema(remote)
     return remote
 
 
 engine = build_engine()
+
+
+@contextmanager
+def get_connection() -> Iterator[Connection]:
+    """Yield a SQLAlchemy Core connection without starting an implicit write transaction."""
+    with engine.connect() as conn:
+        yield conn
+
+
+@contextmanager
+def transaction() -> Iterator[Connection]:
+    """Yield a SQLAlchemy Core connection inside a committed/rolled-back transaction."""
+    with engine.begin() as conn:
+        yield conn

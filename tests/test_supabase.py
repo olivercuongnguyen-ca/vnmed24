@@ -1,6 +1,8 @@
+"""Supabase connection, search_path, and least-privilege grant checks."""
 import pytest
 from sqlalchemy import text
 
+from app.cloud_init import _grant_api_role_privileges
 from app.core.db import build_engine, configure_schema, engine
 
 
@@ -30,13 +32,16 @@ def test_session_pooler(cloud):
     assert "demo@" not in str(remote.url)
 
 
-@pytest.mark.parametrize("key,value", [
-    ("SUPABASE_HOST", "other.example"),
-    ("SUPABASE_HOST", "fake.pooler.supabase.com.example.org"),
-    ("SUPABASE_PROJECT_REF", ""),
-    ("DB_TARGET", "cloud-typo"),
-    ("SUPABASE_ROLE", "anon"),
-])
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("SUPABASE_HOST", "other.example"),
+        ("SUPABASE_HOST", "fake.pooler.supabase.com.example.org"),
+        ("SUPABASE_PROJECT_REF", ""),
+        ("DB_TARGET", "cloud-typo"),
+        ("SUPABASE_ROLE", "anon"),
+    ],
+)
 def test_no_fallback(cloud, monkeypatch, key, value):
     monkeypatch.setenv(key, value)
     with pytest.raises(ValueError):
@@ -49,12 +54,30 @@ def test_missing_certificate(cloud):
         build_engine()
 
 
-def test_private_search_path():
+def test_supabase_search_path_and_pgvector_visible():
     assert engine.url.database == "vnmed24_test"
     isolated = build_engine()
     configure_schema(isolated)
     with isolated.connect() as db:
-        assert db.scalar(text("SHOW search_path")) == "vnmed24"
+        assert db.scalar(text("SHOW search_path")) == "vnmed24, extensions, public"
+        assert db.scalar(text("SELECT to_regtype('vector')")) is not None
         assert db.scalar(text("SELECT to_regclass('public.users')")) is not None
-        assert db.scalar(text("SELECT to_regclass('users')")) is None
     isolated.dispose()
+
+
+def test_cloud_init_grants_least_privilege_sql():
+    statements: list[str] = []
+
+    class FakeDb:
+        def exec_driver_sql(self, statement: str) -> None:
+            statements.append(" ".join(statement.split()))
+
+    _grant_api_role_privileges(FakeDb())
+    joined = "\n".join(statements)
+    assert "GRANT USAGE ON SCHEMA extensions TO vnmed24_api" in joined
+    assert "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA vnmed24 TO vnmed24_api" in joined
+    assert "REVOKE INSERT, UPDATE, DELETE ON vnmed24.alembic_version FROM vnmed24_api" in joined
+    assert "ALTER DEFAULT PRIVILEGES IN SCHEMA vnmed24 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO vnmed24_api" in joined
+    assert "CREATE" not in joined
+    assert "DROP" not in joined
+    assert "ALTER TABLE" not in joined
