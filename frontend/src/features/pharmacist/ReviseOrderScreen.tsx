@@ -1,0 +1,319 @@
+import { useState } from "react"
+import { ArrowLeftRight, Minus, Plus, Send, Trash2 } from "lucide-react"
+import { motion } from "framer-motion"
+import { ConfirmBottomSheet } from "../../components/ConfirmModal"
+import { StatusBadge } from "../../components/StatusBadge"
+import { SubHeader } from "../../components/TopHeader"
+import { useDemoApp } from "../../context/DemoAppContext"
+import { ALPHA_CHOAY_SUBSTITUTES, FIXED_SHIPPING_FEE, formatVnd } from "../../mocks/demoData"
+import type { SubstituteOption } from "../../types/pharmacy"
+import { SubstitutePickerSheet } from "./SubstitutePickerSheet"
+
+export function ReviseOrderScreen() {
+  const {
+    orders,
+    activeOrderId,
+    goBack,
+    publishRevisedOrder,
+    rejectOrderPharmacist,
+    updateDrugQuantity,
+    removeDrugFromOrder,
+    switchRole,
+    navigate,
+  } = useDemoApp()
+
+  const order =
+    orders.find((o) => o.id === activeOrderId) ??
+    orders.find((o) => o.id === "order-092") ??
+    orders[0]
+
+  const [tab, setTab] = useState<"ai" | "orig">("ai")
+  const [selectedSub, setSelectedSub] = useState<SubstituteOption>(ALPHA_CHOAY_SUBSTITUTES[0])
+  const [note, setNote] = useState(
+    "Đổi sang Serratiopeptidase 10mg cùng công dụng giảm sưng viêm"
+  )
+  const [pickerOpen, setPickerOpen] = useState(false)
+  const [rejectOpen, setRejectOpen] = useState(false)
+
+  const inStockSum = order.items
+    .filter((i) => i.stockStatus !== "OUT_OF_STOCK" && i.stockStatus !== "LOW_STOCK")
+    .reduce((sum, i) => sum + i.price, 0)
+
+  const hasFlagged = order.items.some(
+    (i) => i.stockStatus === "OUT_OF_STOCK" || i.stockStatus === "LOW_STOCK"
+  )
+  const revisedSubtotal = hasFlagged ? inStockSum + selectedSub.price : inStockSum
+  const revisedTotal = revisedSubtotal + FIXED_SHIPPING_FEE
+
+  const handlePublish = () => {
+    publishRevisedOrder(order.id, selectedSub, note)
+    switchRole("buyer")
+    window.setTimeout(() => {
+      navigate("buyer-chat-9b", order.id)
+    }, 80)
+  }
+
+  return (
+    <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
+      <div className="shrink-0 bg-white border-b border-slate-100 sticky top-0 z-30">
+        <SubHeader
+          title="Điều chỉnh đơn thuốc"
+          subtitle={order.code}
+          subtitleMono
+          onBack={goBack}
+        />
+
+        {/* Segmented Capsule Toggle */}
+        <div className="px-4 py-2.5">
+          <div
+            role="tablist"
+            aria-label="Chế độ xem đơn thuốc"
+            className="grid grid-cols-2 p-1 rounded-xl bg-[#E2E8F0]/60 gap-1"
+          >
+            {(
+              [
+                { id: "ai", label: "Đơn thuốc AI" },
+                { id: "orig", label: "Xem ảnh/PDF gốc" },
+              ] as const
+            ).map((item) => {
+              const selected = tab === item.id
+              return (
+                <button
+                  key={item.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  onClick={() => setTab(item.id)}
+                  className={`relative py-2 px-3 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                    selected ? "text-[#00529B]" : "text-[#5B697E] hover:text-[#1E293B]"
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="revise-tab-bg"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
+      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3">
+        {tab === "ai" ? (
+          <>
+            {order.items.map((item) => {
+              const isOut = item.stockStatus === "OUT_OF_STOCK"
+              const isLow = item.stockStatus === "LOW_STOCK"
+              const isSub = item.stockStatus === "SUBSTITUTED"
+              const leftBorder = isOut
+                ? "border-l-[#EF4444]"
+                : isSub
+                ? "border-l-[#00A896]"
+                : isLow
+                ? "border-l-[#F59E0B]"
+                : "border-l-[#10B981]"
+              const cardSurface = isOut
+                ? "bg-[#FEF2F2]/60 border-[#FECACA]"
+                : "bg-white border-[#E2E8F0]"
+              const qty = item.quantity ?? 1
+
+              return (
+                <article
+                  key={item.id}
+                  className={`rounded-[18px] border border-l-[3px] ${leftBorder} ${cardSurface} p-4 shadow-card flex flex-col gap-2.5`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h2 className="text-[14.5px] font-semibold text-[#1E293B] truncate">
+                        {item.name}
+                      </h2>
+                      <p className="text-[12px] text-[#5B697E] mt-0.5">
+                        {item.dosage ?? item.packagingLabel}
+                      </p>
+                    </div>
+                    <span
+                      className={`font-mono text-[14px] font-bold tabular-nums shrink-0 ${
+                        isOut ? "text-slate-400 line-through" : "text-[#00529B]"
+                      }`}
+                    >
+                      {formatVnd(item.price)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <div className="inline-flex items-center bg-[#F4F8FB] border border-[#E2E8F0] rounded-lg overflow-hidden">
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.9 }}
+                          onClick={() => updateDrugQuantity(order.id, item.id, -1)}
+                          aria-label={`Giảm số lượng ${item.name}`}
+                          className="w-7 h-7 flex items-center justify-center text-[#5B697E] hover:bg-white cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </motion.button>
+                        <span className="px-2 text-[12px] font-bold text-[#1E293B] tabular-nums min-w-[26px] text-center">
+                          {qty}
+                        </span>
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.9 }}
+                          onClick={() => updateDrugQuantity(order.id, item.id, 1)}
+                          aria-label={`Tăng số lượng ${item.name}`}
+                          className="w-7 h-7 flex items-center justify-center text-[#00A896] hover:bg-white cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </motion.button>
+                      </div>
+                      <span className="text-[11.5px] font-medium text-[#5B697E] tabular-nums">
+                        Kho: {item.stockCount ?? 0}
+                      </span>
+                    </div>
+
+                    <StatusBadge variant={item.stockStatus} />
+                  </div>
+
+                  {/* Replacement preview + buttons for OOS / LOW_STOCK */}
+                  {(isOut || isLow) && (
+                    <>
+                      <div className="bg-[#F0FDFA] border border-[#00A896]/25 rounded-xl p-3 flex flex-col gap-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-[#00A896]">
+                            Thuốc thay thế đề xuất
+                          </span>
+                          <span className="font-mono text-[13px] font-bold text-[#00529B] tabular-nums">
+                            {formatVnd(selectedSub.price)}
+                          </span>
+                        </div>
+                        <p className="text-[12.5px] text-[#1E293B] tabular-nums">
+                          <strong>{selectedSub.name}</strong> • còn {selectedSub.stockCount} hộp
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => setPickerOpen(true)}
+                          className="flex-1 h-9 rounded-xl bg-white border border-[#00A896] text-[#00A896] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#F0FDFA]"
+                        >
+                          <ArrowLeftRight className="w-3.5 h-3.5" />
+                          <span>Đổi thuốc tương tự</span>
+                        </motion.button>
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.94 }}
+                          disabled={order.items.length <= 1}
+                          onClick={() => removeDrugFromOrder(order.id, item.id)}
+                          aria-label={`Xóa ${item.name}`}
+                          className="h-9 px-3 rounded-xl bg-white border border-[#FECACA] text-[#DC2626] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Xóa</span>
+                        </motion.button>
+                      </div>
+                    </>
+                  )}
+                </article>
+              )
+            })}
+
+            <section className="flex flex-col gap-1.5 pt-1">
+              <label
+                htmlFor="revise-note"
+                className="text-[12.5px] font-semibold text-[#1E293B]"
+              >
+                Ghi chú tư vấn đổi thuốc
+              </label>
+              <textarea
+                id="revise-note"
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                className="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2.5 text-[12.5px] text-[#1E293B] focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
+              />
+            </section>
+          </>
+        ) : (
+          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-2.5 shadow-card">
+            <img
+              src="/assets/prescription-sample.png"
+              alt="Ảnh chụp đơn thuốc gốc"
+              className="w-full rounded-xl object-cover aspect-[3/4]"
+            />
+          </div>
+        )}
+      </main>
+
+      {/* Sticky Footer CTA */}
+      <footer className="shrink-0 bg-white border-t border-slate-100 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,168,150,0.06)] z-30 flex flex-col gap-2.5">
+        <div className="flex flex-col gap-0.5">
+          <div className="flex items-center justify-between text-[11.5px] text-[#5B697E] tabular-nums">
+            <span>Tạm tính: {formatVnd(revisedSubtotal)}</span>
+            <span>Phí ship cố định: {formatVnd(FIXED_SHIPPING_FEE)}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-semibold text-[#1E293B]">
+              Tổng thanh toán mới
+            </span>
+            <span className="font-mono text-[18px] font-bold text-[#00529B] tabular-nums">
+              {formatVnd(revisedTotal)}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setRejectOpen(true)}
+            className="w-[32%] shrink-0 h-11 rounded-xl btn-destructive-outline text-[13px] font-bold cursor-pointer"
+          >
+            Từ chối
+          </motion.button>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={handlePublish}
+            className="flex-1 h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[12px] font-bold inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer px-2"
+          >
+            <Send className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Gửi xác nhận đơn mới vào chat</span>
+          </motion.button>
+        </div>
+      </footer>
+
+      <SubstitutePickerSheet
+        open={pickerOpen}
+        selectedId={selectedSub.id}
+        onClose={() => setPickerOpen(false)}
+        onConfirm={(option, customNote) => {
+          setSelectedSub(option)
+          if (customNote.trim()) {
+            setNote(customNote.trim())
+          } else {
+            setNote(`Đổi sang ${option.name} cùng công dụng giảm sưng viêm`)
+          }
+        }}
+      />
+
+      <ConfirmBottomSheet
+        open={rejectOpen}
+        title="Từ chối đơn hàng này?"
+        description={`Đơn ${order.code} sẽ chuyển sang trạng thái Từ chối và thông báo đến khách hàng ${order.customerName}.`}
+        confirmLabel="Từ chối"
+        cancelLabel="Quay lại"
+        onClose={() => setRejectOpen(false)}
+        onConfirm={() => {
+          setRejectOpen(false)
+          rejectOrderPharmacist(order.id)
+        }}
+      />
+    </div>
+  )
+}
