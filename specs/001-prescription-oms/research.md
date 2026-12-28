@@ -1,15 +1,14 @@
-# VNMED24 · Các quyết định thiết kế cần thử nghiệm
+# VNMED24 · Phương án và phép kiểm chứng
 
-Căn cứ [PO §1–6 và yêu cầu bổ sung](po-mapping.md). Chưa có kết quả thực nghiệm. Mọi ảnh, danh tính và giao dịch đều giả lập.
+[Phạm vi và quyết định](po-mapping.md) · [Kế hoạch](plan.md)
 
-| Vấn đề | Quyết định đề xuất và lý do | Phương án khác và cách đánh giá |
+| Câu hỏi | Phương án đề xuất | Cách kiểm chứng và điều kiện thay đổi |
 |---|---|---|
-| Đọc đơn | Thử VLM trả từng trường kèm cờ thiếu. Dùng ảnh phát triển để so kết quả và chi phí trước tuần 3. | So với OCR và quy tắc tách dòng nếu trường yếu. Đo từng trường trên bộ kiểm định độc lập theo [U03](quickstart.md). Nhập tay giúp hoàn thành nghiệp vụ nhưng không nâng điểm AI. |
-| Quyền và tải công việc | Một hàng đợi cho dược sĩ với bộ lọc chờ duyệt, chờ giá, chờ giao. Hiển thị lại dữ liệu đã duyệt. | PO chấp nhận dược sĩ kiêm nhiệm. Vai trò điều phối để sau MVP. |
-| Giá | Dược sĩ xác nhận còn hàng và nhập giá mỗi dòng. Máy chủ tính tổng. | Không cần giữ kho, quản lý lô hoặc đồng bộ nhà cung cấp. Chưa thể cam kết tồn thực tế. |
-| Đồng thời | Khóa yêu cầu khi xác nhận, ràng buộc một đơn mỗi yêu cầu. Khóa đơn khi hủy hoặc bắt đầu giao. | Vô hiệu nút chỉ hỗ trợ giao diện, không xử lý được hai phiên đồng thời. Kiểm thử U07–09. |
-| RAG trong 4 ngày | Đề xuất 10 sản phẩm × 2 mục, một bộ tài liệu tĩnh có phiên bản. Dược sĩ duyệt trước khi nạp. Truy xuất theo mã sản phẩm đã duyệt và chủ đề, đưa đoạn tìm được cho mô hình diễn giải, dẫn tới đoạn gốc. | Hybrid search, pgvector và bộ 30–50 sản phẩm thuộc thiết kế rộng hơn. Với 20 mục mẫu, thử truy xuất chính xác trước. Mở rộng khi kiểm thử cho thấy thiếu độ phủ. |
-| Hạn chế sai nguồn | Không dùng tên gần giống làm căn cứ chọn thuốc. Kiểm tra nguồn còn hiệu lực khi hiển thị. Dược sĩ chấm từng nhận định trong U11. | Có trích dẫn không đảm bảo diễn giải đúng. Không suy đoán liều, tương tác hoặc quyết định điều trị cá nhân. |
-| Phạm vi | Không thu hồ sơ thật, không giao thật, không cấp cho mô hình quyền giao dịch. | Mọi phương án vận hành thật cần thẩm định riêng. Đồ án không đánh giá tính phù hợp lâm sàng. |
+| Làm sao để hai người kỹ thuật triển khai song song? | Backend chia theo nghiệp vụ, dịch vụ AI độc lập. Dùng chung schema, fixture và mock. | S01 kiểm tra hai phía, S02 chạy lại trên dịch vụ thật. Lệch schema phải sửa trước tích hợp. |
+| Dùng OCR hay VLM? | So sánh OCR kết hợp chuẩn hóa với VLM trên ảnh phát triển. Chọn theo từng trường, độ trễ, chi phí và khả năng trả null. | S02 ghi lỗi đọc thiếu, thừa, nhầm hàm lượng. Giữ nhập tay, chấm bản gốc trên bộ độc lập ở S06. |
+| Làm sao để tra đúng thuốc? | Lọc nguồn đủ quyền và đã duyệt trước. Dùng mã, tên, hàm lượng, dạng thuốc và từ khóa tiếng Việt làm mốc so sánh. | So với truy xuất ngữ nghĩa hoặc kết hợp trên cùng bộ phát triển. Đo Recall@5, tốc độ và lỗi nhầm sản phẩm trước khi thêm hạ tầng. |
+| Khi nào cho trả lời? | Kiểm tra ý định, mức rõ ràng, bằng chứng, xung đột và tính hợp lệ của từng nguồn. Không dựa riêng vào điểm tự tin của mô hình. | Thử nguồn bị rút, thuốc trùng tên, nội dung cố vượt quy tắc và yêu cầu đổi liều. Thiếu chứng cứ phải từ chối. |
+| Vì sao tách RAG và OMS? | Backend kiểm quyền và dựng ngữ cảnh. Tách giao dịch khỏi cuộc gọi AI. | Thử mất RAG, giả dữ liệu thuốc, truy cập chéo tài khoản, xác nhận lặp và hủy đồng thời. |
+| Nguồn nào được dùng? | Thắng ghi chủ sở hữu, giấy phép, phiên bản, vị trí, ngày kiểm tra và người duyệt chuyên môn. | Loại dữ liệu chưa được phép, chưa duyệt hoặc hết hiệu lực. Mẫu giả lập, 10 sản phẩm và 30 câu thử cũ chỉ phục vụ phát triển. |
 
-Chưa chốt nhà cung cấp mô hình. Cần quyền sử dụng ảnh và tài liệu mẫu, thời gian duyệt của dược sĩ và ngân sách thử mô hình trước khi xác nhận tính khả thi.
+Chưa có kết quả thực nghiệm. S02 ghi phiên bản mô hình, môi trường, số mẫu, chi phí và thời gian từng bước. S05 khóa cấu hình trước khi mở tập kiểm định.

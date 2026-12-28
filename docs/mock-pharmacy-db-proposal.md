@@ -1,7 +1,5 @@
 # Đề xuất Plan B · Cơ sở dữ liệu giả lập cho kho thuốc, bán hàng và vận chuyển
 
-> [Đối chiếu với backend v2 và mã nghiệm thu trên main](data-review.md) · Các mục mở rộng đang chờ PO/PM duyệt.
-
 | Thông tin | Nội dung |
 |---|---|
 | Dự án | ShipPhamacy / VNMED24 |
@@ -15,7 +13,7 @@
 
 Đề nghị PO và PM duyệt việc xây dựng **một cơ sở dữ liệu (CSDL) PostgreSQL riêng cho phát triển và demo**, sử dụng danh mục thuốc từ Cục Quản lý Dược (DAV) kết hợp với giá bán, tồn kho và giao dịch giả lập. Nhóm có thể kiểm tra một đơn bán từ dòng thuốc đã duyệt đến báo giá, lô xuất và lịch sử giao hàng ngay cả khi chưa có dịch vụ đọc ảnh.
 
-[MVP 001](../specs/001-prescription-oms/spec.md) hiện để dược sĩ nhập tình trạng còn hàng và giá, đồng thời loại quản lý tồn kho và giữ hàng khỏi phạm vi. Plan B đề nghị mở rộng **ở tầng dữ liệu** để chuẩn bị cho tích hợp sau này. Việc duyệt đề xuất này chưa thay đổi phạm vi chức năng người dùng hay phê duyệt phương án mở rộng lên 14 story.
+[MVP 001](../specs/001-prescription-oms/spec.md) hiện để dược sĩ nhập tình trạng còn hàng và giá, đồng thời loại quản lý tồn kho và giữ hàng khỏi phạm vi. Plan B đề nghị mở rộng **ở tầng dữ liệu** để chuẩn bị cho tích hợp sau này. Việc duyệt đề xuất này chưa thay đổi phạm vi chức năng người dùng hay tiêu chí nghiệm thu 14 story của MVP.
 
 | Người duyệt | Quyết định cần chốt |
 |---|---|

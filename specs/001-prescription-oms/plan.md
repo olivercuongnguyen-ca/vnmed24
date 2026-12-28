@@ -1,66 +1,38 @@
-# VNMED24 · Kế hoạch MVP sáu tuần gồm đề xuất RAG
+# VNMED24 · Kế hoạch 14 story trong 6 tuần
 
-23/12/2026 · 001-prescription-oms · Git main · Chờ duyệt
+001-prescription-oms · 23/12/2026 · Chờ PO duyệt theo [D01–D06](po-mapping.md)
 
-[Đặc tả](spec.md) · [Đối chiếu PO](po-mapping.md) · [Nghiên cứu](research.md) · [Dữ liệu](data-model.md) · [API](contracts/oms.md) · [Nhiệm vụ](tasks.md) · [UAT](quickstart.md)
+[Đặc tả](spec.md) · [Nghiên cứu](research.md) · [Dữ liệu](data-model.md) · [API](contracts/oms.md) · [Công việc](tasks.md) · [UAT](quickstart.md)
 
-## Summary
+## Bối cảnh kỹ thuật và phân công
 
-Mốc bàn giao cố định cuối tuần 6. Giữ 10 story gốc, đề xuất thêm M-11 và xin PO duyệt lịch tích hợp trong cùng sáu tuần. Đóng băng tính năng cuối tuần 5. Tuần 6 chỉ xử lý lỗi, kiểm thử lại, nghiệm thu và demo.
+Kế hoạch mô tả nền tảng cục bộ 119524a. Trước khi triển khai T007, rà soát [chênh lệch với backend v2 trên GitHub](po-mapping.md). Ưu tiên tái sử dụng các phần đáp ứng hợp đồng, cập nhật đường dẫn dự kiến trong tasks.md khi chọn phiên bản triển khai.
 
-```mermaid
-flowchart TD
- A[Khách gửi ảnh] --> B[AI tạo nháp và gắn cờ]
- B --> C[Dược sĩ đối chiếu và sửa]
- C -->|Bổ sung có lý do| A
- C -->|Từ chối có lý do| D[Kết thúc]
- C -->|Duyệt| E[Dược sĩ xác nhận còn hàng và nhập giá]
- E -->|Thiếu| F[Báo khách và chờ cập nhật]
- F --> E
- E -->|Đủ| G[Hệ thống tính tổng và dược sĩ gửi giá]
- G -->|Xác nhận| H[Đã xác nhận]
- H --> I[Đang chuẩn bị]
- I --> J[Đang giao]
- J --> K[Đã giao]
- G -->|Hủy| L[Đã hủy]
- H -->|Hủy| L
- I -->|Hủy| L
- C -->|Đã duyệt| M[M-11 hỏi về dòng thuốc]
- M --> N[Trả lời có nguồn hoặc hỏi lại]
-```
+Minh phụ trách web React/TypeScript, backend FastAPI, PostgreSQL, Alembic, lưu ảnh riêng, phân quyền và tích hợp. Docker local và staging dùng Supabase tách cấu hình. Staging hiện dùng DB từ xa, web, API và ảnh chạy cục bộ. Cần môi trường demo biệt lập trước UAT.
 
-## Kế hoạch và demo cuối tuần
+Thắng phụ trách dịch vụ đọc ảnh, kho nguồn, truy xuất, sinh tiếng Việt, trích dẫn, an toàn và đánh giá. Hai bên thống nhất giao diện trước, phát triển bằng mock rồi kiểm tra hai phía với dịch vụ thật. Web chỉ gọi backend. Cương quản lý phụ thuộc, lịch và rủi ro. PO duyệt phạm vi và nghiệm thu. Người duyệt chuyên môn còn chờ D06.
 
-Giả định lập lịch cho một người phát triển với 5 ngày/tuần, dược sĩ và PO có thể duyệt tài liệu đúng hẹn. Đây là ngân sách thời gian dự kiến. Chưa có xác nhận về nhân lực hoặc độ chính xác VLM.
+## Lịch dự kiến theo DOC-TIMELINE-01
 
-| Tuần | Mục tiêu theo PO | Phần RAG cần duyệt | Demo và điều kiện kết thúc |
+| Sprint | Minh | Thắng | Mốc và số story tích lũy dự kiến |
 |---|---|---|---|
-| 1 | Chốt quy tắc, wireframe và M-01 | Chốt 10 mã, 2 chủ đề và người duyệt nguồn | Đăng nhập hai vai trò, thử sai quyền, trình wireframe. |
-| 2 | M-02/03, chuẩn bị bộ ảnh chuẩn | Chuẩn bị nguồn và câu hỏi, 1 ngày | Gửi ảnh, thấy nháp và cờ. Đo thử từng trường trên tập phát triển. |
-| 3 | M-04/05 và sửa lỗi đọc | Ghép dòng với tài liệu, 1 ngày | Ảnh cạnh nháp, sửa, duyệt, từ chối và bổ sung có lý do. |
-| 4 | M-06/07 | Gắn trả lời có nguồn vào chat, 1 ngày | Dược sĩ nhập giá, khách xác nhận lặp không trùng. Trình diễn câu hỏi mẫu. |
-| 5 | M-08/09/10 | Hoàn thiện và chạy U11, 1 ngày | Hủy, theo dõi và giao xong. Đo trước UAT, đóng băng tính năng. |
-| 6 | Sửa lỗi, chạy UAT, demo cuối | Chỉ kiểm thử lại và sửa lỗi | Nộp số liệu SC-01–04 và kết quả riêng SC-05. Ghi rõ đạt hoặc trượt. |
+| S01 · 28/12/2026–01/01/2027 | Kiến trúc, dữ liệu, wireframe, đăng nhập, OpenAPI và mock | Đăng ký nguồn, schema, mẫu thử và thiết kế AI | G1 · Duyệt nền tảng và API, M-01, 1/14 |
+| S02 · 04–08/01 | Gửi ảnh, lưu ảnh, nháp và giao diện chatbot | Đọc ảnh, kho v0.1, truy xuất, trích dẫn và từ chối cơ bản | G2 · M-02–03, 3/14, đo D02 |
+| S03 · 11–15/01 | Hàng đợi, duyệt, sửa, bổ sung và ngữ cảnh | Chuẩn hóa thuốc, nguồn và ngữ cảnh | M-04–05 và M-11–12, 7/14 |
+| S04 · 18–22/01 | Báo giá, xác nhận, chống trùng | Kiểm tra chứng cứ, từ chối và tốc độ | G3 · M-06–07 và M-13, 10/14 |
+| S05 · 25–29/01 | Hủy, giao, theo dõi, kiểm thử quyền và xuyên suốt | Khóa AI, kho nguồn và tập đánh giá | G4 · M-08–10 và M-14, 14/14 sẵn sàng UAT, khóa tính năng |
+| S06 · 01–05/02/2027 | Hồi quy, sửa lỗi, đóng gói và hướng dẫn | Đánh giá độc lập, phân tích lỗi | G5 · PO đánh giá 14/14, demo 45 phút và bàn giao |
 
-Phân bổ dự kiến 21 ngày cho nền tảng và M-01–10, 4 ngày cho RAG thu gọn, 5 ngày nghiệm thu. Nếu thiếu nguồn cuối tuần 2 hoặc chưa trả lời có dẫn chứng cuối tuần 4, báo PO để quyết định giảm số sản phẩm hoặc tách M-11. Không tự dời lịch, hạ chuẩn AI hoặc lấy tuần 6 để phát triển thêm.
+Số story là mục tiêu theo số lượng. S01 dự kiến ngày 1 chốt yêu cầu, ngày 2 thiết kế và rà nguồn, ngày 3 duyệt schema, ngày 4 mock và đăng nhập, ngày 5 demo. Cương xác nhận lịch nghỉ trước khi chốt. S06 không thêm chức năng.
 
-## Technical Context
+## Nguồn lực và rủi ro
 
-Đề xuất React và TypeScript cho web, FastAPI trên Python 3.11, SQLAlchemy, Alembic và PostgreSQL 16 cho dữ liệu. Docker Compose chạy cục bộ. Dùng pytest và Playwright để kiểm thử. Một ứng dụng với hai giao diện theo vai trò và tiến trình đọc ảnh nền. Không cần dịch vụ quản lý kho.
+Giả định 30 ngày làm việc, 660 giờ tổng, 528 giờ sau dự phòng 20%. Minh và Thắng mỗi người 192 giờ hiệu dụng kể cả kiểm thử. Nếu quá tải, báo Cương, gộp màn hình, thu hẹp danh mục có nguồn hoặc đề nghị PO bổ sung người trong 6 tuần. Không bỏ kiểm thử quyền, an toàn và rà soát nguồn. Nếu chưa có nguồn hợp lệ, demo giao diện bằng mock có nhãn và ghi RAG chưa đạt.
 
-- Khách dùng chat trên web để tải ảnh, nhận phản hồi, xem thẻ giá, xác nhận hoặc hủy và theo dõi. Dược sĩ có hàng đợi đơn, màn hình so ảnh, biểu mẫu giá và nút cập nhật giao.
-- VLM chỉ đọc ảnh mẫu và trả trường có cấu trúc. Dược sĩ duyệt toàn ảnh. Máy chủ tính tiền, kiểm tra chuyển trạng thái và chống tạo trùng.
-- M-11 dùng dòng đã duyệt, mã thuốc và chủ đề để lấy đoạn từ bộ nguồn đã rà soát. Mô hình ngôn ngữ diễn giải ngắn và dẫn nguồn. Tìm theo khóa chính xác trước, chưa lập chỉ mục vector. Lỗi RAG không ảnh hưởng đặt hàng.
-- Đơn mẫu A gồm 10 viên × 2.000 đồng và B gồm 2 hộp × 35.000 đồng. Tổng đề xuất 90.000 đồng. Dược sĩ xác nhận còn hàng trước khi gửi giá.
+## Cấu trúc và bàn giao
+
+Hiện có backend/app/, backend/migrations/, frontend/src/, knowledge/, fixtures/ và tests/. Dự kiến thêm ai-service/, docs/api-contract/ và reports/. Bàn giao web, bộ đọc ảnh, chatbot, kho nguồn và tập đánh giá, mã và gói triển khai, báo cáo AI và kiểm thử, tài liệu sản phẩm và kỹ thuật, biên bản UAT.
 
 ## Constitution Check
 
-Constitution vẫn là mẫu. Áp dụng AGENTS.md, tách đề xuất khỏi tiêu chí PO, chờ duyệt trước khi viết mã. Sau thiết kế, chỉ hai vai trò có quyền nghiệp vụ. Không có luồng đặt đơn trực tiếp từ đầu ra AI.
-
-## Project Structure
-
-Tài liệu hiện hành trong specs/001-prescription-oms/. Mã dự kiến trong backend/app/, frontend/src/, fixtures/ và tests/. Kết quả nghiệm thu dự kiến trong reports/. Thư mục archive/pre-po/ chỉ lưu thiết kế cũ.
-
-## Complexity Tracking
-
-Rủi ro chính là độ chính xác từng trường và khối lượng công việc dược sĩ. Đo sớm bằng ảnh phát triển, cho nhập tay và đo riêng kết quả AI trước sửa. Giữ một hàng đợi theo trạng thái để tránh nhập lại dữ liệu. Không bổ sung vai trò điều phối trong sáu tuần.
+Constitution còn là mẫu. Theo AGENTS.md, thay đổi tài liệu lần này không phê duyệt viết mã hay test. Thiết kế sau rà soát giữ hai vai trò, kiểm duyệt bắt buộc, dữ liệu giả lập và không cấp quyền ghi cho AI.

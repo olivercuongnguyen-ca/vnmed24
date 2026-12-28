@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import "./style.css"
-import {Review} from "./Review"
+import { Workspace } from "./Workspace"
+import { Medicines } from "./Medicines"
+import { DemoChat } from "./DemoChat"
 
 type Health = {
   medicines: number
@@ -44,7 +46,8 @@ function App() {
     <main>
       <p className="label">HỆ THỐNG QUẢN LÝ ĐƠN THUỐC</p>
       <h1>Nền tảng VNMED24</h1>
-      <p>Kiểm tra kết nối và xem trước quy trình xử lý đơn bằng dữ liệu giả lập.</p>
+      <a href="/medicines">Tra cứu thuốc từ Cục Quản lý Dược →</a>
+      <p>Danh mục thuốc dùng dữ liệu DAV. Quy trình xử lý đơn bên dưới sử dụng dữ liệu giả lập.</p>
       <section>
         <div className="row">
           <h2>Trạng thái hệ thống</h2>
@@ -55,7 +58,7 @@ function App() {
           {!pending && <time>{checked}</time>}
         </p>
         <div className="stats">
-          {([["Sản phẩm mẫu", data?.medicines], ["Tài liệu mẫu", data?.documents], ["Đoạn kiến thức", data?.chunks]] as const)
+          {([["Tổng bản ghi thuốc", data?.medicines], ["Tài liệu mẫu", data?.documents], ["Đoạn kiến thức", data?.chunks]] as const)
             .map(([title, value]) => <div key={title}><strong>{value ?? "—"}</strong>{title}</div>)}
         </div>
       </section>
@@ -71,4 +74,7 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).has("health") ? <App /> : <Review />)
+createRoot(document.getElementById("root")!).render(
+  /^\/medicines(?:\/\d+)?\/?$/.test(location.pathname) ? <Medicines /> :
+  new URLSearchParams(location.search).has("demo-chat") ? <DemoChat /> : (import.meta as ImportMeta & {env:{VITE_MAIN_AI?:string}}).env.VITE_MAIN_AI==="1" ? <Workspace /> : <App />
+)

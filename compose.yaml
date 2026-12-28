@@ -1,7 +1,7 @@
 name: vnmed24
 
 x-db: &database
-  image: pgvector/pgvector:pg16
+  image: postgres:16-alpine
   environment:
     POSTGRES_USER: vnmed24
     POSTGRES_DB: vnmed24

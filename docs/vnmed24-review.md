@@ -1,12 +1,10 @@
 # VNMED24 · Tổng hợp và rà soát 5 tài liệu ngày 23/12/2026
 
-> [Đối chiếu với backend v2 và mã nghiệm thu trên main](data-review.md) · Các mục mở rộng đang chờ PO/PM duyệt.
-
 **Đề xuất lập kế hoạch 6 tuần cho 14 user story, gồm 10 chức năng OMS và 4 chức năng RAG.** Bản PO tối giản chỉ nêu 10 story. Bốn bản Markdown v1.0 đều đang chờ duyệt. PO cần quyết định phạm vi RAG trước khi nhóm cam kết nghiệm thu 14/14.
 
 ## Nguồn ưu tiên và cách áp dụng
 
-Ưu tiên 5 file do nhóm cung cấp khi đối chiếu với [Spec Kit](../specs/001-prescription-oms/spec.md). Mỗi tài liệu trả lời một câu hỏi khác nhau.
+Ưu tiên 5 file trong `D:\ThuctapV` khi đối chiếu với [Spec Kit](../specs/001-prescription-oms/spec.md). Mỗi tài liệu trả lời một câu hỏi khác nhau.
 
 | Tài liệu | Nội dung dùng để lập kế hoạch |
 |---|---|

@@ -25,15 +25,15 @@ def raw(path, run):
 
 def products(meds, run):
     for code, name, _, strength, form, unit, reg, ingredient, maker, country, kind, _ in meds:
-        yield (code, name, strength, form, reg, ingredient, maker, country, kind, run,
+        yield (code, name, strength, form, unit, reg, ingredient, maker, country, kind, run,
                fold(" ".join([name, strength, reg, ingredient, maker, code])),
                fold(ingredient), fold(form), fold(country))
 
 
 def write(db, stage, rows):
-    target = "dav." + stage
-    if stage == "products":
-        target += """(code,name,strength,form,registration,ingredient,manufacturer,
+    target = stage
+    if stage == "medicines":
+        target += """(code,name,strength,form,unit,registration,ingredient,manufacturer,
                      country,classification,run_id,search_key,ingredient_key,form_key,country_key)"""
     if stage == "packages":
         db.execute("""CREATE TEMP TABLE dav_load (
@@ -45,27 +45,28 @@ def write(db, stage, rows):
         for row in rows:
             stream.write_row(row)
     if stage == "packages":
-        db.execute("""INSERT INTO dav.pack_records
-            SELECT sku,m.id,pack,d.unit,price,declared,external_id,url,crawled,otc_id
-            FROM dav_load d JOIN dav.products m ON m.code=d.med""")
+        db.execute("""INSERT INTO medicine_skus
+            SELECT sku,m.id,pack,d.unit FROM dav_load d JOIN medicines m ON m.code=d.med""")
+        db.execute("INSERT INTO medicine_prices SELECT sku,price,declared FROM dav_load")
+        db.execute("INSERT INTO medicine_sources SELECT sku,external_id,url,crawled,otc_id FROM dav_load")
 
 
 def verify(db, run):
     counts = db.execute("""SELECT
-        (SELECT count(*) FROM dav.dav_price_raw WHERE run_id=%s),
-        (SELECT count(*) FROM dav.dav_otc_raw WHERE run_id=%s),
-        (SELECT count(*) FROM dav.products WHERE run_id=%s),
-        count(*), count(DISTINCT medicine_id)
-        FROM dav.pack_records s JOIN dav.products m ON m.id=s.medicine_id WHERE run_id=%s""",
-        (run,) * 4).fetchone()
-    if counts != (*EXPECTED, EXPECTED[2]):
+        (SELECT count(*) FROM dav_price_raw WHERE run_id=%s),
+        (SELECT count(*) FROM dav_otc_raw WHERE run_id=%s),
+        (SELECT count(*) FROM medicines WHERE run_id=%s),
+        (SELECT count(*) FROM medicines m JOIN medicine_skus s ON s.medicine_id=m.id
+          JOIN medicine_prices USING(sku_code) JOIN medicine_sources USING(sku_code)
+          WHERE m.run_id=%s),
+        (SELECT count(DISTINCT medicine_id) FROM medicine_skus JOIN medicines ON id=medicine_id
+          WHERE run_id=%s), pg_database_size(current_database())""", (run,)*5).fetchone()
+    if counts[:5] != (*EXPECTED, EXPECTED[2]):
         raise ValueError(f"Counts differ: {counts}")
     print("verified", counts, flush=True)
 
 
 def ingest(db, folder, size):
-    if os.getenv("DB_TARGET", "local") != "local":
-        raise RuntimeError("Only local DAV import is supported")
     with db.transaction():
         db.execute("SELECT pg_advisory_lock(50405005)")
     try:
@@ -87,7 +88,11 @@ def import_snapshot(db, folder, size):
             report["headers"][path.name] = next(csv.reader(f))
     fingerprint = digest([VERSION, *FILES.values()])
     with db.transaction():
-        previous = db.execute("SELECT id,fingerprint,report,published_at FROM dav.import_runs").fetchone()
+        schema, used = db.execute("SELECT current_schema(),pg_database_size(current_database())").fetchone()
+        print(schema, "bytes before import", used, flush=True)
+        if os.getenv("DB_TARGET") == "supabase" and schema != "vnmed24":
+            raise RuntimeError("Wrong schema")
+        previous = db.execute("SELECT id,fingerprint,report,published_at FROM import_runs").fetchone()
         if previous:
             run, old, saved, published = previous
             if old != fingerprint or saved["headers"] != report["headers"]:
@@ -97,13 +102,13 @@ def import_snapshot(db, folder, size):
             size = saved["batch_size"]
         else:
             report["batch_size"] = size
-            run = db.execute("INSERT INTO dav.import_runs(fingerprint,report) VALUES (%s,%s) RETURNING id",
+            run = db.execute("INSERT INTO import_runs(fingerprint,report) VALUES (%s,%s) RETURNING id",
                              (fingerprint, Jsonb(report))).fetchone()[0]
-        done = set(db.execute("SELECT stage,batch_no FROM dav.import_batches WHERE run_id=%s AND error IS NULL",
+        done = set(db.execute("SELECT stage,batch_no FROM import_batches WHERE run_id=%s AND error IS NULL",
                               (run,)).fetchall())
     stages = [("dav_price_raw", raw(paths[0], run)), ("dav_otc_raw", raw(paths[1], run)),
-              ("products", products(meds, run)), ("packages", iter(skus))]
-    log = """INSERT INTO dav.import_batches(run_id,stage,batch_no,row_count,error)
+              ("medicines", products(meds, run)), ("packages", iter(skus))]
+    log = """INSERT INTO import_batches(run_id,stage,batch_no,row_count,error)
              VALUES (%s,%s,%s,%s,%s) ON CONFLICT(run_id,stage,batch_no)
              DO UPDATE SET error=excluded.error,updated_at=now(),row_count=excluded.row_count"""
     for stage, records in stages:
@@ -117,7 +122,10 @@ def import_snapshot(db, folder, size):
                 with db.transaction():
                     write(db, stage, rows)
                     db.execute(log, (*key, None))
-                print(stage, number, len(rows), flush=True)
+                    used = db.execute("SELECT pg_database_size(current_database())").fetchone()[0]
+                    if used > 450_000_000:
+                        raise RuntimeError("Database size exceeds import budget")
+                print(stage, number, len(rows), used, flush=True)
             except Exception as exc:
                 if not db.closed:
                     with db.transaction():
@@ -125,7 +133,7 @@ def import_snapshot(db, folder, size):
                 raise
     with db.transaction():
         verify(db, run)
-        db.execute("UPDATE dav.import_runs SET published_at=now() WHERE id=%s", (run,))
+        db.execute("UPDATE import_runs SET published_at=now() WHERE id=%s", (run,))
 
 
 if __name__ == "__main__":

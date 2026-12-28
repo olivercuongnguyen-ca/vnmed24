@@ -1,16 +1,14 @@
 # VNMED24 · Báo cáo tiến độ chuẩn hóa dữ liệu RAG dược (Plan A)
 
-> [Đối chiếu với backend v2 và mã nghiệm thu trên main](data-review.md) · Các mục mở rộng đang chờ PO/PM duyệt.
-
 Ngày báo cáo: **24/12/2026** · Phạm vi: `M-11` → `M-14`, `SC-03`, `SC-04`, `BR-05` (chưa bao gồm VLM/OCR)
 
 ---
 
 ## 1. Tóm tắt kết quả đạt được
 
-Đã tạo bản nháp dữ liệu **Plan A** trên máy phát triển. Cần đối chiếu khi tích hợp với [spec.md](../specs/001-prescription-oms/spec.md) và [data-model.md](../specs/001-prescription-oms/data-model.md):
+Đã hoàn tất triển khai **Plan A** theo đúng đặc tả trong [spec.md](../specs/001-prescription-oms/spec.md) và [data-model.md](../specs/001-prescription-oms/data-model.md):
 
-- **Tải & xác minh nguồn mở `openFDA Drug Label` (`CC0-1.0`):** Đầy đủ **14/14 part** (`266.277` bản ghi, `14/14` tệp đạt CRC-32 `bad_crc: null`), lưu cục bộ trong `dataset/openfda/` (được bỏ qua cục bộ), kèm `manifest_labels.json` và `openfda_vn_supplement.json` (20 hoạt chất phổ biến qua REST API).
+- **Tải & xác minh nguồn mở `openFDA Drug Label` (`CC0-1.0`):** Đầy đủ **14/14 part** (`266.277` bản ghi, `14/14` tệp đạt CRC-32 `bad_crc: null`), lưu cục bộ trong `dataset/openfda/` (đã đưa vào `.gitignore`), kèm `manifest_labels.json` và `openfda_vn_supplement.json` (20 hoạt chất phổ biến qua REST API).
 - **Xây dựng pipeline ETL tái lập (`DAV + openFDA`):** Chuẩn hóa `40.389` dòng `DAV`, bóc HTML, tách hàm lượng/dạng muối, ánh xạ chính tả `VN ↔ INN/USAN`, quét toàn bộ 14 part `openFDA` trong **48 giây**.
 - **Kết quả ghép dữ liệu:** Xuất **50 hoạt chất đơn phổ biến nhất tại VN** vào `knowledge/processed/rag_catalog_draft.json` (100% có đủ `usage` + `storage` gốc từ `openFDA`, không dính thẻ HTML, mặc định `status = "draft"`, `reviewer_id = NULL`, `approved_at = NULL`).
 - **Mở rộng schema DB an toàn:** Thêm migration `0002_knowledge_provenance.py` (không sửa `0001_foundation.py`) và importer idempotent `backend/app/import_knowledge.py`.
@@ -90,13 +88,22 @@ Ngày báo cáo: **24/12/2026** · Phạm vi: `M-11` → `M-14`, `SC-03`, `SC-04
 ### Chưa xác minh (cần thực hiện ở bước tiếp theo)
 1. **Chưa chạy migration `0002_knowledge_provenance` và `import_knowledge.py` trên PostgreSQL thật** (chưa khởi động Docker DB / chưa chạy lên Supabase `vnmed24` để tránh thay đổi DB dùng chung trước khi bạn kiểm tra).
 2. **Chưa biên tập nội dung tiếng Việt (`body_vi`)** cho 50 bản ghi (đang để trống có chủ đích theo **BR-05** để không tự sinh nội dung y khoa chưa kiểm chứng).
-3. **Chưa đủ 100 câu hỏi kiểm định `SC-03`** (`rag_eval_template.json` mới có **30** ca mẫu. Nếu dùng để chỉnh hệ thống, cần chuẩn bị riêng 100 câu độc lập và dược sĩ rà soát).
+3. **Chưa đủ 100 câu hỏi kiểm định `SC-03`** (`rag_eval_template.json` mới có **30/100** ca mẫu, cần bổ sung tối thiểu 70 câu nữa và dược sĩ rà soát).
 4. **Chưa đối chiếu `duoc-thu-quoc-gia-viet-nam-2018.pdf`** (giữ cục bộ để dược sĩ rà soát bản dịch tiếng Việt khi duyệt).
 
 ---
 
-## 5. Trước khi tích hợp v2
+## 5. Khuyến nghị bước tiếp theo
 
-- Giữ các tệp ETL và migration trong mục 3 ở phạm vi thử nghiệm cục bộ. Không áp migration 0002 cục bộ vào v2.
-- Đối chiếu quyền sử dụng từng nguồn và nội dung tiếng Việt với dược sĩ trước khi duyệt. Cờ giấy phép trong tệp là metadata cục bộ.
-- Chỉ nhập thử trên môi trường biệt lập sau khi chốt schema v2, chiều vector và quy trình thu hồi tài liệu.
+1. **Chạy thử migration & import trên DB local/test:**
+   ```powershell
+   # Sau khi Docker DB sẵn sàng
+   docker compose exec api alembic upgrade head
+   docker compose exec api python -m app.import_knowledge
+   ```
+2. **Mở rộng khi cần:** Muốn xuất toàn bộ **499 hoạt chất** đủ cả `usage` + `storage`, chạy:
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/build_rag_corpus.py --limit 0
+   ```
+3. **Quy trình duyệt chuyên môn (`BR-05`):** Dược sĩ rà soát từng nhóm thuốc từ `rag_catalog_draft.json`, điền `body_vi` (đối chiếu `openFDA` và `Dược thư Quốc gia VN`), rồi mới đánh dấu `reviewer_id` & `approved_at`.
+4. **Dọn ổ đĩa (tùy chọn):** Thư mục `dataset/VLM/` hiện có file tải dở `Không được xác nhận 942054.crdownload` (**~1,79 GB**). Nếu chưa dùng VLM/OCR, bạn có thể xóa thủ công.

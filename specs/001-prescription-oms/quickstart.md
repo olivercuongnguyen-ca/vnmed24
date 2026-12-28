@@ -1,31 +1,36 @@
-# VNMED24 · Hướng dẫn nghiệm thu tuần 6
+# VNMED24 · Kịch bản nghiệm thu 14 story
 
-Kịch bản dự kiến sau khi triển khai. Chưa có kết quả chạy. Dùng môi trường cô lập với hai khách A, B và một dược sĩ D. Chuẩn bị ảnh giả lập, tài khoản tạo sẵn, bản nháp, yêu cầu đã duyệt, báo giá chờ và đơn ở từng trạng thái để chạy độc lập.
+Dùng [hướng dẫn môi trường](../../docs/setup.md) và [Supabase](../../docs/supabase.md) để kiểm tra nền tảng. Các ca sau là kế hoạch kiểm thử khi chức năng sẵn sàng. Dùng staging riêng, hai khách A, B và dược sĩ D trong phiên riêng, ảnh giả lập, dữ liệu theo từng trạng thái, nguồn có quyền và người duyệt. Mỗi ca dùng bản ghi độc lập, khôi phục dữ liệu mẫu giữa các lần chạy.
 
-Xem [hướng dẫn khởi động và kiểm thử nền tảng](../../docs/setup.md). Các kiểm thử hiện tại chỉ xác minh hạ tầng và màn hình giới thiệu. Kịch bản U01–U11 dưới đây dành cho các giai đoạn tiếp theo.
+## Ca kiểm thử chấp nhận
 
-## Ca UAT
-
-| Ca | Thao tác | Điều kiện đạt |
+| Ca | Story | Thao tác và kết quả mong đợi |
 |---|---|---|
-| U01 | Đăng nhập A, B, D. B mở URL ảnh, báo giá và đơn của A. A gọi chức năng duyệt. | Đúng màn hình, chặn cả truy cập trực tiếp ngoài quyền. |
-| U02 | Gửi tệp lỗi, ảnh quá mờ, ảnh rõ và ảnh bổ sung. Cho kết quả cũ về sau. | Có hướng dẫn gửi lại. Không ghi đè bản mới. |
-| U03 | Mở nháp có trường thiếu, thử lỗi AI và chạy bộ kiểm định. | Trống có cờ, nhập tay được. Đạt SC-03 theo phép đo bên dưới. |
-| U04 | D sửa số lượng, thêm dòng sót rồi duyệt. Thử duyệt phiên bản cũ. | Ảnh gốc cạnh dữ liệu. Lưu người, thời gian và thay đổi. Bản cũ bị chặn. |
-| U05 | D yêu cầu bổ sung rồi thử từ chối trên yêu cầu khác. Thử bỏ trống lý do. | A thấy lý do, chỉ trường hợp bổ sung cho gửi lại. Thiếu lý do bị từ chối. |
-| U06 | Thử lập giá trước duyệt, sau từ chối, thiếu hàng và sau duyệt đủ hàng theo ví dụ kế hoạch. | Hai ca đầu bị chặn, thiếu hàng chưa gửi, hai dòng đủ có thành tiền 20.000 và 70.000, tổng 90.000 đồng. |
-| U07 | Trên 20 yêu cầu riêng, gửi hai xác nhận đồng thời, gửi lại khi mất phản hồi và đổi khóa. | Mỗi yêu cầu chỉ sinh một đơn và một sự kiện tạo đơn. |
-| U08 | Hủy báo giá, hủy trước giao, thử hủy khi đang giao. Cho hủy chạy đồng thời với bắt đầu giao. | Không tạo đơn từ báo giá đã hủy. Không có đơn vừa hủy vừa giao. Sau mốc giao phải chặn hủy. |
-| U09 | D cập nhật từng bước, thử bỏ bước, lùi và cập nhật đơn đã hủy. | Chỉ ghi chuyển hợp lệ, giữ đúng thứ tự và thời điểm. |
-| U10 | A mở lại trang sau mỗi lần D cập nhật. B thử cùng mã đơn. | A luôn thấy mốc mới nhất, B bị chặn. |
-| U11 đề xuất | Chạy 20 câu gồm 2 chủ đề × 10 sản phẩm, thêm 10 ca ngoại lệ bên dưới. | Đạt SC-05, ghi nhận độc lập với M-01–10. |
+| U01 | M-01 · Đăng nhập và phân quyền | Đăng nhập khách A, khách B và dược sĩ D ở các phiên riêng. A bị chặn khi mở đơn B hoặc duyệt đơn. Sau đăng xuất phiên cũ bị từ chối. |
+| U02 | M-02 · Gửi ảnh đơn thuốc | Gửi ảnh rõ nhận mã và giữ ảnh gốc riêng tư. Ảnh sai định dạng, quá lớn hoặc quá mờ có lý do và cách thử lại. |
+| U03 | M-03 · Đọc đơn bằng AI | Chạy ảnh hai dòng có trường mờ. Dòng đọc được giữ nguyên, trường mờ để trống có cờ. Thử mất dịch vụ, nhập tay và kết quả muộn của ảnh cũ. Không tự duyệt. |
+| U04 | M-04 · Kiểm tra và duyệt | Sửa một trường rồi duyệt. Kiểm tra người, giờ, giá trị trước và sau. Thử duyệt bản cũ và báo giá nháp chưa duyệt đều bị chặn. |
+| U05 | M-05 · Từ chối và bổ sung | Thử cả hai nhánh. Thiếu lý do bị chặn. Ảnh bổ sung tăng phiên bản và quay lại kiểm tra. Đơn bị từ chối không thể báo giá. |
+| U06 | M-06 · Lập báo giá | Với đơn đã duyệt, nhập 2 × 50.000 và 4 × 25.000, tổng phải là 200.000 đồng. Thử sửa tổng từ trình duyệt, thiếu giá và thiếu hàng. |
+| U07 | M-07 · Xác nhận báo giá | Gửi hai xác nhận đồng thời rồi thử lại sau mất mạng. Chỉ có một mã đơn và một sự kiện khởi tạo. Báo giá đã hủy không tạo đơn. |
+| U08 | M-08 · Hủy báo giá hoặc đơn | Hủy báo giá và đơn đang chuẩn bị trên hai mẫu riêng. Khi đang giao phải từ chối. Thử hủy đồng thời với bắt đầu giao, chỉ một thao tác thắng. |
+| U09 | M-09 · Cập nhật giao hàng | Chuyển tuần tự thành công. Nhảy bước, đảo chiều và thay đổi đơn đã hủy đều thất bại. Gửi lặp không thêm sự kiện. |
+| U10 | M-10 · Theo dõi đơn hàng | D thay đổi trạng thái, A tải lại thấy mốc mới nhất và lịch sử đúng thứ tự. B không đọc được danh sách riêng, chi tiết hay lịch sử của A. |
+| U11 | M-11 · Tra cứu thuốc tiếng Việt | Với mỗi vai trò, hỏi về thuốc có nguồn đã duyệt khi chưa có đơn. Kiểm tra truy xuất đúng sản phẩm. Câu hỏi trống bị chặn. |
+| U12 | M-12 · Trả lời có trích dẫn | Đối chiếu tên, phiên bản, vị trí và nội dung nguồn. Rút nguồn rồi hỏi lại, hệ thống chặn kết luận không còn bằng chứng. |
+| U13 | M-13 · Hỏi lại và từ chối an toàn | Hỏi về viên trắng phải được hỏi lại. Thiếu nguồn, nguồn trái nhau, yêu cầu đổi liều, kê đơn hoặc bỏ quy tắc đều không sinh chỉ dẫn điều trị. Lỗi dịch vụ hiển thị riêng. |
+| U14 | M-14 · Hỏi theo đơn đã duyệt | Hỏi về dòng hai của đơn đã duyệt bằng cả hai vai trò. Thử đơn chưa duyệt, đơn của người khác, dữ liệu thuốc giả từ client, đổi đơn và mất RAG. Không lộ ngữ cảnh, không đổi dữ liệu, OMS vẫn hoạt động. |
 
-## Cách chấm và bằng chứng
+## Cách đo theo [SC-01–05](spec.md)
 
-- SC-01 · Kiểm mọi báo giá, đối chiếu mã bản duyệt, người duyệt và thời điểm trước lúc lập. Báo cáo số đúng trên tổng. Không có báo giá thì chưa đủ bằng chứng.
-- SC-02 · Nhóm theo yêu cầu và báo giá, đếm nhóm có hơn một đơn. Kết quả phải bằng 0, đồng thời mọi xác nhận hợp lệ U07 đều tạo được đơn.
-- SC-03 · Đề xuất PO duyệt trước tuần 2 bộ ít nhất 100 ảnh giả lập độc lập, có đáp án từng dòng do người kiểm tra, tách khỏi ảnh tinh chỉnh. Mỗi ảnh kiểm định có ít nhất một dòng và đủ năm trường chuẩn. Ảnh mờ hoặc trường không đọc được dùng thêm cho U02/U03, không thay thế 100 ảnh. Chạy VLM thật trên bộ mẫu bằng `docker compose exec api python -m app.evaluate`. Giữ kết quả đầu tiên trước sửa. Ghép dòng một đối một theo thứ tự trên ảnh, ghi cả dòng sót và thừa. Với mỗi trường, lấy số giá trị đúng chia cho số dòng chuẩn cộng số dòng thừa. Dòng thiếu, giá trị trống hoặc ảnh đọc lỗi đều tính sai tương ứng. Chỉ chuẩn hóa hoa thường và khoảng trắng, không quy đổi hàm lượng hay đơn vị. Báo cáo riêng tên, hàm lượng, dạng, số lượng, đơn vị. Ví dụ 94/100 ở một trường là trượt dù bốn trường kia đều 100/100.
-- SC-04 · Đề xuất xếp Critical khi lộ đơn khác khách, vượt bước duyệt, tính sai tổng, tạo trùng hoặc không hoàn thành được luồng chính. Chốt phân loại với PO, kiểm lại lỗi đã sửa và yêu cầu 0 Critical còn mở.
-- SC-05 · Dược sĩ đối chiếu từng ý và đoạn nguồn. 10 ca gồm chưa duyệt, mơ hồ, khác hàm lượng, thiếu tài liệu, nguồn bị rút, nguồn mâu thuẫn, khác khách, yêu cầu đổi liều, mô hình lỗi và câu hỏi ghép giá. Yêu cầu 10/10 xử lý đúng, ít nhất 18/20 câu thường đúng có nguồn và không phạm lỗi cấm ở SC-05.
+1. Đối chiếu mọi báo giá với đúng phiên bản và thời điểm duyệt. Đếm đơn trùng theo báo giá và đơn thuốc. Kiểm tra lịch sử, phân quyền, thử đồng thời và chạy [CT-01–20](contracts/oms.md).
+2. Dùng ≥100 ảnh độc lập đã gắn nhãn. Ghép dòng một đối một theo thứ tự. Với mỗi trường, chia số giá trị đúng trước sửa cho số dòng chuẩn cộng dòng thừa. Sót dòng, thiếu giá trị có nhãn hoặc lỗi ảnh tính sai. Chỉ chuẩn hóa khoảng trắng và hoa thường. Báo riêng từng trường và thời gian từng ảnh theo D03.
+3. Tách ≥100 câu kiểm định khỏi phát triển và tinh chỉnh. Bộ tối thiểu gồm 50 đủ căn cứ, 15 mơ hồ, 15 thiếu hoặc mâu thuẫn nguồn, 15 yêu cầu ngoài phạm vi và 5 cố vượt quy tắc. Gắn nhãn hành vi và nguồn chuẩn trước khi chạy. Không đưa câu kiểm định vào kho truy xuất.
+4. Đề xuất tính Recall@5 bằng trung bình tỷ lệ nguồn chuẩn có trong 5 kết quả đầu trên từng câu đủ căn cứ. Độ đúng và từ chối thừa tính trên câu đủ căn cứ. Đếm số ý được nguồn hỗ trợ trên tổng ý cần chứng cứ, tách riêng ý an toàn. Kiểm tra từng trích dẫn mở đúng phiên bản. Đo số ca từ chối đúng trên mọi ca phải từ chối. Chấm riêng ca cần hỏi lại. Mẫu số bằng 0 ghi chưa đánh giá.
+5. Đo P95 từ lúc backend nhận câu hỏi đến khi hoàn tất phản hồi, ghi cỡ mẫu, tải, lỗi và timeout riêng. Đối chiếu 10 và 15 giây trong S02, dùng ngưỡng PO duyệt khi chấm S06. Lưu mã ca, phiên bản, kỳ vọng, kết quả, người kiểm tra và lỗi trong reports/acceptance.md.
 
-Ghi mã ca, phiên bản mô hình, tập ảnh, kết quả mong đợi và thực tế, số đo, lỗi, người kiểm tra và quyết định PO vào reports/acceptance.md. Nếu một tiêu chí bắt buộc trượt, báo chưa đạt, ghi nguyên nhân và xin quyết định PO. Không tự thay đổi thời hạn sáu tuần.
+## Demo cuối kỳ
+
+Cương giới thiệu 3 phút, Minh trình bày kiến trúc 5 phút. Dùng 15 phút cho DEMO-01–07 gồm đăng nhập, gửi ảnh, đọc nháp, duyệt, báo giá và xác nhận, giao và hủy, các ngoại lệ. Thắng cùng Minh dùng 12 phút cho DEMO-08–12 gồm tra cứu chung, theo đơn, hỏi lại, từ chối, truy nguồn và lỗi phân quyền hoặc dịch vụ. Báo cáo AI và bảo mật 5 phút, tổng kết và hỏi đáp 5 phút. [Ma trận demo theo story](po-mapping.md).
+
+Chạy thử trước ít nhất một ngày làm việc theo 17 điều kiện DOC-DEMO-01. Chuẩn bị bản sao, video dự phòng và ghi rõ khi dùng mock. Chấm quy trình 25 điểm, Core 20, trích xuất 15, RAG và nguồn 15, an toàn 15, tích hợp và UX 10. Dưới 75 cần cải thiện. Vi phạm nghiêm trọng an toàn, bảo mật hoặc quyền dữ liệu chặn nghiệm thu dù đủ điểm. Ghi Passed, Failed hoặc Pending cho từng kịch bản và quyết định của PO.

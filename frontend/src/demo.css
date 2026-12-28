@@ -1,0 +1,97 @@
+.demo main { padding: 2vh 0; max-width: 850px }
+.demo h1 { font-size: clamp(1.65rem,4vw,2.2rem) }
+.demo strong { font-size: 16px; line-height: 1.35; letter-spacing: normal }
+.demo .missing { padding: 9px 12px; font-size: 14px; color: #684610; background: #fff6e5; border-radius: 9px }
+.demo .conversation { height: clamp(260px, 42vh, 650px); overflow: auto; padding: 12px 8px 12px 0; margin: 12px 0; border-block: 1px solid #e1ebea; overflow-wrap: anywhere }
+ .demo section { position:relative; margin:14px 0; box-shadow:0 8px 28px #15374708 }
+.demo .intro { padding:clamp(20px,3.5vh,42px) 16px; text-align:center; border:2px dashed #8cbfb6; border-radius:14px; background:#f2fbf8 }
+.demo .intro h2 { font-size:clamp(1.25rem,3vw,1.6rem); letter-spacing:-.5px }
+.demo .intro p { margin:6px auto 20px; max-width:520px; color:#405f68 }
+.demo .sheet { display:grid; place-items:center; width:54px; height:54px; margin:0 auto 12px; color:#006656; background:#d7f2e9; border-radius:16px }
+.sheet svg { width:32px; height:32px }
+.demo .actions { display:flex; justify-content:center; gap:12px; margin-bottom:16px }
+.demo .actions button, .demo .primary { display:inline-flex; justify-content:center; align-items:center; gap:9px; min-height:48px; font-size:1rem; padding:12px 24px; border:1px solid #097868; background:white; color:#006656 }
+.demo button.primary { background:#006656; color:white }
+.demo button.primary:hover { background:#004d42 }
+.demo .actions button:not(.primary):hover { background:#e1f4ef }
+.demo .intro small { font-size:.875rem; line-height:1.7 }
+.demo kbd { font:inherit; font-weight:600; color:#28534e }
+.demo .byText { font-size:1.1rem; margin:22px 0 10px }
+.demo .dropHint { position:absolute; inset:0; z-index:5; pointer-events:none; display:grid; place-items:center; border-radius:18px; border:3px dashed #007765; color:#00554a; background:#e7faf5f5; font-size:1.35rem; font-weight:700 }
+.demo :focus-visible { outline:3px solid #1374a0; outline-offset:3px }
+.demo .context { margin:4px 6px 12px 0 }
+.demo footer { margin:14px 0 }
+.demo button { font-size:.925rem }
+.demo button:disabled { cursor:default }
+.demo .switch button { font-size:.9rem }
+.demo .bubble { background: #08685c; color: white; width: fit-content; max-width: 85%; padding: 10px 16px; border-radius: 16px 16px 3px 16px; margin: 12px 0 14px auto }
+.demo p { margin: 6px 0 12px }
+.demo .drug { display: grid; gap: 5px; border: 1px solid #d8eae5; background: #f8fbfa; border-radius: 12px; padding: 14px; overflow-wrap: anywhere }
+.demo small { font-weight: normal }
+.demo .figures { display: flex; flex-wrap: wrap; gap: 10px 36px; font-size: 13px; padding-top: 8px }
+.demo .figures strong { display: block; color: #006656; font-size: 18px }
+.demo .source { margin: 14px 0; white-space: pre-line }
+.demo a { color: #006656 }
+.demo .choices { max-height: 26vh; overflow: auto; display: grid; gap: 7px }
+.demo .choices button { text-align: left; background: white; padding: 1px; min-width: 0 }
+.demo .choices .matchReason { color:#006656; font-weight:600 }
+.demo .declarations { background:white; border:1px solid #c1d8d3; padding:8px; border-radius:12px; min-width:0 }
+.demo .declarations summary { cursor:pointer }
+.demo .declarations span { display:block; font-weight:600; margin:5px }
+.demo .declarations button { width:100%; padding:10px; margin:4px 0; background:#edf7f5 }
+.demo .choices button > small { display:block; padding:0 10px 8px }
+.demo .choices button:hover .drug { border-color: #007765 }
+.demo .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 }
+.demo .examples button, .demo .context { font-size: .875rem; padding: 8px 12px; border-radius: 10px; overflow-wrap: anywhere; max-width: 100% }
+.demo form { display: flex; gap: 4px; align-items:center; border-radius:14px; border:1px solid #86ada9; padding:7px; background:white }
+.demo form:focus-within { border-color:#007765; box-shadow:0 0 0 3px #0077651c }
+.demo form .tool { color:#006656; background:#eff7f5; display:grid; place-items:center; padding:0; width:42px; height:42px; flex:none }
+.demo form .tool:hover { background:#d7f2e9 }
+.demo form input { border:0; padding:9px; outline:none }
+.demo form button:disabled { color:#486762; background:#e3efec; opacity:1 }
+.demo input { min-width: 0; flex: 1; padding: 12px; font: inherit; border-radius: 10px; border: 1px solid #96bdb6 }
+.demo form button { background: #006656; color: white; padding-inline: 20px }
+@media(max-width:600px) { .demo section { padding: 12px } .demo h2 { font-size: 16px } .demo .conversation { height: 38vh } }
+
+.demo .figures .OUT, .photo [role=alert] { color: #a82c29 }
+.demo .figures .UNKNOWN, .demo .figures .NOT_SOLD { color: #71510a }
+.photo { overflow-wrap:anywhere }
+.photo fieldset { border:0; padding:0; margin:0; min-width:0 }
+.photo video, .photo img { display:block; width:100%; max-height:44vh; object-fit:contain; background:#183b42; margin:10px 0; border-radius:10px }
+.photo label { font-size:.9rem; color:#37575e; min-width:0 }
+.photo input { width:100%; background:white; display:block; padding:8px }
+.photo .rxline { border-top:1px solid #c1d8d3; padding:14px 0; margin-top:12px }
+.photo .rxtext { display:block; margin-top:14px; font-weight:600 }
+.rxtext textarea { display:block; width:100%; padding:12px; margin:6px 0; border:1px solid #90bbb5; border-radius:10px; font:400 16px/1.7 "Segoe UI",sans-serif; color:#183b42; resize:vertical }
+.rxtext textarea:focus { outline:2px solid #007765 }
+.photo .rxtext ~ .primary { margin:14px 0; color:white; background:#006656 }
+.demo .rxcompare { background:#fff7e6; padding:14px; border-radius:10px }
+.demo .rxcompare small { display:block; color:#634819 }
+.photo .drug { margin:8px 0; background:white }
+.photo button { max-width:100%; background:#dcedea }
+.photo .examples button:last-child:not(:only-child) { background:#006656; color:white }
+
+
+.photo .replace { position:relative; display:inline-flex; align-items:center; padding:9px 16px; cursor:pointer; background:#dcedea; border-radius:9px; color:#006656; font-weight:600 }
+.photo .replace:focus-within { outline:3px solid #1374a0 }
+.photo .replace input { position:absolute; inset:0; height:100%; opacity:0; cursor:pointer }
+.photo .primary { width:100% }
+.photo .examples button { min-height:42px; font-size:.94rem }
+@media(max-width:560px) {
+  .demo header div { min-height:60px }
+  .demo header div, .demo main { width:94% }
+  .demo header small { font-size:.8rem; max-width:125px; text-align:right }
+  .demo main { padding:8px 0 }
+  .demo main>.row { gap:2px; justify-content:center; flex-direction:column }
+  .demo .intro { padding:18px 9px }
+  .demo .intro p { margin-bottom:14px }
+  .demo .actions { gap:7px; margin-bottom:12px }
+  .demo .actions button { padding:9px 10px; font-size:.94rem; gap:5px; flex:1 }
+  .demo .actions svg { width:18px }
+  .demo .sheet { width:42px; height:42px; margin-bottom:8px }
+  .demo .sheet svg { width:26px }
+  .demo form button { padding-inline:12px }
+  .demo form .tool { width:36px }
+  .demo form input { padding-inline:4px }
+  .demo .byText { margin:15px 0 8px }
+}
