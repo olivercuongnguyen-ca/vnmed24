@@ -34,7 +34,7 @@ export function BottomSheet({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="absolute inset-0 backdrop-blur-sm bg-slate-900/30"
+            className="absolute inset-0 backdrop-blur-sm bg-slate-900/25"
           />
 
           {/* Spring Bottom Sheet */}

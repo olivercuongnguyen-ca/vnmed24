@@ -5,6 +5,7 @@ import {
   INITIAL_CHAT_MESSAGES,
   INITIAL_RAG_MESSAGES,
   INITIAL_RETURNS,
+  INVENTORY_ITEMS,
   RAG_KNOWLEDGE_BASE,
   calcOrderTotal,
   createInitialOrders,
@@ -12,6 +13,7 @@ import {
 import type {
   BrandOption,
   ChatMessage,
+  InventoryItem,
   Order,
   RagMessage,
   ReturnRequest,
@@ -35,6 +37,7 @@ interface DemoAppContextValue {
   shipperStep: ShipperStep
   ragMessages: RagMessage[]
   ragLoading: boolean
+  inventory: InventoryItem[]
   returns: ReturnRequest[]
   successModal: SuccessModalPayload | null
   originalRxOpen: boolean
@@ -48,7 +51,15 @@ interface DemoAppContextValue {
   closeSuccessModal: () => void
   showToast: (msg: string) => void
   removeDrugFromOrder: (orderId: string, drugId: string) => void
+  updateDrugQuantity: (orderId: string, drugId: string, delta: number) => void
+  replaceDrugInOrder: (
+    orderId: string,
+    drugId: string,
+    substitute: SubstituteOption,
+    note?: string
+  ) => void
   swapDrugBrand: (orderId: string, drugId: string, brand: BrandOption) => void
+  restockInventoryItem: (itemId: string, addQty: number) => void
   confirmOrder: (orderId: string) => void
   cancelOrder: (orderId: string) => void
   sendChatMessage: (sender: "buyer" | "pharmacist", text: string) => void
@@ -91,6 +102,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const [shipperStep, setShipperStep] = useState<ShipperStep>("DELIVERING")
   const [ragMessages, setRagMessages] = useState<RagMessage[]>(INITIAL_RAG_MESSAGES)
   const [ragLoading, setRagLoading] = useState<boolean>(false)
+  const [inventory, setInventory] = useState<InventoryItem[]>(INVENTORY_ITEMS)
   const [returns, setReturns] = useState<ReturnRequest[]>(INITIAL_RETURNS)
   const [successModal, setSuccessModal] = useState<SuccessModalPayload | null>(null)
   const [originalRxOpen, setOriginalRxOpen] = useState<boolean>(false)
@@ -195,9 +207,11 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
           if (order.id !== orderId) return order
           const nextItems = order.items.map((item) => {
             if (item.id !== drugId) return item
+            const qty = item.quantity ?? 1
             return {
               ...item,
               price: brand.price,
+              unitPrice: Math.round(brand.price / qty),
               selectedBrandId: brand.id,
               packagingLabel: `Vỉ 10 viên • ${brand.name}`,
             }
@@ -206,6 +220,91 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         })
       )
       showToast(`Đã đổi sang ${brand.name}`)
+    },
+    [showToast]
+  )
+
+  const updateDrugQuantity = useCallback((orderId: string, drugId: string, delta: number) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order
+        const nextItems = order.items.map((item) => {
+          if (item.id !== drugId) return item
+          const currentQty = item.quantity ?? 1
+          const nextQty = Math.max(1, currentQty + delta)
+          if (nextQty === currentQty) return item
+          const unit = item.unitLabel ?? "viên"
+          const unitPrice = item.unitPrice ?? Math.round(item.price / currentQty)
+          return {
+            ...item,
+            quantity: nextQty,
+            quantityLabel: `SL: ${nextQty} ${unit}`,
+            price: nextQty * unitPrice,
+          }
+        })
+        return { ...order, items: nextItems }
+      })
+    )
+  }, [])
+
+  const replaceDrugInOrder = useCallback(
+    (orderId: string, drugId: string, substitute: SubstituteOption, note?: string) => {
+      setOrders((prev) =>
+        prev.map((order) => {
+          if (order.id !== orderId) return order
+          let oldName = ""
+          const nextItems = order.items.map((item) => {
+            if (item.id !== drugId) return item
+            oldName = item.name
+            return {
+              ...item,
+              name: substitute.name,
+              activeIngredient: substitute.activeIngredient,
+              packagingLabel: substitute.packagingLabel,
+              price: substitute.price,
+              quantity: 1,
+              unitLabel: "hộp",
+              unitPrice: substitute.price,
+              quantityLabel: "SL: 1 hộp",
+              stockCount: substitute.stockCount,
+              stockUnit: "hộp",
+              stockStatus: "SUBSTITUTED" as const,
+              replacedFrom: item.name,
+            }
+          })
+          return {
+            ...order,
+            items: nextItems,
+            revisionNote: note?.trim() || order.revisionNote,
+            replacedPair: oldName ? { from: oldName, to: substitute.name } : order.replacedPair,
+          }
+        })
+      )
+      showToast(`Đã đổi sang ${substitute.name}`)
+    },
+    [showToast]
+  )
+
+  const restockInventoryItem = useCallback(
+    (itemId: string, addQty: number) => {
+      if (addQty <= 0) return
+      let targetLabel = ""
+      setInventory((prev) =>
+        prev.map((item) => {
+          if (item.id !== itemId) return item
+          const nextCount = item.stockCount + addQty
+          const nextStatus =
+            nextCount === 0 ? "OUT_OF_STOCK" : nextCount <= 10 ? "LOW_STOCK" : "IN_STOCK"
+          targetLabel = `Đã nhập thêm +${addQty} ${item.unit} ${item.name} vào kho nội bộ`
+          return {
+            ...item,
+            stockCount: nextCount,
+            maxStock: Math.max(item.maxStock, nextCount),
+            status: nextStatus,
+          }
+        })
+      )
+      if (targetLabel) showToast(targetLabel)
     },
     [showToast]
   )
@@ -272,14 +371,22 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setOrders((prev) =>
         prev.map((order) => {
           if (order.id !== orderId) return order
+          let replacedFromName = ""
           const nextItems = order.items.map((item) => {
-            if (item.stockStatus !== "OUT_OF_STOCK") return item
+            if (item.stockStatus !== "OUT_OF_STOCK" && item.stockStatus !== "LOW_STOCK") {
+              return item
+            }
+            replacedFromName = item.name
             return {
               ...item,
               name: substitute.name,
               activeIngredient: substitute.activeIngredient,
               packagingLabel: substitute.packagingLabel,
               price: substitute.price,
+              quantity: 1,
+              unitLabel: "hộp",
+              unitPrice: substitute.price,
+              quantityLabel: "SL: 1 hộp",
               stockCount: substitute.stockCount,
               stockUnit: "hộp",
               stockStatus: "SUBSTITUTED" as const,
@@ -291,7 +398,10 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
             status: "REVISED_PENDING",
             items: nextItems,
             revisionNote: note,
-            replacedPair: { from: "Alpha Choay 4.2mg", to: substitute.name },
+            replacedPair: {
+              from: replacedFromName || order.replacedPair?.from || "Alpha Choay 4.2mg",
+              to: substitute.name,
+            },
             summaryLabel: `${nextItems.length} thuốc • Đã đổi sang ${substitute.name}`,
           }
         })
@@ -399,7 +509,9 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         prev.map((r) => (r.id === returnId ? { ...r, status } : r))
       )
       showToast(
-        status === "APPROVED" ? "Đã chấp thuận yêu cầu hoàn trả" : "Đã từ chối yêu cầu hoàn trả"
+        status === "APPROVED"
+          ? "Đã duyệt hoàn trả & hoàn tồn kho nội bộ"
+          : "Đã từ chối yêu cầu hoàn trả"
       )
     },
     [showToast]
@@ -464,6 +576,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     setShipperStep("DELIVERING")
     setRagMessages(INITIAL_RAG_MESSAGES)
     setRagLoading(false)
+    setInventory(INVENTORY_ITEMS)
     setReturns(INITIAL_RETURNS)
     setSuccessModal(null)
     setOriginalRxOpen(false)
@@ -492,6 +605,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       shipperStep,
       ragMessages,
       ragLoading,
+      inventory,
       returns,
       successModal,
       originalRxOpen,
@@ -505,7 +619,10 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       closeSuccessModal: () => setSuccessModal(null),
       showToast,
       removeDrugFromOrder,
+      updateDrugQuantity,
+      replaceDrugInOrder,
       swapDrugBrand,
+      restockInventoryItem,
       confirmOrder,
       cancelOrder,
       sendChatMessage,
@@ -532,6 +649,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       shipperStep,
       ragMessages,
       ragLoading,
+      inventory,
       returns,
       successModal,
       originalRxOpen,
@@ -543,7 +661,10 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       goBack,
       showToast,
       removeDrugFromOrder,
+      updateDrugQuantity,
+      replaceDrugInOrder,
       swapDrugBrand,
+      restockInventoryItem,
       confirmOrder,
       cancelOrder,
       sendChatMessage,

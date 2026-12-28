@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckCircle2 } from "lucide-react"
 import { formatVnd } from "../mocks/demoData"
 import type { SuccessModalPayload } from "../types/pharmacy"
+import { BottomSheet } from "./BottomSheet"
 
 interface ConfirmModalProps {
   open: boolean
@@ -71,6 +72,47 @@ export function ConfirmModal({
         </div>
       )}
     </AnimatePresence>
+  )
+}
+
+export function ConfirmBottomSheet({
+  open,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel = "Quay lại",
+  onConfirm,
+  onClose,
+}: ConfirmModalProps) {
+  return (
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title={title}
+      heightClass="max-h-[45%]"
+      footer={
+        <div className="flex items-center gap-2.5">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={onClose}
+            className="flex-1 h-11 rounded-xl bg-[#F4F8FB] border border-[#E2E8F0] text-[#1E293B] text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer"
+          >
+            {cancelLabel}
+          </motion.button>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={onConfirm}
+            className="flex-1 h-11 rounded-xl btn-destructive-outline text-[13.5px] font-bold cursor-pointer"
+          >
+            {confirmLabel}
+          </motion.button>
+        </div>
+      }
+    >
+      <p className="text-[13.5px] leading-relaxed text-[#5B697E]">{description}</p>
+    </BottomSheet>
   )
 }
 

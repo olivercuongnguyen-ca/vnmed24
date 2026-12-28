@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { BookOpen, Info, Pill, Send } from "lucide-react"
 import { motion } from "framer-motion"
 import { BottomSheet } from "../../components/BottomSheet"
-import { TopHeader } from "../../components/TopHeader"
+import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { RAG_QUICK_PROMPTS } from "../../mocks/demoData"
 import type { RagCitation } from "../../types/pharmacy"
@@ -28,7 +28,7 @@ export function AiRagChatScreen() {
 
   return (
     <div className="flex-1 flex flex-col bg-surface overflow-hidden">
-      <TopHeader
+      <SubHeader
         title="Hỏi đáp Thuốc AI"
         subtitle="Tra cứu Dược Thư Quốc Gia VN"
         onBack={goBack}

@@ -5,14 +5,14 @@ import {
   ChevronDown,
   ChevronUp,
   FileText,
-  ImagePlus,
   Send,
   Sparkles,
 } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ConfirmModal } from "../../components/ConfirmModal"
+import { AppIcon } from "../../components/AppIcon"
+import { ConfirmBottomSheet } from "../../components/ConfirmModal"
 import { StatusBadge } from "../../components/StatusBadge"
-import { TopHeader } from "../../components/TopHeader"
+import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { calcOrderSubtotal, calcOrderTotal, formatVnd } from "../../mocks/demoData"
 
@@ -52,68 +52,70 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-surface overflow-hidden">
+    <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
       {/* Top Chat Header */}
-      <TopHeader
+      <SubHeader
         title="Dược sĩ Lan Anh"
-        subtitle={`Đang tư vấn đơn ${order.code}`}
+        subtitle={order.code}
+        subtitleMono
         onBack={goBack}
         leftSlot={
           <div className="relative shrink-0">
             <img
               src="/assets/pharmacist-avatar.png"
               alt="Dược sĩ Lan Anh"
-              className="w-9 h-9 rounded-full object-cover border border-outline-variant"
+              className="w-9 h-9 rounded-full object-cover border border-[#E2E8F0]"
             />
-            <span className="w-2.5 h-2.5 rounded-full bg-success border-2 border-white absolute bottom-0 right-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-white absolute bottom-0 right-0" />
           </div>
         }
         rightSlot={
           <motion.button
             type="button"
-            whileTap={{ scale: 0.94 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => setOriginalRxOpen(true)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary-container text-primary text-[11px] font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#00A896]/45 text-[#00529B] text-[11px] font-semibold cursor-pointer hover:bg-[#F0FDFA] transition-colors"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-3.5 h-3.5 text-[#00A896]" />
             <span>Xem đơn gốc</span>
           </motion.button>
         }
       />
 
-      {/* 9B: Sticky Pinned REVISED Order Card with layered shadow-md */}
+      {/* 9B: Sticky Pinned REVISED Order Card */}
       {mode === "9b" && (
         <motion.section
-          initial={{ opacity: 0, y: -12 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
-          aria-label="Đơn mới đã được Dược sĩ duyệt"
-          className="shrink-0 relative z-20 bg-surface px-4 py-2.5 border-b border-outline-variant shadow-md"
+          aria-label="Đơn mới đã được Dược sĩ điều chỉnh"
+          className="shrink-0 relative z-20 bg-[#F4F8FB] px-4 py-2.5 border-b border-slate-100"
         >
-          <article className="bg-surface-card rounded-2xl border-[1.5px] border-secondary shadow-[0_6px_16px_rgba(0,82,155,0.08)] p-3 flex flex-col gap-2">
+          <article className="bg-[#F0FDFA] rounded-[18px] border-[1.5px] border-[#00A896] shadow-sm p-3 flex flex-col gap-2">
             <header className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
-                <BadgeCheck className="w-4 h-4 text-secondary-deep shrink-0" />
-                <h2 className="text-[12px] font-bold text-on-surface truncate">
+                <BadgeCheck className="w-4 h-4 text-[#00A896] shrink-0" />
+                <h2 className="text-[12.5px] font-bold text-[#1E293B] truncate">
                   Đơn mới đã được Dược sĩ duyệt
                 </h2>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="font-mono text-[11px] text-on-surface-muted tabular-nums">
+                <span className="font-mono text-[11px] text-[#5B697E] tabular-nums">
                   {order.code}
                 </span>
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setPinnedExpanded((prev) => !prev)}
-                  aria-label="Thu gọn thẻ đơn hàng"
-                  className="w-6 h-6 rounded-full hover:bg-surface flex items-center justify-center text-on-surface-muted cursor-pointer"
+                  aria-label={pinnedExpanded ? "Thu gọn thẻ đơn mới" : "Mở rộng thẻ đơn mới"}
+                  className="w-6 h-6 rounded-full hover:bg-[#00A896]/15 flex items-center justify-center text-[#00A896] cursor-pointer"
                 >
                   {pinnedExpanded ? (
                     <ChevronUp className="w-4 h-4" />
                   ) : (
                     <ChevronDown className="w-4 h-4" />
                   )}
-                </button>
+                </motion.button>
               </div>
             </header>
 
@@ -126,9 +128,9 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                   transition={{ duration: 0.2 }}
                   className="overflow-hidden flex flex-col gap-2"
                 >
-                  <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-on-surface">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#1E293B]">
                     <span className="font-semibold">{order.items.length} thuốc</span>
-                    <span className="text-on-surface-muted">•</span>
+                    <span className="text-slate-400">•</span>
                     <span>
                       <strong>Đã đổi:</strong> {order.replacedPair?.from ?? "Alpha Choay"} →
                     </span>
@@ -138,19 +140,19 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                     />
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 text-[11.5px] text-on-surface-muted tabular-nums">
+                  <div className="flex items-center justify-between gap-2 text-[11.5px] text-[#5B697E] tabular-nums">
                     <span>
                       Tạm tính: {formatVnd(subtotal)} • Ship: {formatVnd(order.shippingFee)}
                     </span>
-                    <span className="font-mono text-[13px] font-bold text-primary tabular-nums">
-                      Tổng: {formatVnd(total)}
+                    <span className="font-mono text-[13.5px] font-bold text-[#00529B] tabular-nums">
+                      {formatVnd(total)}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2 pt-0.5">
                     <motion.button
                       type="button"
-                      whileTap={{ scale: 0.96 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => setCancelOpen(true)}
                       className="w-[30%] shrink-0 h-10 rounded-xl btn-destructive-outline text-[12px] font-bold cursor-pointer"
                     >
@@ -160,9 +162,9 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                       type="button"
                       whileTap={{ scale: 0.97 }}
                       onClick={() => confirmOrder(order.id)}
-                      className="flex-1 h-10 rounded-xl bg-primary hover:bg-primary-mid text-white text-[12.5px] font-bold shadow-sm cursor-pointer"
+                      className="flex-1 h-10 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[12.5px] font-bold shadow-sm transition-colors cursor-pointer"
                     >
-                      Xác nhận &amp; Chốt đơn
+                      Xác nhận &amp; Chốt đơn mới
                     </motion.button>
                   </div>
                 </motion.div>
@@ -177,17 +179,15 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         ref={scrollRef}
         className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3.5"
       >
-        {/* 9A: Out-of-stock handoff card inside chat */}
+        {/* 9A: Out-of-stock summary card */}
         {mode === "9a" && (
-          <article className="bg-surface-card rounded-2xl border border-outline-variant overflow-hidden shadow-card shrink-0">
-            <header className="bg-error-container px-3.5 py-2 border-b border-error/20 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-on-error-container shrink-0" />
-                <h2 className="text-[12px] font-bold text-on-error-container">
-                  Đơn thuốc có 1 thuốc hết hàng
-                </h2>
+          <article className="bg-white rounded-[18px] border border-[#FECACA] overflow-hidden shadow-card shrink-0">
+            <header className="bg-[#FEF2F2]/80 px-3.5 py-2 border-b border-[#FECACA] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <AlertTriangle className="w-4 h-4 text-[#DC2626] shrink-0" />
+                <StatusBadge variant="OUT_OF_STOCK" label="Hết 1 thuốc" />
               </div>
-              <span className="font-mono text-[11px] text-on-error-container tabular-nums">
+              <span className="font-mono text-[11px] font-medium text-[#DC2626] tabular-nums shrink-0">
                 {order.code}
               </span>
             </header>
@@ -198,17 +198,17 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                 return (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 pb-1.5 border-b border-outline-variant/60 last:border-b-0 last:pb-0"
+                    className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 last:border-b-0 last:pb-0"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <p
-                        className={`text-[13px] font-semibold ${
-                          isOut ? "text-on-surface-muted" : "text-on-surface"
+                        className={`text-[13px] font-semibold truncate ${
+                          isOut ? "text-slate-400 line-through" : "text-[#1E293B]"
                         }`}
                       >
                         {item.name}
                       </p>
-                      <p className="text-[11px] text-on-surface-muted tabular-nums">
+                      <p className="text-[11px] text-[#5B697E] tabular-nums">
                         {item.quantityLabel}
                       </p>
                     </div>
@@ -216,7 +216,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                       <StatusBadge variant={item.stockStatus} />
                       <span
                         className={`font-mono text-[12px] font-semibold tabular-nums ${
-                          isOut ? "text-on-surface-muted line-through" : "text-on-surface"
+                          isOut ? "text-slate-400 line-through" : "text-[#00529B]"
                         }`}
                       >
                         {formatVnd(item.price)}
@@ -226,11 +226,11 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                 )
               })}
 
-              <div className="mt-1 px-3 py-2 rounded-xl bg-surface flex items-center justify-between text-[11.5px]">
-                <span className="text-on-surface-muted">
-                  Ước lượng phần còn hàng (+20.000đ ship):
+              <div className="mt-1 px-3 py-2 rounded-xl bg-[#F4F8FB] flex items-center justify-between gap-2 text-[11.5px]">
+                <span className="text-[#5B697E]">
+                  Tổng ước lượng (đã gồm 20.000đ ship):
                 </span>
-                <span className="font-mono font-bold text-on-surface tabular-nums">
+                <span className="font-mono font-bold text-[#00529B] tabular-nums shrink-0">
                   {formatVnd(total)}
                 </span>
               </div>
@@ -238,7 +238,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
           </article>
         )}
 
-        {/* Messages with fade-up */}
+        {/* Messages */}
         {chatMessages.map((msg) => {
           const isBuyer = msg.sender === "buyer"
           return (
@@ -253,20 +253,20 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
                 <img
                   src="/assets/pharmacist-avatar.png"
                   alt="Dược sĩ Lan Anh"
-                  className="w-7 h-7 rounded-full object-cover border border-outline-variant shrink-0"
+                  className="w-7 h-7 rounded-full object-cover border border-[#E2E8F0] shrink-0"
                 />
               )}
               <div
-                className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl shadow-sm ${
+                className={`max-w-[82%] px-3.5 py-2.5 shadow-xs ${
                   isBuyer
-                    ? "bg-primary text-white rounded-br-sm"
-                    : "bg-white border border-outline-variant text-on-surface rounded-bl-sm"
+                    ? "bg-[#00A896] text-white rounded-2xl rounded-tr-sm"
+                    : "bg-white border border-[#E2E8F0] text-[#1E293B] rounded-2xl rounded-tl-sm"
                 }`}
               >
                 <p className="text-[13px] leading-relaxed">{msg.text}</p>
                 <span
                   className={`block mt-1 text-[10.5px] tabular-nums ${
-                    isBuyer ? "text-white/80 text-right" : "text-on-surface-muted"
+                    isBuyer ? "text-white/80 text-right" : "text-slate-400"
                   }`}
                 >
                   {msg.time}
@@ -276,13 +276,13 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
           )
         })}
 
-        {/* Convenient Demo Trigger from 9A -> 9B */}
+        {/* Demo trigger from 9A -> 9B */}
         {mode === "9a" && (
           <motion.button
             type="button"
-            whileTap={{ scale: 0.96 }}
+            whileTap={{ scale: 0.97 }}
             onClick={simulatePharmacistSendRevised}
-            className="self-center mt-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary-container border border-secondary/40 text-on-secondary-container text-[11.5px] font-bold shadow-sm cursor-pointer"
+            className="self-center mt-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F0FDFA] border border-[#00A896]/35 text-[#00A896] text-[11.5px] font-bold shadow-xs cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Giả lập Dược sĩ gửi đơn mới (→ 9B)</span>
@@ -290,8 +290,8 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         )}
       </main>
 
-      {/* Bottom Message Input Bar */}
-      <footer className="shrink-0 bg-surface-card/95 backdrop-blur-md border-t border-outline-variant shadow-[0_-4px_16px_rgba(0,82,155,0.06)] px-3 py-2.5 z-30">
+      {/* Pinned Bottom Input Bar */}
+      <footer className="shrink-0 bg-white border-t border-slate-100 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -301,32 +301,32 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         >
           <motion.button
             type="button"
-            whileTap={{ scale: 0.9 }}
-            onClick={() => showToast("Đã đính kèm ảnh mẫu (Demo)")}
-            aria-label="Đính kèm ảnh hoặc đơn thuốc"
-            className="w-9 h-9 rounded-full hover:bg-surface flex items-center justify-center text-primary shrink-0 cursor-pointer"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => showToast("Đã đính kèm ảnh đơn thuốc mẫu (Demo)")}
+            aria-label="Chụp hoặc đính kèm ảnh"
+            className="w-9 h-9 rounded-full bg-[#F0FDFA] hover:bg-[#00A896]/15 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
           >
-            <ImagePlus className="w-5 h-5" />
+            <AppIcon name="camera" size={20} />
           </motion.button>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Nhắn tin cho Dược sĩ..."
-            className="flex-1 h-10 rounded-full border border-outline-variant bg-surface px-4 text-[13.5px] text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="flex-1 h-10 rounded-full border border-[#E2E8F0] bg-[#F4F8FB] px-4 text-[13.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
           />
           <motion.button
             type="submit"
             whileTap={{ scale: 0.92 }}
             aria-label="Gửi tin nhắn"
-            className="w-10 h-10 rounded-full bg-primary hover:bg-primary-mid text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#00A896] hover:bg-[#00897B] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-xs"
           >
             <Send className="w-4 h-4" />
           </motion.button>
         </form>
       </footer>
 
-      <ConfirmModal
+      <ConfirmBottomSheet
         open={cancelOpen}
         title="Hủy đơn đã điều chỉnh?"
         description={`Bạn chắc chắn muốn hủy đơn ${order.code}?`}

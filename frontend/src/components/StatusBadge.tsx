@@ -14,44 +14,61 @@ export type BadgeVariant =
 const BADGE_MAP: Record<BadgeVariant, { label: string; className: string }> = {
   IN_STOCK: {
     label: "Còn hàng",
-    className: "bg-success-container text-on-success-container border-success/30",
+    className: "bg-[#ECFDF5] text-[#059669] border-[#059669]/20",
   },
   LOW_STOCK: {
     label: "Sắp hết",
-    className: "bg-warning-container text-on-warning-container border-warning/35",
+    className: "bg-[#FFFBEB] text-[#D97706] border-[#D97706]/25",
   },
   OUT_OF_STOCK: {
     label: "Hết hàng",
-    className: "bg-error-container text-on-error-container border-error/30",
+    className: "bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/20",
   },
   SUBSTITUTED: {
     label: "Đã đổi thuốc",
-    className: "bg-secondary-container text-on-secondary-container border-secondary/35",
+    className: "bg-[#F0FDFA] text-[#00A896] border-[#00A896]/25",
   },
   DELIVERING: {
     label: "Đang giao",
-    className: "bg-primary-container text-primary border-primary/25",
+    className: "bg-[#EFF6FF] text-[#00529B] border-[#00529B]/20",
   },
   PENDING: {
     label: "Chờ duyệt",
-    className: "bg-pending-container text-pending border-slate-300",
+    className: "bg-[#FFFBEB] text-[#D97706] border-[#D97706]/25",
   },
   WARNING: {
     label: "Chờ xác nhận",
-    className: "bg-warning-container text-on-warning-container border-warning/35",
+    className: "bg-[#FFFBEB] text-[#D97706] border-[#D97706]/25",
   },
   DELIVERED: {
     label: "Đã giao",
-    className: "bg-success-container text-on-success-container border-success/30",
+    className: "bg-[#ECFDF5] text-[#059669] border-[#059669]/20",
   },
   CANCELLED: {
     label: "Đã hủy",
-    className: "bg-error-container text-on-error-container border-error/30",
+    className: "bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/20",
   },
 }
 
 export function stockStatusToVariant(status: StockStatus): BadgeVariant {
   return status
+}
+
+export function orderStatusLeftBorder(status: OrderStatus): string {
+  switch (status) {
+    case "DELIVERING":
+    case "PICKING":
+    case "REVISED_PENDING":
+      return "border-l-[#00A896]"
+    case "DELIVERED":
+      return "border-l-[#059669]"
+    case "OUT_OF_STOCK_BLOCKED":
+    case "CANCELLED":
+    case "REJECTED":
+      return "border-l-[#F87171]"
+    default:
+      return "border-l-[#F59E0B]"
+  }
 }
 
 export function orderStatusToBadge(status: OrderStatus): { variant: BadgeVariant; label: string } {
@@ -65,7 +82,7 @@ export function orderStatusToBadge(status: OrderStatus): { variant: BadgeVariant
     case "REVISED_PENDING":
       return { variant: "SUBSTITUTED", label: "Đơn mới chờ chốt" }
     case "PICKING":
-      return { variant: "DELIVERING", label: "Đang lấy hàng" }
+      return { variant: "WARNING", label: "Đang chuẩn bị" }
     case "DELIVERING":
       return { variant: "DELIVERING", label: "Đang giao" }
     case "DELIVERED":
@@ -73,7 +90,7 @@ export function orderStatusToBadge(status: OrderStatus): { variant: BadgeVariant
     case "CANCELLED":
       return { variant: "CANCELLED", label: "Đã hủy" }
     case "REJECTED":
-      return { variant: "CANCELLED", label: "Đã từ chối" }
+      return { variant: "CANCELLED", label: "Từ chối" }
   }
 }
 

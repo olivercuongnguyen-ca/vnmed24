@@ -16,7 +16,7 @@ export function MobileFrame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-[linear-gradient(160deg,#EAF2F9_0%,#F4F8FB_52%,#E6F7F5_100%)] flex flex-col items-center justify-center md:py-6 md:px-4">
       {/* Compact Demo Control Bar (shown outside mobile frame on desktop) */}
-      <div className="hidden md:flex items-center justify-between gap-2 w-full max-w-[390px] mb-3 px-3 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-outline-variant shadow-sm">
+      <div className="hidden md:flex items-center justify-between gap-2 w-full max-w-[440px] mb-3 px-3 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-outline-variant shadow-sm">
         <div className="flex items-center gap-1 bg-surface p-0.5 rounded-xl border border-outline-variant/70">
           {ROLE_SWITCH_OPTIONS.map((opt) => {
             const active = screen !== "login" && role === opt.role
@@ -62,16 +62,16 @@ export function MobileFrame({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      {/* 390x844 Mobile-first PWA Viewport */}
+      {/* 390–440px Mobile-first PWA Viewport */}
       <div
         id="vnmed24-pwa-frame"
-        className="relative w-full max-w-[390px] min-h-screen md:min-h-[844px] md:h-[844px] bg-surface md:rounded-[32px] md:border md:border-white/90 md:shadow-[0_24px_60px_rgba(0,82,155,0.18)] overflow-hidden flex flex-col"
+        className="relative w-full max-w-[440px] h-dvh md:h-[min(844px,calc(100dvh-108px))] md:min-h-[640px] bg-surface md:rounded-[32px] md:border md:border-white/90 md:shadow-[0_24px_60px_rgba(0,168,150,0.16)] overflow-hidden flex flex-col md:transform-gpu"
       >
         {children}
       </div>
 
       <p className="hidden md:block mt-2.5 text-[11px] text-on-surface-muted font-medium">
-        VNMED24 PWA Mock v1.3 · 390×844 · Dữ liệu giả lập cục bộ
+        VNMED24 PWA Mock v1.3 · 375–440px · Dữ liệu giả lập cục bộ
       </p>
     </div>
   )

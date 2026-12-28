@@ -1,8 +1,9 @@
 import { useRef, useState } from "react"
-import { FileUp, Lightbulb, X, Zap } from "lucide-react"
+import { Lightbulb, X, Zap } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { AiScanSkeleton } from "../../components/AiScanSkeleton"
+import { AppIcon } from "../../components/AppIcon"
 
 export function CameraScanScreen() {
   const { goBack, navigate, showToast } = useDemoApp()
@@ -85,7 +86,7 @@ export function CameraScanScreen() {
 
       {/* Viewfinder (aspect-[3/4]) with Glowing Teal Corner Brackets */}
       <main className="flex flex-col items-center justify-center my-auto py-2">
-        <div className="relative w-full aspect-[3/4] max-h-[470px] rounded-2xl overflow-hidden bg-slate-900 border border-white/15">
+        <div className="relative w-full aspect-[3/4] max-h-[420px] rounded-2xl overflow-hidden bg-slate-900 border border-white/15">
           <img
             src="/assets/prescription-sample.png"
             alt="Khung ngắm đơn thuốc mẫu"
@@ -127,7 +128,7 @@ export function CameraScanScreen() {
           className="flex flex-col items-center gap-1.5 text-white/90 hover:text-white cursor-pointer"
         >
           <div className="w-12 h-12 rounded-xl bg-white text-primary flex items-center justify-center shadow">
-            <FileUp className="w-5 h-5" />
+            <AppIcon name="upload-pdf" size={26} />
           </div>
           <span className="text-[11px] font-semibold">Chọn ảnh / PDF</span>
         </motion.button>

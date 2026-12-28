@@ -9,6 +9,7 @@ import type { SubstituteOption } from "../../types/pharmacy"
 interface SubstitutePickerSheetProps {
   open: boolean
   selectedId: string
+  replacedDrugName?: string
   onClose: () => void
   onConfirm: (option: SubstituteOption, note: string) => void
 }
@@ -16,11 +17,12 @@ interface SubstitutePickerSheetProps {
 export function SubstitutePickerSheet({
   open,
   selectedId,
+  replacedDrugName = "Alpha Choay 4.2mg",
   onClose,
   onConfirm,
 }: SubstitutePickerSheetProps) {
   const [query, setQuery] = useState("")
-  const [pickedId, setPickedId] = useState(selectedId)
+  const [pickedId, setPickedId] = useState(selectedId || ALPHA_CHOAY_SUBSTITUTES[0].id)
   const [note, setNote] = useState("")
 
   const filtered = useMemo(() => {
@@ -42,8 +44,8 @@ export function SubstitutePickerSheet({
       onClose={onClose}
       title="Chọn thuốc tương tự thay thế"
       badge={
-        <span className="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/25 text-[11px] font-semibold">
-          Thay cho: Alpha Choay 4.2mg (Hết hàng)
+        <span className="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] text-[11px] font-semibold">
+          Thay cho: {replacedDrugName} (Hết hàng)
         </span>
       }
       heightClass="max-h-[82%]"
@@ -52,7 +54,7 @@ export function SubstitutePickerSheet({
           <div className="flex flex-col gap-1">
             <label
               htmlFor="replace-note-input"
-              className="text-[11.5px] font-semibold text-on-surface-muted"
+              className="text-[11.5px] font-semibold text-[#5B697E]"
             >
               Ghi chú đổi thuốc (tuỳ chọn)
             </label>
@@ -62,7 +64,7 @@ export function SubstitutePickerSheet({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Lý do đổi thuốc gửi khách..."
-              className="w-full h-10 rounded-xl border border-outline-variant bg-surface px-3 text-[12.5px] text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full h-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[12.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
             />
           </div>
           <motion.button
@@ -72,7 +74,7 @@ export function SubstitutePickerSheet({
               onConfirm(picked, note)
               onClose()
             }}
-            className="w-full h-12 rounded-xl bg-primary hover:bg-primary-mid text-white text-[14px] font-bold shadow-sm cursor-pointer"
+            className="w-full h-12 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[14px] font-bold shadow-xs transition-colors cursor-pointer"
           >
             Xác nhận đổi thuốc
           </motion.button>
@@ -81,13 +83,13 @@ export function SubstitutePickerSheet({
     >
       <div className="flex flex-col gap-3">
         <div className="relative flex items-center">
-          <Search className="w-4 h-4 text-on-surface-muted absolute left-3.5 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm tên thuốc hoặc hoạt chất..."
-            className="w-full h-10 rounded-xl border border-slate-300 bg-surface pl-10 pr-3 text-[13px] text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full h-10 rounded-xl border border-[#E2E8F0] bg-[#F4F8FB] pl-10 pr-3 text-[13px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
           />
         </div>
 
@@ -98,18 +100,18 @@ export function SubstitutePickerSheet({
               <motion.button
                 key={item.id}
                 type="button"
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.97 }}
                 aria-pressed={active}
                 onClick={() => setPickedId(item.id)}
-                className={`w-full text-left rounded-2xl p-3.5 flex items-start justify-between gap-2.5 transition-all cursor-pointer ${
+                className={`w-full text-left rounded-[18px] p-3.5 flex items-start justify-between gap-2.5 transition-all cursor-pointer ${
                   active
-                    ? "border-[1.5px] border-secondary bg-secondary-container/50 shadow-[0_2px_10px_rgba(0,168,150,0.08)]"
-                    : "border border-outline-variant bg-white hover:border-primary/40"
+                    ? "border-[1.5px] border-[#00A896] bg-[#F0FDFA] shadow-xs"
+                    : "border border-[#E2E8F0] bg-white hover:border-[#00A896]/40"
                 }`}
               >
                 <div className="flex flex-col gap-1 min-w-0">
-                  <p className="text-[14px] font-semibold text-on-surface">{item.name}</p>
-                  <p className="text-[12px] text-on-surface-muted">{item.packagingLabel}</p>
+                  <p className="text-[14px] font-semibold text-[#1E293B]">{item.name}</p>
+                  <p className="text-[12px] text-[#5B697E]">{item.packagingLabel}</p>
                   <div className="pt-1">
                     <StatusBadge
                       variant={item.recommended ? "SUBSTITUTED" : "IN_STOCK"}
@@ -123,11 +125,11 @@ export function SubstitutePickerSheet({
                 </div>
                 <div className="flex flex-col items-end justify-between gap-2 shrink-0">
                   {active ? (
-                    <CheckCircle2 className="w-5 h-5 text-secondary" />
+                    <CheckCircle2 className="w-5 h-5 text-[#00A896]" />
                   ) : (
-                    <span className="w-5 h-5 rounded-full border-2 border-outline-variant inline-block" />
+                    <span className="w-5 h-5 rounded-full border-2 border-[#E2E8F0] inline-block" />
                   )}
-                  <span className="font-mono text-[14px] font-bold text-primary tabular-nums">
+                  <span className="font-mono text-[14px] font-bold text-[#00529B] tabular-nums">
                     {formatVnd(item.price)}
                   </span>
                 </div>

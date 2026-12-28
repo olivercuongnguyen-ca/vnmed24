@@ -1,13 +1,14 @@
 import { useState } from "react"
-import { Bell, Check, X } from "lucide-react"
+import { X } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { HEALTH_NEWS, calcOrderSubtotal, formatVnd } from "../../mocks/demoData"
 import { StatusBadge, orderStatusToBadge } from "../../components/StatusBadge"
 import type { NewsItem } from "../../types/pharmacy"
+import { HeroCarousel } from "./HeroCarousel"
 
 export function BuyerHomeScreen() {
-  const { orders, navigate, showToast } = useDemoApp()
+  const { orders, navigate } = useDemoApp()
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null)
 
   const order089 = orders.find((o) => o.id === "order-089")
@@ -15,71 +16,37 @@ export function BuyerHomeScreen() {
   const recentOrders = [order089, order084].filter(Boolean)
 
   return (
-    <div className="flex-1 overflow-y-auto no-scrollbar pb-24">
-      {/* Top App Header (Exact Stitch 2.HomePage layout) */}
-      <header className="px-4 pt-4 pb-3 flex items-center justify-between">
-        <img
-          src="/assets/vnmed24-logo.png"
-          alt="VNMED24"
-          className="h-7 w-auto object-contain"
-        />
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={() => showToast("Bạn không có thông báo mới")}
-          aria-label="Thông báo"
-          className="relative w-10 h-10 rounded-full bg-surface-card border border-outline-variant shadow-card flex items-center justify-center text-primary cursor-pointer"
-        >
-          <Bell className="w-5 h-5" strokeWidth={2} />
-          <span className="w-2 h-2 rounded-full bg-secondary border border-white absolute top-2 right-2.5" />
-        </motion.button>
-      </header>
-
-      <main className="px-4 flex flex-col gap-5">
-        {/* Airy Hero Welcome Banner (Compact & Welcoming — No upload button) */}
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-primary-container to-secondary-container border border-primary/15 shadow-card-lg flex items-stretch justify-between min-h-[158px]"
-        >
-          <div className="flex-1 p-4 flex flex-col justify-center gap-2.5 z-10">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-[23px] leading-tight font-bold text-primary">
-                Xin chào, Minh
-              </h1>
-              <p className="text-[12px] leading-snug text-on-surface-muted">
-                AI đọc đơn chuẩn xác • Dược sĩ duyệt &amp; giao tận nơi
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 border border-primary/15 text-primary text-[11px] font-semibold">
-                <Check className="w-3 h-3" strokeWidth={3} /> An toàn
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 border border-primary/15 text-primary text-[11px] font-semibold">
-                <Check className="w-3 h-3" strokeWidth={3} /> Dược thư QG
-              </span>
-            </div>
+    <div className="flex-1 overflow-y-auto no-scrollbar pb-28 bg-surface">
+      {/* Curved MyVinmec-style Brand Teal Backdrop behind Hero Carousel */}
+      <div className="bg-gradient-to-b from-[#00A896] to-[#00897B] rounded-b-[28px] px-4 pt-3.5 pb-16 shadow-[0_6px_20px_rgba(0,168,150,0.18)]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-[20px] leading-tight font-bold text-white truncate">
+              Xin chào, Minh
+            </h1>
+            <p className="text-[12px] text-white/85 mt-0.5 truncate">
+              Chăm sóc sức khỏe gia đình cùng VNMED24
+            </p>
           </div>
 
-          <div className="relative w-[134px] shrink-0 self-stretch flex items-end justify-end overflow-hidden">
-            <img
-              src="/assets/pharmacist-hero.png"
-              alt="Dược sĩ tư vấn VNMED24"
-              className="w-full h-full object-cover object-top rounded-tl-2xl"
-            />
-            <span className="absolute bottom-2.5 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-outline-variant shadow-sm">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-              </span>
-              <span className="text-[10px] leading-none font-semibold text-on-surface whitespace-nowrap">
-                Dược sĩ trực tuyến
-              </span>
+          <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 shadow-sm">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
             </span>
-          </div>
-        </motion.section>
+            <span className="text-[10.5px] leading-none font-semibold text-[#00529B] whitespace-nowrap">
+              Dược sĩ trực tuyến
+            </span>
+          </span>
+        </div>
+      </div>
+
+      {/* Floating Hero Carousel Overlapping Teal Curve */}
+      <div className="relative z-10 -mt-12 px-4">
+        <HeroCarousel />
+      </div>
+
+      <main className="px-4 pt-5 flex flex-col gap-5">
 
         {/* Recent Orders List */}
         <section className="flex flex-col gap-3">
@@ -120,7 +87,9 @@ export function BuyerHomeScreen() {
                       navigate("buyer-quote-4a", order.id)
                     }
                   }}
-                  className="w-full text-left bg-surface-card rounded-2xl border border-outline-variant p-4 shadow-card hover:border-primary/40 transition-colors flex flex-col gap-2 cursor-pointer"
+                  className={`w-full text-left bg-surface-card rounded-[20px] border border-outline-variant border-l-4 ${
+                    order.id === "order-089" ? "border-l-warning" : "border-l-[#00A896]"
+                  } p-4 shadow-[0_4px_20px_rgba(0,168,150,0.08)] hover:border-[#00A896]/50 transition-colors flex flex-col gap-2 cursor-pointer`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[12px] font-medium text-primary tabular-nums">
@@ -129,8 +98,8 @@ export function BuyerHomeScreen() {
                     <StatusBadge variant={badge.variant} label={badge.label} />
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-[14px] text-on-surface font-medium truncate">
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <p className="text-[14px] text-on-surface font-medium truncate min-w-0 flex-1">
                       {order.summaryLabel}
                     </p>
                     <span className="text-[14px] font-bold font-mono text-on-surface tabular-nums shrink-0">

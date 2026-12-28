@@ -4,6 +4,7 @@ import { BottomSheet } from "./components/BottomSheet"
 import { CameraFab } from "./components/CameraFab"
 import { OrderSuccessModal } from "./components/ConfirmModal"
 import { MobileFrame } from "./components/MobileFrame"
+import { TopHeader } from "./components/TopHeader"
 import { DemoAppProvider, useDemoApp } from "./context/DemoAppContext"
 import { LoginScreen } from "./features/auth/LoginScreen"
 import { AiRagChatScreen } from "./features/buyer/AiRagChatScreen"
@@ -17,6 +18,7 @@ import { QuoteReviewScreen } from "./features/buyer/QuoteReviewScreen"
 import { ConsultInboxScreen } from "./features/pharmacist/ConsultInboxScreen"
 import { OrderApprovalScreen } from "./features/pharmacist/OrderApprovalScreen"
 import { PharmacistChatScreen } from "./features/pharmacist/PharmacistChatScreen"
+import { PharmacistProfileScreen } from "./features/pharmacist/PharmacistProfileScreen"
 import {
   PharmacistInventoryScreen,
   PharmacistQueueScreen,
@@ -76,6 +78,8 @@ function ScreenRouter() {
         return <PharmacistInventoryScreen />
       case "pharmacist-returns":
         return <PharmacistReturnsScreen />
+      case "pharmacist-profile":
+        return <PharmacistProfileScreen />
       case "shipper-delivery":
         return <ShipperDeliveryScreen />
     }
@@ -83,6 +87,9 @@ function ScreenRouter() {
 
   return (
     <MobileFrame>
+      {/* Global fixed TopHeader on all post-login screens */}
+      {screen !== "login" && <TopHeader />}
+
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={screen}
@@ -90,7 +97,9 @@ function ScreenRouter() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: navDirection * -16 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-1 flex flex-col h-full min-h-0 overflow-hidden"
+          className={`flex-1 flex flex-col h-full min-h-0 overflow-hidden ${
+            screen !== "login" ? "pt-[60px]" : ""
+          }`}
         >
           {renderScreen()}
         </motion.div>
@@ -140,7 +149,7 @@ function ScreenRouter() {
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.18 }}
             role="status"
-            className="absolute top-16 left-4 right-4 z-50 pointer-events-none flex justify-center"
+            className="absolute top-[70px] left-4 right-4 z-50 pointer-events-none flex justify-center"
           >
             <div className="px-4 py-2 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-semibold shadow-lg text-center">
               {toastMessage}

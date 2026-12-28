@@ -19,6 +19,7 @@ export type ScreenId =
   | "pharmacist-revise-12"
   | "pharmacist-inventory"
   | "pharmacist-returns"
+  | "pharmacist-profile"
   | "shipper-delivery"
 
 export type StockStatus = "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK" | "SUBSTITUTED"
@@ -62,6 +63,10 @@ export interface DrugItem {
   id: string
   name: string
   activeIngredient?: string
+  dosage?: string
+  quantity?: number
+  unitLabel?: string
+  unitPrice?: number
   quantityLabel: string
   packagingLabel: string
   category?: string
@@ -93,6 +98,8 @@ export interface Order {
   customerAddress: string
   distanceKm: number
   createdAt: string
+  waitTimeLabel?: string
+  lastChatPreview?: string
   summaryLabel: string
   status: OrderStatus
   items: DrugItem[]
@@ -150,6 +157,7 @@ export interface InventoryItem {
   category: string
   packaging: string
   stockCount: number
+  maxStock: number
   unit: string
   price: number
   status: StockStatus
@@ -157,10 +165,15 @@ export interface InventoryItem {
 
 export interface ReturnRequest {
   id: string
+  returnCode: string
   orderCode: string
   customerName: string
   reason: string
   itemSummary: string
+  restockLabel: string
+  restockQty?: number
+  inventoryItemId?: string
+  evidenceImage?: string
   requestedAt: string
   amount: number
   status: "PENDING" | "APPROVED" | "REJECTED"

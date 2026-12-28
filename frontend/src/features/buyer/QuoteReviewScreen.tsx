@@ -3,7 +3,7 @@ import { AlertTriangle, Check, Info, MessageCircle } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ConfirmModal } from "../../components/ConfirmModal"
 import { DrugItemCard } from "../../components/DrugItemCard"
-import { TopHeader } from "../../components/TopHeader"
+import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { calcOrderSubtotal, calcOrderTotal, formatVnd } from "../../mocks/demoData"
 import type { DrugItem } from "../../types/pharmacy"
@@ -37,7 +37,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
 
   return (
     <div className="flex-1 flex flex-col bg-surface overflow-hidden">
-      <TopHeader
+      <SubHeader
         title="Báo giá đơn thuốc"
         subtitle={order.code}
         subtitleMono
@@ -75,7 +75,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
       </section>
 
       {/* Scrollable Drug List */}
-      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-56 flex flex-col gap-3">
+      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-60 flex flex-col gap-3">
         {hasOutOfStock && (
           <motion.div
             initial={{ opacity: 0, y: -6 }}
@@ -122,7 +122,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
       </main>
 
       {/* Fixed Bottom Action Dock above Bottom Nav */}
-      <section className="absolute bottom-[68px] left-0 right-0 bg-surface-card border-t border-outline-variant rounded-t-2xl px-4 py-3 shadow-[0_-6px_20px_rgba(0,82,155,0.08)] z-30 flex flex-col gap-2.5">
+      <section className="absolute bottom-[calc(64px+env(safe-area-inset-bottom))] left-0 right-0 bg-surface-card border-t border-outline-variant rounded-t-2xl px-4 py-3 shadow-[0_-6px_20px_rgba(0,82,155,0.08)] z-30 flex flex-col gap-2.5">
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between text-[12px]">
             <span className="text-on-surface-muted">Phí giao hàng cố định</span>
