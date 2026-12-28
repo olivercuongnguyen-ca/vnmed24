@@ -1,34 +1,25 @@
-# VNMED24 · Kiểm tra đặc tả 23/12/2026
+# VNMED24 · Checklist đặc tả ngày 23/12/2026
 
-[Đặc tả](../spec.md) và [bảng đối chiếu PO](../po-mapping.md). Dấu chọn phản ánh nội dung đã rà soát, không xác nhận đã triển khai.
+[Phạm vi](../spec.md) · [Truy vết](../po-mapping.md) · [Kế hoạch](../plan.md)
 
-## Chất lượng nội dung
+Dấu chọn xác nhận tài liệu có nội dung tương ứng. Không dùng để chứng nhận đã chạy thử hoặc được PO duyệt.
 
-- [x] Đủ ngữ cảnh, kịch bản, yêu cầu, kết quả và giả định.
-- [x] Nêu nhu cầu người mua và dược sĩ, phân biệt hai vai trò.
-- [x] Mô tả kết quả bằng ngôn ngữ nghiệp vụ.
-- [x] Tách lựa chọn công nghệ sang kế hoạch.
+## Nội dung đã đối chiếu
 
-## Độ đầy đủ
+- [x] Nêu năm nguồn, thứ tự áp dụng và giới hạn 6 tuần.
+- [x] Tách 10 story P0 và 4 story P0 đề xuất, bao phủ 6 epic và 2 vai trò.
+- [x] Mỗi story có yêu cầu, tác vụ, sprint, API, ca UAT và tình huống demo.
+- [x] Nêu rõ quyền trên ảnh, lịch sử, xác nhận lặp, hủy và cập nhật đồng thời.
+- [x] Phân biệt tra cứu chung và theo đơn đã duyệt, quyền nguồn, trích dẫn, mơ hồ, từ chối và lỗi.
+- [x] Mô tả 20 API nghiệp vụ, 5 API tích hợp và 20 ca hợp đồng.
+- [x] Ghi phương pháp đo riêng từng trường, tách bộ ≥100 ảnh và ≥100 câu khỏi phát triển.
+- [x] Nêu rõ giả định, phụ thuộc, rủi ro, khóa tính năng và điều kiện chặn nghiệm thu.
 
-- [x] Mỗi story PO có mã yêu cầu, nhiệm vụ, tuần và ca UAT.
-- [x] Phân biệt AI đọc ảnh với quyền duyệt của dược sĩ.
-- [x] Nêu lỗi ảnh, trường thiếu, sửa, từ chối và bổ sung.
-- [x] Giá nhập tay, tổng tự tính và chống tạo đơn trùng.
-- [x] Hủy trước giao và kiểm tra thứ tự trạng thái.
-- [x] Loại chức năng ngoài phạm vi PO.
-- [x] Nêu giả định và quyết định chờ PO.
-- [x] Tách M-11 khỏi mười story gốc và dùng đúng hai vai trò.
+## Quyết định còn mở
 
-## Sẵn sàng trình duyệt
-
-- [x] Đo riêng từng trường trên ít nhất 100 ảnh trước sửa.
-- [x] Giữ đủ bốn điều kiện nghiệm thu PO.
-- [x] Có ca thử RAG đúng nguồn và ngoại lệ.
-- [x] Sáu tuần gồm đóng băng cuối tuần 5 và UAT tuần 6.
-
-## Chờ xác nhận
-
-- [ ] PO duyệt M-11 và lịch tích hợp trong sáu tuần.
-- [ ] PO xác nhận bộ trường, quy tắc chấm, thiếu hàng, phí, mốc hủy và phân loại Critical.
-- [ ] Người dùng duyệt phương án trước khi triển khai.
+- [ ] D01 · PO duyệt 14 story, lịch và tiêu chí.
+- [ ] D02 · Chốt P95 sau đo thử S02.
+- [ ] D03 · Chốt trường trích xuất và phương pháp chấm.
+- [ ] D04 · Xác nhận thiếu hàng, hủy và phạm vi quyền dược sĩ.
+- [ ] D05 · Duyệt hợp đồng kỹ thuật và cách truy cập ảnh, nguồn.
+- [ ] D06 · Xác nhận nhân lực, lịch, nguồn và người duyệt chuyên môn.

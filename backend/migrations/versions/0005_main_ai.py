@@ -8,6 +8,12 @@ down_revision = "0004_dav_catalog"
 def upgrade():
     op.execute("""
     ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash text;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS email text;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_users_email ON users(email) WHERE email IS NOT NULL;
+    ALTER TABLE medicines ADD COLUMN IF NOT EXISTS name text,
+        ADD COLUMN IF NOT EXISTS strength text,
+        ADD COLUMN IF NOT EXISTS form text,
+        ADD COLUMN IF NOT EXISTS unit text;
     CREATE TABLE IF NOT EXISTS user_sessions (
         id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         user_id bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,

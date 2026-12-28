@@ -22,19 +22,43 @@ services:
     volumes:
       - ./fixtures:/srv/fixtures:ro
       - ./knowledge/metadata:/srv/knowledge/metadata:ro
+      - ./knowledge/processed:/srv/knowledge/processed:ro
+      - ./.local/main/accounts:/credentials
     command: python -m app.cloud_init
+
+  catalog:
+    profiles: [admin]
+    build: ./backend
+    environment:
+      <<: *connection
+      SUPABASE_ROLE: postgres
+    secrets:
+      - ca
+      - source: admin_password
+        target: password
+    volumes:
+      - ./dataset/data_bo_yte/data:/dav:ro
+    command: python -m app.import_dav /dav
 
   api:
     build: ./backend
     environment:
       <<: *connection
       SUPABASE_ROLE: vnmed24_api
+      EXTRACTION_PROVIDER: local
+      INTERNAL_SERVICE_TOKEN_FILE: /run/secrets/ai_token
+      LOCAL_AI_URL: http://host.docker.internal:8045
+      RAG_GENERATOR_MODE: ${RAG_GENERATOR_MODE:-extractive}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
     secrets:
       - ca
+      - ai_token
       - source: app_password
         target: password
     volumes:
       - images:/storage/prescriptions
+      - ./scripts/alias_vn_usan.json:/scripts/alias_vn_usan.json:ro
     ports:
       - "127.0.0.1:${CLOUD_API_PORT:-8001}:8000"
     healthcheck:
@@ -45,7 +69,10 @@ services:
       retries: 3
 
   web:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_MAIN_AI: "1"
     ports:
       - "127.0.0.1:${CLOUD_WEB_PORT:-3001}:3000"
     depends_on:
@@ -53,6 +80,8 @@ services:
         condition: service_healthy
 
 secrets:
+  ai_token:
+    file: ./.local/main/service_token
   ca:
     file: ./.local/supabase/ca.crt
   admin_password:

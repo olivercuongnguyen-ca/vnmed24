@@ -31,10 +31,10 @@ def products(meds, run):
 
 
 def write(db, stage, rows):
-    target = "dav." + stage
-    if stage == "products":
-        target += """(code,name,strength,form,registration,ingredient,manufacturer,
-                     country,classification,run_id,search_key,ingredient_key,form_key,country_key)"""
+    target = f"dav.{ 'products' if stage == 'medicines' else stage }"
+    if stage == "medicines":
+        target += """(code,name,strength,form,registration,ingredient,manufacturer,country,
+                     classification,run_id,search_key,ingredient_key,form_key,country_key)"""
     if stage == "packages":
         db.execute("""CREATE TEMP TABLE dav_load (
             sku text, med text, pack text, unit text, external_id bigint, url text,
@@ -46,8 +46,8 @@ def write(db, stage, rows):
             stream.write_row(row)
     if stage == "packages":
         db.execute("""INSERT INTO dav.pack_records
-            SELECT sku,m.id,pack,d.unit,price,declared,external_id,url,crawled,otc_id
-            FROM dav_load d JOIN dav.products m ON m.code=d.med""")
+            SELECT d.sku,p.id,d.pack,d.unit,d.price,d.declared,d.external_id,d.url,d.crawled,d.otc_id
+            FROM dav_load d JOIN dav.products p ON p.code=d.med""")
 
 
 def verify(db, run):
@@ -55,17 +55,16 @@ def verify(db, run):
         (SELECT count(*) FROM dav.dav_price_raw WHERE run_id=%s),
         (SELECT count(*) FROM dav.dav_otc_raw WHERE run_id=%s),
         (SELECT count(*) FROM dav.products WHERE run_id=%s),
-        count(*), count(DISTINCT medicine_id)
-        FROM dav.pack_records s JOIN dav.products m ON m.id=s.medicine_id WHERE run_id=%s""",
-        (run,) * 4).fetchone()
-    if counts != (*EXPECTED, EXPECTED[2]):
+        (SELECT count(*) FROM dav.products m JOIN dav.pack_records s ON s.medicine_id=m.id
+          WHERE m.run_id=%s),
+        (SELECT count(DISTINCT medicine_id) FROM dav.pack_records s JOIN dav.products p ON p.id=s.medicine_id
+          WHERE run_id=%s), pg_database_size(current_database())""", (run,)*5).fetchone()
+    if counts[:5] != (*EXPECTED, EXPECTED[2]):
         raise ValueError(f"Counts differ: {counts}")
     print("verified", counts, flush=True)
 
 
 def ingest(db, folder, size):
-    if os.getenv("DB_TARGET", "local") != "local":
-        raise RuntimeError("Only local DAV import is supported")
     with db.transaction():
         db.execute("SELECT pg_advisory_lock(50405005)")
     try:
@@ -87,6 +86,10 @@ def import_snapshot(db, folder, size):
             report["headers"][path.name] = next(csv.reader(f))
     fingerprint = digest([VERSION, *FILES.values()])
     with db.transaction():
+        schema, used = db.execute("SELECT current_schema(),pg_database_size(current_database())").fetchone()
+        print(schema, "bytes before import", used, flush=True)
+        if os.getenv("DB_TARGET") == "supabase" and schema != "vnmed24":
+            raise RuntimeError("Wrong schema")
         previous = db.execute("SELECT id,fingerprint,report,published_at FROM dav.import_runs").fetchone()
         if previous:
             run, old, saved, published = previous
@@ -102,7 +105,7 @@ def import_snapshot(db, folder, size):
         done = set(db.execute("SELECT stage,batch_no FROM dav.import_batches WHERE run_id=%s AND error IS NULL",
                               (run,)).fetchall())
     stages = [("dav_price_raw", raw(paths[0], run)), ("dav_otc_raw", raw(paths[1], run)),
-              ("products", products(meds, run)), ("packages", iter(skus))]
+              ("medicines", products(meds, run)), ("packages", iter(skus))]
     log = """INSERT INTO dav.import_batches(run_id,stage,batch_no,row_count,error)
              VALUES (%s,%s,%s,%s,%s) ON CONFLICT(run_id,stage,batch_no)
              DO UPDATE SET error=excluded.error,updated_at=now(),row_count=excluded.row_count"""
@@ -117,7 +120,10 @@ def import_snapshot(db, folder, size):
                 with db.transaction():
                     write(db, stage, rows)
                     db.execute(log, (*key, None))
-                print(stage, number, len(rows), flush=True)
+                    used = db.execute("SELECT pg_database_size(current_database())").fetchone()[0]
+                    if used > 450_000_000:
+                        raise RuntimeError("Database size exceeds import budget")
+                print(stage, number, len(rows), used, flush=True)
             except Exception as exc:
                 if not db.closed:
                     with db.transaction():

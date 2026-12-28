@@ -51,7 +51,7 @@ test("buyer, pharmacist, shipper, return and cancellation", async ({browser})=>{
   await a.getByText("Yêu cầu hoàn").click()
   await expect(a.locator(".oms article")).toContainText("Chờ duyệt hoàn")
   await refresh(p)
-  await p.getByText("Duyệt hoàn", {exact:true}).click()
+  await p.getByText("Duyệt hoàn",{exact:true}).click()
   await expect(p.locator(".oms article")).toContainText("Đã hoàn")
   const next=await submit()
   await a.getByText("Hủy đơn").click()
