@@ -137,22 +137,29 @@ class Edit(BaseModel):
 
 
 @router.get("/review-queue")
-def queue(q:str="", topic:str="", state:str="", comparison:str="", page:int=Query(1,ge=1)):
+def queue(q:str="", topic:str="", state:str="", comparison:str="", page:int=Query(1,ge=1), verdict:str=""):
     with engine.connect() as db:
         return db.execute(text("""
             WITH hits AS (
                 SELECT r.id,r.article,r.topic,r.part,r.state,r.comparison,r.legacy_id,
-                       m.title,m.edition,m.flags
+                       m.title,m.edition,m.flags,a.verdict
                 FROM rag.review r JOIN rag.monographs m ON m.key=r.article
+                LEFT JOIN rag.ai_reviews a ON a.review_id=r.id
                 WHERE strpos(m.search_key,:q)>0 AND (:topic='' OR r.topic=:topic)
                   AND (:state='' OR r.state=:state) AND (:status='' OR r.comparison=:status)
+            ), filtered AS (
+                SELECT * FROM hits WHERE :verdict='' OR verdict=:verdict
             ), subset AS (
-                SELECT * FROM hits ORDER BY legacy_id NULLS LAST,edition,title,id LIMIT 20 OFFSET :offset
+                SELECT * FROM filtered ORDER BY
+                  CASE verdict WHEN 'AI_REVIEWED' THEN 1 WHEN 'NEEDS_DECISION' THEN 2 ELSE 3 END,
+                  legacy_id NULLS LAST,edition,title,id LIMIT 20 OFFSET :offset
             )
-            SELECT (SELECT count(*) FROM hits) total,
-                   (SELECT count(*) FROM hits WHERE state='published') approved,
+            SELECT (SELECT count(*) FROM filtered) total,
+                   (SELECT count(*) FROM filtered WHERE state='published') approved,
+                   (SELECT json_object_agg(verdict,n) FROM
+                     (SELECT verdict,count(*) n FROM hits WHERE verdict IS NOT NULL GROUP BY verdict) counts) stats,
                    coalesce(json_agg(subset),'[]') items FROM subset
-        """),dict(q=normalize(q),topic=topic,state=state,status=comparison,offset=(page-1)*20)).mappings().one()
+        """),dict(q=normalize(q),topic=topic,state=state,status=comparison,verdict=verdict,offset=(page-1)*20)).mappings().one()
 
 
 @router.get("/monographs/{code}/compare")
@@ -175,7 +182,8 @@ def source_section(article,key):
 @router.get("/drafts/{rid}")
 def review_item(rid:int):
     with engine.connect() as db:
-        row=db.execute(text("SELECT * FROM rag.review WHERE id=:id"),dict(id=rid)).mappings().first()
+        row=db.execute(text("""SELECT r.*,to_jsonb(a) AS ai FROM rag.review r
+            LEFT JOIN rag.ai_reviews a ON a.review_id=r.id WHERE r.id=:id"""),dict(id=rid)).mappings().first()
     if not row:
         raise HTTPException(404,"Không tìm thấy đoạn.")
     return dict(row,source=source_section(row.article,row.section),
@@ -261,7 +269,10 @@ def publish(key:int, data:Publication, user=Depends(staff)):
                 raise HTTPException(422,"Sai hoạt chất, nguồn hoặc chủ đề.")
             if r.candidates and data.reference not in [c["section"] for c in r.candidates]:
                 raise HTTPException(422,"Chọn nguồn đối chiếu.")
-            if (r.comparison!="MATCHED" or article["flags"]) and not data.resolution:
+            ai=db.scalar(text("SELECT verdict FROM rag.ai_reviews WHERE review_id=:id"),dict(id=r.id))
+            if ai=="REFERENCE_ONLY":
+                raise HTTPException(422,"Nội dung chỉ dành cho tham khảo.")
+            if (r.comparison!="MATCHED" or article["flags"] or ai=="NEEDS_DECISION") and not data.resolution:
                 raise HTTPException(422,"Ghi rõ kết quả xác minh khác biệt.")
             provenance.update(review_id=r.id,part=r.part,reference=data.reference)
         elif row["ref"].startswith("dtqg:") and (row["version"]=="2018" or db.scalar(
