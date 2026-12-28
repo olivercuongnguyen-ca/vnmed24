@@ -4,3 +4,8 @@
 *.log
 Dockerfile*
 .dockerignore
+
+.git
+venv
+.local
+.pytest_cache

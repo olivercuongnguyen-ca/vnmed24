@@ -1,0 +1,9 @@
+services:
+  api:
+    environment:
+      RAG_SUMMARY: local
+    secrets:
+      - summary_token
+secrets:
+  summary_token:
+    file: ./.local/summary-token

@@ -9,9 +9,13 @@ DrugQAOutcome = Literal["ANSWERED", "NO_EVIDENCE", "REFER_PHARMACIST"]
 class ExtractedDrugItem(BaseModel):
     drug_name: str
     dosage: str | None = None
-    quantity: int = Field(..., gt=0)
+    strength: str | None = None
+    dosage_form: str | None = None
+    route: str | None = None
+    needs_review: bool = False
+    quantity: int | None = Field(None, gt=0)
     unit: str | None = None
-    confidence: float = Field(..., ge=0.0, le=1.0)
+    confidence: float | None = Field(None, ge=0.0, le=1.0)
     raw_text: str | None = None
 
 
