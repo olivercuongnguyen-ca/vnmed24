@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import "./style.css"
+import {Review} from "./Review"
 
 type Health = {
   medicines: number
@@ -70,4 +71,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById("root")!).render(<App />)
+createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).has("health") ? <App /> : <Review />)

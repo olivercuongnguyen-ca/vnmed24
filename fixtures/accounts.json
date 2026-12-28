@@ -13,5 +13,10 @@
     "username": "pharmacist",
     "display_name": "Dược sĩ mẫu VNMED24",
     "role": "PHARMACIST"
+  },
+  {
+    "username": "shipper",
+    "display_name": "Giao hàng",
+    "role": "SHIPPER"
   }
 ]
