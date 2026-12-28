@@ -21,4 +21,12 @@
 .monos .topic-hit{outline:2px solid #007765;outline-offset:1px}
 .monos .draft-grid button{min-width:0}
 #review-source{scroll-margin-top:12px}
+.draft-edits{padding:16px;background:#eff8f5;border:1px solid #c6e3da;border-radius:12px;margin:12px 0}
+.draft-edits .actions{margin:12px 0;flex-wrap:wrap}
+.draft-edits p{margin:8px 0;line-height:1.55}
+.edit-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px;margin-top:8px}
+.edit-comparison>div{background:white;border:1px solid #d5e3df;padding:12px;border-radius:8px;min-width:0}
+.edit-comparison p{white-space:pre-wrap;overflow-wrap:anywhere}
+.edit-comparison del{background:#ffe1db;color:#852919}
+.edit-comparison ins{background:#cef3dc;color:#124e32;text-decoration:underline}
 @media(max-width:760px){.mono-filters{grid-template-columns:minmax(0,1fr)}}

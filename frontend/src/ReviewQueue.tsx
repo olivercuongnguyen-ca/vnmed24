@@ -1,4 +1,5 @@
 import {useEffect,useState} from "react"
+import {DraftEdits} from "./DraftEdits"
 
 type Source={article:string,key:string,title:string,edition:string,label:string,spans:{id:number,page:number}[],body:string,flags:string[]}
 const verdicts:Record<string,string>={AI_REVIEWED:"Đọc lại",NEEDS_DECISION:"Cần quyết định",REFERENCE_ONLY:"Chỉ tham khảo"}
@@ -111,15 +112,10 @@ export function ReviewQueue({request,refresh,updated}:Props){
         <details open={!!item.legacy_id||item.original.length>1500}><summary>Nội dung ban đầu</summary><p>{item.original}</p></details>
         <form onSubmit={e=>{e.preventDefault();void run(publish)}}>
           <fieldset disabled={busy||item.state==="published"}>
-          {ai?.suggestion&&<div className="hint">
-            <strong>Gợi ý trình bày từ bản {item.source.edition}</strong>
-            <p style={{whiteSpace:"pre-wrap"}}>{ai.suggestion}</p>
-            <button type="button" disabled={body===ai.suggestion} onClick={()=>{
-              if(body===item.original||!body||confirm("Thay nội dung đang soạn bằng gợi ý?")){
-                setBody(ai.suggestion!);setNote("")
-              }
-            }}>Dùng gợi ý</button>
-          </div>}
+          {item.publishable&&item.state!=="published"&&<DraftEdits
+            key={item.id+"-"+item.revision} body={body} original={item.original}
+            suggestion={ai?.suggestion} hints={primary?ai?.evidence.ocr??[]:[]}
+            onChange={value=>{setBody(value);setMsg("");setError("")}}/>}
           <label>Nội dung tiếng Việt · {body.length}/1500
             <textarea rows={8} value={body} maxLength={1500} required minLength={10} onChange={e=>setBody(e.target.value)}/>
           </label>
