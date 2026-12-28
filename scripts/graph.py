@@ -25,7 +25,8 @@ DIRS = (
     "frontend/src",
     "frontend/e2e",
     "scripts",
-    "worker",
+    "vlm",
+    "backend/mock_migrations",
     "tests",
 )
 VIS = "https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"

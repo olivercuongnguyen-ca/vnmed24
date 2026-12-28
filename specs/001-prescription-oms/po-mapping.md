@@ -1,39 +1,53 @@
-# VNMED24 · Đối chiếu yêu cầu PO và quyết định cần duyệt
+# VNMED24 · Đối chiếu nguồn và quyết định
 
-Nguồn chính là **VNMED24 Kế hoạch PO bản tối giản.docx**, bản nháp 1.0 ngày 23/12/2026, mục 1–6. File gốc ở thư mục cha của ShipPhamacy, được đọc tại chỗ. Yêu cầu bổ sung từ người dùng cùng ngày gồm RAG trong MVP và giới hạn sáu tuần.
+Ngày 23/12/2026, người dùng yêu cầu đồng bộ tài liệu theo 14 story đề xuất trong 6 tuần. Đây là quyết định về kế hoạch tài liệu. Bản PO tối giản là bản nháp, cả bốn tài liệu v1.0 đều ghi Draft – Pending Approval.
 
-## Điều chỉnh so với thiết kế trước
+## Nguồn ưu tiên trong D:\ThuctapV
 
-| Nội dung | Căn cứ | Áp dụng |
+| Nguồn | Phần áp dụng |
+|---|---|
+| VNMED24 Kế hoạch PO bản tối giản.docx §1–6 | Hai vai trò, M-01–10, giao mô phỏng, giá và tình trạng hàng nhập tay |
+| MVP Scope Definition Report · DOC-MVP-01 III, VII, X, XIII | 6 epic, 14 story, quyền RAG, dữ liệu và mục tiêu nghiệm thu |
+| API Contract Specification · DOC-16 | 20 API Core, 5 API tích hợp, CT-01–20, quyền và lỗi |
+| Project Timeline & Execution Roadmap · DOC-TIMELINE-01 | Sáu sprint, phân công, năm mốc kiểm soát |
+| MVP Demonstration Script · DOC-DEMO-01 | Trạng thái giao hàng, 12 kịch bản và thang điểm |
+
+Ưu tiên các nguồn trên theo lĩnh vực khi khác thiết kế cũ. [Bản rà soát](../../docs/vnmed24-review.md) mô tả chênh lệch trước đồng bộ. Bản lưu trong archive/pre-po không áp dụng cho MVP hiện tại.
+
+## Ma trận truy vết
+
+EP-01 đăng nhập, EP-02 tiếp nhận và đọc ảnh, EP-03 kiểm duyệt, EP-04 báo giá, EP-05 quản lý đơn hàng, EP-06 trợ lý tra cứu. US trong [tasks](tasks.md) dùng cùng số thứ tự với M. Cột demo ghi số DEMO trong DOC-DEMO-01.
+
+| Story | Epic | Sprint | Yêu cầu | API | Kiểm thử | Demo |
+|---|---|---|---|---|---|---|
+| M-01 · Đăng nhập và phân quyền | EP-01 | 1 | FR-01 | API-01–03 | U01 | 01, 12 |
+| M-02 · Gửi ảnh đơn thuốc | EP-02 | 2 | FR-02 | API-04–06 | U02 | 02, 07 |
+| M-03 · Đọc đơn bằng AI | EP-02 | 2 | FR-03 | AI-01 | U03 | 03, 07 |
+| M-04 · Kiểm tra và duyệt | EP-03 | 3 | FR-04 | API-07–08 | U04 | 04 |
+| M-05 · Từ chối và bổ sung | EP-03 | 3 | FR-05 | API-09–11 | U05 | 07 |
+| M-06 · Lập báo giá | EP-04 | 4 | FR-06 | API-12–13 | U06 | 05 |
+| M-07 · Xác nhận báo giá | EP-04 | 4 | FR-07 | API-14 | U07 | 05 |
+| M-08 · Hủy báo giá hoặc đơn | EP-05 | 5 | FR-08 | API-15,18 | U08 | 06 |
+| M-09 · Cập nhật giao hàng | EP-05 | 5 | FR-09 | API-19 | U09 | 06 |
+| M-10 · Theo dõi đơn hàng | EP-05 | 5 | FR-10 | API-16,17,20 | U10 | 06 |
+| M-11 · Tra cứu thuốc tiếng Việt | EP-06 | 2–3 | FR-11 | AI-02–03 | U11 | 08 |
+| M-12 · Trả lời có trích dẫn | EP-06 | 2–3 | FR-12 | AI-02–03 | U12 | 08, 12 |
+| M-13 · Hỏi lại và từ chối an toàn | EP-06 | 2–4 | FR-13 | AI-02–03 | U13 | 10, 11, 12 |
+| M-14 · Hỏi theo đơn đã duyệt | EP-06 | 3–5 | FR-14 | AI-02–05 | U14 | 09, 12 |
+
+## Chênh lệch với nhánh GitHub
+
+Đối chiếu ngày 23/12/2026 giữa nền tảng cục bộ 119524a và hai commit 6655dcc, a9c0394 trên origin/main. Hai commit không sửa bộ Spec Kit này. README v2 mô tả thêm SHIPPER, hoàn hàng, PDF, nguồn cung và quy tắc giá, đồng thời cho khách xem nháp. Những nội dung này chưa thuộc phạm vi 14 story từ năm nguồn. Giữ quyền xem nháp cho dược sĩ và giao hàng mô phỏng do dược sĩ cập nhật. Khi tích hợp, đối chiếu lại schema, router, quyền và trạng thái v2 trước khi thiết kế migration. Không coi mô tả README là bằng chứng đã đạt UAT.
+
+## Quyết định chờ xác nhận
+
+| Mã | Ai và khi nào | Đề xuất để lập kế hoạch |
 |---|---|---|
-| Tài khoản | PO §1 | Hai vai trò có tài khoản sẵn. Dược sĩ kiêm báo giá và cập nhật giao. AI là công cụ. |
-| Hàng và giá | PO §2, §3, §5 | Bỏ quản lý lô, giữ và xuất kho tự động. Dược sĩ nhập giá và xác nhận còn hàng. Danh mục mẫu chỉ định danh thuốc. |
-| Giao | PO §2–5 | Dược sĩ cập nhật thủ công. Khách theo dõi web. Bỏ tích hợp hãng, tài khoản giao, cảnh báo, xử lý hoàn và dashboard. |
-| Chất lượng | PO §6 | Thay mục tiêu 90% dòng trên 30 ảnh bằng tối thiểu 95% cho từng trường trên ít nhất 100 ảnh. |
-| Thời gian | PO §4 và yêu cầu người dùng | Sáu tuần cố định kể cả RAG. Ước lượng 28–38 ngày công trước đây thuộc thiết kế rộng hơn. |
-| Tra cứu | Đề xuất của người dùng | M-11 cần PO duyệt thêm, kể cả lịch thử sớm tuần 2 và tích hợp tuần 5. |
+| D01 | PO · S01 | Duyệt thêm EP-06 cho cả hai vai trò, tiêu chí và năng lực trong 6 tuần. Không mặc định đã duyệt. |
+| D02 | Minh, Thắng và PO · cuối S02 | Scope đặt P95 RAG ≤10 giây, API đề xuất ≤15 giây. Đo cả hai trên cùng mẫu rồi chốt một ngưỡng trước nghiệm thu. |
+| D03 | Minh, Thắng và PO · S01 | Đo tên, hàm lượng, số lượng, hướng dẫn sử dụng theo Demo. Xác nhận thêm dạng bào chế và đơn vị, chuẩn hóa, ghép dòng, cách tính điểm. |
+| D04 | PO · S01 | Tạm chặn gửi báo giá thiếu hàng, không bán một phần, không cộng phí. Hủy trước SHIPPING theo DEMO-06. Xác nhận phạm vi đơn dược sĩ được xem. |
+| D05 | Minh và Thắng · S01 | Chốt xác thực nội bộ, cách tải ảnh, giới hạn tệp, quyền đọc ảnh, trích dẫn, lỗi và từ điển trạng thái trong [hợp đồng](contracts/oms.md). |
+| D06 | Cương và PO · S01 | Chỉ định người duyệt dược, duyệt quyền dùng nguồn, xác nhận lịch nghỉ và giờ cam kết. Xin bổ sung phần bị thiếu ở Scope XV và Demo DD-06. |
 
-## Truy vết từ backlog đến nghiệm thu
-
-| PO | Đặc tả | Nhiệm vụ | Ca UAT | Tuần |
-|---|---|---|---|---|
-| M-01 | FR-01 | T004–T005 | U01 | 1 |
-| M-02 | FR-02 | T006–T007 | U02 | 2 |
-| M-03 | FR-03 | T008–T010 | U03 | 2 |
-| M-04 | FR-04 | T011–T012 | U04 | 3 |
-| M-05 | FR-04 | T013–T014 | U05 | 3 |
-| M-06 | FR-05 | T015–T016 | U06 | 4 |
-| M-07 | FR-06 | T017–T018 | U07 | 4 |
-| M-08 | FR-06/07 | T019–T020 | U08 | 5 |
-| M-09 | FR-07 | T021–T022 | U09 | 5 |
-| M-10 | FR-08 | T023–T024 | U10 | 5 |
-| M-11 đề xuất | FR-09/10 | T025–T028 | U11 | 2–5 |
-
-## Quyết định xin PO trong tuần 1
-
-1. Duyệt thêm M-11 với 10 sản phẩm mẫu, hai chủ đề, 30 câu thử, giữ mốc đóng băng cuối tuần 5 và UAT tuần 6. Nếu chưa duyệt, báo cáo riêng kết quả thử M-11 và không coi là tiêu chí PO đã ký.
-2. Chốt năm trường trích xuất và quy tắc chấm ở [quickstart.md](quickstart.md). Đồng ý bộ ảnh kiểm định tách khỏi ảnh dùng để điều chỉnh mô hình.
-3. Đề xuất thiếu bất kỳ dòng nào thì báo lý do, cho dược sĩ cập nhật lại, chưa gửi báo giá. Không tự thay thuốc. Đề xuất không thu phí giao mặc định và chưa đặt hạn báo giá vì PO chưa quy định.
-4. Xác nhận khách hủy được đến trước Đang giao, dược sĩ phải đi qua Đang chuẩn bị. Chốt mức lỗi Critical theo các ví dụ UAT.
-
-[Bản trước PO](archive/pre-po/spec.md) giữ nguyên tám tệp để tra cứu thiết kế cũ. Không dùng các số liệu hoặc nhiệm vụ trong bản lưu để nghiệm thu MVP hiện tại.
+Cương ghi người quyết định, ngày, bằng chứng và phiên bản tại đây khi có xác nhận. Thay đổi sau duyệt cần đánh giá tác động, PM rà soát, PO duyệt nếu đổi phạm vi hoặc tiêu chí, cập nhật tài liệu và kiểm thử lại.

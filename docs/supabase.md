@@ -2,7 +2,7 @@
 
 [Ngân sách 6 tuần](costs.md) · [Docker local](setup.md) · [Xem dữ liệu và migration](database.md)
 
-Đây là cấu hình staging cho dữ liệu giả lập. Backend và web vẫn chạy trên máy mỗi thành viên. Chỉ PostgreSQL dùng chung qua Supabase. Chưa triển khai Supabase Auth, Storage, dịch vụ AI hoặc website công khai.
+Staging lưu danh mục DAV và dữ liệu đơn hàng giả lập. Xem [hướng dẫn danh mục](../specs/005-real-medicine-catalog/quickstart.md). Backend và web vẫn chạy trên máy mỗi thành viên. Chỉ PostgreSQL dùng chung qua Supabase. Chưa triển khai Supabase Auth, Storage, dịch vụ AI hoặc website công khai.
 
 | Môi trường | Web | API | PostgreSQL |
 |---|---|---|---|
@@ -22,9 +22,11 @@ Hai cấu hình hoạt động độc lập. Mọi lệnh dưới đây chạy t
 | Session pooler | `aws-1-ap-southeast-1.pooler.supabase.com` |
 | Port và database | `5432` và `postgres` |
 | Schema | `vnmed24` |
-| Tài khoản đọc ba bảng mẫu qua pooler | `vnmed24_api.mazinlhiwuealejfhmpk` |
+| Tài khoản API qua pooler | `vnmed24_api.mazinlhiwuealejfhmpk` |
 
-Đã kiểm tra trên cloud với migration `0001_foundation`, 13 bảng nghiệp vụ, 3 tài khoản giả lập, 10 sản phẩm, 10 tài liệu, 20 đoạn và 0 đơn hàng. Role API không đọc bảng users hoặc sửa medicines. Trình kiểm tra bảo mật Supabase không báo cảnh báo mức warn trở lên tại thời điểm kiểm tra. Tên môi trường staging của nhóm chỉ mục đích sử dụng của dự án riêng này, không phải một nhánh trả phí trên Supabase.
+Hiện tại ở migration `0004_dav_catalog` với 19.132 thuốc DAV và 10 thuốc mẫu. Hai view dav_catalog và dav_packages chỉ công bố danh mục đã đối soát. Xem [biên bản](../specs/005-real-medicine-catalog/results.md).
+
+Lần kiểm tra ban đầu trên cloud với migration `0001_foundation`, 13 bảng nghiệp vụ, 3 tài khoản giả lập, 10 sản phẩm, 10 tài liệu, 20 đoạn và 0 đơn hàng. Role API không đọc bảng users hoặc sửa medicines. Trình kiểm tra bảo mật Supabase không báo cảnh báo mức warn trở lên tại thời điểm kiểm tra. Tên môi trường staging của nhóm chỉ mục đích sử dụng của dự án riêng này, không phải một nhánh trả phí trên Supabase.
 
 Máy đã cấu hình có thể mở lại bằng lệnh ở mục 4. Cổng 3001 chỉ dùng trên máy chạy Docker. Muốn xem từ máy khác, thành viên cần được cấp quyền vào Dashboard hoặc cấu hình kết nối riêng. Không chia sẻ mật khẩu quản trị.
 
@@ -95,7 +97,7 @@ docker compose @cloud --profile admin run --rm --build setup
 if ($LASTEXITCODE) { throw "Kiểm tra lỗi setup trước khi chạy API" }
 ```
 
-Setup tạo schema vnmed24, áp dụng Alembic đến head, nạp bộ mẫu từ fixtures và knowledge/metadata, tạo vai trò đăng nhập vnmed24_api nếu chưa có. Vai trò này được cấp USAGE trên schema và SELECT trên ba bảng medicines, knowledge_documents, knowledge_chunks phục vụ trang trạng thái. Chưa cấp quyền đọc users, ghi đơn hàng hay thay cấu trúc bảng. Dùng migration có rà soát khi cần bổ sung quyền cho nghiệp vụ mới.
+Setup tạo schema vnmed24, áp dụng Alembic đến head, nạp bộ mẫu từ fixtures và knowledge/metadata, tạo vai trò đăng nhập vnmed24_api nếu chưa có. Vai trò này được cấp USAGE trên schema và SELECT trên ba bảng medicines, knowledge_documents, knowledge_chunks phục vụ trang trạng thái cùng hai view dav_catalog và dav_packages. Chưa cấp quyền đọc users, ghi đơn hàng hay thay cấu trúc bảng. Dùng migration có rà soát khi cần bổ sung quyền cho nghiệp vụ mới.
 
 Lệnh trên không sao chép DB từ máy cá nhân. Chạy lại không đổi mật khẩu vai trò hiện hữu hay ghi đè các bản mẫu cùng phiên bản. Không khôi phục dump schema public vào Supabase. Mỗi lần nhóm cập nhật migration, thử ở local trước rồi trưởng nhóm chạy lại setup.
 
@@ -122,7 +124,7 @@ SELECT count(*) AS medicines FROM vnmed24.medicines;
 SELECT pg_size_pretty(pg_database_size(current_database())) AS total_database;
 ```
 
-Trong DBeaver chọn PostgreSQL, nhập host Session pooler, port 5432, database postgres và username `vnmed24_api.<project-ref>`. Dùng mật khẩu ứng dụng, bật SSL verify-full và trỏ Root certificate tới ca.crt. Chọn schema vnmed24. Chỉ ba bảng đọc được bằng vai trò này. Thay đổi dữ liệu staging là thay đổi chung, hãy thử luồng mới trên Docker local.
+Trong DBeaver chọn PostgreSQL, nhập host Session pooler, port 5432, database postgres và username `vnmed24_api.<project-ref>`. Dùng mật khẩu ứng dụng, bật SSL verify-full và trỏ Root certificate tới ca.crt. Chọn schema vnmed24. Vai trò này đọc được ba bảng nền tảng và hai view danh mục. Thay đổi dữ liệu staging là thay đổi chung, hãy thử luồng mới trên Docker local.
 
 ## 6. Khắc phục lỗi
 

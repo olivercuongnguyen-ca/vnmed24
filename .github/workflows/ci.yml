@@ -16,7 +16,8 @@ jobs:
         with:
           node-version: 22
       - run: docker compose --profile test run --build --rm tests
-      - run: docker compose up -d --build web
+      - run: docker compose build --build-arg VITE_MAIN_AI=1 web
+      - run: docker compose up -d web
       - working-directory: frontend
         run: |
           npm ci --no-audit --no-fund
