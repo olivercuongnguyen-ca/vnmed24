@@ -5,7 +5,7 @@ import time
 from typing import Callable, Optional
 
 from app.rag.generator import AnswerGenerator, GroundedExtractiveGenerator, verify_citations
-from app.rag.guardrails import check_guardrails
+from app.rag.guardrails import check_guardrails, resolve_ordinal_medication
 from app.rag.retriever import HybridRetriever
 from app.rag.schemas import (
     KnowledgeRecord,
@@ -107,7 +107,12 @@ class HybridRagService:
         allowed_doc_ids = {
             r.document_id for r in chunks if r.approved_at is not None and r.withdrawn_at is None
         }
-        answer_text, citations = self.generator.generate(req.question, chunks)
+        ordinal = resolve_ordinal_medication(req.question, req.context)
+        gen_question = req.question
+        if ordinal is not None and ordinal >= 0 and chunks:
+            med_label = f"{chunks[0].medicine_name} {chunks[0].strength}".strip()
+            gen_question = f"{req.question} (Thuốc tương ứng trong đơn: {med_label})"
+        answer_text, citations = self.generator.generate(gen_question, chunks)
 
         if not verify_citations(answer_text, citations, allowed_doc_ids):
             resp = RagResponse(

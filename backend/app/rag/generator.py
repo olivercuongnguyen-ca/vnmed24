@@ -100,7 +100,8 @@ class OpenAIGroundedGenerator:
         system_prompt = (
             "Bạn là trợ lý tra cứu thông tin thuốc VNMED24. "
             "CHỈ được trả lời dựa trên các đoạn nguồn được cung cấp bên dưới. "
-            "Trả lời ngắn gọn bằng tiếng Việt và BẮT BUỘC gắn mã trích dẫn như [CIT-1] sau mỗi ý. "
+            "Trả lời ngắn gọn, trực tiếp đúng trọng tâm câu hỏi bằng tiếng Việt và BẮT BUỘC gắn mã trích dẫn như [CIT-1] sau mỗi ý. "
+            "Nếu câu hỏi yêu cầu tên tài liệu, đoạn trích hoặc mã phiên bản nguồn, hãy nêu rõ từ thông tin nguồn đi kèm. "
             "Không chẩn đoán, không kê đơn, không tự suy liều dùng cá nhân."
         )
         user_prompt = f"Nguồn đã duyệt:\n\n" + "\n\n".join(context_blocks) + f"\n\nCâu hỏi: {question}"

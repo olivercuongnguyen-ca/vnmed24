@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
 from uuid import uuid4
@@ -31,6 +32,7 @@ from app.rag.generator import (  # noqa: E402
     OpenAIGroundedGenerator,
     verify_citations,
 )
+from app.rag.guardrails import resolve_ordinal_medication  # noqa: E402
 from app.rag.retriever import HybridRetriever, load_aliases  # noqa: E402
 from app.rag.reviewed import OptionalGenerator  # noqa: E402
 from app.rag.schemas import (  # noqa: E402
@@ -41,6 +43,27 @@ from app.rag.schemas import (  # noqa: E402
     RagQueryRequest,
 )
 
+# Standard OpenAI API pricing per 1M tokens (USD)
+PRICING_PER_1M: dict[str, dict[str, float]] = {
+    "extractive": {"input": 0.0, "cached_input": 0.0, "output": 0.0},
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
+    "gpt-4o-mini": {"input": 0.15, "cached_input": 0.075, "output": 0.60},
+}
+
+
+def calc_cost_usd(model_key: str, usage: dict) -> float:
+    rates = PRICING_PER_1M.get(model_key)
+    if not rates or not usage:
+        return 0.0
+    prompt_tok = int(usage.get("prompt_tokens") or 0)
+    cached_tok = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
+    uncached_tok = max(0, prompt_tok - cached_tok)
+    comp_tok = int(usage.get("completion_tokens") or 0)
+    return (
+        uncached_tok * rates["input"]
+        + cached_tok * rates["cached_input"]
+        + comp_tok * rates["output"]
+    ) / 1_000_000.0
 # Concise Vietnamese reference chunks for the 14 ingredients in fixtures/rag_eval_template.json (EV-001..EV-020).
 SAMPLE_KB: dict[str, dict[str, str]] = {
     "acetaminophen": {
@@ -190,11 +213,17 @@ def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: d
             )
         hits, issue = retriever.retrieve(item["question"], context, top_k=5)
         chunks = [r for r, _ in hits]
+        ordinal = resolve_ordinal_medication(item["question"], context)
+        gen_question = item["question"]
+        if ordinal is not None and ordinal >= 0 and chunks:
+            med_label = f"{chunks[0].medicine_name} {chunks[0].strength}".strip()
+            gen_question = f"{item['question']} (Thuốc tương ứng trong đơn: {med_label})"
         topic = "storage" if "storage" in item.get("category", "") else "usage"
         ground_truth = SAMPLE_KB[ing][topic] if ing in SAMPLE_KB else ""
         cases.append({
             "id": item["id"],
             "question": item["question"],
+            "gen_question": gen_question,
             "chunks": chunks,
             "contexts": [f"{c.medicine_name} ({c.topic}): {c.body_vi}" for c in chunks],
             "ground_truth": ground_truth,
@@ -203,30 +232,39 @@ def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: d
     return cases
 
 
-def run_generator(mode_name: str, generator, cases: list[dict]) -> list[dict]:
+def run_generator(mode_name: str, price_key: str, generator, cases: list[dict]) -> list[dict]:
     rows: list[dict] = []
     print(f"Running {mode_name} on {len(cases)} cases...", flush=True)
     for case in cases:
         chunks = case["chunks"]
         allowed_ids = {c.document_id for c in chunks if c.approved_at and not c.withdrawn_at}
+        if hasattr(generator, "last_usage"):
+            generator.last_usage = {}
         t0 = time.perf_counter()
         err = None
         try:
-            answer, citations = generator.generate(case["question"], chunks)
+            answer, citations = generator.generate(case["gen_question"], chunks)
             cit_ok = verify_citations(answer, citations, allowed_ids)
         except Exception as exc:
             answer, citations, cit_ok = "", [], False
             err = str(exc)
         latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+        usage = getattr(generator, "last_usage", {}) or {}
+        cost_usd = calc_cost_usd(price_key, usage)
         rows.append({
             "id": case["id"],
             "mode": mode_name,
+            "price_key": price_key,
             "question": case["question"],
             "answer": answer,
             "contexts": case["contexts"],
             "ground_truth": case["ground_truth"],
             "citation_valid": cit_ok,
             "latency_ms": latency_ms,
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+            "total_tokens": int(usage.get("total_tokens") or 0),
+            "cost_usd": cost_usd,
             "error": err,
         })
     return rows
@@ -290,10 +328,13 @@ def score_ragas(rows: list[dict], judge_model: str) -> list[dict]:
     # SemanticSimilarity in ragas 0.4.4 calls sync embed_text() inside ascore(), so run it with a sync client.
     sync_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     m_sim = SemanticSimilarity(embeddings=OpenAIEmbeddings(model="text-embedding-3-small", client=sync_client))
-    for row in rows:
-        if not row["answer"]:
-            continue
-        row["ragas"]["semantic_similarity"] = float(m_sim.score(response=row["answer"], reference=row["ground_truth"]).value)
+
+    def _sim(row: dict) -> None:
+        if row["answer"]:
+            row["ragas"]["semantic_similarity"] = float(m_sim.score(response=row["answer"], reference=row["ground_truth"]).value)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(_sim, rows))
     return rows
 
 
@@ -302,38 +343,44 @@ def summarize(rows: list[dict]) -> dict:
     summary: dict[str, dict] = {}
     for mode in dict.fromkeys(r["mode"] for r in rows):
         subset = [r for r in rows if r["mode"] == mode]
+        total_cost = sum(r.get("cost_usd", 0.0) for r in subset)
+        n = len(subset)
         summary[mode] = {
-            "count": len(subset),
+            "count": n,
             "citation_valid_rate": round(mean(1.0 if r["citation_valid"] else 0.0 for r in subset), 4),
             "error_count": sum(1 for r in subset if r["error"]),
             "avg_latency_ms": round(mean(r["latency_ms"] for r in subset), 1),
+            "total_tokens": sum(r.get("total_tokens", 0) for r in subset),
+            "total_cost_usd": round(total_cost, 6),
+            "cost_per_1k_queries_usd": round((total_cost / n) * 1000, 4) if n else 0.0,
             **{m: round(mean(r["ragas"][m] for r in subset), 4) for m in metrics},
         }
     return summary
 
 
-def write_markdown(summary: dict, rows: list[dict], out_md: Path, judge_model: str) -> None:
+def write_markdown(summary: dict, rows: list[dict], out_md: Path, judge_model: str, title: str) -> None:
     lines = [
-        "# Báo cáo so sánh RAG: `extractive` vs `gpt-6-luna` (RAGAS)",
+        f"# {title}",
         "",
-        f"- Tập mẫu: 20 câu hỏi thường (`EV-001`..`EV-020` từ `fixtures/rag_eval_template.json`)",
+        f"- Tập mẫu: {next(iter(summary.values()))['count']} câu hỏi (`EV-001`..`EV-020` từ `fixtures/rag_eval_template.json`)",
         f"- LLM Judge: `{judge_model}` | Embeddings: `text-embedding-3-small`",
         "",
-        "## Tổng hợp các metric",
+        "## Tổng hợp chất lượng & chi phí",
         "",
-        "| Mode | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Answer Correctness | Semantic Similarity | Citation Pass | Avg Latency (ms) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Mode | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Answer Correctness | Semantic Similarity | Citation Pass | Avg Latency (ms) | Total Tokens | Cost / 20q (USD) | Est. Cost / 1k q (USD) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for mode, s in summary.items():
         lines.append(
             f"| `{mode}` | {s['faithfulness']:.4f} | {s['answer_relevancy']:.4f} | {s['context_precision']:.4f} | "
             f"{s['context_recall']:.4f} | {s['answer_correctness']:.4f} | {s['semantic_similarity']:.4f} | "
-            f"{s['citation_valid_rate']*100:.1f}% | {s['avg_latency_ms']} |"
+            f"{s['citation_valid_rate']*100:.1f}% | {s['avg_latency_ms']} | {s['total_tokens']} | "
+            f"${s['total_cost_usd']:.6f} | ${s['cost_per_1k_queries_usd']:.4f} |"
         )
-    lines.extend(["", "## Ví dụ câu trả lời tiêu biểu (EV-001)", ""])
+    lines.extend(["", "## Ví dụ câu trả lời tiêu biểu (EV-001, EV-016)", ""])
     for r in rows:
-        if r["id"] == "EV-001":
-            lines.append(f"### `{r['mode']}` (citation_valid={r['citation_valid']}, {r['latency_ms']}ms)")
+        if r["id"] in ("EV-001", "EV-016"):
+            lines.append(f"### `{r['mode']}` — {r['id']} (citation_valid={r['citation_valid']}, {r['latency_ms']}ms, tokens={r['total_tokens']})")
             lines.append(f"> {r['answer'].replace(chr(10), ' ')}")
             lines.append("")
     out_md.write_text("\n".join(lines), encoding="utf-8")
@@ -343,32 +390,38 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--eval-file", default="fixtures/rag_eval_template.json")
     parser.add_argument("--out-dir", default="reports")
+    parser.add_argument("--report-name", default="ragas_extractive_vs_gpt6_luna")
+    parser.add_argument("--title", default="Báo cáo so sánh RAG (RAGAS)")
+    parser.add_argument("--modes", default="extractive,gpt-6-luna,gpt-4o-mini")
     parser.add_argument("--judge-model", default="gpt-4o-mini")
     parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
 
     load_env_file(ROOT / ".env.supabase")
-    target_model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
     records = build_sample_records()
     aliases = load_aliases(ROOT / "scripts/alias_vn_usan.json")
     cases = build_eval_cases(ROOT / args.eval_file, records, aliases)[: args.limit]
 
     all_rows: list[dict] = []
-    all_rows.extend(run_generator("extractive", GroundedExtractiveGenerator(), cases))
-    all_rows.extend(run_generator(f"{target_model} (OpenAIGroundedGenerator)", OpenAIGroundedGenerator(model=target_model), cases))
-
-    os.environ["RAG_GENERATOR_MODE"] = "openai"
-    all_rows.extend(run_generator(f"{target_model} (OptionalGenerator)", OptionalGenerator(), cases))
+    for mode in [m.strip() for m in args.modes.split(",") if m.strip()]:
+        if mode == "extractive":
+            all_rows.extend(run_generator("extractive", "extractive", GroundedExtractiveGenerator(), cases))
+        elif mode == "optional":
+            target_model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+            os.environ["RAG_GENERATOR_MODE"] = "openai"
+            all_rows.extend(run_generator(f"{target_model} (OptionalGenerator)", target_model, OptionalGenerator(), cases))
+        else:
+            all_rows.extend(run_generator(f"{mode} (OpenAIGroundedGenerator)", mode, OpenAIGroundedGenerator(model=mode), cases))
 
     score_ragas(all_rows, judge_model=args.judge_model)
     summary = summarize(all_rows)
 
     out_dir = ROOT / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_json = out_dir / "ragas_extractive_vs_gpt6_luna.json"
-    out_md = out_dir / "ragas_extractive_vs_gpt6_luna.md"
+    out_json = out_dir / f"{args.report_name}.json"
+    out_md = out_dir / f"{args.report_name}.md"
     out_json.write_text(json.dumps({"summary": summary, "rows": all_rows}, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_markdown(summary, all_rows, out_md, args.judge_model)
+    write_markdown(summary, all_rows, out_md, args.judge_model, args.title)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
