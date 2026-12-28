@@ -48,6 +48,9 @@ Sau khi khởi chạy, dữ liệu mẫu được nạp sẵn (idempotent) gồm
 
 - `buyer_a`, `buyer_b` (`BUYER`)
 - `pharmacist` (`PHARMACIST`)
+- `shipper` (`SHIPPER`)
+
+Trang Giao dịch dùng tài khoản mô phỏng trên máy cục bộ. Khách gửi tệp hoặc gửi nháp có phiên bản. Dược sĩ phải kiểm tra bản gốc, chọn đúng nguồn và số lượng trước khi gửi giá. Khách xác nhận lại nếu báo giá đổi. Chỉ dược sĩ xuất hàng và duyệt hoàn. Chỉ shipper chuyển sang đang giao và đã giao. Hủy trước khi đang giao được bù tồn nếu đã xuất. Hệ thống không xử lý thanh toán hay vận chuyển thật.
 
 ## Chạy kiểm thử
 
@@ -57,7 +60,7 @@ docker compose --profile test run --rm --build tests
 
 ## Phát triển AI và Database dùng chung
 
-- **Tích hợp AI (VLM / RAG):** mặc định chạy với `AI_PROVIDER_MODE=mock`. Xem hướng dẫn cắm adapter thật và pipeline embedding `vector(768)` tại [backend/app/services/ai/README.md](backend/app/services/ai/README.md).
+- **AI** · Compose mặc định dùng dữ liệu mô phỏng cho tệp gửi thẳng trong Giao dịch. Đọc ảnh thành bản nháp cần [worker cục bộ](docs/worker.md). Tra cứu chỉ đọc nguồn đã duyệt, BGE-M3 1024 chiều, có dự phòng từ khóa. Đăng nhập theo tên chỉ dùng nội bộ.
 - **Supabase staging:** cấu hình dùng chung nằm trong [`compose.supabase.yaml`](compose.supabase.yaml). Xem hướng dẫn kết nối tại [docs/supabase.md](docs/supabase.md). Không đưa mật khẩu, `.env` hoặc thư mục `.local/` vào Git.
 
 ## Tài liệu liên quan
@@ -67,3 +70,6 @@ docker compose --profile test run --rm --build tests
 - [Kết nối Supabase Free staging](docs/supabase.md)
 - [Dự toán chi phí 6 tuần](docs/costs.md)
 - [Đặc tả MVP v1 (tham khảo lịch sử)](specs/001-prescription-oms/spec.md)
+- [Rà soát kiến trúc và Graphify](docs/cohesion.md)
+- [Đo tải worker](docs/worker-load.md)
+- [Quy trình giao dịch](specs/019-v2-integration/contracts/oms.md)
