@@ -73,7 +73,10 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "error": {
                     "code": "VALIDATION_ERROR",
                     "message": "Dữ liệu đầu vào không hợp lệ",
-                    "details": exc.errors(),
+                    "details": [
+                        {key: value for key, value in error.items() if key != "ctx"}
+                        for error in exc.errors()
+                    ],
                 }
             },
         )

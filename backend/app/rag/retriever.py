@@ -23,7 +23,14 @@ WORD_RE = re.compile(r"[a-z0-9à-ỹ]+", re.I)
 
 
 def load_aliases(alias_path: Optional[Path] = None) -> dict[str, str]:
-    path = alias_path or Path(__file__).resolve().parents[3] / "scripts" / "alias_vn_usan.json"
+    if alias_path is None:
+        module_path = Path(__file__).resolve()
+        candidates = [module_path.parents[3] / "scripts" / "alias_vn_usan.json"]
+        if len(module_path.parents) > 2:
+            candidates.append(module_path.parents[2] / "scripts" / "alias_vn_usan.json")
+        path = next((candidate for candidate in candidates if candidate.exists()), candidates[0])
+    else:
+        path = alias_path
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))

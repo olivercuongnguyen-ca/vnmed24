@@ -1,14 +1,18 @@
 [
   [
-    "a@example.test",
+    "buyer_a@example.test",
     "BUYER"
   ],
   [
-    "b@example.test",
+    "buyer_b@example.test",
     "BUYER"
   ],
   [
     "pharmacist@example.test",
     "PHARMACIST"
+  ],
+  [
+    "shipper@example.test",
+    "SHIPPER"
   ]
 ]

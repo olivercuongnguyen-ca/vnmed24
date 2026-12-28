@@ -33,7 +33,7 @@ def test_dav_resume_and_api(monkeypatch, tmp_path):
     with engine.connect() as conn:
         db = conn.connection.driver_connection
         with db.transaction():
-            assert db.execute("SELECT count(*) FROM import_runs").fetchone() == (0,)
+            assert db.execute("SELECT count(*) FROM dav.import_runs").fetchone() == (0,)
         with monkeypatch.context() as m:
             m.setattr(import_dav, "write", interrupt)
             with pytest.raises(RuntimeError, match="interrupted"):
@@ -50,10 +50,10 @@ def test_dav_resume_and_api(monkeypatch, tmp_path):
         assert client.get(base + "?limit=101").status_code == 422
         assert client.get(base + "/0").status_code == 404
         with db.transaction():
-            run = db.execute("SELECT run_id FROM medicines WHERE code='DAV-test'").fetchone()[0]
-            for table in ("import_batches", "dav_price_raw", "dav_otc_raw"):
+            run = db.execute("SELECT run_id FROM dav.products WHERE code='DAV-test'").fetchone()[0]
+            db.execute("DELETE FROM dav.import_batches WHERE run_id=%s", (run,))
+            for table in ("dav.dav_price_raw", "dav.dav_otc_raw"):
                 db.execute(f"DELETE FROM {table} WHERE run_id=%s", (run,))
-            for table in ("medicine_prices", "medicine_sources", "medicine_skus"):
-                db.execute(f"DELETE FROM {table} WHERE sku_code='sku'")
-            db.execute("DELETE FROM medicines WHERE code='DAV-test'")
-            db.execute("DELETE FROM import_runs WHERE id=%s", (run,))
+            db.execute("DELETE FROM dav.pack_records WHERE sku_code='sku'")
+            db.execute("DELETE FROM dav.products WHERE code='DAV-test'")
+            db.execute("DELETE FROM dav.import_runs WHERE id=%s", (run,))

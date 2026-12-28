@@ -31,14 +31,46 @@ def upgrade():
 
     # Full-text search indexes for Vietnamese/English drug names and excerpts.
     op.execute("""
-        CREATE INDEX IF NOT EXISTS idx_knowledge_chunks_fts
-        ON knowledge_chunks
-        USING gin (to_tsvector('simple', coalesce(body, '') || ' ' || coalesce(source_excerpt, '')))
+        DO $$
+        DECLARE
+            has_body boolean;
+            has_excerpt boolean;
+        BEGIN
+            SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'knowledge_chunks' AND column_name = 'body'),
+                   EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'knowledge_chunks' AND column_name = 'source_excerpt')
+            INTO has_body, has_excerpt;
+            IF has_body AND has_excerpt THEN
+                CREATE INDEX IF NOT EXISTS idx_knowledge_chunks_fts
+                ON knowledge_chunks USING gin (to_tsvector('simple', coalesce(body, '') || ' ' || coalesce(source_excerpt, '')));
+            ELSIF has_body THEN
+                CREATE INDEX IF NOT EXISTS idx_knowledge_chunks_fts
+                ON knowledge_chunks USING gin (to_tsvector('simple', coalesce(body, '')));
+            ELSIF EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'knowledge_chunks' AND column_name = 'content') THEN
+                CREATE INDEX IF NOT EXISTS idx_knowledge_chunks_fts
+                ON knowledge_chunks USING gin (to_tsvector('simple', coalesce(content, '')));
+            ELSE
+                RAISE EXCEPTION 'knowledge_chunks has no body or content column';
+            END IF;
+        END $$;
     """)
     op.execute("""
-        CREATE INDEX IF NOT EXISTS idx_medicines_fts
-        ON medicines
-        USING gin (to_tsvector('simple', coalesce(code, '') || ' ' || coalesce(name, '') || ' ' || coalesce(strength, '')))
+        DO $$
+        BEGIN
+            IF EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'medicines' AND column_name = 'name') THEN
+                CREATE INDEX IF NOT EXISTS idx_medicines_fts ON medicines
+                USING gin (to_tsvector('simple', coalesce(code, '') || ' ' || coalesce(name, '') || ' ' || coalesce(strength, '')));
+            ELSIF EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'medicines' AND column_name = 'brand_name') THEN
+                CREATE INDEX IF NOT EXISTS idx_medicines_fts ON medicines
+                USING gin (to_tsvector('simple', coalesce(code, '') || ' ' || coalesce(brand_name, '')));
+            ELSE
+                RAISE EXCEPTION 'medicines has no name or brand_name column';
+            END IF;
+        END $$;
     """)
 
     # Privacy-safe RAG audit logs (no raw question text, images, tokens, or patient IDs).
@@ -63,3 +95,4 @@ def downgrade():
     op.execute("DROP INDEX IF EXISTS idx_medicines_fts")
     op.execute("DROP INDEX IF EXISTS idx_knowledge_chunks_fts")
     op.execute("DROP TABLE IF EXISTS knowledge_embeddings")
+

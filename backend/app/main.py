@@ -10,14 +10,18 @@ from app.api.chat import router as chat_router
 from app.api.internal_extraction import router as internal_extraction_router
 from app.api.internal_rag import router as internal_rag_router
 from app.api.medicines import router as medicines_router
+from app.api.v1.router import v1_router
 from app.core.db import engine
 from app.api import auth, oms, knowledge
 from app.core.ai import call
+from app.core.exceptions import register_exception_handlers
 
 app = FastAPI(title="VNMED24", version="0.1.0")
+register_exception_handlers(app)
 app.include_router(internal_rag_router)
 app.include_router(internal_extraction_router)
 app.include_router(chat_router)
+app.include_router(v1_router)
 for module in (auth,oms,knowledge):
     app.include_router(module.router)
 

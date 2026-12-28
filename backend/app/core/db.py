@@ -1,5 +1,6 @@
 import os
 import re
+from contextlib import contextmanager
 from pathlib import Path
 
 from sqlalchemy import URL, create_engine, event
@@ -58,3 +59,15 @@ def build_engine():
 
 
 engine = build_engine()
+
+
+@contextmanager
+def get_connection():
+    with engine.connect() as connection:
+        yield connection
+
+
+@contextmanager
+def transaction():
+    with engine.begin() as connection:
+        yield connection
