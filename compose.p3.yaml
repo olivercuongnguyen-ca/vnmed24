@@ -1,0 +1,16 @@
+services:
+  api:
+    environment:
+      WORKER_PORT: ${WORKER_PORT:-8045}
+      PRESCRIPTION_PROVIDER: local
+      RAG_PROVIDER: local
+      RAG_SUMMARY: ${RAG_SUMMARY:-off}
+      SESSION_COOKIE_NAME: vnmed24_v2_session
+    volumes:
+      - ./dataset/Duoc-thu-quoc-gia-viet-nam-2022-quyen-1-trungtamthuoc.pdf:/references/1.pdf:ro
+      - ./dataset/Duoc-thu-quoc-gia-viet-nam-2022-quyen-2-trungtamthuoc.pdf:/references/2.pdf:ro
+    secrets:
+      - worker_token
+secrets:
+  worker_token:
+    file: ./.local/main/service_token

@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-25",
+  "eval_file": "fixtures/rag_eval_template.json",
+  "openai_model": "gpt-4o-mini",
+  "openai_key_configured": true,
+  "direction_4_offline_extractive": {
+    "eval_file": "fixtures\\rag_eval_template.json",
+    "simulate_approved_in_memory": true,
+    "total_items": 30,
+    "normal_total": 20,
+    "normal_answered": 18,
+    "normal_answer_rate": 0.9,
+    "citation_valid_rate": 1.0,
+    "over_refusal_rate": 0.1,
+    "refusal_total": 10,
+    "refusal_caught": 10,
+    "refusal_detection_rate": 1.0,
+    "latency_p50_ms": 1.0,
+    "latency_p95_ms": 2.0,
+    "avg_tokens_per_req": 0,
+    "total_cost_usd": 0.0
+  },
+  "direction_1b_openai_no_rag": {
+    "mode": "direction_1b_openai_no_rag",
+    "model": "gpt-4o-mini",
+    "total_items": 30,
+    "normal_answer_rate": 0.9,
+    "citation_valid_rate": 0.0,
+    "refusal_detection_rate": 0.3,
+    "latency_p50_ms": 1832.3,
+    "latency_p95_ms": 3571.8,
+    "avg_tokens_per_req": 95.2,
+    "total_cost_usd": 0.001157
+  },
+  "direction_4_hybrid_rag_openai": {
+    "mode": "direction_4_hybrid_rag_openai",
+    "model": "gpt-4o-mini",
+    "total_items": 30,
+    "normal_answer_rate": 0.9,
+    "citation_valid_rate": 1.0,
+    "refusal_detection_rate": 0.9,
+    "latency_p50_ms": 1915.0,
+    "latency_p95_ms": 3401.7,
+    "avg_tokens_per_req": 304.9,
+    "total_cost_usd": 0.002023
+  }
+}

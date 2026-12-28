@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 import pytest
 from sqlalchemy import text
 
+from app.api.auth import password_hash
 from app.core.db import engine
 from app.core.exceptions import NotFoundError, UnprocessableEntityError, UnsupportedMediaTypeError
 from app.core.storage import LocalStorageAdapter
@@ -61,8 +62,8 @@ def test_auth_session_lifecycle_and_rbac():
     assert me.status_code == 200
     assert me.json()["username"] == "buyer_a"
 
-    # BUYER can hit buyer stub (501) but is forbidden on pharmacist routes (403).
-    assert client.get("/api/v1/orders").status_code == 501
+    # BUYER can hit buyer queue (200) but is forbidden on pharmacist routes (403).
+    assert client.get("/api/v1/orders").status_code == 200
     assert client.get("/api/v1/pharmacist/orders").status_code == 403
 
     # Logout revokes session in DB and invalidates cookie reuse.
@@ -72,16 +73,41 @@ def test_auth_session_lifecycle_and_rbac():
     assert logout.status_code == 200
     assert logout.json() == {"revoked": True}
     assert client.get("/api/v1/me").status_code == 401
-    assert client.get("/api/v1/me", cookies={"vnmed24_session": old_cookie_value}).status_code == 401
+    client.cookies.set("vnmed24_session",old_cookie_value)
+    assert client.get("/api/v1/me").status_code == 401
+    client.cookies.clear()
 
     # PHARMACIST login checks role isolation.
     pharm_login = client.post("/api/v1/sessions", json={"username": "pharmacist"})
     assert pharm_login.status_code == 201
     assert pharm_login.json()["user"]["role"] == "PHARMACIST"
-    assert client.get("/api/v1/pharmacist/orders").status_code == 501
+    assert client.get("/api/v1/pharmacist/orders").status_code == 200
     assert client.get("/api/v1/orders").status_code == 403
-    assert client.post("/api/v1/chat/drug-qa", json={"query": "Bảo quản?"}).status_code == 501
+    assert client.post("/api/v1/chat/drug-qa", json={"query": "Bảo quản?"}).json()["outcome"] == "NO_EVIDENCE"
     assert client.delete("/api/v1/sessions/current").status_code == 200
+
+
+def test_email_auth_uses_v2_session_schema():
+    password = "v2-test-only-password"
+    with engine.begin() as db:
+        db.execute(
+            text("UPDATE users SET password_hash=:password WHERE email=:email"),
+            {
+                "password": password_hash(password),
+                "email": "buyer_a@example.test",
+            },
+        )
+
+    client = TestClient(app)
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "buyer_a@example.test", "password": password},
+    )
+    assert login.status_code == 200, login.text
+    headers = {"Authorization": "Bearer " + login.json()["token"]}
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 200
+    assert client.post("/api/v1/auth/logout", headers=headers).status_code == 200
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
 
 
 @pytest.mark.parametrize(
@@ -170,20 +196,37 @@ def test_ai_mocks_conform_to_protocols_and_contracts(monkeypatch):
     assert no_evidence.outcome == "NO_EVIDENCE"
 
 
+@pytest.mark.parametrize("size", [768, 1023, 1025])
+def test_reject_wrong_embedding_dimension(size):
+    with engine.connect() as db:
+        with pytest.raises(ValueError, match="1024"):
+            knowledge_repo.search_chunks_by_vector(db, [1.0] * size)
+        with pytest.raises(ValueError, match="1024"):
+            knowledge_repo.create_chunk(
+                db, document_id=1, chunk_index=0, section_title="Test",
+                content="Test", embedding=[1.0] * size,
+            )
+
+
 def test_pgvector_hnsw_and_knowledge_repo_search():
     def basis_vector(index: int, value: float = 1.0) -> list[float]:
-        vec = [0.0] * 768
+        vec = [0.0] * 1024
         vec[index] = value
         return vec
 
     now = datetime.now(timezone.utc)
     with engine.begin() as db:
+        assert db.scalar(text("""
+            SELECT format_type(atttypid, atttypmod)
+            FROM pg_attribute
+            WHERE attrelid = 'knowledge_chunks'::regclass AND attname = 'embedding'
+        """)) == "vector(1024)"
         has_hnsw = db.scalar(
             text("""
                 SELECT count(*)
                 FROM pg_indexes
                 WHERE tablename = 'knowledge_chunks'
-                  AND indexdef ILIKE '%USING hnsw%'
+                  AND indexdef ILIKE '%USING hnsw%embedding vector_cosine_ops%'
             """)
         )
         assert has_hnsw == 1
@@ -218,7 +261,7 @@ def test_pgvector_hnsw_and_knowledge_repo_search():
             section_title="Bảo quản",
             page_ref="tr. 10",
             content="Bảo quản dưới 30 độ C.",
-            embedding=basis_vector(0, 1.0),
+            embedding=basis_vector(1023, 1.0),
         )
         knowledge_repo.create_chunk(
             db,
@@ -235,7 +278,7 @@ def test_pgvector_hnsw_and_knowledge_repo_search():
             chunk_index=0,
             section_title="Unapproved",
             content="Không được trả về.",
-            embedding=basis_vector(0, 1.0),
+            embedding=basis_vector(1023, 1.0),
         )
         knowledge_repo.create_chunk(
             db,
@@ -243,10 +286,10 @@ def test_pgvector_hnsw_and_knowledge_repo_search():
             chunk_index=0,
             section_title="Withdrawn",
             content="Không được trả về.",
-            embedding=basis_vector(0, 1.0),
+            embedding=basis_vector(1023, 1.0),
         )
 
-        results = knowledge_repo.search_chunks_by_vector(db, basis_vector(0, 1.0), top_k=5)
+        results = knowledge_repo.search_chunks_by_vector(db, basis_vector(1023, 1.0), top_k=5)
         assert len(results) == 2
         assert results[0]["chunk_id"] == exact_chunk["id"]
         assert results[0]["similarity_score"] == pytest.approx(1.0, abs=1e-5)

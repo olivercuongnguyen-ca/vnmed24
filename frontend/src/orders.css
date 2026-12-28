@@ -1,0 +1,14 @@
+.oms fieldset{border:0;padding:0;margin:0;min-width:0}
+.oms .orderline{padding:18px 0;border-block-start:1px solid #dae7e6;margin:16px 0}
+.orderline b{font-size:17px;overflow-wrap:anywhere}
+.oms .actions{margin-top:16px}
+.oms label{display:block;margin-top:12px;color:#335762;font-size:14px}
+.oms section{overflow-wrap:anywhere}
+.orderfields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.oms strong{color:#06634d;font-variant-numeric:tabular-nums}
+.oms fieldset:disabled{opacity:.7}
+.oms button[aria-pressed=true]{background:#124a43;color:white}
+.oms input[type=file]{max-width:100%}
+.oms .orderfields label{min-width:0}
+.review header nav{flex-wrap:wrap}
+@media(max-width:600px){.oms section{padding:15px}.oms h2{font-size:19px}}

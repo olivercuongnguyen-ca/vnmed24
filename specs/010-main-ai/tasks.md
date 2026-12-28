@@ -1,0 +1,5 @@
+- [ ] T01 Worker và cấu hình
+- [ ] T02 Xác thực, đơn, duyệt
+- [ ] T03 RAG và nguồn
+- [ ] T04 Giao diện
+- [ ] T05 Kiểm thử, phát hành và tài liệu

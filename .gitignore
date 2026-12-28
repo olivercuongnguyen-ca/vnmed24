@@ -17,6 +17,7 @@ knowledge/raw/*
 !knowledge/raw/.gitkeep
 knowledge/processed/*
 !knowledge/processed/.gitkeep
+dataset/
 .DS_Store
 Thumbs.db
 .vscode/
@@ -26,3 +27,6 @@ test-results/
 playwright-report/
 !.env.supabase.example
 /supabase/.temp/
+
+graphify-out/
+manifest-original.json

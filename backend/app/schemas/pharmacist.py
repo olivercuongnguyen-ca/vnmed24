@@ -20,6 +20,7 @@ class PharmacistOrderItemPatch(BaseModel):
 
 
 class PharmacistOrderItemsPatchRequest(BaseModel):
+    publish: bool = False
     expected_revision: int = Field(..., gt=0)
     items: list[PharmacistOrderItemPatch] = Field(..., min_length=1)
     note: str | None = Field(default=None, max_length=500)

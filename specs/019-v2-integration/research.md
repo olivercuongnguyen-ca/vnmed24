@@ -1,0 +1,6 @@
+# Căn cứ ngày 28/12/2026
+- GitHub công khai, main 4ac88ab, quyền WRITE. V2 cùng nền còn 71 tệp thay đổi hoặc chưa được Git theo dõi. Lab dựa trên 119524a chứa cả thí nghiệm và tài nguyên chạy. Chưa thấy dấu hiệu đủ xác định quyền tác giả từng tệp Antigravity. Không dùng tên thư mục làm bằng chứng để xóa hay công khai.
+- V2 scripts/start-worker.ps1, scripts/start-summary.ps1 và compose.p3.yaml trỏ về bản Lab cho worker, token, mô hình và hai PDF. Tách bằng cấu hình tài nguyên cục bộ riêng. So sánh manifest trước và sau khi tách để tránh mất tệp. Không sao chép .env, private key hoặc dump sang repo sản phẩm.
+- Tài liệu DOC-MVP-01 hai vai trò xung đột README V2 ba vai trò. API hiện cho PHARMACIST và SHIPPER cập nhật giao hàng. Quyết định 28/12 chỉ cho SHIPPER cập nhật giao hàng. orders.py và pharmacist.py còn 7 + 7 phương thức trả 501.
+- Migration 0005 chỉ lưu JPEG và PNG, README V2 còn nêu WEBP và PDF. Đề xuất hỗ trợ các loại README ở đường tải giao dịch bằng chuyển đổi cục bộ, giữ tệp gốc, không tự bỏ trang. Không thay đổi ngầm định dạng API nháp hiện tại.
+- Graphify phát hiện DemoChat.tsx và Photo.tsx nhập lẫn nhau. Báo cáo có 384 cạnh gộp và 141 nút tham chiếu chưa xác định, cần xem mã trước khi quyết định tái cấu trúc. Đồ thị tự động tách theo vùng để tránh công khai dữ liệu nghiên cứu.

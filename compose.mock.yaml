@@ -1,0 +1,66 @@
+name: vnmed24-mock
+
+x-credentials: &credentials
+  POSTGRES_USER: vnmed24
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+  POSTGRES_DB: vnmed24_mock
+
+x-db: &db
+  image: postgres:16-alpine
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U vnmed24 -d $$POSTGRES_DB"]
+    interval: 2s
+    timeout: 4s
+    retries: 20
+
+x-cli: &cli
+  build: ./backend
+  image: vnmed24-mock-tools:local
+  working_dir: /srv
+  entrypoint: ["python", "-m", "app.mock_db"]
+  volumes:
+    - ./backend:/srv:ro
+    - ./dataset/data_bo_yte/data:/dav:ro
+    - ./tests:/tests:ro
+    - ./fixtures:/fixtures:ro
+    - ./knowledge/metadata:/knowledge/metadata:ro
+    - ./scripts:/scripts:ro
+    - ./knowledge/processed:/knowledge/processed:ro
+
+services:
+  mock-db:
+    <<: *db
+    environment: *credentials
+    ports: ["127.0.0.1:${MOCK_PORT:-5434}:5432"]
+    volumes: [mock-data:/var/lib/postgresql/data]
+  cli:
+    <<: *cli
+    profiles: [tools]
+    environment:
+      <<: *credentials
+      POSTGRES_HOST: mock-db
+      DB_TARGET: ${DB_TARGET:-local}
+    depends_on:
+      mock-db: {condition: service_healthy}
+  mock-test:
+    <<: *db
+    profiles: [test]
+    environment:
+      <<: *credentials
+      POSTGRES_DB: vnmed24_test
+    tmpfs: [/var/lib/postgresql/data]
+  check:
+    <<: *cli
+    profiles: [test]
+    environment:
+      <<: *credentials
+      POSTGRES_HOST: mock-test
+      POSTGRES_DB: vnmed24_test
+      DB_TARGET: local
+      PYTHONPATH: /srv
+      VNMED_ROOT: /
+    depends_on:
+      mock-test: {condition: service_healthy}
+volumes:
+  mock-data:
+    name: vnmed24_mock_postgres

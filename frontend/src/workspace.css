@@ -1,0 +1,27 @@
+.oms {min-height:100vh;background:#f2f7f7;color:#153747}
+.oms main {max-width:1100px;width:94%;padding:2rem 0}
+.oms section {padding:clamp(16px,3vw,32px);margin-top:16px;border:1px solid #d8e7e7;background:white;border-radius:18px}
+.oms .signin {max-width:460px;margin:5vh auto;padding:clamp(24px,5vw,44px)}
+.oms h1 {font-size:32px;margin:10px 0 24px}
+.oms h2 {margin:0 0 12px}
+.oms button {padding:10px 14px;color:#0d544d;background:#def0ed;border-radius:10px;border:0;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;white-space:normal}
+.oms button.primary,.oms button[aria-pressed=true]{background:#006957;color:white}
+.oms button:disabled{opacity:.55;cursor:default}
+.oms button:not(:disabled):hover{box-shadow:0 0 0 2px #58b4a4}
+.oms label {display:block;font-size:14px;font-weight:600;margin:12px 0}
+.oms input:not([type=checkbox]),.oms select,.oms textarea{width:100%;font:inherit;font-weight:400;background:white;color:#173b41;border:1px solid #a3c8c2;border-radius:9px;padding:10px;margin:5px 0}
+.oms textarea{min-height:76px;resize:vertical}
+.oms [role=alert]{color:#a12718}
+.oms .drop{border:1px dashed #89bdb6;padding:14px;border-radius:14px;margin:12px 0}
+.oms img,.oms video{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:10px auto}
+.oms .queue{max-height:200px;overflow:auto}
+.oms .review,.oms .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.oms fieldset {margin:0;padding:0;border:0;min-width:0}
+.oms .entry{border-top:1px solid #ccdfdf;padding:14px 0}
+.oms .fields{gap:0 10px}
+.oms .fields label{margin:6px 0}
+.oms .pick{text-align:left;display:block}
+.oms summary{cursor:pointer;color:#006957;font-weight:600;padding:10px 0}
+.oms pre,.oms p{white-space:pre-wrap;overflow-wrap:anywhere}
+.oms footer{text-align:center;margin-top:28px;font-size:14px}
+@media(max-width:760px){.oms .review,.oms .fields{grid-template-columns:1fr}.oms button{font-size:14px}.oms nav{display:flex;flex-wrap:wrap}}

@@ -1,0 +1,24 @@
+.consult{max-width:890px}
+.consult .turn{margin:20px 0;overflow-wrap:anywhere}
+.question{width:fit-content;margin-left:auto;max-width:88%;background:#006957;color:white;border-radius:16px 16px 2px 16px;padding:12px 17px}
+.reply{margin-top:12px;max-width:95%;border-radius:2px 16px 16px;background:#edf7f5;padding:16px}
+.reply>p,.reply blockquote,.source-review pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:8px 0}
+.reference button{background:white;text-align:left;margin-bottom:6px}
+.reference blockquote{padding:10px;border-left:3px solid #007765}
+.chooser,.composer,.draft-grid{margin:15px 0}
+.draft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:8px}
+.draft-grid button{text-align:left;overflow-wrap:anywhere}
+.draft-grid button div{font-weight:400;font-size:13px;opacity:.9}
+.source-review pre{max-height:450px;overflow:auto;font:15px/1.55 "Segoe UI",sans-serif}
+.source-review label,.source-review article{margin:14px 0}
+.source-review .verify{grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.source-review textarea{resize:vertical;border:1px solid #bdd2d2;border-radius:9px;font:inherit;font-size:15px;line-height:1.5;padding:12px;width:100%;min-width:0}
+.source-review .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){.source-review .split{grid-template-columns:minmax(0,1fr)}.review nav{gap:5px}.review nav button{font-size:13px;padding:8px}}
+
+.mono-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,30%) auto;gap:10px}
+.monos button,.source-review h2,.monos h3,.monos p{overflow-wrap:anywhere}
+.monos .topic-hit{outline:2px solid #007765;outline-offset:1px}
+.monos .draft-grid button{min-width:0}
+#review-source{scroll-margin-top:12px}
+@media(max-width:760px){.mono-filters{grid-template-columns:minmax(0,1fr)}}

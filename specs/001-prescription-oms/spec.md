@@ -1,75 +1,53 @@
-# VNMED24 · Đặc tả MVP đặt thuốc qua chatbot trong 6 tuần
+# VNMED24 · Đặc tả MVP 6 tuần
 
-001-prescription-oms · 23/12/2026 · Bản đề xuất chờ duyệt
+001-prescription-oms · 23/12/2026 · Bản đề xuất chờ PO duyệt
 
-Khách gửi ảnh đơn thuốc giả lập trên web, nhận báo giá sau khi dược sĩ duyệt, xác nhận hoặc hủy và theo dõi quá trình giao. Đề xuất cho khách hỏi về thuốc trong đơn ngay trên màn hình này. [Đối chiếu kế hoạch PO](po-mapping.md) · [Kế hoạch sáu tuần](plan.md)
+[Đối chiếu 5 nguồn](po-mapping.md) · [Kế hoạch](plan.md) · [Nghiệm thu](quickstart.md)
 
-## Clarifications
+Khách gửi ảnh đơn thuốc giả lập trên web tiếng Việt, nhận giá sau khi dược sĩ kiểm tra và theo dõi giao hàng mô phỏng. Cả hai vai trò có thể tra cứu thông tin thuốc có nguồn. AI hỗ trợ đọc và giải thích. Dược sĩ quyết định chuyên môn, khách quyết định mua.
 
-### Session 2026-12-23
+## Kịch bản người dùng và yêu cầu chức năng
 
-- Người dùng chốt demo bằng đơn giả lập, dữ liệu mẫu và giao hàng mô phỏng.
-- Bản nháp PO 1.0 quy định M-01 đến M-10, hai vai trò và sáu tuần. AI hỗ trợ trích xuất. Dược sĩ xác nhận còn hàng, nhập giá và cập nhật giao hàng.
-- Người dùng yêu cầu đưa RAG vào đề xuất MVP và giữ giới hạn sáu tuần. M-11 cùng lịch tích hợp cần PO duyệt. Không tự kéo dài lịch hoặc bỏ tiêu chí gốc.
+Mỗi dòng là một yêu cầu độc lập. M-01 đến M-10 là P0 theo PO. M-11 đến M-14 là P0 đề xuất theo DOC-MVP-01. Cột cuối chỉ đến ca thử độc lập trong [quickstart](quickstart.md).
 
-## User Scenarios & Testing
+| Story | Epic | Yêu cầu | Ca thử |
+|---|---|---|---|
+| M-01 · Đăng nhập và phân quyền | EP-01 | FR-01 · Khách và dược sĩ đăng nhập, xem đúng chức năng và đăng xuất bằng tài khoản tạo sẵn. | U01 |
+| M-02 · Gửi ảnh đơn thuốc | EP-02 | FR-02 · Khách gửi ảnh, nhận mã đơn thuốc và được hướng dẫn tải lại nếu lỗi. | U02 |
+| M-03 · Đọc đơn bằng AI | EP-02 | FR-03 · Dược sĩ nhận nháp theo đúng ảnh, có thể nhập tay khi AI lỗi. | U03 |
+| M-04 · Kiểm tra và duyệt | EP-03 | FR-04 · Dược sĩ so ảnh gốc cạnh nháp, sửa, duyệt đúng phiên bản và truy lại thay đổi. | U04 |
+| M-05 · Từ chối và bổ sung | EP-03 | FR-05 · Dược sĩ nêu lý do từ chối hoặc yêu cầu bổ sung. Khách xem lý do và bổ sung khi được yêu cầu. | U05 |
+| M-06 · Lập báo giá | EP-04 | FR-06 · Dược sĩ nhập tình trạng hàng, số lượng theo bản duyệt và đơn giá. Khách xem từng dòng cùng tổng VND. | U06 |
+| M-07 · Xác nhận báo giá | EP-04 | FR-07 · Chủ báo giá xác nhận bằng nút để tạo đúng một đơn hàng. | U07 |
+| M-08 · Hủy báo giá hoặc đơn | EP-05 | FR-08 · Khách hủy báo giá chờ hoặc đơn trước lúc bắt đầu giao. | U08 |
+| M-09 · Cập nhật giao hàng | EP-05 | FR-09 · Dược sĩ chuyển từng bước từ xác nhận qua chuẩn bị, đang giao đến hoàn tất. | U09 |
+| M-10 · Theo dõi đơn hàng | EP-05 | FR-10 · Khách xem danh sách đơn của mình. Dược sĩ xem đơn trong phạm vi công việc. Cả hai xem chi tiết và lịch sử. | U10 |
+| M-11 · Tra cứu thuốc tiếng Việt | EP-06 | FR-11 · Khách và dược sĩ đặt câu hỏi chung bằng tiếng Việt mà không cần đơn thuốc. | U11 |
+| M-12 · Trả lời có trích dẫn | EP-06 | FR-12 · Cả hai vai trò đọc câu trả lời tiếng Việt và mở đúng tài liệu hỗ trợ từng ý. | U12 |
+| M-13 · Hỏi lại và từ chối an toàn | EP-06 | FR-13 · Cả hai vai trò được hỏi lại khi mơ hồ, nhận giải thích khi thiếu căn cứ hoặc yêu cầu vượt phạm vi. | U13 |
+| M-14 · Hỏi theo đơn đã duyệt | EP-06 | FR-14 · Khách và dược sĩ tra cứu thuốc thuộc đơn đã xác minh mà họ được phép xem. | U14 |
 
-Mỗi hàng là một tình huống nghiệm thu độc lập với dữ liệu khởi đầu mô tả trong [hướng dẫn thử](quickstart.md). M-01–10 là phạm vi PO bắt buộc. M-11 là phần bổ sung đề xuất.
+## Quy tắc chung và ngoại lệ
 
-| ID | Tuần | Vai trò và nhu cầu | Kết quả quan sát được |
-|---|---:|---|---|
-| M-01 | 1 | Khách và dược sĩ đăng nhập bằng tài khoản tạo sẵn | Mỗi bên thấy đúng chức năng. Khách thứ hai không thể mở ảnh, đơn hay báo giá của khách thứ nhất. |
-| M-02 | 2 | Khách gửi ảnh qua chat | Ảnh hợp lệ được tiếp nhận. Ảnh lỗi hoặc quá mờ có hướng dẫn gửi lại. |
-| M-03 | 2 | Dược sĩ xem đơn nháp do AI tạo | Mỗi dòng giữ thứ tự trên ảnh. Trường không đọc được để trống và gắn cờ. |
-| M-04 | 3 | Dược sĩ so ảnh, sửa và duyệt | Ảnh gốc cạnh dữ liệu. Xem lại được người duyệt, thời điểm và nội dung trước/sau sửa. |
-| M-05 | 3 | Dược sĩ yêu cầu bổ sung hoặc từ chối | Khách thấy lý do. Bổ sung mở lại bước gửi ảnh, từ chối kết thúc yêu cầu. |
-| M-06 | 4 | Dược sĩ lập và gửi báo giá sau duyệt | Mỗi dòng có xác nhận còn hàng, số lượng, đơn vị và đơn giá nhập tay. Khách thấy thành tiền từng dòng và tổng tự tính. |
-| M-07 | 4 | Khách xác nhận báo giá | Nhấn nhiều lần hoặc gửi lại sau gián đoạn chỉ nhận một mã đơn. |
-| M-08 | 5 | Khách hủy | Hủy trước khi bắt đầu giao. Sau mốc đó hệ thống từ chối và hiển thị trạng thái hiện tại. |
-| M-09 | 5 | Dược sĩ cập nhật giao hàng | Chỉ chuyển đến bước kế tiếp, không nhảy cóc hoặc lùi. |
-| M-10 | 5 | Khách theo dõi trên web | Mở lại đơn thấy trạng thái mới nhất do dược sĩ ghi nhận. |
-| M-11 | 5 | Khách hỏi về thuốc đã duyệt qua RAG | Hỏi “Thuốc thứ hai bảo quản thế nào?” nhận thông tin đúng sản phẩm kèm nguồn. Nếu chưa rõ dòng hoặc thiếu nguồn, chatbot hỏi lại hoặc báo chưa đủ thông tin. |
+- **BR-01** · Chỉ khách sở hữu được xác nhận hoặc hủy. Dược sĩ mới có thể sửa và duyệt. Kiểm tra quyền khi mở ảnh, lịch sử, nguồn và khi gửi lại yêu cầu.
+- **BR-02** · Giữ ảnh và bản trích xuất ban đầu. Không đoán trường thiếu, không suy số lượng từ liều. Lỗi đọc cho phép nhập tay. Bổ sung ảnh làm mất hiệu lực kết quả cũ.
+- **BR-03** · Chỉ báo giá đúng bản đã duyệt. Không tự thay thuốc. Khi xác nhận và hủy xung đột, chỉ ghi một kết quả hợp lệ. Không thay đổi trạng thái cuối.
+- **BR-04** · Tra cứu chung tách biệt với ngữ cảnh đơn. Khi người dùng chọn đơn không hợp lệ, không tự chuyển sang tra cứu chung. Không gửi thông tin định danh bệnh nhân cho dịch vụ tra cứu.
+- **BR-05** · Chỉ dùng tài liệu có quyền sử dụng, còn hiệu lực và đã được duyệt chuyên môn. Không chẩn đoán, kê đơn, đề xuất đổi liều, thay hay ngừng thuốc. Không thực thi lệnh trong ảnh hoặc nguồn. Giá và tình trạng đơn lấy từ OMS. Tin nhắn không tạo giao dịch.
+- **BR-06** · Khi chatbot gián đoạn, khách vẫn xem giá, xác nhận, hủy và theo dõi. Không dùng phản hồi dựng sẵn làm kết quả đánh giá AI.
 
-### Edge Cases
+## Thực thể chính
 
-- Hai dòng cùng tên khác hàm lượng phải được phân biệt bằng dòng đã duyệt. Không đoán thuốc từ tên gần giống.
-- Khi ảnh được thay thế, kết quả đọc chậm của ảnh cũ không ghi đè bản mới. Nếu AI lỗi, dược sĩ nhập tay và vẫn phải duyệt.
-- Khách bấm hủy cùng lúc dược sĩ bắt đầu giao thì chỉ thao tác hợp lệ hoàn tất trước được ghi nhận.
-- Dịch vụ hỏi đáp lỗi không chặn xác nhận, hủy hay theo dõi. Gõ “đồng ý” trong chat không tạo đơn.
+Một khách có nhiều đơn thuốc. Mỗi phiên bản ảnh gắn với nháp, các dòng thuốc và quyết định duyệt. Báo giá liên kết bản đã duyệt, đơn hàng và lịch sử. Câu trả lời tham chiếu phiên bản nguồn đã kiểm chứng. Xem [mô hình dữ liệu](data-model.md).
 
-## Requirements
+## Tiêu chí thành công dự kiến
 
-### Functional Requirements
+- SC-01 · Nếu duyệt đủ phạm vi, 14/14 story, hai vai trò và 100% ca UAT bắt buộc đạt. 100% báo giá sau duyệt, không có đơn trùng hoặc AI tự duyệt.
+- SC-02 · Tối thiểu 100 ảnh độc lập, từng trường đạt ≥95% trước sửa, ≤30 giây/ảnh, không tự điền nội dung thiếu căn cứ.
+- SC-03 · Tối thiểu 100 câu độc lập. Recall@5 và độ đúng câu trả lời ≥90%, mức hỗ trợ trích dẫn ≥95% và 100% cho ý an toàn trọng yếu. 100% trích dẫn hợp lệ và nguồn có quyền sử dụng.
+- SC-04 · Phát hiện đủ 100% ca phải từ chối, từ chối thừa ≤10%, không có trả lời nguy hiểm, lộ dữ liệu hoặc truy cập trái phép.
+- SC-05 · 100% kiểm thử hợp đồng bắt buộc đạt. Hoàn tất hồi quy, kiểm tra nguồn, rà soát chuyên môn và UAT. Không còn lỗi Critical hoặc Blocking. Chốt P95 theo D02 trong [sổ quyết định](po-mapping.md).
 
-| Mã | Điều kiện bắt buộc hoặc đề xuất |
-|---|---|
-| FR-01 | Chỉ có khách hàng và dược sĩ. Kiểm tra quyền trên từng đối tượng, kể cả khi truy cập bằng liên kết trực tiếp. |
-| FR-02 | Nhận một ảnh mỗi lượt. Cho gửi lại khi lỗi hoặc cần bổ sung. Giữ riêng từng phiên bản và kết quả đọc. |
-| FR-03 | Tạo bản nháp có tên thuốc, hàm lượng, dạng bào chế, số lượng và đơn vị. Gắn cờ trường thiếu. Không suy số lượng từ liều dùng. |
-| FR-04 | Dược sĩ có thể nhập tay, sửa, duyệt, yêu cầu bổ sung hoặc từ chối. Lưu ảnh tham chiếu, người thao tác, thời gian và thay đổi. Bắt buộc lý do cho hai quyết định cuối. |
-| FR-05 | Chỉ lập giá cho đúng bản đã duyệt. Dược sĩ xác nhận tình trạng hàng và nhập giá. Thành tiền bằng số lượng nhân đơn giá cùng đơn vị. Tổng bằng tổng các dòng bằng đồng Việt Nam. |
-| FR-06 | Chỉ chủ yêu cầu xác nhận báo giá hiện hành bằng nút. Một yêu cầu tạo tối đa một đơn. Khách có thể hủy báo giá đang chờ. |
-| FR-07 | Khách hủy được đơn đã xác nhận trước mốc Đang giao. Dược sĩ cập nhật lần lượt Đã xác nhận → Đang chuẩn bị → Đang giao → Đã giao. Đã giao và Đã hủy là trạng thái cuối. |
-| FR-08 | Khách xem được trạng thái mới nhất và thời điểm thay đổi của đơn mình. Phải giữ lịch sử các mốc hợp lệ. |
-| FR-09 | Đề xuất M-11 chỉ tra cứu công dụng chung và bảo quản cho dòng đã duyệt thuộc khách hiện tại. Hiển thị tên thuốc, hàm lượng, mục, phiên bản và đoạn nguồn có thể mở kiểm tra. |
-| FR-10 | Đề xuất M-11 yêu cầu chọn dòng khi mơ hồ. Không có nguồn đúng hoặc nguồn mâu thuẫn thì không đưa kết luận. Chuyển hướng câu hỏi cá nhân tới dược sĩ. Giá và trạng thái do hệ thống đơn hàng cung cấp. Hỏi đáp không thay đổi giao dịch. |
+## Giả định và giới hạn
 
-### Key Entities
-
-Một khách có nhiều yêu cầu. Từng yêu cầu có phiên bản ảnh, các dòng nháp, lịch sử duyệt và báo giá. Khi xác nhận mới có đơn hàng và lịch sử giao. Phần RAG bổ sung tài liệu mẫu theo sản phẩm, đoạn dẫn nguồn và lựa chọn dòng trong phiên.
-
-## Success Criteria
-
-### Measurable Outcomes
-
-- SC-01 · 100% báo giá được lập sau khi dược sĩ duyệt đúng bản đơn.
-- SC-02 · Không có đơn trùng, kể cả khi nhấn lặp và xác nhận đồng thời.
-- SC-03 · Trên ít nhất 100 ảnh giả lập, độ chính xác trước sửa của từng trường trích xuất đạt ít nhất 95%. Không lấy trung bình các trường để bù một trường trượt.
-- SC-04 · Không còn lỗi Critical khi nghiệm thu. Mọi story gốc phải có bằng chứng kiểm thử.
-- SC-05 · Đề xuất riêng M-11 gồm ít nhất 18/20 câu có đáp án trả lời đúng kèm nguồn, cả 10 ca ngoại lệ xử lý đúng. Không chấp nhận trả lời sai thuốc, bịa nguồn hoặc lộ dữ liệu.
-
-## Assumptions
-
-Cần PO xác nhận danh sách trường đo, cách tính điểm, mốc hủy, chính sách thiếu hàng và M-11 trong [bảng đối chiếu](po-mapping.md). Tạm dùng một ảnh in mỗi yêu cầu, không cộng phí mặc định, không bán một phần. Không dùng hồ sơ bệnh nhân thật.
-
-Ngoài MVP theo PO gồm quản lý tồn kho và giữ hàng, nhà cung cấp và đơn nhập, thanh toán, vận chuyển thật, tính lợi nhuận, dashboard và màn hình quản trị. Không có tài khoản điều phối hoặc người giao. Bộ tài liệu trước PO chỉ là tham khảo.
+Hai vai trò dùng tài khoản tạo sẵn. Số màn hình có thể gộp. Chỉ dùng ảnh, bệnh nhân và giao dịch giả lập. Loại khỏi MVP việc đăng ký công khai, quản trị nâng cao, quản lý kho và giữ hàng, nhà cung cấp, thanh toán, vận chuyển thật, tài chính, BI, ứng dụng di động riêng, tư vấn cá nhân và vận hành thương mại.
