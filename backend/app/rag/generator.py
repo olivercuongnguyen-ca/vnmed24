@@ -109,6 +109,9 @@ class OpenAIGroundedGenerator:
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         with httpx.Client(timeout=self.timeout_s) as client:
             resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=body)
+            if resp.status_code == 400 and "temperature" in resp.text:
+                body.pop("temperature", None)
+                resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=body)
             resp.raise_for_status()
         data = resp.json()
         self.last_usage = data.get("usage") or {}

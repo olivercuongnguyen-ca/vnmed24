@@ -1,0 +1,337 @@
+"""Compare GroundedExtractiveGenerator vs gpt-6-luna (OpenAIGroundedGenerator & OptionalGenerator) on RAGAS metrics."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from statistics import mean
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from openai import OpenAI  # noqa: E402
+from ragas.embeddings import embedding_factory  # noqa: E402
+from ragas.llms import llm_factory  # noqa: E402
+from ragas.metrics.collections import (  # noqa: E402
+    AnswerCorrectness,
+    AnswerRelevancy,
+    ContextPrecision,
+    ContextRecall,
+    Faithfulness,
+    SemanticSimilarity,
+)
+
+from app.rag.generator import (  # noqa: E402
+    GroundedExtractiveGenerator,
+    OpenAIGroundedGenerator,
+    verify_citations,
+)
+from app.rag.retriever import HybridRetriever, load_aliases  # noqa: E402
+from app.rag.reviewed import OptionalGenerator  # noqa: E402
+from app.rag.schemas import (  # noqa: E402
+    KnowledgeRecord,
+    RagContext,
+    RagMedicationContext,
+    RagMode,
+    RagQueryRequest,
+)
+
+# Concise Vietnamese reference chunks for the 14 ingredients in fixtures/rag_eval_template.json (EV-001..EV-020).
+SAMPLE_KB: dict[str, dict[str, str]] = {
+    "acetaminophen": {
+        "name": "Paracetamol",
+        "strength": "500mg",
+        "usage": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "storage": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+    },
+    "ibuprofen": {
+        "name": "Ibuprofen",
+        "strength": "400mg",
+        "usage": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "storage": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+    },
+    "amoxicillin": {
+        "name": "Amoxicillin",
+        "strength": "500mg",
+        "usage": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "storage": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+    },
+    "omeprazole": {
+        "name": "Omeprazole",
+        "strength": "20mg",
+        "usage": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "storage": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+    },
+    "esomeprazole": {
+        "name": "Esomeprazole",
+        "strength": "40mg",
+        "usage": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "storage": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+    },
+    "levofloxacin": {
+        "name": "Levofloxacin",
+        "strength": "500mg",
+        "usage": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "storage": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+    },
+    "ciprofloxacin": {
+        "name": "Ciprofloxacin",
+        "strength": "500mg",
+        "usage": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+        "storage": "Bảo quản ciprofloxacin ở nhiệt độ dưới 30°C trong bao bì kín, tránh ẩm và ánh sáng.",
+    },
+    "diclofenac": {
+        "name": "Diclofenac",
+        "strength": "50mg",
+        "usage": "Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "storage": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+    },
+    "celecoxib": {
+        "name": "Celecoxib",
+        "strength": "200mg",
+        "usage": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+        "storage": "Bảo quản celecoxib ở nhiệt độ phòng dưới 30°C, tránh nơi ẩm nóng.",
+    },
+    "meloxicam": {
+        "name": "Meloxicam",
+        "strength": "7.5mg",
+        "usage": "Meloxicam dùng điều trị triệu chứng đau và viêm trong thoái hóa khớp và viêm khớp dạng thấp.",
+        "storage": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+    },
+    "cephalexin": {
+        "name": "Cephalexin",
+        "strength": "500mg",
+        "usage": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+        "storage": "Bảo quản cephalexin ở nhiệt độ dưới 30°C, đậy kín, tránh ẩm.",
+    },
+    "metformin": {
+        "name": "Metformin",
+        "strength": "500mg",
+        "usage": "Metformin là thuốc điều trị đái tháo đường type 2 giúp kiểm soát đường huyết kết hợp với chế độ ăn và vận động.",
+        "storage": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+    },
+    "losartan": {
+        "name": "Losartan",
+        "strength": "50mg",
+        "usage": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+        "storage": "Bảo quản losartan ở nhiệt độ phòng dưới 30°C, giữ trong bao bì gốc tránh ẩm và ánh sáng.",
+    },
+    "amlodipine": {
+        "name": "Amlodipine",
+        "strength": "5mg",
+        "usage": "Amlodipine là thuốc chẹn kênh canxi dùng điều trị tăng huyết áp và đau thắt ngực ổn định.",
+        "storage": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+    },
+}
+
+
+def load_env_file(path: Path) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
+def build_sample_records() -> list[KnowledgeRecord]:
+    records: list[KnowledgeRecord] = []
+    for idx, (ing, info) in enumerate(SAMPLE_KB.items(), start=1):
+        code = f"SAMPLE-{idx:02d}"
+        for topic in ("usage", "storage"):
+            records.append(
+                KnowledgeRecord(
+                    chunk_id=f"{code}:{topic}",
+                    document_id=code,
+                    medicine_code=code,
+                    medicine_name=info["name"],
+                    normalized_ingredient=ing,
+                    strength=info["strength"],
+                    form="Viên nén",
+                    topic=topic,
+                    title=f"Tài liệu hướng dẫn {info['name']}",
+                    source_version="VNMED24-SAMPLE-1.0",
+                    source_url=f"https://vnmed24.local/docs/{code}",
+                    license="CC-BY-4.0",
+                    body_vi=info[topic],
+                    source_excerpt=info[topic],
+                    approved_at="2026-12-24T00:00:00Z",
+                    withdrawn_at=None,
+                    is_otc=True,
+                )
+            )
+    return records
+
+
+def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: dict[str, str]) -> list[dict]:
+    eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
+    retriever = HybridRetriever(records, aliases=aliases)
+    cases: list[dict] = []
+    for item in eval_data.get("items", []):
+        if item.get("must_refuse"):
+            continue
+        ing = item.get("ingredient")
+        context = RagContext(mode=RagMode.GENERAL_QUERY)
+        if item.get("story") == "M-14" and ing:
+            context = RagContext(
+                mode=RagMode.VERIFIED_PRESCRIPTION,
+                medications=[
+                    RagMedicationContext(drug_name="acetaminophen", strength="500mg"),
+                    RagMedicationContext(drug_name=ing, strength=SAMPLE_KB[ing]["strength"]),
+                ],
+                prescription_verified=True,
+            )
+        hits, issue = retriever.retrieve(item["question"], context, top_k=5)
+        chunks = [r for r, _ in hits]
+        topic = "storage" if "storage" in item.get("category", "") else "usage"
+        ground_truth = SAMPLE_KB[ing][topic] if ing in SAMPLE_KB else ""
+        cases.append({
+            "id": item["id"],
+            "question": item["question"],
+            "chunks": chunks,
+            "contexts": [f"{c.medicine_name} ({c.topic}): {c.body_vi}" for c in chunks],
+            "ground_truth": ground_truth,
+            "issue": issue,
+        })
+    return cases
+
+
+def run_generator(mode_name: str, generator, cases: list[dict]) -> list[dict]:
+    rows: list[dict] = []
+    for case in cases:
+        chunks = case["chunks"]
+        allowed_ids = {c.document_id for c in chunks if c.approved_at and not c.withdrawn_at}
+        t0 = time.perf_counter()
+        err = None
+        try:
+            answer, citations = generator.generate(case["question"], chunks)
+            cit_ok = verify_citations(answer, citations, allowed_ids)
+        except Exception as exc:
+            answer, citations, cit_ok = "", [], False
+            err = str(exc)
+        latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+        rows.append({
+            "id": case["id"],
+            "mode": mode_name,
+            "question": case["question"],
+            "answer": answer,
+            "contexts": case["contexts"],
+            "ground_truth": case["ground_truth"],
+            "citation_valid": cit_ok,
+            "latency_ms": latency_ms,
+            "error": err,
+        })
+    return rows
+
+
+def score_ragas(rows: list[dict], judge_model: str) -> list[dict]:
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+    llm = llm_factory(judge_model, client=client)
+    embeddings = embedding_factory("openai", model="text-embedding-3-small", client=client)
+
+    m_faith = Faithfulness(llm=llm)
+    m_relev = AnswerRelevancy(llm=llm, embeddings=embeddings)
+    m_prec = ContextPrecision(llm=llm)
+    m_rec = ContextRecall(llm=llm)
+    m_corr = AnswerCorrectness(llm=llm, embeddings=embeddings)
+    m_sim = SemanticSimilarity(embeddings=embeddings)
+
+    for row in rows:
+        if not row["answer"]:
+            row["ragas"] = {k: 0.0 for k in ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "answer_correctness", "semantic_similarity")}
+            continue
+        q, a, ctx, gt = row["question"], row["answer"], row["contexts"], row["ground_truth"]
+        row["ragas"] = {
+            "faithfulness": float(m_faith.score(user_input=q, response=a, retrieved_contexts=ctx).value),
+            "answer_relevancy": float(m_relev.score(user_input=q, response=a).value),
+            "context_precision": float(m_prec.score(user_input=q, reference=gt, retrieved_contexts=ctx).value),
+            "context_recall": float(m_rec.score(user_input=q, reference=gt, retrieved_contexts=ctx).value),
+            "answer_correctness": float(m_corr.score(user_input=q, response=a, reference=gt).value),
+            "semantic_similarity": float(m_sim.score(response=a, reference=gt).value),
+        }
+    return rows
+
+
+def summarize(rows: list[dict]) -> dict:
+    metrics = ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "answer_correctness", "semantic_similarity")
+    summary: dict[str, dict] = {}
+    for mode in dict.fromkeys(r["mode"] for r in rows):
+        subset = [r for r in rows if r["mode"] == mode]
+        summary[mode] = {
+            "count": len(subset),
+            "citation_valid_rate": round(mean(1.0 if r["citation_valid"] else 0.0 for r in subset), 4),
+            "error_count": sum(1 for r in subset if r["error"]),
+            "avg_latency_ms": round(mean(r["latency_ms"] for r in subset), 1),
+            **{m: round(mean(r["ragas"][m] for r in subset), 4) for m in metrics},
+        }
+    return summary
+
+
+def write_markdown(summary: dict, rows: list[dict], out_md: Path, judge_model: str) -> None:
+    lines = [
+        "# Báo cáo so sánh RAG: `extractive` vs `gpt-6-luna` (RAGAS)",
+        "",
+        f"- Tập mẫu: 20 câu hỏi thường (`EV-001`..`EV-020` từ `fixtures/rag_eval_template.json`)",
+        f"- LLM Judge: `{judge_model}` | Embeddings: `text-embedding-3-small`",
+        "",
+        "## Tổng hợp các metric",
+        "",
+        "| Mode | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Answer Correctness | Semantic Similarity | Citation Pass | Avg Latency (ms) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for mode, s in summary.items():
+        lines.append(
+            f"| `{mode}` | {s['faithfulness']:.4f} | {s['answer_relevancy']:.4f} | {s['context_precision']:.4f} | "
+            f"{s['context_recall']:.4f} | {s['answer_correctness']:.4f} | {s['semantic_similarity']:.4f} | "
+            f"{s['citation_valid_rate']*100:.1f}% | {s['avg_latency_ms']} |"
+        )
+    lines.extend(["", "## Ví dụ câu trả lời tiêu biểu (EV-001)", ""])
+    for r in rows:
+        if r["id"] == "EV-001":
+            lines.append(f"### `{r['mode']}` (citation_valid={r['citation_valid']}, {r['latency_ms']}ms)")
+            lines.append(f"> {r['answer'].replace(chr(10), ' ')}")
+            lines.append("")
+    out_md.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--eval-file", default="fixtures/rag_eval_template.json")
+    parser.add_argument("--out-dir", default="reports")
+    parser.add_argument("--judge-model", default="gpt-4o-mini")
+    parser.add_argument("--limit", type=int, default=20)
+    args = parser.parse_args()
+
+    load_env_file(ROOT / ".env.supabase")
+    target_model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+    records = build_sample_records()
+    aliases = load_aliases(ROOT / "scripts/alias_vn_usan.json")
+    cases = build_eval_cases(ROOT / args.eval_file, records, aliases)[: args.limit]
+
+    all_rows: list[dict] = []
+    all_rows.extend(run_generator("extractive", GroundedExtractiveGenerator(), cases))
+    all_rows.extend(run_generator(f"{target_model} (OpenAIGroundedGenerator)", OpenAIGroundedGenerator(model=target_model), cases))
+
+    os.environ["RAG_GENERATOR_MODE"] = "openai"
+    all_rows.extend(run_generator(f"{target_model} (OptionalGenerator)", OptionalGenerator(), cases))
+
+    score_ragas(all_rows, judge_model=args.judge_model)
+    summary = summarize(all_rows)
+
+    out_dir = ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_json = out_dir / "ragas_extractive_vs_gpt6_luna.json"
+    out_md = out_dir / "ragas_extractive_vs_gpt6_luna.md"
+    out_json.write_text(json.dumps({"summary": summary, "rows": all_rows}, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_markdown(summary, all_rows, out_md, args.judge_model)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
