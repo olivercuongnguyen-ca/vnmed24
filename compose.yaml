@@ -79,6 +79,7 @@ services:
     volumes:
       - ./fixtures:/srv/fixtures:ro
       - ./knowledge/metadata:/srv/knowledge/metadata:ro
+      - ./scripts:/srv/scripts:ro
       - ./tests:/srv/tests:ro
     entrypoint: ["sh", "-ec", "alembic upgrade head && exec \"$$@\"", "--"]
     command: ["pytest", "-q", "-p", "no:cacheprovider", "tests"]
