@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-28",
+  "pages_evaluated": 20,
+  "page_ids": [
+    "SYN-000-p1",
+    "SYN-001-p1",
+    "SYN-002-p1",
+    "SYN-003-p1",
+    "SYN-004-p1",
+    "SYN-005-p1",
+    "SYN-006-p1",
+    "SYN-007-p1",
+    "SYN-008-p1",
+    "SYN-009-p1",
+    "SYN-010-p1",
+    "SYN-011-p1",
+    "SYN-012-p1",
+    "SYN-013-p1",
+    "SYN-014-p1",
+    "SYN-015-p1",
+    "SYN-016-p1",
+    "SYN-017-p1",
+    "SYN-018-p1",
+    "SYN-019-p1"
+  ],
+  "baseline": {
+    "field_accuracy_pct": {
+      "drug_name": 58.11,
+      "strength": 69.81,
+      "quantity": 67.17,
+      "unit": 66.04,
+      "instructions": 54.34,
+      "form": 68.3
+    },
+    "p95_seconds": 8.14,
+    "max_seconds": 10.34
+  },
+  "runs": {
+    "ollama_vl": {
+      "provider": "ollama_vl",
+      "model": "qwen2.5vl:7b",
+      "pages": 20,
+      "expected_lines": 40,
+      "predicted_lines": 40,
+      "denominator": 40,
+      "correct_documents": 16,
+      "correct_counts": {
+        "drug_name": 40,
+        "strength": 38,
+        "quantity": 37,
+        "unit": 37,
+        "instructions": 40,
+        "form": 40
+      },
+      "field_accuracy_pct": {
+        "drug_name": 100.0,
+        "strength": 95.0,
+        "quantity": 92.5,
+        "unit": 92.5,
+        "instructions": 100.0,
+        "form": 100.0
+      },
+      "p95_seconds": 7.81,
+      "max_seconds": 14.26,
+      "sample_diffs": [
+        {
+          "page": "SYN-000-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "8mg",
+              "pred": "8 mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-010-p1",
+          "line": 1,
+          "diffs": {
+            "quantity": {
+              "gt": 2,
+              "pred": null
+            },
+            "unit": {
+              "gt": "lọ",
+              "pred": null
+            }
+          }
+        },
+        {
+          "page": "SYN-010-p1",
+          "line": 2,
+          "diffs": {
+            "quantity": {
+              "gt": 3,
+              "pred": null
+            },
+            "unit": {
+              "gt": "viên",
+              "pred": null
+            }
+          }
+        },
+        {
+          "page": "SYN-012-p1",
+          "line": 2,
+          "diffs": {
+            "quantity": {
+              "gt": 12,
+              "pred": null
+            },
+            "unit": {
+              "gt": "tuýp",
+              "pred": null
+            }
+          }
+        },
+        {
+          "page": "SYN-013-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "2000mg",
+              "pred": "2000 mg"
+            }
+          }
+        }
+      ]
+    },
+    "ocr_llm": {
+      "provider": "ocr_llm",
+      "model": "paddleocr+vietocr->qwen2.5:7b",
+      "pages": 20,
+      "expected_lines": 40,
+      "predicted_lines": 40,
+      "denominator": 40,
+      "correct_documents": 3,
+      "correct_counts": {
+        "drug_name": 23,
+        "strength": 34,
+        "quantity": 32,
+        "unit": 30,
+        "instructions": 26,
+        "form": 34
+      },
+      "field_accuracy_pct": {
+        "drug_name": 57.5,
+        "strength": 85.0,
+        "quantity": 80.0,
+        "unit": 75.0,
+        "instructions": 65.0,
+        "form": 85.0
+      },
+      "p95_seconds": 28.94,
+      "max_seconds": 53.93,
+      "sample_diffs": [
+        {
+          "page": "SYN-000-p1",
+          "line": 1,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phỏng trị"
+            },
+            "form": {
+              "gt": "Dung dịch uống",
+              "pred": "ống"
+            }
+          }
+        },
+        {
+          "page": "SYN-000-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "8mg",
+              "pred": "8 mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-001-p1",
+          "line": 1,
+          "diffs": {
+            "drug_name": {
+              "gt": "Flutonin 20",
+              "pred": "Flutonin"
+            },
+            "unit": {
+              "gt": "viên",
+              "pred": null
+            },
+            "instructions": {
+              "gt": "Theo hướng dẫn trên mẫu",
+              "pred": null
+            }
+          }
+        },
+        {
+          "page": "SYN-001-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "380mg 300mg",
+              "pred": "380mg, 300mg"
+            },
+            "unit": {
+              "gt": "viên",
+              "pred": null
+            },
+            "instructions": {
+              "gt": "Đọc hướng dẫn kèm theo",
+              "pred": null
+            }
+          }
+        },
+        {
+          "page": "SYN-002-p1",
+          "line": 1,
+          "diffs": {
+            "drug_name": {
+              "gt": "Irbesartan",
+              "pred": "Irbesartan 150mg"
+            },
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phỏng trị"
+            }
+          }
+        },
+        {
+          "page": "SYN-002-p1",
+          "line": 2,
+          "diffs": {
+            "drug_name": {
+              "gt": "Nimodin",
+              "pred": "Nimodin 10mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-003-p1",
+          "line": 2,
+          "diffs": {
+            "drug_name": {
+              "gt": "Vemtos",
+              "pred": "Vemtos 8mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-006-p1",
+          "line": 1,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phỏng trị"
+            }
+          }
+        },
+        {
+          "page": "SYN-006-p1",
+          "line": 2,
+          "diffs": {
+            "drug_name": {
+              "gt": "Aginaril®5",
+              "pred": "Aginarilo5"
+            }
+          }
+        },
+        {
+          "page": "SYN-007-p1",
+          "line": 1,
+          "diffs": {
+            "drug_name": {
+              "gt": "Forxiliv 10",
+              "pred": "Forxiliv"
+            },
+            "instructions": {
+              "gt": "Đọc hướng dẫn kèm theo",
+              "pred": null
+            }
+          }
+        }
+      ]
+    },
+    "openai_vision": {
+      "provider": "openai_vision",
+      "model": "gpt-4o-mini",
+      "pages": 20,
+      "expected_lines": 40,
+      "predicted_lines": 40,
+      "denominator": 40,
+      "correct_documents": 12,
+      "correct_counts": {
+        "drug_name": 37,
+        "strength": 36,
+        "quantity": 40,
+        "unit": 39,
+        "instructions": 35,
+        "form": 40
+      },
+      "field_accuracy_pct": {
+        "drug_name": 92.5,
+        "strength": 90.0,
+        "quantity": 100.0,
+        "unit": 97.5,
+        "instructions": 87.5,
+        "form": 100.0
+      },
+      "p50_seconds": 3.09,
+      "p95_seconds": 4.8,
+      "max_seconds": 5.0,
+      "prompt_tokens": 739440,
+      "completion_tokens": 3174,
+      "total_cost_usd": 0.11282,
+      "sample_diffs": [
+        {
+          "page": "SYN-002-p1",
+          "line": 1,
+          "diffs": {
+            "strength": {
+              "gt": "150mg",
+              "pred": "150 mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-002-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "10mg",
+              "pred": "10 mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-003-p1",
+          "line": 1,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phòng"
+            }
+          }
+        },
+        {
+          "page": "SYN-003-p1",
+          "line": 2,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phòng"
+            }
+          }
+        },
+        {
+          "page": "SYN-005-p1",
+          "line": 1,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phòng"
+            }
+          }
+        },
+        {
+          "page": "SYN-006-p1",
+          "line": 1,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phòng"
+            }
+          }
+        },
+        {
+          "page": "SYN-006-p1",
+          "line": 2,
+          "diffs": {
+            "instructions": {
+              "gt": "Chỉ dùng cho mô phỏng",
+              "pred": "Chỉ dùng cho mô phòng"
+            }
+          }
+        },
+        {
+          "page": "SYN-012-p1",
+          "line": 1,
+          "diffs": {
+            "drug_name": {
+              "gt": "Pimenem 1g",
+              "pred": "Pimenem"
+            },
+            "unit": {
+              "gt": "lọ",
+              "pred": "lợ"
+            }
+          }
+        },
+        {
+          "page": "SYN-016-p1",
+          "line": 1,
+          "diffs": {
+            "strength": {
+              "gt": "300mg",
+              "pred": "300 mg"
+            }
+          }
+        },
+        {
+          "page": "SYN-016-p1",
+          "line": 2,
+          "diffs": {
+            "strength": {
+              "gt": "5mg",
+              "pred": "5 mg"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
