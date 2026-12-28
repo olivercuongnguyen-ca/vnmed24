@@ -133,7 +133,9 @@ def split_block(rows, volume, repeats):
         limit=found[n+1][0] if n+1<len(found) else len(rows)
         if limit<=start:
             continue
-        end=next((j for j in range(start,limit) if END.match(rows[j].key)),None)
+        end=next((j for j in range(start,limit) if END.match(rows[j].key)
+                  or (rows[j].page.get("fingerprint") and rows[j].key in
+                      {"thong tin qui che","thong tin quy che","ten thuong mai"})),None)
         if end is None:
             flags.append("Chưa thấy mốc cập nhật cuối bài")
             end=limit
@@ -208,7 +210,7 @@ def rebuild(db):
           last_page=excluded.last_page,search_key=excluded.search_key,flags=excluded.flags,
           topics=excluded.topics,sections=excluded.sections
     """),items)
-    db.execute(text("DELETE FROM rag.monographs WHERE NOT (key=ANY(:keys))"),
+    db.execute(text("DELETE FROM rag.monographs WHERE edition='2022' AND NOT (key=ANY(:keys))"),
                dict(keys=[item["key"] for item in items]))
     return len(items)
 

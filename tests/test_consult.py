@@ -119,10 +119,53 @@ def test_untrusted_llm_text_cannot_become_an_answer(monkeypatch, tmp_path):
     assert rag.rank_llm(rows)==list(reversed(rows))
 
 
-def test_embedding_unavailable_never_publishes(sessions, monkeypatch):
+def test_lexical_publication_without_worker(sessions, monkeypatch):
     buyer, staff, key=sessions
     def offline(_):
-        raise OSError()
+        raise AssertionError("Embedding must not run")
     monkeypatch.setattr(rag,"embed",offline)
-    assert publish(staff,key).status_code == 503
-    assert buyer.post(QA,json={"query":"paracetamol"}).json()["outcome"]=="NO_EVIDENCE"
+    assert publish(staff,key).status_code == 201
+    assert buyer.post(QA,json={"query":"paracetamol"}).json()["outcome"]=="ANSWERED"
+
+
+def test_dual_review(sessions):
+    buyer, staff, _ = sessions
+    with engine.begin() as db:
+        key=db.scalar(text("""
+          INSERT INTO rag.drafts(ref,source_name,version,page_ref,volume,page_no,original,search_key)
+          VALUES ('dtqg:2018:demo','Synthetic','2018','2018 · PDF 1',1,1,'Synthetic only','test')
+          RETURNING id
+        """))
+        db.execute(text("""
+          INSERT INTO rag.monographs VALUES ('demo','PARACETAMOL','Paracetamol',1,1,1,
+            'paracetamol','{}','{usage}',jsonb_build_array(jsonb_build_object('key','s','topic','usage',
+            'spans',jsonb_build_array(jsonb_build_object('page',1,'start',0,'end',14,'id',CAST(:id AS bigint))))),'2018')
+        """),dict(id=key))
+        rid=db.scalar(text("""
+          INSERT INTO rag.review(ref,article,section,topic,part,comparison,candidates,original,content)
+          VALUES ('demo','demo','s','usage',1,'ONLY_2018','[]','Synthetic only','Synthetic only') RETURNING id
+        """))
+    try:
+        path=f"{REVIEW}/drafts/{rid}"
+        assert buyer.get(path).status_code==403
+        assert staff.get(REVIEW+"/review-queue").json()["total"]==1
+        assert staff.get(path).json()["source"]["body"]=="Synthetic only"
+        edit=dict(content="Synthetic sample only",revision=1)
+        assert staff.put(path,json=edit).json()=={"revision":2}
+        assert staff.put(path,json=edit).status_code==409
+        args=dict(review_id=rid,revision=2,monograph="demo",section="s",content=edit["content"])
+        assert publish(staff,key,**args).status_code==422
+        assert publish(staff,key,topic="usage",**args).status_code==422
+        doc=publish(staff,key,topic="usage",resolution="Synthetic",**args).json()["document_id"]
+        assert publish(staff,key,topic="usage",resolution="Synthetic",**args).status_code==409
+        result=buyer.post(QA,json={"query":"Paracetamol"}).json()
+        assert "2018" in result["citations"][0]["page_ref"]
+        assert staff.delete(f"{REVIEW}/published/{doc}").status_code==200
+        assert staff.get(path).json()["state"]=="changes"
+        assert buyer.post(QA,json={"query":"Paracetamol"}).json()["outcome"]=="NO_EVIDENCE"
+    finally:
+        with engine.begin() as db:
+            db.execute(text("DELETE FROM rag.review WHERE ref='demo'"))
+            db.execute(text("DELETE FROM rag.monographs WHERE key='demo'"))
+            db.execute(text("DELETE FROM knowledge_documents WHERE source_name='Synthetic'"))
+            db.execute(text("DELETE FROM rag.drafts WHERE id=:id"),dict(id=key))

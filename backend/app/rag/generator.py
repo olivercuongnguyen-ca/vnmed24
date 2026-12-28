@@ -20,6 +20,12 @@ class AnswerGenerator(Protocol):
 class GroundedExtractiveGenerator:
     """Zero-cost, deterministic grounded generator with strict source attribution."""
 
+    @staticmethod
+    def reviewed_sections(rows):
+        """Preserve complete V2 sections, with one numbered reference per chunk."""
+        return [f"{row['section_title']} [{i}]\n{row['content']}"
+                for i,row in enumerate(rows,1)]
+
     def generate(self, question: str, chunks: list[KnowledgeRecord]) -> tuple[str, list[Citation]]:
         lines: list[str] = []
         citations: list[Citation] = []

@@ -11,7 +11,7 @@ from sqlalchemy import text
 
 from app.core.db import engine
 from app.dav import fold
-from app.repositories.knowledge_repo import format_vector
+from app.rag.generator import GroundedExtractiveGenerator
 from app.services.matching.catalog import ALIASES
 from .contracts import DrugQAInput, DrugQAResult, DrugQACitation
 from .local_reader import call, NoRedirect
@@ -79,27 +79,17 @@ def rank_llm(rows):
 
 
 def retrieve(question, ingredient, topics, names):
-    """Reciprocal rank fusion on trusted name matches only."""
-    try:
-        vector = format_vector(embed(question))
-    except (ValueError, OSError, TypeError):
-        vector = None
-    params = dict(vec=vector, q=fold(question), ingredient=ingredient, topics=topics, names=list(names))
+    params = dict(q=fold(question),ingredient=ingredient,topics=topics,names=list(names))
     with engine.connect() as db:
         return db.execute(text("""
             WITH hits AS (
               SELECT chunk_id,document_id,document_title,section_title,content,page_ref,topic,
-                     1 - (embedding <=> CAST(:vec AS vector)) AS cosine,
-                     ts_rank_cd(to_tsvector('simple', metadata->>'search'),
-                                plainto_tsquery('simple', :q)) AS lexical
+                     metadata->>'section' AS section,metadata->>'part' AS part,
+                     ts_rank_cd(to_tsvector('simple',metadata->>'search'),
+                                plainto_tsquery('simple',:q)) AS lexical
               FROM rag.active WHERE active_ingredient=:ingredient AND topic=ANY(:topics) AND names && CAST(:names AS text[])
-            ), ranked AS (
-              SELECT *,row_number() OVER(ORDER BY cosine DESC,chunk_id) AS dense_rank,
-                       row_number() OVER(ORDER BY lexical DESC,chunk_id) AS keyword_rank FROM hits
             )
-            SELECT *, 1.0/(60+keyword_rank) +
-                    CASE WHEN cosine IS NULL THEN 0 ELSE 1.0/(60+dense_rank) END AS rrf
-            FROM ranked ORDER BY rrf DESC, chunk_id
+            SELECT *,NULL::float AS cosine FROM hits ORDER BY lexical DESC,chunk_id
         """),params).mappings().all()
 
 
@@ -146,19 +136,22 @@ class LocalRag:
         if not rows:
             return result("NO_EVIDENCE",MISSING + (" "+boundary if trade else ""))
         selected = {}
+        chosen = []
         for row in rows:
             old = selected.setdefault(row["topic"],row)
-            if old["content"] != row["content"]:
+            if old is row or (old["section"] and old["section"]==row["section"]
+                              and row["part"] and old["part"]!=row["part"]):
+                chosen.append(row)
+            elif old["content"] != row["content"]:
                 return result("REFER_PHARMACIST","Các nguồn có nội dung khác nhau. Cần dược sĩ kiểm tra.")
-        chosen = rank_llm(list(selected.values()))
+        chosen.sort(key=lambda r:(list(selected).index(r["topic"]),int(r["part"] or 0)))
         ids = [r["chunk_id"] for r in chosen]
         with engine.connect() as db:
             if db.scalar(text("SELECT count(*) FROM rag.active WHERE chunk_id=ANY(:ids)"),{"ids":ids}) != len(ids):
                 return result("NO_EVIDENCE",MISSING)
-        parts = [ingredient]
+        parts = [ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)]
         refs = []
         for i,row in enumerate(chosen,1):
-            parts.append(f"{row['section_title']} [{i}]\n{row['content']}")
             refs.append(DrugQACitation(chunk_id=row["chunk_id"],document_title=row["document_title"],
                         section_title=row["section_title"],page_ref=row["page_ref"],
                         similarity_score=row["cosine"] or 0.0))

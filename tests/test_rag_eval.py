@@ -48,7 +48,7 @@ def corpus():
             row = db.execute(text("""
                 SELECT chunk_id,content,vector_dims(embedding) AS dim FROM rag.active WHERE document_id=:id
             """), {"id": doc}).one()
-        assert row.dim == 1024
+        assert row.dim is None
         chunks[row.chunk_id] = (key, row.content)
         return doc
 
@@ -109,7 +109,7 @@ def test_rag_case(case, corpus, monkeypatch):
     if "contains" in case:
         assert case["contains"] in result.answer
     for row in rows:
-        assert (row["cosine"] is not None) == LIVE
+        assert row["cosine"] is None
     if len(actual) == 1:
         assert ranked[0] == case["refs"][0]
     if "first" in case:
@@ -122,7 +122,13 @@ def test_rag_case(case, corpus, monkeypatch):
 def test_dense_ranking(corpus, phrase, expected):
     # Evaluate cosine alone, independently of lexical ties and the final RRF order.
     rows = rag.retrieve("Mẫu Tím bảo quản " + phrase, "Mẫu Tím", ["storage"], ["mau tim"])
-    scores = {corpus[r["chunk_id"]][0]: r["cosine"] for r in rows}
+    # Optional model diagnostic, independent of lexical-only publishing and retrieval.
+    from math import hypot
+    query = rag.embed("Mẫu Tím bảo quản " + phrase)
+    scores = {}
+    for row in rows:
+        vector = rag.embed(row["content"])
+        scores[corpus[row["chunk_id"]][0]] = sum(x*y for x,y in zip(query,vector))/(hypot(*query)*hypot(*vector))
     print(phrase, expected, scores)
     assert set(scores) == {"cold", "box"}
     assert all(score is not None for score in scores.values())

@@ -1,0 +1,13 @@
+services:
+  api:
+    environment:
+      RAG_PROVIDER: local
+      SESSION_COOKIE_NAME: vnmed24_review28
+    volumes:
+      - ${DTQG_DIR:-../dataset}/duoc-thu-quoc-gia-viet-nam-2018.pdf:/references/2018.pdf:ro
+      - ${DTQG_DIR:-../dataset}/Duoc-thu-quoc-gia-viet-nam-2022-quyen-1-trungtamthuoc.pdf:/references/1.pdf:ro
+      - ${DTQG_DIR:-../dataset}/Duoc-thu-quoc-gia-viet-nam-2022-quyen-2-trungtamthuoc.pdf:/references/2.pdf:ro
+  web:
+    build:
+      args:
+        VITE_MAIN_AI: "1"
