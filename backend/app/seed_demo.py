@@ -16,12 +16,19 @@ def seed():
     documents = json.loads((ROOT / source).read_text(encoding="utf-8"))
     with engine.begin() as db:
         for email, role in accounts:
+            username = email.split("@")[0]
+            display_name = {
+                "buyer_a": "Khách A",
+                "buyer_b": "Khách B",
+                "pharmacist": "Dược sĩ",
+                "shipper": "Giao hàng",
+            }.get(username, username)
             db.execute(text("""
                 INSERT INTO users(username,display_name,email,role)
                 VALUES (:username,:display_name,:email,:role)
                 ON CONFLICT DO NOTHING
-            """), {"email": email, "username": email.split("@")[0],
-                  "display_name": email.split("@")[0], "role": role})
+            """), {"email": email, "username": username,
+                  "display_name": display_name, "role": role})
         db.execute(text("""
             INSERT INTO partners(name,phone,address,district,lat,lng)
             VALUES ('Đại lý mẫu','0900000000','Địa chỉ giả lập','Quận mẫu',0,0)
