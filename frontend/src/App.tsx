@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import "./style.css"
-import { Workspace } from "./Workspace"
+import { Review } from "./Review"
 import { Medicines } from "./Medicines"
 import { DemoChat } from "./DemoChat"
 
@@ -76,5 +76,5 @@ function App() {
 
 createRoot(document.getElementById("root")!).render(
   /^\/medicines(?:\/\d+)?\/?$/.test(location.pathname) ? <Medicines /> :
-  new URLSearchParams(location.search).has("demo-chat") ? <DemoChat /> : (import.meta as ImportMeta & {env:{VITE_MAIN_AI?:string}}).env.VITE_MAIN_AI==="1" ? <Workspace /> : <App />
+  new URLSearchParams(location.search).has("demo-chat") ? <DemoChat /> : (import.meta as ImportMeta & {env:{VITE_MAIN_AI?:string}}).env.VITE_MAIN_AI==="1" ? <Review /> : <App />
 )

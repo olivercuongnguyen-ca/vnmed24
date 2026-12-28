@@ -32,7 +32,7 @@ def get_current_user(authorization: str | None = Header(None)):
     with engine.connect() as db:
         user = db.execute(text("""
             SELECT u.id,u.email,u.role FROM user_sessions s JOIN users u ON u.id=s.user_id
-            WHERE digest=:d AND expires_at>now()
+            WHERE s.token_hash=:d AND s.revoked_at IS NULL AND s.expires_at>now()
         """),dict(d=digest(authorization[7:]))).mappings().first()
     if not user:
         raise HTTPException(401,"Phiên đã hết hạn.")
@@ -68,8 +68,10 @@ def login(data: Login,response: Response):
     token=secrets.token_urlsafe(40)
     with engine.begin() as db:
         db.execute(text("DELETE FROM user_sessions WHERE expires_at<=now()"))
-        db.execute(text("INSERT INTO user_sessions VALUES(:d,:u,now()+interval '8 hours')"),
-                   dict(d=digest(token),u=user.id))
+        db.execute(text("""
+            INSERT INTO user_sessions(user_id,token_hash,expires_at)
+            VALUES(:u,:d,now()+interval '8 hours')
+        """),dict(d=digest(token),u=user.id))
     response.headers["Cache-Control"]="no-store"
     return dict(token=token,role=user.role,email=user.email)
 
@@ -82,6 +84,7 @@ def me(user=Depends(get_current_user)):
 @router.post("/logout")
 def logout(authorization:str=Header(""),user=Depends(get_current_user)):
     with engine.begin() as db:
-        db.execute(text("DELETE FROM user_sessions WHERE digest=:d"),dict(d=digest(authorization[7:])))
+        db.execute(text("UPDATE user_sessions SET revoked_at=now() WHERE token_hash=:d"),
+                   dict(d=digest(authorization[7:])))
     return {"ok":True}
 

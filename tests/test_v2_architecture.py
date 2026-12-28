@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 import pytest
 from sqlalchemy import text
 
+from app.api.auth import password_hash
 from app.core.db import engine
 from app.core.exceptions import NotFoundError, UnprocessableEntityError, UnsupportedMediaTypeError
 from app.core.storage import LocalStorageAdapter
@@ -84,6 +85,29 @@ def test_auth_session_lifecycle_and_rbac():
     assert client.get("/api/v1/orders").status_code == 403
     assert client.post("/api/v1/chat/drug-qa", json={"query": "Bảo quản?"}).json()["outcome"] == "NO_EVIDENCE"
     assert client.delete("/api/v1/sessions/current").status_code == 200
+
+
+def test_email_auth_uses_v2_session_schema():
+    password = "v2-test-only-password"
+    with engine.begin() as db:
+        db.execute(
+            text("UPDATE users SET password_hash=:password WHERE email=:email"),
+            {
+                "password": password_hash(password),
+                "email": "buyer_a@example.test",
+            },
+        )
+
+    client = TestClient(app)
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "buyer_a@example.test", "password": password},
+    )
+    assert login.status_code == 200, login.text
+    headers = {"Authorization": "Bearer " + login.json()["token"]}
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 200
+    assert client.post("/api/v1/auth/logout", headers=headers).status_code == 200
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
 
 
 @pytest.mark.parametrize(
