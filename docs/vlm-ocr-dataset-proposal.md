@@ -1,13 +1,11 @@
 # Đề xuất phê duyệt bộ dữ liệu và thử nghiệm đọc đơn thuốc tiếng Việt bằng VLM/OCR
 
-> [Đối chiếu với backend v2 và mã nghiệm thu trên main](data-review.md) · Các mục mở rộng đang chờ PO/PM duyệt.
-
 | Thông tin | Nội dung |
 |---|---|
 | Dự án | ShipPhamacy / VNMED24 · M-03 Đọc đơn bằng AI |
 | Phiên bản | 1.0 · 24/12/2026 · Chờ PO và PM phê duyệt |
-| Tài liệu đầu vào | `dataset-don-thuoc-vlm-ocr.md` |
-| Đối chiếu | [Đặc tả MVP 001, SC-03](../specs/001-prescription-oms/spec.md) · [Hợp đồng OMS 001](../specs/001-prescription-oms/contracts/oms.md) · [Đối chiếu phạm vi 001](../specs/001-prescription-oms/po-mapping.md) |
+| Tài liệu đầu vào | `D:\SW\dataset-don-thuoc-vlm-ocr.md` |
+| Đối chiếu | [Đặc tả MVP 001, SC-02](../specs/001-prescription-oms/spec.md) · [Hợp đồng AI-01](../specs/001-prescription-oms/contracts/oms.md) · [Quyết định D03 và D05](../specs/001-prescription-oms/po-mapping.md) |
 
 ## 1. Đề nghị phê duyệt
 
@@ -170,9 +168,9 @@ Dữ liệu lưu trữ cần được mã hóa, giới hạn người xem và c�
 | Đọc thuốc B | Ghép mỗi dòng dự đoán với tối đa một dòng chuẩn. Chấm từng trường trước khi sửa, tỷ lệ đúng cả dòng và số lần tự điền thiếu căn cứ. So sánh mô hình trên cùng ảnh đã duyệt. |
 | Toàn quy trình | Báo số đơn đúng toàn bộ trên tổng đơn thử, số ca bị chặn, tỷ lệ cần xem lại, thời gian p95, số ảnh vượt 30 giây và chi phí mỗi đơn. Giữ các ca bị chặn trong báo cáo tổng. |
 
-**Mục tiêu đề xuất dựa trên SC-03** là tối thiểu 100 ảnh độc lập, từng trường đạt ít nhất 95% trước sửa, tối đa 30 giây mỗi ảnh và không tự điền thiếu căn cứ. Giới hạn 30 giây/ảnh là phần bổ sung đề xuất, chưa phải kết quả đo. Thời gian p95 không thay thế giới hạn từng ảnh.
+**Mốc đối chiếu SC-02** là tối thiểu 100 ảnh độc lập, từng trường đạt ít nhất 95% trước sửa, tối đa 30 giây mỗi ảnh và không tự điền thiếu căn cứ. Đây là mục tiêu của MVP, chưa phải kết quả đo. Thời gian p95 không thay thế giới hạn từng ảnh.
 
-Đề nghị PO chốt các trường đo trước khi khóa tập đánh giá. Bốn trường cốt lõi là tên, hàm lượng, số lượng và hướng dẫn. Đề xuất chấm thêm đơn vị và dạng bào chế, báo riêng từng trường. Với ca bị chặn, chỉ chấm quyết định chặn và giữ trong thống kê toàn quy trình. Nếu còn dưới 100 ảnh độc lập đủ điều kiện đo đọc thuốc, ghi **chưa đủ mẫu để kết luận SC-03** và đề xuất bổ sung mẫu mới. Không lấy ảnh phát triển bù vào tập đánh giá.
+Đề nghị PO chốt theo D03 trước khi khóa tập đánh giá. Bốn trường cốt lõi là tên, hàm lượng, số lượng và hướng dẫn. Đề xuất chấm thêm đơn vị và dạng bào chế, báo riêng từng trường. Với ca bị chặn, chỉ chấm quyết định chặn và giữ trong thống kê toàn quy trình. Nếu còn dưới 100 ảnh độc lập đủ điều kiện đo đọc thuốc, ghi **chưa đủ mẫu để kết luận SC-02** và đề xuất bổ sung mẫu mới. Không lấy ảnh phát triển bù vào tập đánh giá.
 
 ## 6. Kế hoạch và trách nhiệm
 
@@ -200,7 +198,7 @@ Tài liệu đầu vào chưa có số ngày công, cấu hình máy đã đo ho
 | Nội dung | Lựa chọn | Người duyệt, ngày và ghi chú |
 |---|---|---|
 | PO · A, quy mô và cấu trúc nhãn | ☐ Duyệt ☐ Cần chỉnh ☐ Chưa duyệt | |
-| PO · Trường áp dụng ngưỡng SC-03 | ☐ 4 trường cốt lõi ☐ 6 trường gồm cả đơn vị và dạng bào chế | |
+| PO · Trường áp dụng ngưỡng SC-02 | ☐ 4 trường cốt lõi ☐ 6 trường gồm cả đơn vị và dạng bào chế | |
 | PM · A, nhân sự và lịch thực hiện | ☐ Duyệt ☐ Cần chỉnh ☐ Chưa duyệt | |
 | PO và PM · B, chỉ ảnh giả lập sau khi A3 đạt | ☐ Cho phép có điều kiện ☐ Hoãn, chỉ chạy nội bộ | |
 

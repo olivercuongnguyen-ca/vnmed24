@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-25",
+  "dataset_dir": "dataset\\vlm_benchmark\\synthetic",
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB",
+    "ollama_installed": true,
+    "ollama_running": true,
+    "ollama_models": [
+      "qwen2.5:7b",
+      "qwen2.5vl:7b"
+    ],
+    "pil_installed": true,
+    "cv2_installed": true,
+    "paddleocr_installed": true,
+    "vietocr_installed": true,
+    "torch_installed": true
+  },
+  "baseline": {
+    "pages_expected": 110,
+    "correct_documents": 16,
+    "field_accuracy_pct": {
+      "drug_name": 58.11,
+      "strength": 69.81,
+      "quantity": 67.17,
+      "unit": 66.04,
+      "instructions": 54.34,
+      "form": 68.3
+    },
+    "p95_seconds": 8.14,
+    "max_seconds": 10.34
+  },
+  "runs": {
+    "ollama_vl": {
+      "provider": "ollama_vl",
+      "model": "qwen2.5vl:7b",
+      "pages": 20,
+      "success": 5,
+      "partial": 15,
+      "failed": 0,
+      "medications_extracted": 40,
+      "p50_seconds": 6.55,
+      "p95_seconds": 6.94,
+      "max_seconds": 13.52
+    },
+    "ocr_llm": {
+      "provider": "ocr_llm",
+      "model": "paddleocr+vietocr->qwen2.5:7b",
+      "pages": 20,
+      "success": 12,
+      "partial": 8,
+      "failed": 0,
+      "medications_extracted": 40,
+      "p50_seconds": 23.94,
+      "p95_seconds": 24.7,
+      "max_seconds": 44.59
+    }
+  }
+}
