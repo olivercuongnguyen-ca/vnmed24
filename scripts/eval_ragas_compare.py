@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import os
 import sys
@@ -13,8 +14,8 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from openai import OpenAI  # noqa: E402
-from ragas.embeddings import embedding_factory  # noqa: E402
+from openai import AsyncOpenAI, OpenAI  # noqa: E402
+from ragas.embeddings import OpenAIEmbeddings  # noqa: E402
 from ragas.llms import llm_factory  # noqa: E402
 from ragas.metrics.collections import (  # noqa: E402
     AnswerCorrectness,
@@ -204,6 +205,7 @@ def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: d
 
 def run_generator(mode_name: str, generator, cases: list[dict]) -> list[dict]:
     rows: list[dict] = []
+    print(f"Running {mode_name} on {len(cases)} cases...", flush=True)
     for case in cases:
         chunks = case["chunks"]
         allowed_ids = {c.document_id for c in chunks if c.approved_at and not c.withdrawn_at}
@@ -230,31 +232,68 @@ def run_generator(mode_name: str, generator, cases: list[dict]) -> list[dict]:
     return rows
 
 
-def score_ragas(rows: list[dict], judge_model: str) -> list[dict]:
-    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+async def _score_ragas_async(rows: list[dict], judge_model: str) -> list[dict]:
+    client = AsyncOpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=60.0, max_retries=3)
     llm = llm_factory(judge_model, client=client)
-    embeddings = embedding_factory("openai", model="text-embedding-3-small", client=client)
+    embeddings = OpenAIEmbeddings(model="text-embedding-3-small", client=client)
 
     m_faith = Faithfulness(llm=llm)
     m_relev = AnswerRelevancy(llm=llm, embeddings=embeddings)
     m_prec = ContextPrecision(llm=llm)
     m_rec = ContextRecall(llm=llm)
     m_corr = AnswerCorrectness(llm=llm, embeddings=embeddings)
-    m_sim = SemanticSimilarity(embeddings=embeddings)
 
-    for row in rows:
+    sem = asyncio.Semaphore(2)
+
+    async def safe_score(metric, **kwargs) -> float:
+        for attempt in range(3):
+            try:
+                res = await metric.ascore(**kwargs)
+                return float(res.value)
+            except Exception:
+                if attempt == 2:
+                    return 0.0
+                await asyncio.sleep(2 * (attempt + 1))
+        return 0.0
+
+    async def score_row(idx: int, row: dict) -> None:
         if not row["answer"]:
             row["ragas"] = {k: 0.0 for k in ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "answer_correctness", "semantic_similarity")}
-            continue
+            return
         q, a, ctx, gt = row["question"], row["answer"], row["contexts"], row["ground_truth"]
+        async with sem:
+            r_faith, r_relev, r_prec, r_rec, r_corr = await asyncio.gather(
+                safe_score(m_faith, user_input=q, response=a, retrieved_contexts=ctx),
+                safe_score(m_relev, user_input=q, response=a),
+                safe_score(m_prec, user_input=q, reference=gt, retrieved_contexts=ctx),
+                safe_score(m_rec, user_input=q, reference=gt, retrieved_contexts=ctx),
+                safe_score(m_corr, user_input=q, response=a, reference=gt),
+            )
         row["ragas"] = {
-            "faithfulness": float(m_faith.score(user_input=q, response=a, retrieved_contexts=ctx).value),
-            "answer_relevancy": float(m_relev.score(user_input=q, response=a).value),
-            "context_precision": float(m_prec.score(user_input=q, reference=gt, retrieved_contexts=ctx).value),
-            "context_recall": float(m_rec.score(user_input=q, reference=gt, retrieved_contexts=ctx).value),
-            "answer_correctness": float(m_corr.score(user_input=q, response=a, reference=gt).value),
-            "semantic_similarity": float(m_sim.score(response=a, reference=gt).value),
+            "faithfulness": r_faith,
+            "answer_relevancy": r_relev,
+            "context_precision": r_prec,
+            "context_recall": r_rec,
+            "answer_correctness": r_corr,
         }
+        print(f"Scored {idx + 1}/{len(rows)} ({row['mode']} {row['id']})", flush=True)
+
+    try:
+        await asyncio.gather(*(score_row(i, r) for i, r in enumerate(rows)))
+    finally:
+        await client.close()
+    return rows
+
+
+def score_ragas(rows: list[dict], judge_model: str) -> list[dict]:
+    asyncio.run(_score_ragas_async(rows, judge_model))
+    # SemanticSimilarity in ragas 0.4.4 calls sync embed_text() inside ascore(), so run it with a sync client.
+    sync_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+    m_sim = SemanticSimilarity(embeddings=OpenAIEmbeddings(model="text-embedding-3-small", client=sync_client))
+    for row in rows:
+        if not row["answer"]:
+            continue
+        row["ragas"]["semantic_similarity"] = float(m_sim.score(response=row["answer"], reference=row["ground_truth"]).value)
     return rows
 
 
