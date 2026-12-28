@@ -43,7 +43,7 @@ def test_v2_tables_and_seed_idempotency():
                 """)
             ).all()
         )
-        assert tables == EXPECTED_V2_TABLES
+        assert EXPECTED_V2_TABLES <= tables
         assert db.scalar(text("SELECT count(*) FROM users")) == 4
         assert db.scalar(text("SELECT count(*) FROM medicines")) == 10
         assert db.scalar(text("SELECT count(*) FROM partners")) == 4

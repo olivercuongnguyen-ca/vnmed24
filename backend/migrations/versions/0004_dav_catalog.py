@@ -37,11 +37,22 @@ def upgrade():
             external_id bigint UNIQUE NOT NULL, url text NOT NULL, crawled_at timestamptz NOT NULL,
             otc_id text
         );
-        CREATE VIEW dav_catalog AS
-            SELECT m.id,m.code,m.name,m.strength,m.form,m.registration,m.ingredient,
-                   m.manufacturer,m.country,m.classification,m.search_key,m.ingredient_key,
-                   m.form_key,m.country_key
-            FROM medicines m JOIN import_runs r ON r.id=m.run_id WHERE r.published_at IS NOT NULL;
+        DO $$ BEGIN
+            IF EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema=current_schema() AND table_name='medicines' AND column_name='name') THEN
+                CREATE VIEW dav_catalog AS
+                    SELECT m.id,m.code,m.name,m.strength,m.form,m.registration,m.ingredient,
+                           m.manufacturer,m.country,m.classification,m.search_key,m.ingredient_key,
+                           m.form_key,m.country_key
+                    FROM medicines m JOIN import_runs r ON r.id=m.run_id WHERE r.published_at IS NOT NULL;
+            ELSE
+                CREATE VIEW dav_catalog AS
+                    SELECT m.id,m.code,m.brand_name AS name,''::text AS strength,m.dosage_form AS form,
+                           m.registration,m.ingredient,m.manufacturer,m.country,m.classification,
+                           m.search_key,m.ingredient_key,m.form_key,m.country_key
+                    FROM medicines m JOIN import_runs r ON r.id=m.run_id WHERE r.published_at IS NOT NULL;
+            END IF;
+        END $$;
         CREATE VIEW dav_packages AS
             SELECT s.*,p.wholesale,p.declared_at,d.external_id,d.url,d.crawled_at,d.otc_id
             FROM medicine_skus s JOIN dav_catalog m ON m.id=s.medicine_id
