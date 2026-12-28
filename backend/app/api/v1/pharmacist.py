@@ -1,8 +1,11 @@
-"""Pharmacist order review and return decision route stubs (501 Not Implemented)."""
-from fastapi import APIRouter, Depends, HTTPException
+"""Pharmacist's review and fulfillment."""
 
+from fastapi import APIRouter, Depends
+from fastapi.responses import FileResponse
+from sqlalchemy import text
 from app.api.deps import require_role
-from app.schemas.order import OrderDetailRead, OrderSummaryRead
+from app.core.db import engine
+from app.core.storage import LocalStorageAdapter
 from app.schemas.pharmacist import (
     PharmacistDispatchRequest,
     PharmacistOrderItemsPatchRequest,
@@ -10,69 +13,88 @@ from app.schemas.pharmacist import (
     ReturnDecisionRequest,
 )
 from app.schemas.return_request import ReturnRequestRead
-from app.schemas.session import UserRead
+from app.services import orders as svc
 
 router = APIRouter(prefix="/pharmacist", tags=["pharmacist"])
+staff = Depends(require_role("PHARMACIST"))
 
 
-def _not_implemented() -> None:
-    raise HTTPException(status_code=501, detail="Not Implemented")
+@router.get("/catalog")
+def catalog(user=staff):
+    with engine.connect() as db:
+        return dict(
+            medicines=svc.rows(
+                db,
+                "SELECT id,brand_name,listed_price,stock_quantity,unit FROM medicines WHERE is_active ORDER BY id",
+            ),
+            partners=svc.rows(
+                db, "SELECT id,name FROM partners WHERE is_active ORDER BY id"
+            ),
+        )
 
 
-@router.get("/orders", response_model=list[OrderSummaryRead])
-def list_pharmacist_orders(
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> list[OrderSummaryRead]:
-    _not_implemented()
+@router.get("/orders")
+def list_orders(user=staff):
+    with engine.connect() as db:
+        return svc.listing(db, user)
 
 
-@router.get("/orders/{id}", response_model=OrderDetailRead)
-def get_pharmacist_order(
-    id: int,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> OrderDetailRead:
-    _not_implemented()
+@router.get("/orders/{id}")
+def get_order(id: int, user=staff):
+    with engine.begin() as db:
+        return svc.detail(db, id, user)
 
 
 @router.get("/orders/{id}/document")
-def get_pharmacist_order_document(
-    id: int,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-):
-    _not_implemented()
+def document(id: int, user=staff):
+    with engine.connect() as db:
+        o = svc.order(db, id, user)
+    return FileResponse(
+        LocalStorageAdapter().resolve_path(o["file_object_key"]),
+        media_type=o["file_mime_type"],
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
-@router.patch("/orders/{id}/items", response_model=OrderDetailRead)
-def patch_pharmacist_order_items(
-    id: int,
-    payload: PharmacistOrderItemsPatchRequest,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> OrderDetailRead:
-    _not_implemented()
+@router.patch("/orders/{id}/items")
+def patch_items(id: int, body: PharmacistOrderItemsPatchRequest, user=staff):
+    with engine.begin() as db:
+        return svc.review(db, id, user, body)
 
 
-@router.post("/orders/{id}/dispatch", response_model=OrderDetailRead)
-def dispatch_order(
-    id: int,
-    payload: PharmacistDispatchRequest,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> OrderDetailRead:
-    _not_implemented()
+@router.post("/orders/{id}/dispatch")
+def dispatch(id: int, body: PharmacistDispatchRequest, user=staff):
+    with engine.begin() as db:
+        o = svc.order(db, id, user, True)
+        svc.require(
+            o["revision"] == body.expected_revision
+            and o["status"] == "PENDING_PHARMACIST"
+            and o["confirmed_revision"] == o["revision"] - 1
+            and o["reviewed_by"]
+        )
+        svc.inventory(db, id, user, "DISPATCH")
+        svc.transition(db, o, user, "APPROVED_DISPATCH", body.note)
+        return svc.detail(db, id, user)
 
 
-@router.post("/orders/{id}/reject", response_model=OrderDetailRead)
-def reject_order(
-    id: int,
-    payload: PharmacistRejectRequest,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> OrderDetailRead:
-    _not_implemented()
+@router.post("/orders/{id}/reject")
+def reject(id: int, body: PharmacistRejectRequest, user=staff):
+    with engine.begin() as db:
+        o = svc.order(db, id, user, True)
+        svc.require(o["status"] in ("PENDING_PHARMACIST", "PENDING_RECONFIRM"))
+        svc.require(body.reason.strip(), "Cần lý do từ chối.", 422)
+        db.execute(
+            text("UPDATE orders SET reject_reason=:r WHERE id=:i"),
+            dict(r=body.reason, i=id),
+        )
+        svc.transition(db, o, user, "REJECTED", body.reason)
+        return svc.detail(db, id, user)
 
 
 @router.post("/returns/{returnId}/decision", response_model=ReturnRequestRead)
-def decide_return_request(
-    returnId: int,
-    payload: ReturnDecisionRequest,
-    _: UserRead = Depends(require_role("PHARMACIST")),
-) -> ReturnRequestRead:
-    _not_implemented()
+def decide_return(returnId: int, body: ReturnDecisionRequest, user=staff):
+    with engine.begin() as db:
+        return svc.decide(db, returnId, user, body)

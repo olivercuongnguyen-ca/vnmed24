@@ -7,6 +7,7 @@ DrugQAOutcome = Literal["ANSWERED", "NO_EVIDENCE", "REFER_PHARMACIST"]
 
 
 class DrugQARequest(BaseModel):
+    model_config = {"extra":"forbid", "str_strip_whitespace":True}
     query: str = Field(..., min_length=1, max_length=1000)
     order_id: str | None = None
     order_drug_names: list[str] = Field(default_factory=list)

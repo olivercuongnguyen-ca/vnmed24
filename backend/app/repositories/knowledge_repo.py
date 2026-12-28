@@ -4,7 +4,7 @@ from typing import Any
 
 from sqlalchemy import Connection, text
 
-EMBEDDING_DIM = 768
+EMBEDDING_DIM = 1024
 
 
 def format_vector(embedding: list[float], dim: int = EMBEDDING_DIM) -> str:

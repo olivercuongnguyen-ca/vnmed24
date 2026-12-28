@@ -16,10 +16,10 @@ Package này định nghĩa **hợp đồng (Protocol + DTO)** giữa luồng Ba
 2. Đăng ký branch mới trong `factory.py` (ví dụ `AI_PROVIDER_MODE=live`).
 3. Không sửa chữ ký `contracts.py` hoặc `interfaces.py` nếu chưa thống nhất với nhóm Backend.
 
-## Pipeline chunking & embedding `vector(768)`
+## Pipeline chunking & embedding `vector(1024)`
 - Bảng RAG tách riêng khỏi kho bán hàng `medicines`:
   - `knowledge_documents`: lưu `title`, `active_ingredient`, `source_name` (mặc định `'Dược Thư Quốc Gia Việt Nam'`), `version`, `approved_at`, `withdrawn_at`.
-  - `knowledge_chunks`: lưu `document_id`, `chunk_index` (`UNIQUE(document_id, chunk_index)`), `section_title`, `page_ref`, `content`, `metadata` (JSONB), `embedding vector(768)`.
+  - `knowledge_chunks`: lưu `document_id`, `chunk_index` (`UNIQUE(document_id, chunk_index)`), `section_title`, `page_ref`, `content`, `metadata` (JSONB), `embedding vector(1024)`.
 - Index HNSW đã được tạo sẵn với `vector_cosine_ops`.
 - Chỉ tài liệu có `approved_at IS NOT NULL AND withdrawn_at IS NULL` mới được truy xuất qua `app.repositories.knowledge_repo.search_chunks_by_vector(conn, query_embedding, top_k=5)`.
 - Guardrail bắt buộc cho `DrugQARAGEngine`:
