@@ -4,13 +4,14 @@ import {DraftEdits} from "./DraftEdits"
 type Source={article:string,key:string,title:string,edition:string,label:string,spans:{id:number,page:number}[],body:string,flags:string[]}
 const verdicts:Record<string,string>={AI_REVIEWED:"Đọc lại",NEEDS_DECISION:"Cần quyết định",REFERENCE_ONLY:"Chỉ tham khảo"}
 type Assessment={verdict:string,reasons:string[],suggestion?:string,model:string,evidence:{difference?:string[],ocr?:string[][]}}
-type Row={verdict?:string,id:number,title:string,topic:string,part:number,state:string,comparison:string,edition:string,legacy_id?:number}
+type Row={verdict?:string,id:number,title:string,topic:string,part:number,state:string,comparison:string,edition:string,legacy_id?:number,position:number}
+type Queue={stats?:Record<string,number>,items:Row[],total:number,pending:number,approved:number,page:number,next_id:number|null}
 type Decision=""|"source"|"edited"
 type Item=Row & {ai?:Assessment,history:{action:string,before?:string,after?:string,note?:string,reference?:string,decision?:Decision}[],content:string,original:string,revision:number,source:Source,alternatives:Source[],publishable:boolean,needs_decision:boolean,suggested_notes:Record<string,string>}
-type Props={request:(path:string,data?:object,method?:string)=>Promise<any>,refresh:()=>Promise<void>,updated:number}
+type Props={request:(path:string,data?:object,method?:string)=>Promise<any>,refresh:()=>Promise<void>,showLibrary:()=>void}
 const topics:Record<string,string>={usage:"Công dụng",contra:"Chống chỉ định",effects:"Tác dụng phụ",warnings:"Lưu ý",storage:"Bảo quản",administration:"Cách dùng",identity:"Nhận dạng",form:"Dạng thuốc",mechanism:"Dược lực học",kinetics:"Dược động học",pregnancy:"Mang thai",nursing:"Cho con bú",interactions:"Tương tác",overdose:"Quá liều",management:"Xử trí ADR",incompatible:"Tương kỵ"}
 const statuses:Record<string,string>={MATCHED:"Trùng văn bản",DIFFERENT:"Khác văn bản",ONLY_2018:"Chỉ bản 2018",ONLY_2022:"Chỉ bản 2022",AMBIGUOUS:"Chưa rõ liên kết",OCR_ERROR:"Kiểm tra OCR",WRONG_TOPIC:"Gán sai chủ đề",LEGACY:"Đã ngừng sử dụng"}
-const states:Record<string,string>={draft:"Nháp",changes:"Cần sửa",published:"Đã duyệt"}
+const states:Record<string,string>={draft:"Nháp",changes:"Cần sửa"}
 
 function Panel({src,other}:{src?:Source,other?:Source}){
   if(!src)return <section>Chưa tìm được đoạn tương ứng. Cần kiểm tra thủ công.</section>
@@ -36,10 +37,11 @@ function initialDraft(data:Item){
   return {body,note,ref,decision}
 }
 
-export function ReviewQueue({request,refresh,updated}:Props){
+export function ReviewQueue({request,refresh,showLibrary}:Props){
   const [filters,setFilters]=useState({q:"",topic:"",comparison:"",state:"",verdict:""})
+  const [applied,setApplied]=useState(filters)
   const [page,setPage]=useState(1)
-  const [result,setResult]=useState<{stats?:Record<string,number>,items:Row[],total:number,approved:number}>({items:[],total:0,approved:0})
+  const [result,setResult]=useState<Queue>({items:[],total:0,pending:0,approved:0,page:1,next_id:null})
   const [item,setItem]=useState<Item>()
   const [body,setBody]=useState("")
   const [ref,setRef]=useState("")
@@ -66,11 +68,14 @@ export function ReviewQueue({request,refresh,updated}:Props){
     try{await fn()}catch(e){setError(e instanceof Error?e.message:"Không thể tải dữ liệu")}
     finally{setBusy(false)}
   }
-  async function load(n:number,params=filters){
-    setResult(await request(base+"review-queue?"+new URLSearchParams({...params,page:String(n)})))
-    setPage(n)
+  async function load(n:number,params=applied,resume?:number){
+    const query=new URLSearchParams({...params,page:String(n)})
+    if(resume!==undefined)query.set("resume",String(resume))
+    const data:Queue=await request(base+"review-queue?"+query)
+    setResult(data);setPage(data.page);setApplied(params)
+    return data
   }
-  useEffect(()=>{void run(()=>load(1))},[updated])
+  useEffect(()=>{void run(async()=>{await load(1)})},[])
   async function open(id:number){
     const data:Item=await request(base+"drafts/"+id)
     const start=initialDraft(data)
@@ -86,19 +91,31 @@ export function ReviewQueue({request,refresh,updated}:Props){
     const s=item.source
     await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified:true,
       monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision})
-    await open(item.id);await load(page);await refresh();setMsg("Đã duyệt và kích hoạt.")
+    const position=result.items.find(r=>r.id===item.id)?.position??1
+    setItem(undefined)
+    setMsg("Đã duyệt "+s.title+" và đưa vào kho tri thức chuẩn.")
+    const next=await load(page,applied,position-1)
+    if(next.next_id!=null)await open(next.next_id)
+    else setMsg("Đã duyệt "+s.title+". Không còn đoạn có thể ký trong bộ lọc này.")
+    document.getElementById("queue-result")?.scrollIntoView({block:"start"})
+    await refresh()
   }
   const ai=item?.ai
   const primary=item?.source.edition==="2018"
   return <>
-    {!item?<section><div className="row"><h2>Đối chiếu Dược thư</h2><small>{result.approved} / {result.total} đoạn đã duyệt</small></div>
-    {result.stats&&<div className="actions chooser">
-      {Object.entries({"":"Tất cả",...verdicts}).map(([v,label])=>
+    <div id="queue-result">
+      {msg&&<p role="status" className="ok">{msg}</p>}
+      {error&&<p role="alert" className="waiting">{error}</p>}
+    </div>
+    {!item?<section><div className="row"><h2>Đối chiếu Dược thư</h2><small>{result.total} đoạn trong danh sách</small></div>
+    <div className="actions chooser">
+      {Object.entries({"":"Chưa duyệt",...verdicts}).map(([v,label])=>
         <button key={v} disabled={busy} aria-pressed={filters.verdict===v} onClick={()=>{
-          const params={...filters,verdict:v};setFilters(params);void run(()=>load(1,params))
-        }}>{label} {v?(result.stats?.[v]||0):""}</button>)}
-    </div>}
-    <form className="actions" onSubmit={e=>{e.preventDefault();void run(()=>load(1))}}>
+          const params={...filters,verdict:v};setFilters(params);void run(async()=>{await load(1,params)})
+        }}>{label} {v?(result.stats?.[v]||0):result.pending}</button>)}
+      <button type="button" disabled={busy} onClick={showLibrary}>Đã duyệt {result.approved}</button>
+    </div>
+    <form className="actions" onSubmit={e=>{e.preventDefault();void run(async()=>{await load(1,filters)})}}>
       <input aria-label="Tìm hoạt chất" placeholder="Ví dụ Ibuprofen" value={filters.q} onChange={e=>setFilters({...filters,q:e.target.value})}/>
       {([["topic","Chủ đề",topics],["comparison","Đối chiếu",statuses],["state","Trạng thái",states]] as const).map(([k,label,opts])=>
         <select key={k} aria-label={label} value={filters[k]} onChange={e=>setFilters({...filters,[k]:e.target.value})}>
@@ -109,11 +126,13 @@ export function ReviewQueue({request,refresh,updated}:Props){
     <div className="draft-grid">{result.items.map(r=><button key={r.id} disabled={busy} onClick={()=>void run(()=>open(r.id))}>
       {r.title} · {r.edition} · {topics[r.topic]} {r.legacy_id?"#"+r.legacy_id:"· "+r.part}
       <div>{r.verdict?verdicts[r.verdict]+" · ":""}{statuses[r.comparison]} · {states[r.state]}</div></button>)}</div>
-    <div className="actions"><button disabled={busy||page<=1} onClick={()=>void run(()=>load(page-1))}>Trước</button>
+    {!busy&&!result.total&&<p>Không còn đoạn phù hợp trong hàng chờ.</p>}
+    <div className="actions"><button disabled={busy||page<=1} onClick={()=>void run(async()=>{await load(page-1)})}>Trước</button>
       {page} / {Math.max(1,Math.ceil(result.total/20))}
-      <button disabled={busy||page*20>=result.total} onClick={()=>void run(()=>load(page+1))}>Tiếp</button></div></section>:
+      <button disabled={busy||page*20>=result.total} onClick={()=>void run(async()=>{await load(page+1)})}>Tiếp</button></div></section>:
     <>
       <div className="row"><button disabled={busy} onClick={()=>{if(!dirty||confirm("Bỏ nội dung chưa lưu?")){setItem(undefined);setMsg("");setError("")}}}>← Hàng chờ</button>
+        <small>{result.total} đoạn trong danh sách · Đã duyệt {result.approved}</small>
         <strong>{statuses[item.comparison]} · {states[item.state]}</strong></div>
       {item.alternatives.length>1&&<select aria-label="Nguồn đối chiếu" value={ref} onChange={e=>changeReference(e.target.value)}>
         <option value="">Chọn đoạn đối chiếu</option>{item.alternatives.map(a=><option key={a.key} value={a.key}>{a.title} · {a.label} · {a.spans[0].page}</option>)}</select>}
@@ -171,6 +190,5 @@ export function ReviewQueue({request,refresh,updated}:Props){
         </form>
       </section>
     </>}
-    {msg&&<p role="status">{msg}</p>}{error&&<p role="alert" className="waiting">{error}</p>}
   </>
 }

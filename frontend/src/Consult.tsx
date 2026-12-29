@@ -1,4 +1,5 @@
 import {ReviewQueue} from "./ReviewQueue"
+import {ApprovedLibrary,type Publication} from "./ApprovedLibrary"
 import {Monographs, type Article, type Segment} from "./Monographs"
 import {useEffect,useState} from "react"
 import "./consult.css"
@@ -8,7 +9,6 @@ type Source=Citation & {source_name:string,content:string,metadata:{source_url?:
 type Answer={outcome:string,answer:string,disclaimer:string,citations:Citation[]}
 type Turn={query:string,result:Answer}
 type Draft={id:number,heading:string,page_ref:string,source_name:string,source_url?:string,volume?:number,original:string,total:number}
-type Publication={document_id:number,document_title:string,section_title:string,page_ref:string,content:string}
 const topics={usage:"Công dụng",administration:"Cách dùng",warnings:"Lưu ý",contra:"Chống chỉ định",effects:"Tác dụng phụ",storage:"Bảo quản"}
 
 async function request(path:string,data?:object,method=data?"POST":"GET"){
@@ -93,9 +93,8 @@ function Reviews(){
   const [error,setError]=useState("")
   const [status,setStatus]=useState("")
   const [body,setBody]=useState("")
-  const [mode,setMode]=useState<"queue"|"pages"|"articles">("queue")
-  const [dual,setDual]=useState(false)
-  const [updated,setUpdated]=useState(0)
+  const [mode,setMode]=useState<"queue"|"pages"|"articles"|"library">("queue")
+  const [dual,setDual]=useState(true)
   const [selected,setSelected]=useState<{article:Article,section:Segment}>()
   const [scan,setScan]=useState<number>()
   const [selection,setSelection]=useState("")
@@ -110,7 +109,20 @@ function Reviews(){
     setItems(await request(path+"?q="+encodeURIComponent(value)+"&page="+n))
     setPage(n);setTerm(value)
   }
-  useEffect(()=>{void run(async()=>{await search("");await refresh();setDual((await request(path+"/review-queue")).total>0)})},[])
+  useEffect(()=>{void run(async()=>{
+    await refresh()
+    const overview=await request(path+"/review-queue")
+    setDual(overview.has_reviews)
+    await search("")
+  })},[])
+  function withdraw(id:number){
+    if(!confirm("Thu hồi đoạn này khỏi nguồn trả lời của chatbot?"))return
+    void run(async()=>{
+      await request(path+"/published/"+id,undefined,"DELETE")
+      await refresh()
+      setStatus("Đã thu hồi khỏi kho tri thức chuẩn.")
+    })
+  }
   function clearDraft(){
     setDraft(undefined);setSelected(undefined);setBody("");setSelection("");setScan(undefined)
   }
@@ -127,11 +139,15 @@ function Reviews(){
     const page=await request(path+"/"+id);clearDraft();setDraft(page);setScan(id)
   })}
   return <div className="source-review">
-    <div className="actions chooser">{(["queue","articles","pages"] as const).map(m=>
+    <div className="actions chooser">{(["queue","library","articles","pages"] as const).map(m=>
       <button key={m} disabled={busy} aria-pressed={mode===m} onClick={()=>{
-        if(mode!==m&&(!body||confirm("Bỏ nội dung đang soạn?"))){clearDraft();setMode(m);setStatus("");setError("")}
-      }}>{m==="queue"?"Hàng chờ đối chiếu":m==="articles"?"Theo chuyên luận":"Theo trang và openFDA"}</button>)}</div>
-    {mode==="queue"?<ReviewQueue request={request} refresh={refresh} updated={updated}/>:mode==="articles"?<Monographs request={request} onSelect={selectSegment} active={selected?.section.key} locked={busy}/>:<section>
+        if(mode!==m&&(!body||confirm("Bỏ nội dung đang soạn?"))){
+          clearDraft();setMode(m);setStatus("");setError("")
+          if(m==="library")void run(refresh)
+        }
+      }}>{m==="queue"?"Hàng chờ đối chiếu":m==="library"?"Kho tri thức chuẩn":m==="articles"?"Theo chuyên luận":"Theo trang và openFDA"}</button>)}</div>
+    {mode==="library"?<ApprovedLibrary records={approved} request={request} busy={busy} withdraw={withdraw}/>:
+    mode==="queue"?<ReviewQueue request={request} refresh={refresh} showLibrary={()=>{setMode("library");void run(refresh)}}/>:mode==="articles"?<Monographs request={request} onSelect={selectSegment} active={selected?.section.key} locked={busy}/>:<section>
       <div className="row"><h2>Kho nháp nội bộ</h2><small>{total.toLocaleString("vi-VN")} kết quả · {approved.length} đoạn đã duyệt</small></div>
       <p>OCR có thể sai tên, liều và thứ tự cột. Đối chiếu trực tiếp từng chuyên luận. Nhãn openFDA có thể khác dạng thuốc hoặc đường dùng tại Việt Nam.</p>
       <form className="actions" onSubmit={e=>{e.preventDefault();void run(()=>search(q))}}>
@@ -188,11 +204,6 @@ function Reviews(){
     {busy&&<p role="status">Đang xử lý…</p>}
     {error&&<p className="waiting" role="alert">{error}</p>}
     {status&&<p className="ok" role="status">{status}</p>}
-    <section><h2>Nguồn đang dùng</h2>{!approved.length&&<p>Chưa có đoạn được duyệt. Chat sẽ báo thiếu nguồn.</p>}
-      {approved.map(a=><article key={a.document_id}><h3>{a.document_title} · {a.page_ref}</h3><p>{a.content}</p>
-        <button disabled={busy} onClick={()=>confirm("Thu hồi ngay đoạn này?")&&void run(async()=>{
-          await request(path+"/published/"+a.document_id,undefined,"DELETE");await refresh();setUpdated(x=>x+1)
-        })}>Thu hồi</button></article>)}</section>
   </div>
 }
 

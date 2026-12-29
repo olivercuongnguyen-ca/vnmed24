@@ -54,9 +54,29 @@ def list_drafts(q: str = Query("",max_length=100), page:int=Query(1,ge=1,le=1000
 def published():
     with engine.connect() as db:
         return db.execute(text("""
-            SELECT document_id,document_title,section_title,page_ref,content
-            FROM rag.active ORDER BY document_id DESC
+            SELECT a.document_id,a.chunk_id,a.document_title,a.active_ingredient,a.names,
+                   a.topic,a.section_title,a.content,a.source_name,a.page_ref,a.version,
+                   a.metadata->>'edition' AS edition,a.metadata->>'source_url' AS source_url,
+                   d.approved_at,p.reviewer_id,r.ref AS review_ref
+            FROM rag.active a
+            JOIN knowledge_documents d ON d.id=a.document_id
+            JOIN rag.publications p ON p.document_id=a.document_id
+            LEFT JOIN rag.review r ON r.document_id=a.document_id
+            ORDER BY d.approved_at DESC,a.chunk_id DESC
         """)).mappings().all()
+
+
+@router.get("/published/{doc}/history")
+def publication_history(doc:int):
+    with engine.connect() as db:
+        row=db.execute(text("""
+            SELECT r.original,r.history FROM rag.active a
+            LEFT JOIN rag.review r ON r.document_id=a.document_id
+            WHERE a.document_id=:id LIMIT 1
+        """),dict(id=doc)).mappings().first()
+    if row is None:
+        raise HTTPException(404,"Nguồn đã thu hồi hoặc không tồn tại.")
+    return row
 
 
 @router.delete("/published/{doc}")
@@ -143,7 +163,8 @@ class Edit(BaseModel):
 
 
 @router.get("/review-queue")
-def queue(q:str="", topic:str="", state:str="", comparison:str="", page:int=Query(1,ge=1), verdict:str=""):
+def queue(q:str="", topic:str="", state:str="", comparison:str="", page:int=Query(1,ge=1),
+          verdict:str="", resume:int|None=Query(None,ge=0)):
     with engine.connect() as db:
         return db.execute(text("""
             WITH hits AS (
@@ -152,20 +173,33 @@ def queue(q:str="", topic:str="", state:str="", comparison:str="", page:int=Quer
                 FROM rag.review r JOIN rag.monographs m ON m.key=r.article
                 LEFT JOIN rag.ai_reviews a ON a.review_id=r.id
                 WHERE strpos(m.search_key,:q)>0 AND (:topic='' OR r.topic=:topic)
-                  AND (:state='' OR r.state=:state) AND (:status='' OR r.comparison=:status)
+                  AND ((:state='' AND r.state<>'published') OR r.state=:state)
+                  AND (:status='' OR r.comparison=:status)
             ), filtered AS (
-                SELECT * FROM hits WHERE :verdict='' OR verdict=:verdict
-            ), subset AS (
-                SELECT * FROM filtered ORDER BY
+                SELECT *,row_number() OVER (ORDER BY
                   CASE verdict WHEN 'AI_REVIEWED' THEN 1 WHEN 'NEEDS_DECISION' THEN 2 ELSE 3 END,
-                  legacy_id NULLS LAST,edition,title,id LIMIT 20 OFFSET :offset
+                  legacy_id NULLS LAST,edition,title,id) AS position
+                FROM hits WHERE :verdict='' OR verdict=:verdict
+            ), following AS (
+                SELECT id,position FROM filtered WHERE CAST(:resume AS bigint) IS NOT NULL
+                    AND legacy_id IS NULL AND state<>'published'
+                    AND verdict IS DISTINCT FROM 'REFERENCE_ONLY' AND topic=ANY(:allowed)
+                ORDER BY (position>:resume) DESC,position LIMIT 1
+            ), bounds AS (
+                SELECT count(*) total,coalesce((SELECT (position-1)/20 FROM following),
+                    least(:page-1,greatest(count(*)-1,0)/20)) AS idx FROM filtered
             )
-            SELECT (SELECT count(*) FROM filtered) total,
-                   (SELECT count(*) FROM filtered WHERE state='published') approved,
+            SELECT total,idx+1 AS page,(SELECT id FROM following) AS next_id,
+                   (SELECT count(*) FROM rag.active) approved,
+                   (SELECT count(*) FROM hits) AS pending,
+                   EXISTS(SELECT FROM rag.review) AS has_reviews,
                    (SELECT json_object_agg(verdict,n) FROM
                      (SELECT verdict,count(*) n FROM hits WHERE verdict IS NOT NULL GROUP BY verdict) counts) stats,
-                   coalesce(json_agg(subset),'[]') items FROM subset
-        """),dict(q=normalize(q),topic=topic,state=state,status=comparison,verdict=verdict,offset=(page-1)*20)).mappings().one()
+                   coalesce((SELECT json_agg(f ORDER BY position) FROM filtered f
+                             WHERE position BETWEEN idx*20+1 AND idx*20+20),'[]') items
+            FROM bounds
+        """),dict(q=normalize(q),topic=topic,state=state,status=comparison,verdict=verdict,
+                  page=page,resume=resume,allowed=list(rag.TOPICS))).mappings().one()
 
 
 @router.get("/monographs/{code}/compare")
