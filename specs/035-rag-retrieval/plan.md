@@ -1,0 +1,3 @@
+# Phương án
+Chụp một lần các trường cần thiết từ rag.active vào PostgreSQL riêng. Không lấy tài khoản, đơn, bản nháp, lịch sử hoặc PDF. Chạy một luồng, chặn gọi Luna trong thử nghiệm và chỉ quan sát ID thực sự chọn trước bước sinh. So sánh với 93fc3d3. Dùng tên chuẩn, cụm từ, tín hiệu từ khóa PostgreSQL và độ phủ thuật ngữ, tránh mất thứ tự sau chọn. Không thay đổi dữ liệu nguồn, không tự sửa tên thuốc mơ hồ. Cổng 13035 dành cho quan sát nội bộ. Giữ nguyên 13028.
+Đo bộ 100 câu và các ca nhiều đoạn bổ sung. Tách nhãn theo chủ đề khỏi nhãn đoạn cụ thể. Nội dung thẩm định độc lập và chữ ký chuyên môn do dược sĩ thực hiện ở giai đoạn kiểm định.

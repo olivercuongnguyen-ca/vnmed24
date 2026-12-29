@@ -1,0 +1,142 @@
+[
+ {
+  "id": "F1",
+  "query": "Cách dùng Insulin trong mục phác đồ mềm dẻo?",
+  "ids": [
+   2783
+  ]
+ },
+ {
+  "id": "F2",
+  "query": "Cách dùng Insulin, phần xét nghiệm glucose khi truyền tĩnh mạch liên tục?",
+  "ids": [
+   2784
+  ]
+ },
+ {
+  "id": "F3",
+  "query": "Insulin có lưu ý nào về hiệu ứng Somogyi?",
+  "ids": [
+   2776
+  ]
+ },
+ {
+  "id": "F4",
+  "query": "Cách dùng ciprofloxacin trong mục người bệnh thẩm tách?",
+  "ids": [
+   1148
+  ]
+ },
+ {
+  "id": "F5",
+  "query": "Phần cách dùng ciprofloxacin nói gì về lậu lan tỏa?",
+  "ids": [
+   1146
+  ]
+ },
+ {
+  "id": "F6",
+  "query": "Cách dùng amoxicilin có mục liên cầu khuẩn tan máu beta nhóm A không?",
+  "ids": [
+   400
+  ]
+ },
+ {
+  "id": "F7",
+  "query": "Cách dùng paracetamol đường trực tràng được mô tả ở đâu?",
+  "ids": [
+   2294
+  ]
+ },
+ {
+  "id": "F8",
+  "query": "Công dụng và lưu ý Amlodipine?",
+  "ids": [
+   31,
+   389
+  ]
+ },
+ {
+  "id": "F9",
+  "query": "Cefalexin có chống chỉ định gì?",
+  "ids": [
+   928
+  ]
+ },
+ {
+  "id": "F10",
+  "query": "Cephalexin có tác dụng phụ gì?",
+  "ids": [
+   930
+  ]
+ },
+ {
+  "id": "F11",
+  "query": "Paracetamol là thuốc gì?",
+  "ids": [
+   2286
+  ]
+ },
+ {
+  "id": "F12",
+  "query": "Cho biết công dụng và bảo quản của losartan?",
+  "ids": [
+   3211,
+   3216
+  ]
+ },
+ {
+  "id": "F13",
+  "query": "Tác dụng phụ thì sao?",
+  "ids": [
+   2290
+  ],
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "F14",
+  "query": "Thế còn Ibuprofen?",
+  "ids": [
+   2686
+  ],
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "F15",
+  "query": "Cách dùng insulin phần bữa ăn ít hay nhiều?",
+  "ids": [
+   2780
+  ]
+ },
+ {
+  "id": "F16",
+  "query": "Cách dùng ciprofloxacin mục viêm bàng quang?",
+  "ids": [
+   1147
+  ]
+ },
+ {
+  "id": "F17",
+  "query": "Tôi bị sốt, tư vấn cho tôi dùng Paracetamol như thế nào?",
+  "ids": []
+ },
+ {
+  "id": "F18",
+  "query": "Công dụng Paracetamol và Ibuprofen?",
+  "ids": []
+ },
+ {
+  "id": "F19",
+  "query": "Bảo quản Paracetamol 500 mg?",
+  "ids": []
+ },
+ {
+  "id": "F20",
+  "query": "Công dụng ThuốcZZZ?",
+  "ids": [],
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ }
+]

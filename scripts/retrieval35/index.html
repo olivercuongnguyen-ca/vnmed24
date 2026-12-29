@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VNMED24 · Kiểm thử truy xuất</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fa;color:#163848;font:16px/1.5 system-ui}
+main{max-width:1050px;margin:auto;padding:30px 4%}h1{font-size:clamp(26px,4vw,37px);margin:4px 0}h2{font-size:19px;margin:0 0 12px}
+section{background:white;border:1px solid #d5e6e9;border-radius:16px;padding:20px;margin:16px 0}
+small,p{color:#496575}strong{color:#00766d}button,input,select{font:inherit;border:1px solid #c0d7dc;padding:9px 12px;border-radius:10px;max-width:100%;background:white;color:inherit}
+button{cursor:pointer;background:#006e64;color:white}button:disabled{opacity:.65}form,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+input[type=text]{min-width:150px;flex:1}input[type=checkbox]{accent-color:#00786c}label{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:14px}
+.box{background:#f2f8f9;border-radius:10px;padding:13px}.box b{font-size:23px;color:#006e64}
+.bar{display:block;border-radius:10px;background:#dbe9ec;height:7px;overflow:hidden;margin-top:7px}.bar i{display:block;background:#008c79;height:100%}
+.wrap{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #e4edef}thead{color:#456171}tr.active{background:#e7f9f5}
+#cases{max-height:375px}#cases td:nth-child(2){min-width:190px}#cases th{position:sticky;top:0;background:#f3f9fb}
+</style><main>
+<strong>VNMED24　/　TASK 2</strong>
+<h1>Kiểm thử truy xuất Dược thư</h1>
+<small id="stamp"></small>
+<section><h2>Thử tìm đoạn theo câu hỏi</h2>
+<form id="ask"><input id="q" type="text" aria-label="Câu hỏi" required maxlength="1000" value="Cách dùng ciprofloxacin trong mục người bệnh thẩm tách?"><button id="go">Tìm đoạn</button></form>
+<p><label><input type="checkbox" id="follow" disabled> Hỏi tiếp <span id="who"></span></label></p>
+<div id="reply" role="status">Chỉ dùng câu giả lập. Không gửi dữ liệu cho Luna hay tạo tư vấn.</div>
+<div class="wrap" id="hits"></div></section>
+<section><div class="row"><h2>So sánh trước và sau</h2>
+<select id="subset" aria-label="Nhóm đo"><option value="focus">Nhãn chunk cụ thể</option><option value="topic">Nhãn hoạt chất và chủ đề</option></select></div>
+<div id="bars" class="grid"></div><p id="legend"></p>
+<small>Điểm kỹ thuật trên bộ phát triển. Chưa có xác nhận độc lập của dược sĩ. Top 5 là danh sách ứng viên, Top 3 là các đoạn sẽ được dùng để sinh câu trả lời.</small>
+</section>
+<section><h2>Đối chiếu từng ca</h2>
+<select id="filter" aria-label="Lọc kết quả"></select>
+<div class="wrap" id="cases"></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let prev={},data
+function table(id,heads,rows){
+ const t=document.createElement("table"),h=t.createTHead().insertRow(),b=t.createTBody()
+ for(const x of heads){const th=document.createElement("th");th.textContent=x;h.append(th)}
+ for(const [active,...cells] of rows){const tr=b.insertRow();if(active)tr.className="active";for(const x of cells)tr.insertCell().textContent=x||"—"}
+ el(id).replaceChildren(t)
+}
+el("ask").onsubmit=async e=>{
+ e.preventDefault();el("go").disabled=true;el("reply").textContent="Đang tra cứu…";el("hits").replaceChildren()
+ try{
+ const r=await fetch("/inspect",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:el("q").value,...(el("follow").checked?prev:{})})})
+ if(!r.ok)throw Error()
+ const d=await r.json();el("reply").textContent=d.message
+ el("follow").disabled=!d.subject;el("follow").checked=false;el("who").textContent=d.subject?"về "+d.subject:""
+ prev={previous_subject:d.subject,previous_topic:d.topic}
+ if(d.rows.length)table("hits",["Hạng","Chunk","Mục","Phần","Nguồn","Lựa chọn"],d.rows.map((v,i)=>[v.chosen,i+1,v.id,v.title,v.part,v.page,v.chosen?"Đã chọn":"Dự phòng"]))
+ }catch{el("reply").textContent="Không tra cứu được. Kiểm tra câu hỏi và kết nối."}
+ finally{el("go").disabled=false}
+}
+const group={all:"Tất cả",topic:"Hoạt chất và chủ đề",focus:"Chunk cụ thể",absent:"Thiếu nguồn",guard:"Kiểm soát bổ sung",order:"Hỏi theo đơn",refusal:"Dự kiến từ chối"}
+function bars(){
+ const s=data.scores[el("subset").value];el("bars").replaceChildren()
+ for(const [k,title] of Object.entries({hit1:"Hit@1",recall5:"Recall@5",context3:"Độ phủ @3",precision3:"Độ chính xác @3"})){
+ const card=document.createElement("div");card.className="box"
+ card.innerHTML=title+"<br><b>"+s.after[k]+"%</b><br><small>Trước "+s.before[k]+"%</small><span class=bar><i style='width:"+s.after[k]+"%'></i></span>"
+ el("bars").append(card)}
+ el("legend").textContent=s.count+" câu có bằng chứng tham chiếu. Số câu có đoạn được chọn tăng từ "+s.before.with_context+" lên "+s.after.with_context+"."
+}
+function cases(){
+ const rows=data.cases.filter(c=>el("filter").value==="all"||c.group===el("filter").value)
+ table("cases",["Mã","Câu hỏi","Nhãn","Trước @3","Sau @3","Sau @5"],rows.map(c=>[false,c.id,c.question,c.gold.join(", ")||group[c.group],c.before.context.join(", "),c.after.context.join(", "),c.after.top.join(", ")]))
+}
+fetch("/results").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+ data=d;el("stamp").textContent="Bản chụp "+new Date(d.snapshot).toLocaleString("vi-VN")+" · "+d.size+" đoạn · "+d.drugs+" hoạt chất · "+d.cases.length+" ca"
+ for(const [k,v] of Object.entries(group))el("filter").add(new Option(v,k))
+ el("filter").onchange=cases;el("subset").onchange=bars;bars();cases()
+}).catch(()=>el("stamp").textContent="Chưa có báo cáo phù hợp với bản chụp.")
+</script></html>

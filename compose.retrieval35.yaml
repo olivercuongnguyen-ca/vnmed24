@@ -1,0 +1,36 @@
+name: vnmed24-retrieval35
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: vnmed24
+      POSTGRES_DB: retrieval35
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - snapshot:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U vnmed24 -d retrieval35"]
+      interval: 3s
+      retries: 15
+  preview:
+    build: ./backend
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: retrieval35
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      CONSULT_INTENT: ollama
+      CONSULT_GENERATOR: luna
+      PYTHONPATH: /srv:/lab
+    cpus: 1
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./scripts/retrieval35:/lab:ro
+      - ./fixtures/rag_eval_100.json:/cases.json:ro
+      - ./tests:/tests:ro
+    ports:
+      - "127.0.0.1:13035:8000"
+    command: ["uvicorn","preview:app","--host","0.0.0.0","--port","8000","--no-access-log"]
+volumes:
+  snapshot:
