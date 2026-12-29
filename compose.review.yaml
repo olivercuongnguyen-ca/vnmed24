@@ -3,6 +3,7 @@ services:
     environment:
       RAG_PROVIDER: local
       CONSULT_GENERATOR: ${CONSULT_GENERATOR:-luna}
+      CONSULT_INTENT: ${CONSULT_INTENT:-ollama}
       CONSULT_LUNA_KEY: ${CONSULT_LUNA_KEY:-}
       OPENAI_MODEL: gpt-6-luna
       OPENAI_API_KEY: ""

@@ -6,7 +6,7 @@ import "./consult.css"
 
 type Citation={chunk_id:number,document_title:string,section_title:string,page_ref:string}
 type Source=Citation & {source_name:string,content:string,metadata:{source_url?:string,edition:string}}
-type Answer={outcome:string,subject?:string|null,topic?:keyof typeof topics,generator?:"local"|"luna",answer:string,disclaimer:string,citations:Citation[]}
+type Answer={outcome:string,subject?:string|null,topic?:keyof typeof topics|"definition",generator?:"local"|"luna",answer:string,disclaimer:string,citations:Citation[]}
 type Turn={query:string,result:Answer}
 type Draft={id:number,heading:string,page_ref:string,source_name:string,source_url?:string,volume?:number,original:string,total:number}
 const topics={usage:"Công dụng",administration:"Cách dùng",warnings:"Lưu ý",contra:"Chống chỉ định",effects:"Tác dụng phụ",storage:"Bảo quản"}
@@ -48,15 +48,8 @@ function Conversation(){
     if(busy||!text.trim())return
     setBusy(true);setError("")
     try{
-      const follow=/^(?:(?:còn|vậy)\s+)?(?:bảo quản|cách dùng|công dụng|lưu ý|chống chỉ định|tác dụng phụ)(?:\s+(?:thì sao|ra sao|thế nào|như thế nào))?[?!.\s]*$/iu
-      const definition=/^thuốc (?:đó|này) là (?:(?:loại )?thuốc )?gì[?!.\s]*$/iu
-      const cleaned=text.trim().replace(/^(?:còn |vậy )?thuốc (?:này|đó)\s+/iu,"")
-      const more=/^(?:nói rõ hơn|chi tiết hơn|giải thích thêm|nói kỹ hơn|còn thuốc (?:này|đó) thì sao)[?!.\s]*$/iu
-      const natural=/^(?:có tác dụng phụ gì(?: không)?|chữa bệnh gì|dùng để làm gì|uống thế nào|cần lưu ý gì|bảo quản ra sao)[?!.\s]*$/iu
-      const query=subject&&definition.test(text.trim())?subject+" là gì?":
-        subject&&last?.topic&&more.test(text.trim())?subject+" "+topics[last.topic]+" nói rõ hơn":
-        subject&&(follow.test(cleaned)||natural.test(cleaned))?subject+" "+cleaned:text.trim()
-      const result=await request("chat/drug-qa",{query})
+      const context=subject&&last?.topic?{previous_subject:subject,previous_topic:last.topic}:{}
+      const result=await request("chat/drug-qa",{query:text.trim(),...context})
       setHistory(prev=>[...prev,{query:text.trim(),result}].slice(-12))
       setQ("")
     }catch(e){setError(message(e))}

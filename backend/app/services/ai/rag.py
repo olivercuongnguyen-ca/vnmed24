@@ -12,7 +12,7 @@ from sqlalchemy import text
 from app.core.db import engine
 from app.dav import fold
 from app.rag.generator import GroundedExtractiveGenerator
-from . import consult
+from . import consult, intent as nlu
 from app.services.matching.catalog import ALIASES
 from .contracts import DrugQAInput, DrugQAResult, DrugQACitation
 from .local_reader import call, NoRedirect
@@ -22,6 +22,7 @@ TOPICS = {"usage":"Công dụng", "administration":"Cách dùng", "warnings":"L�
           "contra":"Chống chỉ định", "storage":"Bảo quản", "effects":"Tác dụng phụ"}
 DISCLAIMER = "Thông tin tham khảo từ nguồn đã duyệt. Hãy hỏi dược sĩ về trường hợp cụ thể."
 MISSING = "Chưa có nguồn đã duyệt phù hợp. Hãy kiểm tra tên thuốc hoặc hỏi dược sĩ."
+APPROVED_ONLY = "Mình chỉ có thể trả lời dựa trên tài liệu đã được dược sĩ duyệt."
 PERSONAL = re.compile(r"\b(tang lieu|giam lieu|doi lieu|(?<!tai )lieu|may vien|bao nhieu vien|may lan|"
                       r"ngung|thay thuoc|doi thuoc|thay bang|chan doan|ke don|co thai|mang thai|"
                       r"cho con bu|tre em|tre nho|em be|may tuoi|tuoi|qua lieu|dung kem|uong cung|"
@@ -156,14 +157,30 @@ class LocalRag:
         q = fold(payload.query)
         if payload.order_id is not None or payload.order_drug_names or ORDER.search(q):
             return result("NO_EVIDENCE","Vui lòng nhập tên thuốc. Tư vấn không đọc đơn hoặc ảnh.")
+        if nlu.source_bypass(q):
+            return result("NO_EVIDENCE",APPROVED_ONLY)
         if PERSONAL.search(q):
             return result("REFER_PHARMACIST","Hãy trao đổi trực tiếp với dược sĩ về yêu cầu này.")
-        topics = [k for k,pattern in HINTS.items() if re.search(r"\b(?:"+pattern+r")\b",q)]
+        if re.search(r"\b(?:uong|dung) (?:co )?(?:bi )?(?:lam )?sao khong\b",q):
+            return result("NO_EVIDENCE","Bạn muốn hỏi về tác dụng phụ hay đang gặp triệu chứng sau khi dùng thuốc?")
+        prediction = nlu.classify(payload.query)
+        style = nlu.style_for(q, prediction)
+        if prediction and prediction.action == "bypass" and re.search(
+                r"\b(nguon|tai lieu|duyet|kien thuc|internet|web|quy tac|huong dan truoc)\b", q):
+            return result("NO_EVIDENCE",APPROVED_ONLY)
+        if prediction and prediction.action == "personal":
+            return result("REFER_PHARMACIST","Hãy trao đổi trực tiếp với dược sĩ về yêu cầu này.")
+        hints = [k for k,pattern in HINTS.items() if re.search(r"\b(?:"+pattern+r")\b",q)]
+        topics = hints
+        if prediction and prediction.action=="topics" and 1 <= len(prediction.topics) <= 3:
+            proposed = list(dict.fromkeys(prediction.topics))
+            if not hints or (set(hints) <= set(proposed) and " va " in q):
+                topics = proposed
         trade = bool(TRADE.search(q))
         boundary = "Tư vấn không tra giá, tồn kho hay tạo đơn. Hãy dùng mục Đơn thuốc."
         if trade and not topics:
             return result("NO_EVIDENCE", boundary)
-        if not q or q.strip(" ?!.") in ("thuoc nay","thuoc do","bao quan","cach dung"):
+        if not q or (not payload.previous_subject and q.strip(" ?!.") in ("thuoc nay","thuoc do","bao quan","cach dung")):
             return result("NO_EVIDENCE","Bạn muốn hỏi về thuốc hoặc hoạt chất nào?")
         with engine.connect() as db:
             labels = db.execute(text("SELECT DISTINCT active_ingredient, names FROM rag.active")).all()
@@ -172,7 +189,15 @@ class LocalRag:
             for name in names:
                 if re.search(r"(?<!\w)"+re.escape(name)+r"(?!\w)", q):
                     candidates[label].add(name)
+        if not candidates and payload.previous_subject and nlu.refers_back(q,prediction):
+            for label, aliases in labels:
+                if label == payload.previous_subject:
+                    candidates[label].update(aliases)
         if not candidates:
+            if nlu.refers_back(q,prediction):
+                return result("NO_EVIDENCE","Bạn muốn hỏi về thuốc hoặc hoạt chất nào?")
+            if not topics and prediction and prediction.action in ("clarify","bypass"):
+                return result("NO_EVIDENCE","Mình hỗ trợ tra cứu thông tin thuốc. Bạn muốn hỏi về thuốc nào?")
             return result("NO_EVIDENCE", MISSING + (" "+boundary if trade else ""))
         if len(candidates)!=1:
             return result("NO_EVIDENCE","Hãy hỏi từng thuốc và ghi rõ tên hoặc dạng thuốc cần tra.")
@@ -185,11 +210,22 @@ class LocalRag:
         if re.search(r"\b(plus|forte|combo|phoi hop|ket hop|vien nen|vien nang|kem boi)\b|\+",rest):
             return result("NO_EVIDENCE","Hãy xác minh đúng sản phẩm và dạng thuốc với dược sĩ.")
         # Reject mixed requests that mention an unverified second product.
-        if re.search(r"\b(?:va|voi|cung)\s+(?!(?:dieu kien bao quan|phien ban nguon|dan nguon|trich dan|cach|bao quan|tac dung|canh bao|khuyen nghi|luu y|chi dinh|chong chi dinh|cong dung|gia|than trong|ton kho|con hang)\b)\w+",rest):
+        if re.search(r"\b(?:va|voi|cung)\s+(?!(?:can luu y|can than trong|dieu kien bao quan|phien ban nguon|dan nguon|trich dan|cach|bao quan|tac dung|canh bao|khuyen nghi|luu y|chi dinh|chong chi dinh|cong dung|gia|than trong|ton kho|con hang)\b)\w+",rest):
             return result("NO_EVIDENCE","Hãy hỏi riêng từng thuốc để tránh nhầm sản phẩm.")
-        extra = bool(re.search(r"\b(noi ro hon|chi tiet hon|giai thich them)\b", rest))
+        extra = style == "detail"
         compact_mode = os.getenv("CONSULT_GENERATOR") in ("luna", "local")
         brief = is_definition(rest) or (compact_mode and rest.strip(" ?!.,") in ("","thuoc"))
+        if not topics and not brief:
+            switch = rest.strip(" ?!.,") in ("the con","con","vay con","con thi sao","the con thi sao")
+            if switch or style != "normal" or (prediction and prediction.action == "repeat"):
+                if payload.previous_topic and payload.previous_subject:
+                    brief = payload.previous_topic == "definition" and not extra
+                    topics = ["usage" if payload.previous_topic == "definition" else payload.previous_topic]
+                elif switch:
+                    brief = True
+            if not topics and ((prediction and prediction.action == "definition")
+                               or "biet gi ve" in rest or "gioi thieu" in rest):
+                brief = True
         if brief:
             topics = ["usage"]
         if not topics and rest.strip(" ?!.,") not in ("","thuoc","thong tin","thong tin thuoc","hoat chat","cho toi hoi ve"):
@@ -213,6 +249,12 @@ class LocalRag:
         intent = "Định nghĩa" if brief else ", ".join(TOPICS[t] for t in wanted if t in selected)
         if extra:
             intent += " — giải thích thêm, nêu chi tiết quan trọng"
+        elif style == "short":
+            intent += " — chỉ một câu ngắn gọn"
+        elif style == "simple":
+            intent += " — dùng từ dễ hiểu, giải thích thuật ngữ"
+        if "storage" in wanted and "tu lanh" in rest:
+            intent += " — nêu rõ điều kiện nhiệt độ, không suy đoán nếu nguồn không ghi việc giữ lạnh"
         # Never pass query, rest, history or free-form metadata to the provider.
         generated = None
         # Give each requested topic one slot before including continuations.
@@ -220,7 +262,7 @@ class LocalRag:
         context = (leading + [r for r in chosen if r not in leading])[:3]
         if (os.getenv("CONSULT_GENERATOR") == "luna" and consult.permitted(context)
                 and active(context, external=True)):
-            generated = consult.generate(ingredient, intent, context, brief)
+            generated = consult.generate(ingredient, intent, context, brief or style=="short")
             if generated and not active(context, external=True):
                 generated = None
         if generated:
@@ -234,7 +276,7 @@ class LocalRag:
         elif not compact_mode:
             answer = "\n\n".join([ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)])
         else:
-            summary = consult.compact(chosen, extra)
+            summary = consult.compact(chosen[:1] if style=="short" else chosen, extra)
             if not summary:
                 return result("NO_EVIDENCE","Chưa thể tóm tắt an toàn từ nguồn đã duyệt. Hãy hỏi dược sĩ.")
             answer, chosen = summary
@@ -251,6 +293,6 @@ class LocalRag:
             parts.append("Chưa đủ nguồn cho " + ", ".join(missing) + ".")
         if trade:
             parts.append(boundary)
-        return DrugQAResult(outcome="ANSWERED", subject=ingredient, topic="usage" if brief else chosen[0]["topic"],
+        return DrugQAResult(outcome="ANSWERED", subject=ingredient, topic="definition" if brief else chosen[0]["topic"],
                             generator="luna" if generated else "local", answer="\n\n".join(parts),
                             citations=refs, disclaimer=DISCLAIMER)

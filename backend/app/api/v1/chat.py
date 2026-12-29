@@ -15,7 +15,7 @@ router = APIRouter(prefix="/chat", tags=["chat"], dependencies=[Depends(require_
 def ask_drug_qa(payload: DrugQARequest):
     if payload.order_id is not None or payload.order_drug_names:
         raise HTTPException(422, "Chỉ nhận câu hỏi tư vấn độc lập.")
-    return get_drug_qa_engine(provider="local").answer(DrugQAInput(query=payload.query)).model_dump()
+    return get_drug_qa_engine(provider="local").answer(DrugQAInput(**payload.model_dump())).model_dump()
 
 
 @router.get("/sources/{chunkId}", response_model=KnowledgeChunkSourceRead)

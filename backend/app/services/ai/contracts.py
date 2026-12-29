@@ -36,6 +36,8 @@ class PartnerSuggestion(BaseModel):
 
 class DrugQAInput(BaseModel):
     query: str = Field(..., min_length=1)
+    previous_subject: str | None = Field(None, max_length=250)
+    previous_topic: Literal["definition","usage","administration","effects","contra","storage","warnings"] | None = None
     order_id: str | None = None
     order_drug_names: list[str] = Field(default_factory=list)
 
