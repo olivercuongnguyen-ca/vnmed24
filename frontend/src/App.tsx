@@ -1,80 +1,172 @@
-import { useEffect, useState } from "react"
-import { createRoot } from "react-dom/client"
-import "./style.css"
-import { Review } from "./Review"
-import { Medicines } from "./Medicines"
-import { DemoChat } from "./DemoChat"
+import { AnimatePresence, MotionConfig, motion } from "framer-motion"
+import { BottomNav } from "./components/BottomNav"
+import { BottomSheet } from "./components/BottomSheet"
+import { CameraFab } from "./components/CameraFab"
+import { OrderSuccessModal } from "./components/ConfirmModal"
+import { MobileFrame } from "./components/MobileFrame"
+import { TopHeader } from "./components/TopHeader"
+import { DemoAppProvider, useDemoApp } from "./context/DemoAppContext"
+import { LoginScreen } from "./features/auth/LoginScreen"
+import { AiRagChatScreen } from "./features/buyer/AiRagChatScreen"
+import { BuyerChatScreen } from "./features/buyer/BuyerChatScreen"
+import { BuyerHomeScreen } from "./features/buyer/BuyerHomeScreen"
+import { BuyerOrdersScreen } from "./features/buyer/BuyerOrdersScreen"
+import { BuyerProfileScreen } from "./features/buyer/BuyerProfileScreen"
+import { CameraScanScreen } from "./features/buyer/CameraScanScreen"
+import { OrderTrackingScreen } from "./features/buyer/OrderTrackingScreen"
+import { QuoteReviewScreen } from "./features/buyer/QuoteReviewScreen"
+import { ConsultInboxScreen } from "./features/pharmacist/ConsultInboxScreen"
+import { OrderApprovalScreen } from "./features/pharmacist/OrderApprovalScreen"
+import { PharmacistChatScreen } from "./features/pharmacist/PharmacistChatScreen"
+import { PharmacistProfileScreen } from "./features/pharmacist/PharmacistProfileScreen"
+import {
+  PharmacistInventoryScreen,
+  PharmacistQueueScreen,
+  PharmacistReturnsScreen,
+} from "./features/pharmacist/PharmacistQueueScreen"
+import { ReviseOrderScreen } from "./features/pharmacist/ReviseOrderScreen"
+import { ShipperDeliveryScreen } from "./features/shipper/ShipperDeliveryScreen"
 
-type Health = {
-  medicines: number
-  documents: number
-  chunks: number
-  storage: boolean
-  database: boolean
-}
+function ScreenRouter() {
+  const {
+    screen,
+    navDirection,
+    successModal,
+    closeSuccessModal,
+    navigate,
+    originalRxOpen,
+    setOriginalRxOpen,
+    activeOrder,
+    toastMessage,
+  } = useDemoApp()
 
-const views = {
-  buyer: ["Khách hàng", "Gửi ảnh đơn thuốc", "Xem và xác nhận báo giá", "Theo dõi giao hàng"],
-  pharmacist: ["Dược sĩ", "Đối chiếu ảnh và duyệt đơn", "Nhập giá và xác nhận còn hàng", "Cập nhật giao hàng"],
-}
-
-function App() {
-  const [role, choose] = useState<keyof typeof views>("buyer")
-  const [data, setData] = useState<Health>()
-  const [pending, setPending] = useState(true)
-  const [checked, setChecked] = useState("")
-
-  async function refresh() {
-    setPending(true)
-    try {
-      const res = await fetch("/api/v1/health", { signal: AbortSignal.timeout(8000) })
-      if (!res.ok) throw Error()
-      const response: Health = await res.json()
-      if (!response.storage || !response.database) throw Error()
-      setData(response)
-    } catch {
-      setData(undefined)
-    } finally {
-      setChecked(new Date().toLocaleTimeString("vi-VN"))
-      setPending(false)
+  const renderScreen = () => {
+    switch (screen) {
+      case "login":
+        return <LoginScreen />
+      case "buyer-home":
+        return <BuyerHomeScreen />
+      case "buyer-orders":
+        return <BuyerOrdersScreen />
+      case "buyer-profile":
+        return <BuyerProfileScreen />
+      case "buyer-camera":
+        return <CameraScanScreen />
+      case "buyer-quote-4a":
+        return <QuoteReviewScreen mode="4a" />
+      case "buyer-quote-4b":
+        return <QuoteReviewScreen mode="4b" />
+      case "buyer-tracking-4d":
+        return <OrderTrackingScreen />
+      case "buyer-ai-rag":
+        return <AiRagChatScreen />
+      case "buyer-chat-9a":
+        return <BuyerChatScreen mode="9a" />
+      case "buyer-chat-9b":
+        return <BuyerChatScreen mode="9b" />
+      case "pharmacist-queue":
+        return <PharmacistQueueScreen />
+      case "pharmacist-approval-7":
+        return <OrderApprovalScreen />
+      case "pharmacist-consult-10":
+        return <ConsultInboxScreen />
+      case "pharmacist-chat-11":
+        return <PharmacistChatScreen />
+      case "pharmacist-revise-12":
+        return <ReviseOrderScreen />
+      case "pharmacist-inventory":
+        return <PharmacistInventoryScreen />
+      case "pharmacist-returns":
+        return <PharmacistReturnsScreen />
+      case "pharmacist-profile":
+        return <PharmacistProfileScreen />
+      case "shipper-delivery":
+        return <ShipperDeliveryScreen />
     }
   }
-  useEffect(() => { void refresh() }, [])
 
-  return <>
-    <header><div><b><i>+</i> VNMED<span>24</span></b><small>Môi trường thử nghiệm</small></div></header>
-    <main>
-      <p className="label">HỆ THỐNG QUẢN LÝ ĐƠN THUỐC</p>
-      <h1>Nền tảng VNMED24</h1>
-      <a href="/medicines">Tra cứu thuốc từ Cục Quản lý Dược →</a>
-      <p>Danh mục thuốc dùng dữ liệu DAV. Quy trình xử lý đơn bên dưới sử dụng dữ liệu giả lập.</p>
-      <section>
-        <div className="row">
-          <h2>Trạng thái hệ thống</h2>
-          <button disabled={pending} onClick={refresh}>↻　Kiểm tra lại</button>
+  return (
+    <MobileFrame>
+      {/* Global fixed TopHeader on all post-login screens */}
+      {screen !== "login" && <TopHeader />}
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={screen}
+          initial={{ opacity: 0, x: navDirection * 22 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: navDirection * -16 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className={`flex-1 flex flex-col h-full min-h-0 overflow-hidden ${
+            screen !== "login" ? "pt-[60px]" : ""
+          }`}
+        >
+          {renderScreen()}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Buyer Camera FAB & Role Bottom Navigation */}
+      <CameraFab />
+      <BottomNav />
+
+      {/* 4C Order Success Modal */}
+      <OrderSuccessModal
+        payload={successModal}
+        onViewDetail={() => {
+          const orderId = successModal?.orderId ?? "order-089"
+          closeSuccessModal()
+          navigate("buyer-tracking-4d", orderId)
+        }}
+        onGoHome={() => {
+          closeSuccessModal()
+          navigate("buyer-home")
+        }}
+      />
+
+      {/* Original Prescription Image/PDF Viewer Sheet */}
+      <BottomSheet
+        open={originalRxOpen}
+        onClose={() => setOriginalRxOpen(false)}
+        title="Ảnh / PDF đơn thuốc gốc"
+        subtitle={activeOrder.sourceFileName ?? "IMG_20261228_1023.jpg"}
+        heightClass="max-h-[82%]"
+      >
+        <div className="bg-surface rounded-2xl border border-outline-variant p-2">
+          <img
+            src="/assets/prescription-sample.png"
+            alt="Ảnh chụp đơn thuốc gốc"
+            className="w-full rounded-xl object-cover aspect-[3/4]"
+          />
         </div>
-        <p role="status" className={data ? "ok" : "waiting"}>
-          {pending ? "Đang kiểm tra…" : data ? "●  API, PostgreSQL và vùng lưu ảnh đã sẵn sàng" : "Chưa kết nối được. Kiểm tra API, cơ sở dữ liệu và vùng lưu ảnh."}
-          {!pending && <time>{checked}</time>}
-        </p>
-        <div className="stats">
-          {([["Tổng bản ghi thuốc", data?.medicines], ["Tài liệu mẫu", data?.documents], ["Đoạn kiến thức", data?.chunks]] as const)
-            .map(([title, value]) => <div key={title}><strong>{value ?? "—"}</strong>{title}</div>)}
-        </div>
-      </section>
-      <section>
-        <div className="row"><h2>Quy trình dự kiến</h2>
-          <div className="switch">{(Object.keys(views) as (keyof typeof views)[]).map(key =>
-            <button key={key} aria-pressed={key === role} onClick={() => choose(key)}>{views[key][0]}</button>)}</div>
-        </div>
-        <ol>{views[role].slice(1).map(step => <li key={step}>{step}</li>)}</ol>
-      </section>
-      <footer>Bản khởi tạo · Chưa tiếp nhận đơn thật hoặc cung cấp tư vấn y tế.</footer>
-    </main>
-  </>
+      </BottomSheet>
+
+      {/* Lightweight Toast Feedback */}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18 }}
+            role="status"
+            className="absolute top-[70px] left-4 right-4 z-50 pointer-events-none flex justify-center"
+          >
+            <div className="px-4 py-2 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-semibold shadow-lg text-center">
+              {toastMessage}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MobileFrame>
+  )
 }
 
-createRoot(document.getElementById("root")!).render(
-  /^\/medicines(?:\/\d+)?\/?$/.test(location.pathname) ? <Medicines /> :
-  new URLSearchParams(location.search).has("demo-chat") ? <DemoChat /> : (import.meta as ImportMeta & {env:{VITE_MAIN_AI?:string}}).env.VITE_MAIN_AI==="1" ? <Review /> : <App />
-)
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <DemoAppProvider>
+        <ScreenRouter />
+      </DemoAppProvider>
+    </MotionConfig>
+  )
+}
