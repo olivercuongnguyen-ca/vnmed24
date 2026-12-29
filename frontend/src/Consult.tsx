@@ -1,8 +1,10 @@
 import {ReviewQueue} from "./ReviewQueue"
 import {ApprovedLibrary,type Publication} from "./ApprovedLibrary"
 import {Monographs, type Article, type Segment} from "./Monographs"
-import {useEffect,useState} from "react"
+import {useEffect,useLayoutEffect,useRef,useState} from "react"
+import {ArrowUpRight,BookOpen,LoaderCircle,LockKeyhole,MoonStar,Pill,RotateCcw,SendHorizontal,ShieldPlus,Sparkles,Thermometer,X} from "lucide-react"
 import "./consult.css"
+import "./conversation.css"
 
 type Citation={chunk_id:number,document_title:string,section_title:string,page_ref:string}
 type Source=Citation & {source_name:string,content:string,metadata:{source_url?:string,edition:string}}
@@ -20,65 +22,142 @@ async function request(path:string,data?:object,method=data?"POST":"GET"){
 function message(e:unknown){return e instanceof Error?e.message:"Chưa thể thực hiện yêu cầu."}
 
 function Reference({citation,index}:{citation:Citation,index:number}){
+  const dialog=useRef<HTMLDialogElement>(null)
   const [source,setSource]=useState<Source>()
+  const [loading,setLoading]=useState(false)
   const [error,setError]=useState("")
-  async function toggle(){
-    if(source){setSource(undefined);return}
-    setError("")
-    try{setSource(await request("chat/sources/"+citation.chunk_id))}catch(e){setError(message(e))}
+  async function open(){
+    if(loading)return
+    setSource(undefined);setError("");setLoading(true)
+    dialog.current?.showModal()
+    try{setSource(await request("chat/sources/"+citation.chunk_id))}
+    catch(e){setError(message(e))}
+    finally{setLoading(false)}
   }
   return <div className="reference">
-    <button onClick={toggle} aria-expanded={!!source}>[{index+1}] {citation.document_title} · {citation.page_ref}</button>
-    {source&&<blockquote>{source.source_name} · {source.metadata.edition} · {source.page_ref}
-      <p>{source.content}</p>
-      {source.metadata.source_url?.startsWith("https://api.fda.gov/")&&<a rel="noreferrer" target="_blank" href={source.metadata.source_url}>Xem nhãn gốc ↗</a>}
-    </blockquote>}
-    {error&&<p role="alert">{error}</p>}
+    <button type="button" onClick={open} disabled={loading} aria-haspopup="dialog" title={citation.document_title}>
+      <BookOpen size={15}/><span>[{index+1}] {citation.section_title} · {citation.page_ref}</span>
+    </button>
+    <dialog ref={dialog} aria-label="Nguồn trích dẫn" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div className="source-heading"><strong>[{index+1}] {citation.document_title}</strong>
+        <button aria-label="Đóng nguồn" onClick={()=>dialog.current?.close()}><X size={19}/></button>
+      </div>
+      {loading&&<p role="status">Đang mở nguồn…</p>}
+      {source&&<blockquote tabIndex={0}><strong>{source.source_name} · {source.page_ref}</strong>
+        <p>{source.content}</p>
+        {source.metadata.source_url?.startsWith("https://api.fda.gov/")&&<a rel="noreferrer" target="_blank" href={source.metadata.source_url}>Xem nhãn gốc ↗</a>}
+      </blockquote>}
+      {error&&<p role="alert">{error}</p>}
+    </dialog>
+  </div>
+}
+
+const examples=[
+  {icon:Pill,label:"Nhận biết thuốc",text:"Paracetamol là thuốc gì?"},
+  {icon:Thermometer,label:"Bảo quản",text:"Bảo quản amoxicillin thế nào?"},
+  {icon:ShieldPlus,label:"Thận trọng",text:"Cần lưu ý gì khi dùng insulin?"}
+]
+
+function Welcome({choose}:{choose:(q:string)=>void}){
+  return <div className="luna-welcome">
+    <svg className="luna-art" viewBox="0 0 184 114" aria-hidden="true">
+      <defs>
+        <linearGradient id="pill-mint" x2="0" y2="1"><stop stopColor="#57e1c4"/><stop offset="1" stopColor="#00877f"/></linearGradient>
+        <linearGradient id="pill-pearl" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#c8e6f5"/></linearGradient>
+      </defs>
+      <circle cx="92" cy="55" r="52" fill="#def8f3"/>
+      <ellipse cx="92" cy="57" rx="80" ry="28" fill="none" stroke="#9cded7" strokeDasharray="4 5" transform="rotate(16 92 57)"/>
+      <ellipse cx="92" cy="101" rx="35" ry="4" fill="#b6e4dc"/>
+      <g transform="translate(92 54) rotate(-42)" strokeWidth="1.5">
+        <rect x="-46" y="-21" width="92" height="42" rx="21" fill="url(#pill-pearl)" stroke="#8cbacb"/>
+        <path d="M0 -21H25a21 21 0 0 1 0 42H0Z" fill="url(#pill-mint)" stroke="#00988b"/>
+        <path d="M-36 -9q4 -5 11 -5h50q5 0 9 4" stroke="white" strokeWidth="4" opacity=".7" strokeLinecap="round" fill="none"/>
+      </g>
+      <path d="M40 9q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13M149 50q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9" fill="#00a896"/>
+      <path d="M134 83h14m-7-7v14" stroke="#4e95d2" strokeWidth="5" strokeLinecap="round"/>
+      <circle cx="24" cy="67" r="4" fill="#83bce5"/>
+    </svg>
+    <h2>Bạn muốn hỏi về thuốc nào?</h2>
+    <p>Nhập tên thuốc hoặc hoạt chất để Luna tra cứu trong tài liệu đã được dược sĩ duyệt.</p>
+    <div className="luna-examples">{examples.map(({icon:Icon,label,text})=>
+      <button key={label} onClick={()=>choose(text)}>
+        <span><Icon size={18}/>{label}<ArrowUpRight size={16}/></span>{text}
+      </button>)}</div>
   </div>
 }
 
 function Conversation(){
   const [q,setQ]=useState("")
   const [history,setHistory]=useState<Turn[]>([])
-  const [busy,setBusy]=useState(false)
+  const [pending,setPending]=useState("")
   const [error,setError]=useState("")
+  const list=useRef<HTMLDivElement>(null)
+  const input=useRef<HTMLInputElement>(null)
+  const busy=!!pending
   const last=history[history.length-1]?.result
   const subject=last?.outcome==="ANSWERED"?(last.subject||""):""
+  useLayoutEffect(()=>{
+    const log=list.current
+    if(!log)return
+    function scrollLatest(){
+      if(!log)return
+      const reply=log.querySelector<HTMLElement>(".turn:last-child .reply")
+      log.scrollTop=reply?Math.min(log.scrollHeight,reply.offsetTop-10):log.scrollHeight
+    }
+    scrollLatest()
+    const observer=new ResizeObserver(scrollLatest)
+    observer.observe(log)
+    return ()=>observer.disconnect()
+  },[history,pending,error])
+  function reset(){
+    setHistory([]);setQ("");setError("");input.current?.focus()
+  }
   async function ask(text:string){
-    if(busy||!text.trim())return
-    setBusy(true);setError("")
+    const query=text.trim()
+    if(busy||!query)return
+    setPending(query);setError("");setQ("")
     try{
       const context=subject&&last?.topic?{previous_subject:subject,previous_topic:last.topic}:{}
-      const result=await request("chat/drug-qa",{query:text.trim(),...context})
-      setHistory(prev=>[...prev,{query:text.trim(),result}].slice(-12))
-      setQ("")
-    }catch(e){setError(message(e))}
-    finally{setBusy(false)}
+      const result=await request("chat/drug-qa",{query,...context})
+      setHistory(prev=>[...prev,{query,result}].slice(-12))
+    }catch(e){setError(message(e));setQ(query)}
+    finally{setPending("")}
   }
-  return <section className="consult">
-    <div className="row"><h2>Hỏi về thuốc hoặc hoạt chất</h2>
-      {history.length>0&&<button disabled={busy} onClick={()=>{setHistory([]);setQ("");setError("")}}>Hỏi lại từ đầu</button>}</div>
-    <p>Chỉ sử dụng nguồn đã được dược sĩ duyệt. Tư vấn độc lập với ảnh đơn, giá và kho hàng.</p>
-    {!history.length&&<div className="actions">{["Paracetamol là thuốc gì?","Bảo quản amoxicillin thế nào?","Công dụng Amlodipin"].map(v=>
-      <button key={v} disabled={busy} onClick={()=>setQ(v)}>{v}</button>)}</div>}
-    {history.map((t,i)=><div key={i} className="turn">
-      <div className="question">{t.query}</div>
-      <div className="reply"><small>{t.result.outcome==="ANSWERED"?(t.result.generator==="luna"?"Luna · Từ tài liệu đã duyệt":"Trích xuất tại chỗ · Từ tài liệu đã duyệt"):t.result.outcome==="REFER_PHARMACIST"?"Cần dược sĩ tư vấn":"Giới hạn tra cứu"}</small>
-        <p>{t.result.answer}</p>
-        {t.result.citations.map((c,j)=><Reference key={c.chunk_id} citation={c} index={j}/>)}
-        {t.result.citations.length>0&&<small>{t.result.disclaimer}</small>}
-      </div>
-    </div>)}
-    {subject&&<div className="actions"><small>Hỏi tiếp về {subject}</small>{Object.values(topics).map(v=>
-      <button key={v} disabled={busy} onClick={()=>void ask(subject+" "+v)}>{v}</button>)}</div>}
-    {subject&&last?.topic&&<button disabled={busy} onClick={()=>void ask("Nói rõ hơn")}>Nói rõ hơn</button>}
-    {error&&<p className="waiting" role="alert">{error}</p>}
-    <form className="actions composer" onSubmit={e=>{e.preventDefault();void ask(q)}}>
-      <input aria-label="Câu hỏi tư vấn" maxLength={1000} autoComplete="off" value={q} disabled={busy}
-        placeholder="Nhập tên thuốc hoặc câu hỏi…" onChange={e=>setQ(e.target.value)}/>
-      <button disabled={busy||!q.trim()} className="solid">{busy?"Đang tra…":"Gửi câu hỏi"}</button>
-    </form>
-    <small>Không nhập thông tin cá nhân. Tin nhắn chỉ hiển thị trong phiên tư vấn này.</small>
+  return <section className="consult" aria-label="Hội thoại tư vấn thuốc">
+    <div className="luna-bar">
+      <span className="luna-avatar"><MoonStar size={21}/></span>
+      <div><strong>Luna</strong><span>Trợ lý tra cứu thuốc</span></div>
+      {(history.length>0||busy||error)&&<button disabled={busy} onClick={reset}><RotateCcw size={15}/>Hỏi lại từ đầu</button>}
+    </div>
+    <div className="luna-log" ref={list} role="log" aria-label="Tin nhắn" tabIndex={0}>
+      {!history.length&&!busy&&<Welcome choose={text=>{setQ(text);input.current?.focus()}}/>}
+      {history.map(({query,result},i)=><div key={i+"-"+query} className="turn">
+        <div className="question">{query}</div>
+        <div className="reply">
+          <strong><MoonStar size={16}/>{result.outcome==="ANSWERED"?"Luna":result.outcome==="REFER_PHARMACIST"?"Cần dược sĩ tư vấn":"Luna · Thông báo"}</strong>
+          <p>{result.answer}</p>
+          {result.citations.length>0&&<div className="luna-sources">{result.citations.map((c,j)=>
+            <Reference key={c.chunk_id} citation={c} index={j}/>)}</div>}
+          {result.citations.length>0&&<small>{result.disclaimer}</small>}
+        </div>
+      </div>)}
+      {busy&&<div className="turn"><div className="question">{pending}</div>
+        <div className="reply" role="status"><strong><LoaderCircle className="spin" size={17}/>Luna đang tra cứu…</strong></div>
+      </div>}
+      {error&&<div role="alert">{error} Bạn có thể gửi lại câu hỏi.</div>}
+    </div>
+    <div className="luna-bottom">
+      {subject&&!busy&&<div className="luna-follow" aria-label={"Hỏi tiếp về "+subject}>
+        {last?.topic&&<button onClick={()=>void ask("Nói rõ hơn")}><Sparkles size={14}/>Nói rõ hơn</button>}
+        {Object.values(topics).map(v=><button key={v} onClick={()=>void ask(subject+" "+v)}>{v}</button>)}
+      </div>}
+      <form className="composer" onSubmit={e=>{e.preventDefault();void ask(q)}}>
+        <input aria-label="Câu hỏi tư vấn" ref={input} maxLength={1000} autoComplete="off" enterKeyHint="send"
+          value={q} readOnly={busy} placeholder="Nhập tên thuốc hoặc câu hỏi…" onChange={e=>setQ(e.target.value)}/>
+        <button aria-label="Gửi câu hỏi" disabled={busy||!q.trim()}><SendHorizontal size={20}/></button>
+      </form>
+      <small><LockKeyhole size={12}/>Không nhập thông tin cá nhân hoặc đơn thuốc thật.</small>
+    </div>
   </section>
 }
 

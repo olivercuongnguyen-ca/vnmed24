@@ -1,0 +1,128 @@
+/* Limit the fixed-height shell to chat. Source review keeps document scrolling. */
+.review:has(.consult){
+  --teal:#007e73;--muted:#516e80;--line:#dbe7ed;
+  height:100dvh;min-height:0;display:flex;flex-direction:column;
+  background:linear-gradient(130deg,#ecf8f6,#f4f8fb 50%,#eff6fc);
+  color:#13374d
+}
+.review:has(.consult) button{cursor:pointer;transition:background .15s,transform .15s,color .15s}
+.review:has(.consult) button:active:not(:disabled){transform:scale(.97)}
+.review:has(.consult) button:hover:not(:disabled){box-shadow:none;color:var(--teal);background:#eefaf8}
+.review:has(.consult) button:disabled{cursor:default}
+.review:has(.consult) button:focus-visible,.luna-log:focus-visible{outline:2px solid #007e73;outline-offset:-2px}
+.review:has(.consult)>header{background:white;border-bottom:1px solid var(--line)}
+.review:has(.consult)>header>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.review:has(.consult)>header b{display:flex;align-items:center;font-size:19px;letter-spacing:-.8px}
+.review:has(.consult)>header b span{color:#008f82}
+.review:has(.consult)>header i{display:grid;place-content:center;width:31px;height:31px;color:white;background:#009f8f;border-radius:10px;font:700 28px/1 Arial;margin-right:8px}
+.review:has(.consult)>header button{font-size:14px;padding:0 13px;font-weight:500;border-radius:10px}
+.review:has(.consult)>header>div>button{color:var(--muted);font-size:13px}
+.review:has(.consult) nav button[aria-pressed=true]{background:#e4f7f3;color:#00746a;font-weight:650}
+.review:has(.consult)>main{display:grid;width:min(1060px,92%);flex:1;min-height:0;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;gap:14px 0;padding:20px 0 12px}
+.review:has(.consult) main>h1{grid-area:1/1;align-self:center;font-size:28px;font-weight:700;margin:0;letter-spacing:-.7px}
+.review:has(.consult) main>.row{grid-area:3/2;line-height:1}
+.review:has(.consult) main>.row .label{display:none}
+.review:has(.consult) main>.row a,.review:has(.consult) footer{font-size:12px;color:var(--muted);margin:0}
+.review:has(.consult) footer{grid-area:3/1}
+.review:has(.consult) .chooser{grid-area:1/2;margin:0;justify-self:end;gap:3px;background:#dfebef;border-radius:13px;padding:4px}
+.review:has(.consult) .chooser button{border-radius:10px;font-weight:600;padding:0 16px;min-height:34px;font-size:14px}
+.review:has(.consult) .chooser [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 2px 5px #15455213}
+.review:has(.consult) main>p{position:fixed;z-index:3;top:60px;left:5%;max-width:90%;background:white;padding:8px}
+.review section.consult{grid-area:2/1/3/-1;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;margin:0;overflow:hidden;border-radius:20px;border-color:var(--line);box-shadow:0 8px 32px #2156720c}
+.consult :is(.luna-bar,.luna-avatar,button,.reply strong,.composer,.luna-bottom small){display:flex;align-items:center;gap:7px}
+.luna-bar{padding:14px 26px;border-bottom:1px solid var(--line)}
+.luna-bar .luna-avatar{width:40px;height:40px;justify-content:center;border-radius:14px;background:linear-gradient(135deg,#00af98,#00748b);color:white;margin-right:4px}
+.luna-bar strong,.luna-bar div span{display:block;line-height:1.35}
+.luna-bar div span{font-size:12px;color:var(--muted)}
+.luna-bar button{margin-left:auto;color:var(--muted);font-size:13px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.luna-log{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;display:flex;flex-direction:column;padding:20px clamp(16px,5vw,68px);background:linear-gradient(#f6fafc,#fff)}
+.luna-welcome{width:min(100%,740px);margin:auto;text-align:center}
+.luna-art{display:block;margin:0 auto 10px;height:clamp(76px,13vh,126px)}
+.luna-welcome h2{font-size:clamp(22px,2.1vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.6px}
+.luna-welcome p{margin:9px auto 25px;font-size:15px;line-height:1.6;color:var(--muted);max-width:490px}
+.luna-examples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.consult .luna-examples button{background:white;align-items:stretch;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:15px;padding:15px 17px;font-size:14px;line-height:1.5;box-shadow:0 3px 8px #13374d06}
+.luna-examples button span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--teal)}
+.luna-examples button:nth-child(2) span{color:#226ba9}
+.luna-examples button:nth-child(3) span{color:#87560b}
+.luna-examples svg:last-child{margin-left:auto;color:#71919d}
+.luna-log{position:relative}
+.consult .turn{flex:none;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.consult .turn+.turn{margin-top:22px}
+.consult .question,.consult .reply{width:fit-content;max-width:86%;padding:12px 17px;white-space:pre-wrap}
+.consult .question{margin-left:auto;background:var(--teal);color:white;border-radius:17px 17px 4px 17px}
+.consult .reply{margin-top:12px;background:white;border:1px solid var(--line);border-radius:4px 17px 17px;box-shadow:0 3px 12px #143e5208}
+.consult .reply>strong{color:var(--teal);font-size:14px}
+.consult .reply>p{margin-top:5px}
+.consult .reply small{display:block;font-size:12px;color:var(--muted);margin-top:9px}
+.luna-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.consult .reference>button{background:#eff8fa;color:#145572;border-radius:9px;text-align:left;font-size:12px;padding:7px 10px;max-width:100%;min-height:34px}
+.consult svg{flex-shrink:0}
+.consult dialog{margin:auto;border:none;border-radius:18px;color:#12374a;background:white;width:min(92vw,640px);max-height:80dvh;box-shadow:0 12px 40px #14364530;overflow:hidden}
+.consult dialog[open]{display:flex;flex-direction:column}
+.consult dialog::backdrop{background:#08263573;backdrop-filter:blur(3px)}
+.consult dialog .source-heading{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.source-heading button{flex:none;justify-content:center;width:40px;border-radius:50%;background:#eef6f8}
+.consult blockquote,.consult dialog>p{padding:20px;overflow:auto;overscroll-behavior:contain;font-size:15px}
+.consult blockquote strong{font-size:13px;color:var(--teal);margin-bottom:12px}
+.consult [role=alert]{padding:10px;color:#994512}
+.luna-bottom{background:white;padding:10px clamp(16px,5vw,68px) 14px;border-top:1px solid #edf3f6}
+.luna-follow{display:flex;gap:7px;overflow:auto;padding:0 0 10px;scrollbar-width:thin}
+.luna-follow button{flex:none;color:#006c62;font-size:13px;font-weight:500;border-radius:24px;border:1px solid #c8e8e4;padding:0 12px}
+.consult .composer{padding:7px 8px 7px 17px;border-radius:18px;border:1px solid #b9d5da;background:#f7fafc;margin:0}
+.consult .composer:focus-within{border-color:#00a896;box-shadow:0 0 0 3px #00a89619}
+.review .consult .composer input{border:0;outline:none;background:transparent;min-width:0;padding:0;font-size:16px}
+.review .consult .composer button{border-radius:14px;min-width:44px;height:44px;justify-content:center;background:var(--teal);color:white}
+.review:has(.consult) .composer button:hover:not(:disabled){background:#00695f;color:white}
+.luna-bottom small{justify-content:center;font-size:12px;margin-top:9px;color:var(--muted)}
+.consult .spin{animation:luna-spin 1s linear infinite}
+@keyframes luna-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.consult .spin{animation:none}}
+@media(max-width:900px){
+  .review:has(.consult)>header>div{width:94%;flex-wrap:wrap;gap:3px;padding:5px 0}
+  .review:has(.consult) nav{order:3;width:100%;gap:2px;justify-content:space-between;flex-wrap:nowrap}
+  .review:has(.consult)>header button{padding:0 5px;font-size:clamp(11px,3.1vw,14px);min-height:34px;white-space:nowrap}
+  .review:has(.consult)>main{width:96%;gap:8px 0;padding:8px 0}
+  .review:has(.consult) main>h1{font-size:21px;margin-left:6px}
+  .review:has(.consult) .chooser button{font-size:12px;padding:0 10px}
+  .review:has(.consult) footer{display:none}
+  .review:has(.consult) main>.row{grid-column:1/-1;text-align:center}
+  .review:has(.consult) main>.row a{font-size:11px}
+  .luna-bar{padding:8px 14px}
+  .luna-bottom{padding:8px 12px max(10px,env(safe-area-inset-bottom))}
+  .luna-bottom small{font-size:11px}
+  .luna-log{padding:14px}
+  .consult .question,.consult .reply{max-width:96%;padding:10px 13px}
+  .consult .composer{padding:5px 5px 5px 10px}
+  .review .consult .composer input::placeholder{font-size:14px}
+}
+@media(max-width:650px){
+  .luna-art{height:clamp(56px,11vh,100px)}
+  .luna-welcome h2{font-size:20px}
+  .luna-welcome p{font-size:13px;margin:6px auto 15px}
+  .luna-examples{grid-template-columns:1fr;gap:7px}
+  .consult .luna-examples button{position:relative;display:block;padding:11px 28px 11px 42px;font-size:13px}
+  .luna-examples button span{font-size:0}
+  .luna-examples svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+  .luna-examples svg:last-child{left:auto;right:10px}
+  .luna-bar button{font-size:12px}
+}
+@media(max-height:700px){
+  .luna-art{height:50px;margin-bottom:4px}
+  .luna-welcome p{margin-bottom:10px}
+  .luna-bar{padding-block:6px}
+  .luna-log{padding-block:10px}
+}
+@media(max-height:530px){
+  .review:has(.consult) main>.row,.luna-art,.luna-bottom small{display:none}
+  .review:has(.consult input:focus)>header{display:none}
+  .review:has(.consult)>main{padding:4px 0;gap:3px}
+  .luna-bar{padding:0 10px}
+  .luna-bar .luna-avatar,.luna-bar div span{display:none}
+  .luna-bar button{min-height:32px}
+}
+@media(max-width:359px){
+  .review:has(.consult) main>h1{font-size:17px}
+  .review:has(.consult) .chooser button{padding-inline:6px}
+  .review:has(.consult)>header button{padding-inline:2px}
+}
