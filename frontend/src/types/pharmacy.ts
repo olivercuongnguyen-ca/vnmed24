@@ -77,6 +77,9 @@ export interface DrugItem {
   brandOptions?: BrandOption[]
   selectedBrandId?: string
   replacedFrom?: string
+  apiItemId?: number
+  medicineId?: number | null
+  pricingStatus?: "PRICED" | "PENDING_PRICE"
 }
 
 export interface SubstituteOption {
@@ -110,6 +113,11 @@ export interface Order {
   shipperPhone?: string
   etaMinutes?: string
   sourceFileName?: string
+  apiId?: number
+  revision?: number
+  confirmedRevision?: number | null
+  reviewedBy?: number | null
+  isApiOrder?: boolean
 }
 
 export interface ChatMessage {

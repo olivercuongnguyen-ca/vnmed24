@@ -16,7 +16,9 @@ export function BuyerOrdersScreen() {
   const { orders, navigate, revisedOrderSent } = useDemoApp()
   const [filter, setFilter] = useState<OrderFilter>("all")
 
-  const buyerOrders = orders.filter((o) => o.customerName === "Nguyễn Văn Minh")
+  const buyerOrders = orders.filter(
+    (o) => o.isApiOrder || o.customerName === "Nguyễn Văn Minh"
+  )
 
   const filtered = buyerOrders.filter((o) => {
     if (filter === "pending") {

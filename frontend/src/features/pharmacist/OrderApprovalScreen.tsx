@@ -227,7 +227,11 @@ export function OrderApprovalScreen() {
         ) : (
           <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-2.5 shadow-card">
             <img
-              src="/assets/prescription-sample.png"
+              src={
+                order.isApiOrder && order.apiId
+                  ? `/api/v1/pharmacist/orders/${order.apiId}/document`
+                  : "/assets/prescription-sample.png"
+              }
               alt="Ảnh chụp đơn thuốc gốc của khách hàng"
               className="w-full rounded-xl object-cover aspect-[3/4]"
             />
@@ -273,7 +277,10 @@ export function OrderApprovalScreen() {
             onClick={() => approveOrderPharmacist(order.id)}
             className="flex-1 h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13px] font-bold shadow-xs transition-colors cursor-pointer"
           >
-            Duyệt bán &amp; Đi đơn
+            {order.isApiOrder &&
+            order.confirmedRevision !== (order.revision ?? 0) - 1
+              ? "Gửi báo giá cho khách"
+              : "Duyệt bán & Đi đơn"}
           </motion.button>
         </div>
       </footer>

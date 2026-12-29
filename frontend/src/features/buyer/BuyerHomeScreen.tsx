@@ -11,9 +11,10 @@ export function BuyerHomeScreen() {
   const { orders, navigate } = useDemoApp()
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null)
 
+  const apiOrders = orders.filter((o) => o.isApiOrder)
   const order089 = orders.find((o) => o.id === "order-089")
   const order084 = orders.find((o) => o.id === "order-084")
-  const recentOrders = [order089, order084].filter(Boolean)
+  const recentOrders = [...apiOrders.slice(0, 3), order089, order084].filter(Boolean)
 
   return (
     <div className="flex-1 overflow-y-auto no-scrollbar pb-28 bg-surface">
@@ -88,7 +89,7 @@ export function BuyerHomeScreen() {
                     }
                   }}
                   className={`w-full text-left bg-surface-card rounded-[20px] border border-outline-variant border-l-4 ${
-                    order.id === "order-089" ? "border-l-warning" : "border-l-[#00A896]"
+                    order.status === "PENDING_CONFIRM" ? "border-l-warning" : "border-l-[#00A896]"
                   } p-4 shadow-[0_4px_20px_rgba(0,168,150,0.08)] hover:border-[#00A896]/50 transition-colors flex flex-col gap-2 cursor-pointer`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -108,8 +109,10 @@ export function BuyerHomeScreen() {
                   </div>
 
                   <p className="text-[12px] text-on-surface-muted tabular-nums">
-                    {order.id === "order-089"
+                    {order.status === "PENDING_CONFIRM"
                       ? `${order.createdAt} • Chạm để xác nhận báo giá`
+                      : order.isApiOrder
+                      ? `${order.createdAt} • Đơn API thực`
                       : `Shipper ${order.shipperName ?? "Phạm Hùng"} • Dự kiến ${
                           order.etaMinutes ?? "15 phút"
                         }`}

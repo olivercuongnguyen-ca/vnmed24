@@ -6,11 +6,22 @@ import { AiScanSkeleton } from "../../components/AiScanSkeleton"
 import { AppIcon } from "../../components/AppIcon"
 
 export function CameraScanScreen() {
-  const { goBack, navigate, showToast } = useDemoApp()
+  const { goBack, navigate, showToast, apiConnected, uploadPrescriptionOrder } = useDemoApp()
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [flashOn, setFlashOn] = useState(false)
   const [scenario, setScenario] = useState<"4a" | "4b">("4a")
   const [scanning, setScanning] = useState(false)
+
+  const handleRealUpload = async (file: File) => {
+    setScanning(true)
+    try {
+      await uploadPrescriptionOrder(file)
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Không thể tải đơn thuốc lên API")
+    } finally {
+      setScanning(false)
+    }
+  }
 
   const triggerScan = (mode: "4a" | "4b") => {
     setScanning(true)
@@ -119,12 +130,26 @@ export function CameraScanScreen() {
           type="file"
           accept="image/*,.pdf"
           className="hidden"
-          onChange={() => triggerScan(scenario)}
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            if (file && apiConnected) {
+              void handleRealUpload(file)
+            } else {
+              triggerScan(scenario)
+            }
+            e.target.value = ""
+          }}
         />
         <motion.button
           type="button"
           whileTap={{ scale: 0.92 }}
-          onClick={() => triggerScan(scenario)}
+          onClick={() => {
+            if (apiConnected) {
+              fileInputRef.current?.click()
+            } else {
+              triggerScan(scenario)
+            }
+          }}
           className="flex flex-col items-center gap-1.5 text-white/90 hover:text-white cursor-pointer"
         >
           <div className="w-12 h-12 rounded-xl bg-white text-primary flex items-center justify-center shadow">

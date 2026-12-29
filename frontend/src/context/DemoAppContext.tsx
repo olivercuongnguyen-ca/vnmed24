@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react"
 import type { ReactNode } from "react"
+import * as api from "../api/client"
 import {
   ALPHA_CHOAY_SUBSTITUTES,
   INITIAL_CHAT_MESSAGES,
@@ -42,9 +43,12 @@ interface DemoAppContextValue {
   successModal: SuccessModalPayload | null
   originalRxOpen: boolean
   toastMessage: string | null
+  apiConnected: boolean
+  catalog: api.ApiCatalogMedicine[]
   loginAs: (role: UserRole) => void
   switchRole: (role: UserRole) => void
   logout: () => void
+  uploadPrescriptionOrder: (file: File) => Promise<void>
   navigate: (nextScreen: ScreenId, orderId?: string) => void
   goBack: () => void
   setOriginalRxOpen: (open: boolean) => void
@@ -107,6 +111,81 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const [successModal, setSuccessModal] = useState<SuccessModalPayload | null>(null)
   const [originalRxOpen, setOriginalRxOpen] = useState<boolean>(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const [apiConnected, setApiConnected] = useState<boolean>(false)
+  const [catalog, setCatalog] = useState<api.ApiCatalogMedicine[]>([])
+
+  const upsertApiOrder = useCallback((detail: api.ApiOrderDetail): Order => {
+    const mapped = api.mapApiOrderToUi(detail)
+    setOrders((prev) => [mapped, ...prev.filter((o) => o.id !== mapped.id)])
+    return mapped
+  }, [])
+
+  const syncRoleWithApi = useCallback(
+    async (nextRole: UserRole) => {
+      try {
+        await api.loginSession(api.ROLE_TO_USERNAME[nextRole])
+        setApiConnected(true)
+        if (nextRole === "buyer") {
+          const list = await api.listBuyerOrders()
+          if (list.length > 0) {
+            const details = await Promise.all(list.slice(0, 5).map((o) => api.getBuyerOrder(o.id)))
+            const mapped = details.map(api.mapApiOrderToUi)
+            setOrders((prev) => [
+              ...mapped,
+              ...prev.filter((o) => !mapped.some((m) => m.id === o.id)),
+            ])
+            setActiveOrderId(mapped[0].id)
+          }
+        } else if (nextRole === "pharmacist") {
+          const [list, cat] = await Promise.all([
+            api.listPharmacistOrders(),
+            api.getPharmacistCatalog(),
+          ])
+          setCatalog(cat.medicines)
+          if (cat.medicines.length > 0) {
+            setInventory(api.mapCatalogToInventory(cat.medicines))
+          }
+          if (list.length > 0) {
+            const details = await Promise.all(
+              list.slice(0, 5).map((o) => api.getPharmacistOrder(o.id))
+            )
+            const mapped = details.map(api.mapApiOrderToUi)
+            setOrders((prev) => [
+              ...mapped,
+              ...prev.filter((o) => !mapped.some((m) => m.id === o.id)),
+            ])
+            setActiveOrderId(mapped[0].id)
+          }
+        } else if (nextRole === "shipper") {
+          const queue = await api.listDeliveryQueue()
+          if (queue.length > 0) {
+            const first = queue[0]
+            const mapped: Order = {
+              id: `api-${first.id}`,
+              apiId: first.id,
+              isApiOrder: true,
+              code: `#ORD-${String(first.id).padStart(4, "0")}`,
+              customerName: `Khách hàng #${first.id}`,
+              customerPhone: "0912 345 678",
+              customerAddress: "TP.HCM (Đơn API thực)",
+              distanceKm: 2.0,
+              createdAt: nowTimeLabel(),
+              summaryLabel: `Đơn #${first.id} • ${first.status}`,
+              status: first.status === "SHIPPING" ? "DELIVERING" : "PICKING",
+              items: [],
+              shippingFee: 0,
+            }
+            setOrders((prev) => [mapped, ...prev.filter((o) => o.id !== mapped.id)])
+            setShipperOrderId(mapped.id)
+            setShipperStep(first.status === "SHIPPING" ? "DELIVERING" : "PICKED_UP")
+          }
+        }
+      } catch {
+        setApiConnected(false)
+      }
+    },
+    []
+  )
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg)
@@ -138,15 +217,19 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     })
   }, [role])
 
-  const loginAs = useCallback((nextRole: UserRole) => {
-    setRole(nextRole)
-    setNavDirection(1)
-    setHistory([])
-    setScreen(defaultHomeForRole(nextRole))
-    if (nextRole === "buyer") setActiveOrderId("order-089")
-    if (nextRole === "pharmacist") setActiveOrderId("order-089")
-    if (nextRole === "shipper") setActiveOrderId("order-084")
-  }, [])
+  const loginAs = useCallback(
+    (nextRole: UserRole) => {
+      setRole(nextRole)
+      setNavDirection(1)
+      setHistory([])
+      setScreen(defaultHomeForRole(nextRole))
+      if (nextRole === "buyer") setActiveOrderId("order-089")
+      if (nextRole === "pharmacist") setActiveOrderId("order-089")
+      if (nextRole === "shipper") setActiveOrderId("order-084")
+      void syncRoleWithApi(nextRole)
+    },
+    [syncRoleWithApi]
+  )
 
   const switchRole = useCallback(
     (nextRole: UserRole) => {
@@ -163,17 +246,32 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
           ? "Đã chuyển sang vai trò Dược sĩ"
           : "Đã chuyển sang vai trò Shipper"
       )
+      void syncRoleWithApi(nextRole)
     },
-    [showToast]
+    [showToast, syncRoleWithApi]
   )
 
   const logout = useCallback(() => {
+    void api.logoutSession().catch(() => {})
+    setApiConnected(false)
     setNavDirection(-1)
     setHistory([])
     setSuccessModal(null)
     setOriginalRxOpen(false)
     setScreen("login")
   }, [])
+
+  const uploadPrescriptionOrder = useCallback(
+    async (file: File) => {
+      const detail = await api.createOrderFromPrescription(file)
+      const mapped = upsertApiOrder(detail)
+      setActiveOrderId(mapped.id)
+      showToast(`Đã tạo đơn ${mapped.code} qua API`)
+      setNavDirection(1)
+      setScreen("buyer-quote-4a")
+    },
+    [showToast, upsertApiOrder]
+  )
 
   const removeDrugFromOrder = useCallback(
     (orderId: string, drugId: string) => {
@@ -313,6 +411,24 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     (orderId: string) => {
       const target = orders.find((o) => o.id === orderId)
       if (!target) return
+      if (target.isApiOrder && target.apiId && target.revision) {
+        void (async () => {
+          try {
+            const detail = await api.confirmOrder(target.apiId!, target.revision!)
+            const mapped = upsertApiOrder(detail)
+            setSuccessModal({
+              orderId: mapped.id,
+              orderCode: mapped.code,
+              itemCount: mapped.items.length,
+              total: calcOrderTotal(mapped),
+              shippingFee: mapped.shippingFee,
+            })
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Không thể xác nhận đơn")
+          }
+        })()
+        return
+      }
       const validItems = target.items.filter((i) => i.stockStatus !== "OUT_OF_STOCK")
       const total = calcOrderTotal(target)
       setOrders((prev) =>
@@ -334,11 +450,27 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         shippingFee: target.shippingFee,
       })
     },
-    [orders]
+    [orders, showToast, upsertApiOrder]
   )
 
   const cancelOrder = useCallback(
     (orderId: string) => {
+      const target = orders.find((o) => o.id === orderId)
+      if (target?.isApiOrder && target.apiId) {
+        void (async () => {
+          try {
+            const detail = await api.cancelOrder(target.apiId!)
+            upsertApiOrder(detail)
+            setSuccessModal(null)
+            showToast("Đã hủy đơn hàng (API)")
+            setNavDirection(-1)
+            setScreen("buyer-home")
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Không thể hủy đơn")
+          }
+        })()
+        return
+      }
       setOrders((prev) =>
         prev.map((order) =>
           order.id === orderId ? { ...order, status: "CANCELLED" } : order
@@ -349,7 +481,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setNavDirection(-1)
       setScreen("buyer-home")
     },
-    [showToast]
+    [orders, showToast, upsertApiOrder]
   )
 
   const sendChatMessage = useCallback((sender: "buyer" | "pharmacist", text: string) => {
@@ -435,6 +567,50 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
 
   const approveOrderPharmacist = useCallback(
     (orderId: string) => {
+      const target = orders.find((o) => o.id === orderId)
+      if (target?.isApiOrder && target.apiId && target.revision) {
+        const isBuyerConfirmed =
+          target.confirmedRevision != null && target.confirmedRevision === target.revision - 1
+        void (async () => {
+          try {
+            if (isBuyerConfirmed) {
+              const detail = await api.dispatchOrder(target.apiId!, target.revision!)
+              upsertApiOrder(detail)
+              setShipperOrderId(orderId)
+              setShipperStep("PICKED_UP")
+              showToast("Đã duyệt bán & xuất kho (API)")
+              setNavDirection(-1)
+              setScreen("pharmacist-queue")
+            } else {
+              const fallbackMed = catalog[0]
+              if (!fallbackMed && target.items.some((i) => !i.medicineId)) {
+                showToast("Danh mục thuốc trống, không thể báo giá")
+                return
+              }
+              const itemsPayload = target.items.map((it) => ({
+                item_id: it.apiItemId!,
+                medicine_id: it.medicineId ?? fallbackMed.id,
+                quantity: it.quantity ?? 1,
+                supply_source: "INTERNAL" as const,
+                pricing_status: "PRICED" as const,
+              }))
+              const detail = await api.patchOrderItems(target.apiId!, {
+                publish: true,
+                expected_revision: target.revision!,
+                items: itemsPayload,
+                note: target.revisionNote,
+              })
+              upsertApiOrder(detail)
+              showToast("Đã gửi báo giá cho khách xác nhận (API)")
+              setNavDirection(-1)
+              setScreen("pharmacist-queue")
+            }
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Thao tác thất bại")
+          }
+        })()
+        return
+      }
       setOrders((prev) =>
         prev.map((order) =>
           order.id === orderId ? { ...order, status: "PICKING" } : order
@@ -446,11 +622,26 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setNavDirection(-1)
       setScreen("pharmacist-queue")
     },
-    [showToast]
+    [catalog, orders, showToast, upsertApiOrder]
   )
 
   const rejectOrderPharmacist = useCallback(
     (orderId: string) => {
+      const target = orders.find((o) => o.id === orderId)
+      if (target?.isApiOrder && target.apiId) {
+        void (async () => {
+          try {
+            const detail = await api.rejectOrder(target.apiId!, "Dược sĩ từ chối đơn")
+            upsertApiOrder(detail)
+            showToast("Đã từ chối đơn hàng (API)")
+            setNavDirection(-1)
+            setScreen("pharmacist-queue")
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Không thể từ chối đơn")
+          }
+        })()
+        return
+      }
       setOrders((prev) =>
         prev.map((order) =>
           order.id === orderId ? { ...order, status: "REJECTED" } : order
@@ -460,7 +651,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setNavDirection(-1)
       setScreen("pharmacist-queue")
     },
-    [showToast]
+    [orders, showToast, upsertApiOrder]
   )
 
   const requestRequotePharmacist = useCallback(
@@ -479,6 +670,31 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
 
   const advanceShipperStep = useCallback(
     (nextStep: ShipperStep) => {
+      const target = orders.find((o) => o.id === shipperOrderId)
+      if (target?.isApiOrder && target.apiId && nextStep !== "PICKED_UP") {
+        const apiStatus = nextStep === "DELIVERING" ? "SHIPPING" : "DELIVERED"
+        void (async () => {
+          try {
+            await api.updateDeliveryStatus(target.apiId!, apiStatus)
+            setShipperStep(nextStep)
+            setOrders((prev) =>
+              prev.map((o) =>
+                o.id === shipperOrderId
+                  ? { ...o, status: nextStep === "DELIVERING" ? "DELIVERING" : "DELIVERED" }
+                  : o
+              )
+            )
+            showToast(
+              nextStep === "DELIVERING"
+                ? "Đang trên đường giao đến khách hàng (API)"
+                : "Giao hàng thành công! (API)"
+            )
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : "Không thể cập nhật giao hàng")
+          }
+        })()
+        return
+      }
       setShipperStep(nextStep)
       setOrders((prev) =>
         prev.map((order) => {
@@ -500,7 +716,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
           : "Giao hàng thành công!"
       )
     },
-    [shipperOrderId, showToast]
+    [orders, shipperOrderId, showToast]
   )
 
   const handleReturnDecision = useCallback(
@@ -517,55 +733,88 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     [showToast]
   )
 
-  const askAiRag = useCallback((question: string) => {
-    const trimmed = question.trim()
-    if (!trimmed) return
-    const time = nowTimeLabel()
-    setRagMessages((prev) => [
-      ...prev,
-      { id: `rag-u-${Date.now()}`, sender: "user", text: trimmed, time },
-    ])
-    setRagLoading(true)
-
-    window.setTimeout(() => {
-      const lower = trimmed.toLowerCase()
-      const entry = lower.includes("paracetamol") || lower.includes("hạ sốt")
-        ? RAG_KNOWLEDGE_BASE.paracetamol
-        : lower.includes("serratio") || lower.includes("kháng viêm") || lower.includes("alpha")
-        ? RAG_KNOWLEDGE_BASE.serratio
-        : lower.includes("bảo quản") || lower.includes("mùa nóng")
-        ? RAG_KNOWLEDGE_BASE.storage
-        : {
-            title: "Tư vấn tham khảo từ Dược Thư QG",
-            sections: {
-              indication:
-                "Thông tin được trích xuất tự động từ cơ sở dữ liệu Dược Thư Quốc Gia VN dựa trên câu hỏi của bạn.",
-              usage:
-                "Luôn tuân thủ liều lượng ghi trên đơn bác sĩ hoặc hướng dẫn của Dược sĩ VNMED24.",
-              storage: "Bảo quản thuốc ở nơi khô ráo, dưới 25–30°C, tránh ánh sáng trực tiếp.",
-              caution:
-                "Nếu triệu chứng không cải thiện hoặc có dấu hiệu dị ứng, hãy trao đổi trực tiếp với Dược sĩ ở mục Chat.",
-            },
-            citation: {
-              source: "Dược Thư Quốc Gia VN",
-              page: 84,
-              excerpt:
-                "Khuyến cáo chung: Mọi câu trả lời tự động chỉ mang tính tham khảo và không thay thế chẩn đoán hay chỉ định của bác sĩ.",
-            },
-          }
-
+  const askAiRag = useCallback(
+    (question: string) => {
+      const trimmed = question.trim()
+      if (!trimmed) return
+      const time = nowTimeLabel()
       setRagMessages((prev) => [
         ...prev,
-        {
-          id: `rag-a-${Date.now()}`,
-          sender: "ai",
-          ...entry,
-          time: nowTimeLabel(),
-        },
+        { id: `rag-u-${Date.now()}`, sender: "user", text: trimmed, time },
       ])
-      setRagLoading(false)
-    }, 700)
-  }, [])
+      setRagLoading(true)
+
+      void (async () => {
+        try {
+          const res = await api.askDrugQa(trimmed)
+          const firstCite = res.citations?.[0]
+          setRagMessages((prev) => [
+            ...prev,
+            {
+              id: `rag-a-${Date.now()}`,
+              sender: "ai",
+              title: "Tư vấn từ hệ thống RAG VNMED24 (API)",
+              sections: {
+                indication: res.answer,
+                usage: "Tuân thủ đơn bác sĩ và hướng dẫn của Dược sĩ VNMED24.",
+                storage: "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+                caution: "Thông tin chỉ mang tính tham khảo từ nguồn đã duyệt.",
+              },
+              citation: firstCite
+                ? {
+                    source: firstCite.document_title || "Dược Thư Quốc Gia VN",
+                    page: Number(firstCite.page_ref) || 1,
+                    excerpt: firstCite.excerpt || "",
+                  }
+                : undefined,
+              time: nowTimeLabel(),
+            },
+          ])
+          setRagLoading(false)
+          return
+        } catch {
+          // Fallback to mock knowledge base when backend RAG is offline
+        }
+        const lower = trimmed.toLowerCase()
+        const entry = lower.includes("paracetamol") || lower.includes("hạ sốt")
+          ? RAG_KNOWLEDGE_BASE.paracetamol
+          : lower.includes("serratio") || lower.includes("kháng viêm") || lower.includes("alpha")
+          ? RAG_KNOWLEDGE_BASE.serratio
+          : lower.includes("bảo quản") || lower.includes("mùa nóng")
+          ? RAG_KNOWLEDGE_BASE.storage
+          : {
+              title: "Tư vấn tham khảo từ Dược Thư QG",
+              sections: {
+                indication:
+                  "Thông tin được trích xuất tự động từ cơ sở dữ liệu Dược Thư Quốc Gia VN dựa trên câu hỏi của bạn.",
+                usage:
+                  "Luôn tuân thủ liều lượng ghi trên đơn bác sĩ hoặc hướng dẫn của Dược sĩ VNMED24.",
+                storage: "Bảo quản thuốc ở nơi khô ráo, dưới 25–30°C, tránh ánh sáng trực tiếp.",
+                caution:
+                  "Nếu triệu chứng không cải thiện hoặc có dấu hiệu dị ứng, hãy trao đổi trực tiếp với Dược sĩ ở mục Chat.",
+              },
+              citation: {
+                source: "Dược Thư Quốc Gia VN",
+                page: 84,
+                excerpt:
+                  "Khuyến cáo chung: Mọi câu trả lời tự động chỉ mang tính tham khảo và không thay thế chẩn đoán hay chỉ định của bác sĩ.",
+              },
+            }
+
+        setRagMessages((prev) => [
+          ...prev,
+          {
+            id: `rag-a-${Date.now()}`,
+            sender: "ai",
+            ...entry,
+            time: nowTimeLabel(),
+          },
+        ])
+        setRagLoading(false)
+      })()
+    },
+    []
+  )
 
   const resetDemo = useCallback(() => {
     setOrders(createInitialOrders())
@@ -610,9 +859,12 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       successModal,
       originalRxOpen,
       toastMessage,
+      apiConnected,
+      catalog,
       loginAs,
       switchRole,
       logout,
+      uploadPrescriptionOrder,
       navigate,
       goBack,
       setOriginalRxOpen,
@@ -654,9 +906,12 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       successModal,
       originalRxOpen,
       toastMessage,
+      apiConnected,
+      catalog,
       loginAs,
       switchRole,
       logout,
+      uploadPrescriptionOrder,
       navigate,
       goBack,
       showToast,
