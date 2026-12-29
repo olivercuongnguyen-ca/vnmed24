@@ -87,7 +87,7 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
     await open(item.id);await load(page);setMsg(changes?"Đã yêu cầu sửa.":"Đã lưu nháp.")
   }
   async function publish(){
-    if(!item||!confirm("Xác nhận ký duyệt bằng tài khoản dược sĩ hiện tại và đưa đoạn này vào kho tư vấn local?"))return
+    if(!item||busy)return
     const s=item.source
     await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified:true,
       monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision})
