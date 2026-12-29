@@ -9,7 +9,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.api.chat import router as chat_router
 from app.api.internal_extraction import router as internal_extraction_router
 from app.api.internal_rag import router as internal_rag_router
-from app.api.medicines import router as medicines_router
 from app.api.v1.router import v1_router
 from app.core.db import engine
 from app.api import auth, oms, knowledge
@@ -38,7 +37,6 @@ def ai_health():
     return dict(**state,approved=count,generator=os.getenv("RAG_GENERATOR_MODE","extractive"))
 
 
-app.include_router(medicines_router)
 STORAGE = Path(os.getenv("IMAGE_DIR", "/storage/prescriptions"))
 
 

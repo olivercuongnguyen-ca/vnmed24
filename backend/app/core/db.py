@@ -21,6 +21,13 @@ def configure_schema(target):
 
 def build_engine():
     target = os.getenv("DB_TARGET", "local")
+    if target == "dav_sim":
+        simulated = create_engine(URL.create(
+            "postgresql+psycopg", username="vnmed24_api", password=os.environ["POSTGRES_PASSWORD"],
+            host="db", database="dav_supabase_test"
+        ), pool_pre_ping=True, connect_args={"connect_timeout": 3})
+        configure_schema(simulated)
+        return simulated
     if target == "local":
         return create_engine(URL.create(
             "postgresql+psycopg", username="vnmed24", password=os.environ["POSTGRES_PASSWORD"],

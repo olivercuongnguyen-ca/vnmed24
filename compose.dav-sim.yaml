@@ -1,0 +1,54 @@
+name: vnmed24-dav-sim
+x-runtime: &runtime
+  image: ${DAV_API_IMAGE:-vnmed24-dav-sim-api}
+  build: ./backend
+  volumes:
+    - ./backend:/srv:ro
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: &admin
+      POSTGRES_USER: vnmed24
+      POSTGRES_DB: dav_supabase_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set local POSTGRES_PASSWORD}
+    volumes:
+      - simulation:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "vnmed24", "-d", "dav_supabase_test"]
+      interval: 2s
+      retries: 30
+  init:
+    <<: *runtime
+    environment:
+      <<: *admin
+      DAV_SIM_PASSWORD: ${DAV_SIM_PASSWORD:?Set a local simulation password}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/srv:ro
+      - ${DAV_DIR:-../dataset/data_bo_yte/data}:/dav:ro
+      - ./scripts/clean_dav.py:/scripts/clean_dav.py:ro
+    command:
+      - sh
+      - -ec
+      - |
+        dir=$$(mktemp -d)
+        PYTHONPATH=/srv python /scripts/clean_dav.py /dav --out "$$dir/clean"
+        python -m app.dav_sim "$$dir/clean"
+  api:
+    <<: *runtime
+    environment:
+      DB_TARGET: dav_sim
+      POSTGRES_PASSWORD: ${DAV_SIM_PASSWORD:?Set a local simulation password}
+      DAV_GROUPS: "1"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:18027:8000"]
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["127.0.0.1:13027:3000"]
+volumes:
+  simulation:
