@@ -11,6 +11,16 @@ from app.dav import fold
 from app.rag.generator import OpenAIGroundedGenerator
 
 log = logging.getLogger("vnmed24.consult")
+
+
+class LunaUnavailable(Exception):
+    """Public message without provider details or source data."""
+
+
+class InvalidEvidence(LunaUnavailable):
+    """Only malformed or unverifiable responses are eligible for a shorter retry."""
+
+
 MODEL = "gpt-6-luna"
 DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|g|ml|iu|viên|lần)\b", re.I)
 
@@ -51,21 +61,28 @@ def validate(raw, rows, brief):
 def generate(ingredient, intent, rows, brief):
     """Call only with canonical DB values and a server-built intent."""
     key = os.getenv("CONSULT_LUNA_KEY")
-    if os.getenv("CONSULT_GENERATOR") != "luna" or not key or not permitted(rows):
-        return None
+    if not permitted(rows):
+        raise LunaUnavailable("Nguồn đã duyệt chưa có quyền gửi cho Luna.")
+    if os.getenv("CONSULT_GENERATOR") != "luna" or not key:
+        raise LunaUnavailable("Luna chưa được cấu hình. Vui lòng liên hệ quản trị viên.")
     if len(rows) > 3 or any(len(row["content"]) > 1500 for row in rows):
-        return None
+        raise LunaUnavailable("Nội dung quá dài để gửi cho Luna. Hãy hỏi theo một chủ đề cụ thể.")
     client = OpenAIGroundedGenerator(api_key=key, model=MODEL, timeout_s=12)
     start = time.monotonic()
-    status = "fallback"
+    status = "error"
     try:
         raw = client.generate_consult(ingredient, intent, [row["content"] for row in rows])
         answer = validate(raw, rows, brief)
         status = "ok"
         return answer
-    except (httpx.HTTPError, ValueError, TypeError, AttributeError, KeyError, IndexError, RuntimeError) as exc:
+    except httpx.HTTPError as exc:
         status = type(exc).__name__
-        return None
+        if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
+            raise LunaUnavailable("Luna đang giới hạn lượt gọi. Vui lòng chờ rồi thử lại.") from exc
+        raise LunaUnavailable("Tạm thời không kết nối được với Luna. Vui lòng thử lại sau.") from exc
+    except (ValueError, TypeError, AttributeError, KeyError, IndexError, RuntimeError) as exc:
+        status = type(exc).__name__
+        raise InvalidEvidence("Chưa xác minh được câu trả lời của Luna với nguồn đã duyệt. Vui lòng hỏi lại hoặc liên hệ dược sĩ.") from exc
     finally:
         log.info("generator=luna status=%s elapsed_ms=%d tokens=%s", status,
                  (time.monotonic()-start)*1000, client.last_usage.get("total_tokens", 0))

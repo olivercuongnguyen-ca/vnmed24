@@ -54,8 +54,8 @@ def classify(query):
         # A fixed host and local model; never follow redirects or environment proxies.
         with httpx.Client(trust_env=False, follow_redirects=False, timeout=20) as client:
             response = client.post("http://host.docker.internal:11434/api/chat", json={
-                "model": "qwen2.5vl:7b", "stream": False, "format": Intent.model_json_schema(),
-                "options": {"temperature": 0, "num_predict": 100, "num_ctx": 2048},
+                "model": "qwen2.5:1.5b", "stream": False, "format": Intent.model_json_schema(),
+                "options": {"num_gpu": 0, "temperature": 0, "num_predict": 100, "num_ctx": 2048},
                 "messages": [{"role":"system","content":PROMPT},
                              {"role":"user","content":json.dumps(query,ensure_ascii=False)+" =>"}],
             })

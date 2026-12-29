@@ -45,6 +45,7 @@ def test_bypass(demo):
 
 
 def test_semantics(demo):
+    assert ask("các dùng của Paracetamol",predict("topics",["usage"])).topic=="administration"
     assert ask("Bạn biết gì về Paracetamol?",predict("definition")).topic=="definition"
     assert ask("Con này chữa bệnh gì thế?",predict("topics",["usage"])).topic=="usage"
     out=ask("Thế còn Ibuprofen?",predict("repeat"))
@@ -93,3 +94,5 @@ def test_local_failure(monkeypatch):
         post.return_value.json.return_value={"message":{"content":'{"topics":["untrusted"]}'}}
         assert intent.classify("query") is None
         assert post.call_args.args[0]=="http://host.docker.internal:11434/api/chat"
+        assert post.call_args.kwargs["json"]["model"]=="qwen2.5:1.5b"
+        assert post.call_args.kwargs["json"]["options"]["num_gpu"]==0

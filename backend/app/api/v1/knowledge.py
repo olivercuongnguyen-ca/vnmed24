@@ -1,6 +1,7 @@
 """Pharmacist-only local document review. Raw OCR never enters the answer view."""
 from datetime import datetime, timezone
 from io import BytesIO
+import os
 from threading import Lock
 from typing import Literal
 from uuid import uuid4
@@ -308,6 +309,16 @@ def scan(key:int):
     return Response(buf.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"private, no-store"})
 
 
+def publication_permissions(row, review_id, signed_at):
+    """Only the review demo opts into continuous grants for signed DTQG 2018."""
+    if (os.getenv("CONSULT_SIGNED_DTQG_EXPORT") == "1" and review_id is not None
+            and row["ref"].startswith("dtqg:") and row["version"] == "2018"
+            and row["source_name"] == "Dược thư Quốc gia Việt Nam"):
+        return dict(external_allowed=True, external_batch="review28-luna-032",
+                    external_granted_at=signed_at.isoformat())
+    return dict(external_allowed=False)
+
+
 @router.post("/{key}/publish",status_code=201)
 def publish(key:int, data:Publication, user=Depends(staff)):
     if (not data.verified or data.topic not in rag.TOPICS
@@ -360,12 +371,14 @@ def publish(key:int, data:Publication, user=Depends(staff)):
         """),dict(key=key,topic=data.topic,ingredient=data.ingredient,content=data.content,section=data.section or ""))
         if duplicate and data.review_id is None:
             return {"document_id":duplicate}
+        signed_at=datetime.now(timezone.utc)
         doc=repo.create_document(db,title=title,source_name=row["source_name"],
             active_ingredient=data.ingredient,version=row["version"]+"-"+uuid4().hex[:12],
-            approved_at=datetime.now(timezone.utc))
+            approved_at=signed_at)
         repo.create_chunk(db,document_id=doc["id"],chunk_index=0,section_title=rag.TOPICS[data.topic],
             content=data.content,embedding=None,page_ref=row["page_ref"],
-            metadata={**provenance,"external_allowed":False,"source_url":row["source_url"],"edition":row["version"],"search":fold(label)})
+            metadata={**provenance,**publication_permissions(row,data.review_id,signed_at),
+                      "source_url":row["source_url"],"edition":row["version"],"search":fold(label)})
         db.execute(text("""
             INSERT INTO rag.publications(document_id,draft_id,reviewer_id,names,topic,model)
             VALUES (:doc,:key,:uid,:names,:topic,:model)

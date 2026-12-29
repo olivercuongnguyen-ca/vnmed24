@@ -122,7 +122,11 @@ class OpenAIGroundedGenerator:
             "Dùng đúng thuật ngữ có trong nguồn. Nếu hỏi thêm, nêu 2–3 ý khi đủ dữ kiện. "
             "Trả JSON dạng {\"claims\":[{\"text\":\"Một câu.\",\"cite\":\"[CIT-1]\","
             "\"quote\":\"Trích nguyên văn liên tục từ nguồn chứng minh cả câu\"}]}. "
-            "Mỗi câu một mục, không đủ căn cứ thì trả danh sách rỗng."
+            "Mỗi text chỉ đúng một câu. Tách các câu thành các mục riêng, mỗi mục một cite và quote. "
+            "Giữ nguyên phân biệt giữa các loại thuốc, dạng và đường dùng. Không nối trích đoạn bằng dấu ba chấm. "
+            "Mỗi quote phải có nguyên văn trong đúng một nguồn, ưu tiên trích ngắn đủ căn cứ. "
+            "Nếu hỏi cách dùng, chỉ nêu thông tin chung về cách sử dụng, không nêu liều. "
+            "Không đủ căn cứ thì trả danh sách rỗng."
         )
         payload = {"drug": ingredient, "intent": intent,
                    "sources": {f"[CIT-{i}]": s for i, s in enumerate(excerpts, 1)}}

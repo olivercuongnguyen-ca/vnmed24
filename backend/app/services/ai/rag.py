@@ -31,7 +31,7 @@ TRADE = re.compile(r"\b(gia|con hang|het hang|ton kho|con bao nhieu|mua|dat hang
 ORDER = re.compile(r"\b(trong don|don cua|thuoc thu|dong thu|don vua|don hang|anh vua|don thuoc cua)\b")
 HINTS = {"contra":r"chong chi dinh|khong duoc dung", "effects":r"tac dung phu|phan ung co hai",
          "storage":r"bao quan|nhiet do|cat giu", "warnings":r"luu y|than trong|canh bao|khuyen nghi",
-         "administration":r"cach dung|cach uong|dung nhu|uong nhu|uong the nao|su dung(?! de)",
+         "administration":r"cach dung|cac dung cua|cach uong|dung nhu|uong nhu|uong the nao|su dung(?! de)",
          "usage":r"cong dung|dung de|(?<!chong )chi dinh|tac dung(?! phu)|dieu tri|chua benh|tri benh|dung lam gi|dung cho muc dich"}
 
 
@@ -260,12 +260,23 @@ class LocalRag:
         # Give each requested topic one slot before including continuations.
         leading = [next(r for r in chosen if r["topic"] == t) for t in wanted if t in selected]
         context = (leading + [r for r in chosen if r not in leading])[:3]
-        if (os.getenv("CONSULT_GENERATOR") == "luna" and consult.permitted(context)
-                and active(context, external=True)):
-            generated = consult.generate(ingredient, intent, context, brief or style=="short")
-            if generated and not active(context, external=True):
-                generated = None
-        if generated:
+        if os.getenv("CONSULT_GENERATOR") == "luna":
+            if not consult.permitted(context):
+                return result("NO_EVIDENCE","Nguồn đã duyệt chưa có quyền gửi cho Luna.")
+            for attempt in range(2):
+                if not active(context, external=True):
+                    return result("NO_EVIDENCE",MISSING)
+                try:
+                    generated = consult.generate(ingredient, intent, context, brief or style=="short" or attempt==1)
+                    break
+                except consult.InvalidEvidence as exc:
+                    if attempt:
+                        return result("NO_EVIDENCE",str(exc))
+                    intent += " — chỉ một ý chính, đúng một câu dưới 120 ký tự, kèm một câu trích nguyên văn liền mạch."
+                except consult.LunaUnavailable as exc:
+                    return result("NO_EVIDENCE",str(exc))
+            if not generated or not active(context, external=True):
+                return result("NO_EVIDENCE",MISSING)
             answer, chosen = generated
         elif brief:
             definition = short_definition(ingredient, chosen)

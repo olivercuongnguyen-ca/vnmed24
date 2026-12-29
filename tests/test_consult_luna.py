@@ -46,7 +46,8 @@ def test_only_normalized_fields(isolated):
 @pytest.mark.parametrize("value",[False,None,1,"true"])
 def test_no_export(isolated,monkeypatch,value):
     monkeypatch.setattr(rag,"retrieve",lambda *args:[row(external_allowed=value)])
-    assert ask("Mẫu Lam là gì?").generator=="local"
+    out=ask("Mẫu Lam là gì?")
+    assert out.generator is None and not out.citations and "quyền" in out.answer
     isolated.assert_not_called()
 
 
@@ -55,7 +56,8 @@ def test_no_export(isolated,monkeypatch,value):
                                 '{"claims":[]}'])
 def test_invalid_response(isolated,bad):
     isolated.return_value=bad
-    assert ask("Mẫu Lam là gì?").generator=="local"
+    out=ask("Mẫu Lam là gì?")
+    assert out.generator is None and not out.citations and "xác minh" in out.answer
 
 
 def test_revoked_in_flight(isolated,monkeypatch):
@@ -65,10 +67,37 @@ def test_revoked_in_flight(isolated,monkeypatch):
     assert out.outcome=="NO_EVIDENCE" and not out.citations
 
 
+def test_retry_only_after_recheck(isolated,monkeypatch):
+    isolated.side_effect=["{}",reply()]
+    out=ask("Mẫu Lam công dụng")
+    assert out.generator=="luna" and isolated.call_count==2
+    isolated.reset_mock()
+    isolated.side_effect=["{}",reply()]
+    checks=iter([True,False])
+    monkeypatch.setattr(rag,"active",lambda *args,**kwargs:next(checks))
+    assert ask("Mẫu Lam công dụng").outcome=="NO_EVIDENCE"
+    isolated.assert_called_once()
+
+
 def test_timeout_and_expand(isolated):
     isolated.side_effect=httpx.ReadTimeout("timeout")
     out=ask("Mẫu Lam công dụng nói rõ hơn")
-    assert out.generator=="local" and "Ý thứ ba" in out.answer and "Ý thứ tư" not in out.answer
+    assert out.generator is None and not out.citations and "thử lại" in out.answer
+    isolated.assert_called_once()
+
+
+def test_provider_limit(isolated):
+    request=httpx.Request("POST","https://example.invalid")
+    isolated.side_effect=httpx.HTTPStatusError("limited",request=request,response=httpx.Response(429))
+    out=ask("Mẫu Lam công dụng")
+    assert out.outcome=="NO_EVIDENCE" and "giới hạn" in out.answer and not out.citations
+    isolated.assert_called_once()
+
+
+def test_no_application_cap(isolated):
+    for _ in range(21):
+        assert ask("Mẫu Lam công dụng").generator=="luna"
+    assert isolated.call_count==21
 
 
 def test_guardrails(isolated):
@@ -79,7 +108,8 @@ def test_guardrails(isolated):
 
 def test_no_secret(isolated,monkeypatch):
     monkeypatch.delenv("CONSULT_LUNA_KEY")
-    assert ask("Mẫu Lam là thuốc gì?").generator=="local"
+    out=ask("Mẫu Lam là thuốc gì?")
+    assert out.generator is None and not out.citations and "cấu hình" in out.answer
     isolated.assert_not_called()
 
 
@@ -99,3 +129,17 @@ def test_intents(isolated):
 def test_unrelated_statement_rejected():
     with pytest.raises(ValueError):
         consult.validate(reply(text="Một thông tin hoàn toàn khác."),[row()],True)
+
+
+def test_continuous_signed_review_grants(monkeypatch):
+    from datetime import datetime, timezone
+    from app.api.v1.knowledge import publication_permissions
+    dtqg=dict(ref="dtqg:example", version="2018", source_name="Dược thư Quốc gia Việt Nam")
+    now=datetime.now(timezone.utc)
+    monkeypatch.delenv("CONSULT_SIGNED_DTQG_EXPORT",raising=False)
+    assert not publication_permissions(dtqg,1,now)["external_allowed"]
+    monkeypatch.setenv("CONSULT_SIGNED_DTQG_EXPORT","1")
+    assert publication_permissions(dtqg,1,now)["external_allowed"] is True
+    assert not publication_permissions(dtqg,None,now)["external_allowed"]
+    assert not publication_permissions(dict(dtqg,version="2022"),1,now)["external_allowed"]
+    assert not publication_permissions(dict(dtqg,ref="other"),1,now)["external_allowed"]

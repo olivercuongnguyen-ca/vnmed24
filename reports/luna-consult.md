@@ -1,5 +1,7 @@
 # Kiểm tra Luna trên demo review28 ngày 29/12/2026
 
+> Đây là báo cáo lịch sử của Spec 030. Từ Spec 032, demo chỉ sinh câu trả lời bằng Luna. Cờ `-Mode local` và dự phòng trích xuất không còn dùng trên review28.
+
 ## Cấu hình
 
 Chạy tại /consult cổng 13028. Dùng gpt-6-luna qua OpenAIGroundedGenerator, PostgreSQL rag.active, tối đa ba đoạn. Chỉ gửi tên chuẩn, ý định do máy chủ tạo và nội dung đoạn đã ký có metadata.external_allowed là true kiểu boolean. Không gửi tên tài khoản, PDF, đơn thuốc, lịch sử, câu hỏi gốc hoặc mã tài liệu. Phê duyệt chuyên môn và quyền gửi ra ngoài được kiểm tra riêng. 2.592 đoạn còn hiệu lực tại mốc 2622 đã được cho phép theo xác nhận của người phụ trách demo. Các đoạn ký sau mốc đó mặc định xử lý nội bộ. Không tự chạy lại script cấp quyền.
