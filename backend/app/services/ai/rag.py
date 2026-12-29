@@ -53,6 +53,51 @@ def result(outcome, answer, citations=None):
     return DrugQAResult(outcome=outcome, answer=answer, citations=citations or [], disclaimer=DISCLAIMER)
 
 
+def is_definition(rest):
+    # Match the entire request after removing the resolved drug name.
+    return bool(re.fullmatch(
+        r"(?:(?:cho toi hoi|xin hoi) )?(?:(?:thuoc|hoat chat) )?la (?:(?:loai )?thuoc )?gi",
+        " ".join(rest.strip(" ?!.,").split()),
+    ))
+
+
+def short_definition(ingredient, rows):
+    """Return a single sentence and the sole reviewed row supporting it."""
+    name = ingredient.capitalize() if ingredient.isupper() else ingredient
+    for row in rows:
+        kind = re.search(r"(?im)^\s*Loại thuốc:[ \t]*([^\n.?!]{3,150})\.?[ \t]*$", row["content"])
+        if kind and kind[1].strip():
+            label = kind[1].strip()
+            return f"{name} là {label[0].lower() + label[1:]}.", row
+    for row in rows:
+        if row["topic"] != "usage" or str(row["part"] or 1) != "1":
+            continue
+        body = re.sub(r"^[^\n]*[–—-]\s*Công dụng\s*\n", "", row["content"].strip(), flags=re.I)
+        body = re.sub(r"^Chỉ định(?: chính)?\b[:\s]*", "", body, flags=re.I)
+        # Never shorten a sentence at a character limit or a decimal point.
+        first = re.match(r"((?:[^.!?]|\.(?=\d))+)\.(?=\s|$)", body)
+        if not first:
+            continue
+        line = " ".join(first[1].split())
+        if (not line or len(line) > 220 or line.count("(") != line.count(")")
+                or re.search(r"(?:\b[A-Za-z]|[,:;]|\bv\.v)$", line)):
+            continue
+        if re.match(re.escape(ingredient) + r"\s+(?:là|được|dùng|có)\b", line, re.I):
+            return line + ".", row
+        if re.match(r"(?:Điều trị|Dự phòng|Phòng ngừa|Phòng và điều trị|Giảm đau|Dùng để|"
+                    r"Làm long đờm|Tiêu chất nhầy|Sát khuẩn|Bổ sung|Hỗ trợ điều trị)\s+", line, re.I):
+            return f"{name} là thuốc {line[0].lower() + line[1:]}.", row
+        indication = re.fullmatch(r"([^:;]{3,80}): Dùng đơn độc hoặc phối hợp với các thuốc [^:;,]+ nhóm khác", line)
+        if indication:
+            return f"{name} là thuốc điều trị {indication[1].lower()}.", row
+        # Some indications are noun phrases. Quote the whole entry without
+        # inferring whether it describes prevention or treatment.
+        if re.match(r"(?:Bệnh|Trạng thái|Hội chứng|Nhiễm|Các trường hợp|Tăng|Giảm|Ung thư|"
+                    r"Viêm|Phù|Suy|Đau|Loạn|Thiếu|Rối loạn|Glôcôm|Sán|Co giật|Loét|Hen)\s+", line):
+            return f"{name} có chỉ định sau: {line}.", row
+    return None
+
+
 def rank_llm(rows):
     """Optional extractive summary. Only a permutation of verified IDs is accepted."""
     if os.getenv("RAG_SUMMARY") != "local" or len(rows) < 2:
@@ -129,9 +174,12 @@ class LocalRag:
         # Reject mixed requests that mention an unverified second product.
         if re.search(r"\b(?:va|voi|cung)\s+(?!(?:cach|bao quan|tac dung|canh bao|khuyen nghi|luu y|chi dinh|chong chi dinh|cong dung|gia|than trong|ton kho|con hang)\b)\w+",rest):
             return result("NO_EVIDENCE","Hãy hỏi riêng từng thuốc để tránh nhầm sản phẩm.")
+        brief = is_definition(rest)
+        if brief:
+            topics = ["usage"]
         if not topics and rest.strip(" ?!.,") not in ("","thuoc","thong tin","thong tin thuoc","hoat chat","cho toi hoi ve"):
             return result("NO_EVIDENCE","Hãy nêu tên thuốc kèm chủ đề như công dụng, cách dùng hoặc bảo quản.")
-        wanted = topics or list(TOPICS)
+        wanted = ["identity", "usage"] if brief else topics or list(TOPICS)
         rows = retrieve(payload.query,ingredient,wanted,names)
         if not rows:
             return result("NO_EVIDENCE",MISSING + (" "+boundary if trade else ""))
@@ -145,19 +193,26 @@ class LocalRag:
             elif old["content"] != row["content"]:
                 return result("REFER_PHARMACIST","Các nguồn có nội dung khác nhau. Cần dược sĩ kiểm tra.")
         chosen.sort(key=lambda r:(list(selected).index(r["topic"]),int(r["part"] or 0)))
+        if brief:
+            definition = short_definition(ingredient, chosen)
+            if not definition:
+                return result("NO_EVIDENCE","Chưa có câu giới thiệu ngắn đã xác minh, bạn có thể hỏi công dụng của thuốc.")
+            sentence, source = definition
+            chosen = [source]
         ids = [r["chunk_id"] for r in chosen]
         with engine.connect() as db:
             if db.scalar(text("SELECT count(*) FROM rag.active WHERE chunk_id=ANY(:ids)"),{"ids":ids}) != len(ids):
                 return result("NO_EVIDENCE",MISSING)
-        parts = [ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)]
+        parts = [sentence] if brief else [ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)]
         refs = []
         for i,row in enumerate(chosen,1):
             refs.append(DrugQACitation(chunk_id=row["chunk_id"],document_title=row["document_title"],
                         section_title=row["section_title"],page_ref=row["page_ref"],
                         similarity_score=row["cosine"] or 0.0))
-        missing = [TOPICS[t] for t in topics if t not in selected]
+        missing = [TOPICS[t] for t in topics if not brief and t not in selected]
         if missing:
             parts.append("Chưa đủ nguồn cho " + ", ".join(missing) + ".")
         if trade:
             parts.append(boundary)
-        return result("ANSWERED","\n\n".join(parts),refs)
+        return DrugQAResult(outcome="ANSWERED", subject=ingredient, answer="\n\n".join(parts),
+                            citations=refs, disclaimer=DISCLAIMER)

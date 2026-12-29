@@ -23,6 +23,7 @@ class DrugQACitationRead(BaseModel):
 
 class DrugQAResponse(BaseModel):
     outcome: DrugQAOutcome
+    subject: str | None = None
     answer: str
     citations: list[DrugQACitationRead] = Field(default_factory=list)
     disclaimer: str

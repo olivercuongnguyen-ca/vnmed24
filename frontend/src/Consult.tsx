@@ -6,7 +6,7 @@ import "./consult.css"
 
 type Citation={chunk_id:number,document_title:string,section_title:string,page_ref:string}
 type Source=Citation & {source_name:string,content:string,metadata:{source_url?:string,edition:string}}
-type Answer={outcome:string,answer:string,disclaimer:string,citations:Citation[]}
+type Answer={outcome:string,subject?:string|null,answer:string,disclaimer:string,citations:Citation[]}
 type Turn={query:string,result:Answer}
 type Draft={id:number,heading:string,page_ref:string,source_name:string,source_url?:string,volume?:number,original:string,total:number}
 const topics={usage:"Công dụng",administration:"Cách dùng",warnings:"Lưu ý",contra:"Chống chỉ định",effects:"Tác dụng phụ",storage:"Bảo quản"}
@@ -43,13 +43,15 @@ function Conversation(){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState("")
   const last=history[history.length-1]?.result
-  const subject=last?.outcome==="ANSWERED"?last.answer.split("\n")[0]:""
+  const subject=last?.outcome==="ANSWERED"?(last.subject||last.answer.split("\n")[0]):""
   async function ask(text:string){
     if(busy||!text.trim())return
     setBusy(true);setError("")
     try{
       const follow=/^(?:(?:còn|vậy)\s+)?(?:bảo quản|cách dùng|công dụng|lưu ý|chống chỉ định|tác dụng phụ)(?:\s+(?:thì sao|ra sao|thế nào|như thế nào))?[?!.\s]*$/iu
-      const query=subject&&follow.test(text.trim())?subject+" "+text.trim():text.trim()
+      const definition=/^thuốc (?:đó|này) là (?:(?:loại )?thuốc )?gì[?!.\s]*$/iu
+      const query=subject&&definition.test(text.trim())?subject+" là gì?":
+        subject&&follow.test(text.trim())?subject+" "+text.trim():text.trim()
       const result=await request("chat/drug-qa",{query})
       setHistory(prev=>[...prev,{query,result}].slice(-12))
       setQ("")
