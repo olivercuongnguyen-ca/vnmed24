@@ -1,5 +1,7 @@
 import {useEffect,useState} from "react"
 import {DraftEdits} from "./DraftEdits"
+import {CheckCircle2,Circle} from "lucide-react"
+import "./reviewQueue.css"
 
 type Source={article:string,key:string,title:string,edition:string,label:string,spans:{id:number,page:number}[],body:string,flags:string[]}
 const verdicts:Record<string,string>={AI_REVIEWED:"Đọc lại",NEEDS_DECISION:"Cần quyết định",REFERENCE_ONLY:"Chỉ tham khảo"}
@@ -13,8 +15,8 @@ const topics:Record<string,string>={usage:"Công dụng",contra:"Chống chỉ �
 const statuses:Record<string,string>={MATCHED:"Trùng văn bản",DIFFERENT:"Khác văn bản",ONLY_2018:"Chỉ bản 2018",ONLY_2022:"Chỉ bản 2022",AMBIGUOUS:"Chưa rõ liên kết",OCR_ERROR:"Kiểm tra OCR",WRONG_TOPIC:"Gán sai chủ đề",LEGACY:"Đã ngừng sử dụng"}
 const states:Record<string,string>={draft:"Nháp",changes:"Cần sửa"}
 
-function Panel({src,other}:{src?:Source,other?:Source}){
-  if(!src)return <section>Chưa tìm được đoạn tương ứng. Cần kiểm tra thủ công.</section>
+function Panel({src,other,pending}:{src?:Source,other?:Source,pending?:boolean}){
+  if(!src)return <section>{pending?"Có nhiều đoạn phù hợp. Chọn nguồn đối chiếu để xem nội dung.":"Chưa tìm được đoạn tương ứng. Cần kiểm tra thủ công."}</section>
   const lines=new Set(other?.body.split("\n").map(s=>s.trim()))
   return <section style={{minWidth:0}}>
     <h3>{src.edition} · {src.title}</h3>
@@ -28,7 +30,8 @@ function Panel({src,other}:{src?:Source,other?:Source}){
 
 function initialDraft(data:Item){
   const last=data.history[data.history.length-1]
-  const ref=data.alternatives.length===1?data.alternatives[0].key:last?.reference||""
+  const ref=data.alternatives.length===1?data.alternatives[0].key:
+    data.alternatives.find(a=>a.key===last?.reference)?.key||""
   const fresh=data.publishable&&data.state!=="published"&&data.content===data.original&&
     data.history.every(h=>h.action==="changes"&&h.before===h.after)
   const body=(fresh&&data.ai?.suggestion)||data.content
@@ -47,21 +50,37 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
   const [ref,setRef]=useState("")
   const [note,setNote]=useState("")
   const [decision,setDecision]=useState<Decision>("")
+  const [verified,setVerified]=useState(false)
   const initial=item&&initialDraft(item)
   const dirty=initial&&(initial.body!==body||initial.note!==note||initial.ref!==ref||initial.decision!==decision)
   const proposed=item?.suggested_notes[ref]||""
   function changeBody(value:string){
-    setBody(value);setDecision("");setMsg("");setError("")
+    setBody(value);setDecision("");setVerified(false);setMsg("");setError("")
   }
   function changeReference(next:string){
-    if(!item)return
+    if(!item||next===ref)return
     if(note&&note!==proposed&&!confirm("Đổi nguồn sẽ thay ghi chú hiện tại bằng gợi ý cho nguồn mới. Tiếp tục?"))return
     setRef(next);setNote(item.suggested_notes[next]||"");setDecision("")
+    setVerified(false);setMsg("");setError("")
+  }
+  function changeNote(value:string){
+    setNote(value);setDecision("");setVerified(false);setMsg("");setError("")
+  }
+  function chooseDecision(value:Decision){
+    if(value===decision)return
+    setDecision(value);setVerified(false);setMsg("");setError("")
   }
   const [busy,setBusy]=useState(false)
   const [msg,setMsg]=useState("")
   const [error,setError]=useState("")
   const alt=item?.alternatives.find(a=>a.key===ref)
+  const needsSource=!!item?.alternatives.length&&!alt
+  const canReview=item?.publishable&&item.state!=="published"&&item.ai?.verdict!=="REFERENCE_ONLY"
+  const blocker=needsSource?"Chọn một nguồn đối chiếu để điền ghi chú.":
+    body.trim().length<10||body.length>1500?"Nội dung tiếng Việt cần từ 10 đến 1.500 ký tự.":
+    !note.trim()?"Điền kết quả đối chiếu hoặc dùng ghi chú đề xuất.":
+    note.length>1000?"Rút gọn ghi chú còn tối đa 1.000 ký tự.":
+    item?.needs_decision&&!decision?"Chọn cách xử lý trước khi ký.":""
   const base="knowledge/"
   async function run(fn:()=>Promise<void>){
     setBusy(true);setError("");setMsg("")
@@ -79,7 +98,7 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
   async function open(id:number){
     const data:Item=await request(base+"drafts/"+id)
     const start=initialDraft(data)
-    setItem(data);setBody(start.body);setNote(start.note);setRef(start.ref);setDecision(start.decision)
+    setItem(data);setBody(start.body);setNote(start.note);setRef(start.ref);setDecision(start.decision);setVerified(false)
   }
   async function save(changes:boolean){
     if(!item)return
@@ -87,9 +106,9 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
     await open(item.id);await load(page);setMsg(changes?"Đã yêu cầu sửa.":"Đã lưu nháp.")
   }
   async function publish(){
-    if(!item||busy)return
+    if(!item||busy||!canReview||blocker||!verified)return
     const s=item.source
-    await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified:true,
+    await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified,
       monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision})
     const position=result.items.find(r=>r.id===item.id)?.position??1
     setItem(undefined)
@@ -102,10 +121,10 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
   }
   const ai=item?.ai
   const primary=item?.source.edition==="2018"
-  return <>
+  return <div className="review-queue">
     <div id="queue-result">
       {msg&&<p role="status" className="ok">{msg}</p>}
-      {error&&<p role="alert" className="waiting">{error}</p>}
+      {!item&&error&&<p role="alert" className="waiting">{error}</p>}
     </div>
     {!item?<section><div className="row"><h2>Đối chiếu Dược thư</h2><small>{result.total} đoạn trong danh sách</small></div>
     <div className="actions chooser">
@@ -134,7 +153,7 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
       <div className="row"><button disabled={busy} onClick={()=>{if(!dirty||confirm("Bỏ nội dung chưa lưu?")){setItem(undefined);setMsg("");setError("")}}}>← Hàng chờ</button>
         <small>{result.total} đoạn trong danh sách · Đã duyệt {result.approved}</small>
         <strong>{statuses[item.comparison]} · {states[item.state]}</strong></div>
-      {item.alternatives.length>1&&<select aria-label="Nguồn đối chiếu" value={ref} onChange={e=>changeReference(e.target.value)}>
+      {item.alternatives.length>1&&<select disabled={busy} aria-label="Nguồn đối chiếu" value={ref} onChange={e=>changeReference(e.target.value)}>
         <option value="">Chọn đoạn đối chiếu</option>{item.alternatives.map(a=><option key={a.key} value={a.key}>{a.title} · {a.label} · {a.spans[0].page}</option>)}</select>}
       {ai&&<section className="ai-review">
         <h3>Sơ duyệt tự động · {verdicts[ai.verdict]}</h3>
@@ -148,13 +167,13 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
         <small>Kết quả dựa trên nguồn gốc, không đánh giá phần sửa của dược sĩ.</small>
       </section>}
       <p>Màu vàng đánh dấu dòng khác nhau, kể cả khác cách xuống dòng. Mở từng trang để kiểm tra bản gốc.</p>
-      <div className="split"><Panel src={primary?item.source:alt} other={primary?alt:item.source}/><Panel src={primary?alt:item.source} other={primary?item.source:alt}/></div>
+      <div className="split" id="compare-pages"><Panel src={primary?item.source:alt} other={primary?alt:item.source} pending={needsSource}/><Panel src={primary?alt:item.source} other={primary?item.source:alt} pending={needsSource}/></div>
       <section><h2>{item.source.title} · {topics[item.topic]} · {item.legacy_id?"Bản cũ #"+item.legacy_id:"Đoạn "+item.part}</h2>
-        {!item.publishable&&<p className="waiting">Chỉ đối chiếu. Để xuất bản, chọn đoạn thuộc chủ đề tư vấn trong hàng chờ.</p>}
+        {!canReview&&<p className="waiting">Chỉ đối chiếu. Để xuất bản, chọn đoạn thuộc chủ đề tư vấn trong hàng chờ.</p>}
         <details open={!!item.legacy_id||item.original.length>1500}><summary>Nội dung ban đầu</summary><p>{item.original}</p></details>
         <form onSubmit={e=>{e.preventDefault();void run(publish)}}>
           <fieldset disabled={busy||item.state==="published"}>
-          {item.publishable&&item.state!=="published"&&<DraftEdits
+          {canReview&&<DraftEdits
             key={item.id+"-"+item.revision} body={body} original={item.original}
             suggestion={ai?.suggestion} hints={primary?ai?.evidence.ocr??[]:[]}
             onChange={changeBody}/>}
@@ -165,30 +184,47 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
             <button type="button" onClick={()=>void run(()=>save(false))}>Lưu nháp</button>
             <button type="button" onClick={()=>void run(()=>save(true))}>Yêu cầu sửa</button>
           </div>
-          {item.publishable&&item.state!=="published"&&<>
+          {msg&&<p className="ok">{msg}</p>}
+          {canReview&&<>
+            {item.alternatives.length>1&&<div className="source-picker" role="group" aria-label="Chọn đoạn đối chiếu">
+              <strong>Chọn nguồn đối chiếu</strong>
+              <p>Có {item.alternatives.length} đoạn cùng chủ đề. Chọn đoạn phù hợp để xem bản gốc và nhận ghi chú.</p>
+              <div>{item.alternatives.map((a,i)=>
+                <button key={a.key} type="button" aria-pressed={ref===a.key} onClick={()=>changeReference(a.key)}>
+                  {ref===a.key?<CheckCircle2 size={19}/>:<Circle size={19}/>}
+                  <span><strong>{a.edition} · Trang {a.spans[0].page} · Đoạn {i+1}</strong>
+                  <small>{a.body.trim().replace(/\s+/g," ").slice(0,120)}{a.body.trim().length>120?"…":""}</small></span>
+                </button>)}</div>
+              {alt&&<div className="actions">
+                <a href="#compare-pages">Xem hai bản cạnh nhau</a>
+                {alt.spans.map(p=><a key={p.id} target="_blank" rel="noreferrer" href={"/api/v1/knowledge/"+p.id+"/scan"}>Mở ảnh gốc trang {p.page} ↗</a>)}
+              </div>}
+            </div>}
             <label>Kết quả đối chiếu và cách xử lý khác biệt
-              <textarea rows={5} maxLength={1000} placeholder="Chọn nguồn đối chiếu để nhận gợi ý" value={note} onChange={e=>{setNote(e.target.value);setDecision("")}}/>
+              <textarea rows={5} maxLength={1000} placeholder={needsSource?"Chọn nguồn đối chiếu để nhận gợi ý":"Nhập kết quả đối chiếu"} value={note} onChange={e=>changeNote(e.target.value)}/>
             </label>
             {proposed&&note===proposed?<small>Ghi chú được điền sẵn. Bạn có thể sửa nếu cần.</small>:
               proposed&&<button type="button" onClick={()=>{
-                if(!note.trim()||confirm("Thay ghi chú đang soạn bằng ghi chú đề xuất?")){setNote(proposed);setDecision("")}
+                if(!note.trim()||confirm("Thay ghi chú đang soạn bằng ghi chú đề xuất?"))changeNote(proposed)
               }}>Dùng ghi chú đề xuất</button>}
             {item.needs_decision&&<div className="draft-edits" role="group" aria-label="Cách xử lý khác biệt">
               <strong>Chọn cách xử lý trước khi ký</strong>
               <div className="actions chooser">
-                <button type="button" aria-pressed={decision==="source"} onClick={()=>setDecision("source")}>Giữ theo bản {item.source.edition}</button>
-                <button type="button" aria-pressed={decision==="edited"} onClick={()=>setDecision("edited")}>Dùng nội dung đã biên tập</button>
+                <button type="button" disabled={needsSource} aria-pressed={decision==="source"} onClick={()=>chooseDecision("source")}>{decision==="source"&&<CheckCircle2 size={17}/>}Giữ theo bản {item.source.edition}</button>
+                <button type="button" disabled={needsSource} aria-pressed={decision==="edited"} onClick={()=>chooseDecision("edited")}>{decision==="edited"&&<CheckCircle2 size={17}/>}Dùng nội dung đã biên tập</button>
               </div>
               <small>Lựa chọn chỉ ghi nhận quyết định. Hệ thống sẽ dùng đúng nội dung trong ô tiếng Việt. Nếu chưa đủ căn cứ, chọn Yêu cầu sửa.</small>
             </div>}
-            {!!item.alternatives.length&&!alt&&<p className="waiting">Chọn nguồn đối chiếu ở đầu trang.</p>}
-            {!note.trim()&&proposed&&<p className="waiting">Chọn Dùng ghi chú đề xuất để điền lại.</p>}
-            <label className="verify"><input key={JSON.stringify([body,note,ref,decision])} type="checkbox" required/>Tôi đã kiểm tra bản gốc, quyền sử dụng, hoạt chất, dạng thuốc, đường dùng và đã xử lý mọi khác biệt.</label>
-            <button className="solid" disabled={(!!item.alternatives.length&&!alt)||(item.needs_decision&&!decision)||!note.trim()}>Ký duyệt và kích hoạt</button>
+            <label className="verify"><input type="checkbox" checked={verified} disabled={!!blocker} onChange={e=>setVerified(e.target.checked)} required/>Tôi đã kiểm tra bản gốc, quyền sử dụng, hoạt chất, dạng thuốc, đường dùng và đã xử lý mọi khác biệt.</label>
+            <p aria-live="polite" id="sign-reason" className={blocker||!verified?"waiting":"ok"}>
+              {blocker||(!verified?"Đánh dấu xác nhận sau khi kiểm tra xong để mở nút ký.":"Đã đủ các bước để ký duyệt.")}
+            </p>
+            <button type="submit" className="solid" aria-describedby="sign-reason" disabled={!!blocker||!verified}>Ký duyệt và kích hoạt</button>
           </>}
+          {error&&<p role="alert" className="waiting">{error}</p>}
           </fieldset>
         </form>
       </section>
     </>}
-  </>
+  </div>
 }
