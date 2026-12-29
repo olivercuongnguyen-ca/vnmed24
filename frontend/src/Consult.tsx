@@ -6,7 +6,7 @@ import "./consult.css"
 
 type Citation={chunk_id:number,document_title:string,section_title:string,page_ref:string}
 type Source=Citation & {source_name:string,content:string,metadata:{source_url?:string,edition:string}}
-type Answer={outcome:string,subject?:string|null,answer:string,disclaimer:string,citations:Citation[]}
+type Answer={outcome:string,subject?:string|null,topic?:keyof typeof topics,generator?:"local"|"luna",answer:string,disclaimer:string,citations:Citation[]}
 type Turn={query:string,result:Answer}
 type Draft={id:number,heading:string,page_ref:string,source_name:string,source_url?:string,volume?:number,original:string,total:number}
 const topics={usage:"Công dụng",administration:"Cách dùng",warnings:"Lưu ý",contra:"Chống chỉ định",effects:"Tác dụng phụ",storage:"Bảo quản"}
@@ -43,17 +43,21 @@ function Conversation(){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState("")
   const last=history[history.length-1]?.result
-  const subject=last?.outcome==="ANSWERED"?(last.subject||last.answer.split("\n")[0]):""
+  const subject=last?.outcome==="ANSWERED"?(last.subject||""):""
   async function ask(text:string){
     if(busy||!text.trim())return
     setBusy(true);setError("")
     try{
       const follow=/^(?:(?:còn|vậy)\s+)?(?:bảo quản|cách dùng|công dụng|lưu ý|chống chỉ định|tác dụng phụ)(?:\s+(?:thì sao|ra sao|thế nào|như thế nào))?[?!.\s]*$/iu
       const definition=/^thuốc (?:đó|này) là (?:(?:loại )?thuốc )?gì[?!.\s]*$/iu
+      const cleaned=text.trim().replace(/^(?:còn |vậy )?thuốc (?:này|đó)\s+/iu,"")
+      const more=/^(?:nói rõ hơn|chi tiết hơn|giải thích thêm|nói kỹ hơn|còn thuốc (?:này|đó) thì sao)[?!.\s]*$/iu
+      const natural=/^(?:có tác dụng phụ gì(?: không)?|chữa bệnh gì|dùng để làm gì|uống thế nào|cần lưu ý gì|bảo quản ra sao)[?!.\s]*$/iu
       const query=subject&&definition.test(text.trim())?subject+" là gì?":
-        subject&&follow.test(text.trim())?subject+" "+text.trim():text.trim()
+        subject&&last?.topic&&more.test(text.trim())?subject+" "+topics[last.topic]+" nói rõ hơn":
+        subject&&(follow.test(cleaned)||natural.test(cleaned))?subject+" "+cleaned:text.trim()
       const result=await request("chat/drug-qa",{query})
-      setHistory(prev=>[...prev,{query,result}].slice(-12))
+      setHistory(prev=>[...prev,{query:text.trim(),result}].slice(-12))
       setQ("")
     }catch(e){setError(message(e))}
     finally{setBusy(false)}
@@ -62,11 +66,11 @@ function Conversation(){
     <div className="row"><h2>Hỏi về thuốc hoặc hoạt chất</h2>
       {history.length>0&&<button disabled={busy} onClick={()=>{setHistory([]);setQ("");setError("")}}>Hỏi lại từ đầu</button>}</div>
     <p>Chỉ sử dụng nguồn đã được dược sĩ duyệt. Tư vấn độc lập với ảnh đơn, giá và kho hàng.</p>
-    {!history.length&&<div className="actions">{["Paracetamol","Bảo quản amoxicillin thế nào?","Lưu ý khi dùng metformin"].map(v=>
+    {!history.length&&<div className="actions">{["Paracetamol là thuốc gì?","Bảo quản amoxicillin thế nào?","Công dụng Amlodipin"].map(v=>
       <button key={v} disabled={busy} onClick={()=>setQ(v)}>{v}</button>)}</div>}
     {history.map((t,i)=><div key={i} className="turn">
       <div className="question">{t.query}</div>
-      <div className="reply"><small>{t.result.outcome==="ANSWERED"?"Từ tài liệu đã duyệt":t.result.outcome==="REFER_PHARMACIST"?"Cần dược sĩ tư vấn":"Giới hạn tra cứu"}</small>
+      <div className="reply"><small>{t.result.outcome==="ANSWERED"?(t.result.generator==="luna"?"Luna · Từ tài liệu đã duyệt":"Trích xuất tại chỗ · Từ tài liệu đã duyệt"):t.result.outcome==="REFER_PHARMACIST"?"Cần dược sĩ tư vấn":"Giới hạn tra cứu"}</small>
         <p>{t.result.answer}</p>
         {t.result.citations.map((c,j)=><Reference key={c.chunk_id} citation={c} index={j}/>)}
         {t.result.citations.length>0&&<small>{t.result.disclaimer}</small>}
@@ -74,6 +78,7 @@ function Conversation(){
     </div>)}
     {subject&&<div className="actions"><small>Hỏi tiếp về {subject}</small>{Object.values(topics).map(v=>
       <button key={v} disabled={busy} onClick={()=>void ask(subject+" "+v)}>{v}</button>)}</div>}
+    {subject&&last?.topic&&<button disabled={busy} onClick={()=>void ask("Nói rõ hơn")}>Nói rõ hơn</button>}
     {error&&<p className="waiting" role="alert">{error}</p>}
     <form className="actions composer" onSubmit={e=>{e.preventDefault();void ask(q)}}>
       <input aria-label="Câu hỏi tư vấn" maxLength={1000} autoComplete="off" value={q} disabled={busy}

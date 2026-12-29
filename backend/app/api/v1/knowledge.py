@@ -365,7 +365,7 @@ def publish(key:int, data:Publication, user=Depends(staff)):
             approved_at=datetime.now(timezone.utc))
         repo.create_chunk(db,document_id=doc["id"],chunk_index=0,section_title=rag.TOPICS[data.topic],
             content=data.content,embedding=None,page_ref=row["page_ref"],
-            metadata={**provenance,"source_url":row["source_url"],"edition":row["version"],"search":fold(label)})
+            metadata={**provenance,"external_allowed":False,"source_url":row["source_url"],"edition":row["version"],"search":fold(label)})
         db.execute(text("""
             INSERT INTO rag.publications(document_id,draft_id,reviewer_id,names,topic,model)
             VALUES (:doc,:key,:uid,:names,:topic,:model)

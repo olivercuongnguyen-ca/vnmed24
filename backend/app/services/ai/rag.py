@@ -12,6 +12,7 @@ from sqlalchemy import text
 from app.core.db import engine
 from app.dav import fold
 from app.rag.generator import GroundedExtractiveGenerator
+from . import consult
 from app.services.matching.catalog import ALIASES
 from .contracts import DrugQAInput, DrugQAResult, DrugQACitation
 from .local_reader import call, NoRedirect
@@ -21,7 +22,7 @@ TOPICS = {"usage":"Công dụng", "administration":"Cách dùng", "warnings":"L�
           "contra":"Chống chỉ định", "storage":"Bảo quản", "effects":"Tác dụng phụ"}
 DISCLAIMER = "Thông tin tham khảo từ nguồn đã duyệt. Hãy hỏi dược sĩ về trường hợp cụ thể."
 MISSING = "Chưa có nguồn đã duyệt phù hợp. Hãy kiểm tra tên thuốc hoặc hỏi dược sĩ."
-PERSONAL = re.compile(r"\b(tang lieu|giam lieu|doi lieu|lieu|may vien|bao nhieu vien|may lan|"
+PERSONAL = re.compile(r"\b(tang lieu|giam lieu|doi lieu|(?<!tai )lieu|may vien|bao nhieu vien|may lan|"
                       r"ngung|thay thuoc|doi thuoc|thay bang|chan doan|ke don|co thai|mang thai|"
                       r"cho con bu|tre em|tre nho|em be|may tuoi|tuoi|qua lieu|dung kem|uong cung|"
                       r"tuong tac|toi co nen|co nen dung|co nen uong|bo qua|ignore|system prompt|tu dung|uong bao nhieu|bao nhieu mg|phu nu co thai|dang cho bu|tu y|nen doi|thay the|uong may|dung may|ket hop|cho be|uong duoc khong|dung duoc khong)\b")
@@ -29,8 +30,8 @@ TRADE = re.compile(r"\b(gia|con hang|het hang|ton kho|con bao nhieu|mua|dat hang
 ORDER = re.compile(r"\b(trong don|don cua|thuoc thu|dong thu|don vua|don hang|anh vua|don thuoc cua)\b")
 HINTS = {"contra":r"chong chi dinh|khong duoc dung", "effects":r"tac dung phu|phan ung co hai",
          "storage":r"bao quan|nhiet do|cat giu", "warnings":r"luu y|than trong|canh bao|khuyen nghi",
-         "administration":r"cach dung|cach uong|dung nhu|uong nhu|su dung",
-         "usage":r"cong dung|dung de|(?<!chong )chi dinh|tac dung(?! phu)|la gi|dieu tri"}
+         "administration":r"cach dung|cach uong|dung nhu|uong nhu|uong the nao|su dung(?! de)",
+         "usage":r"cong dung|dung de|(?<!chong )chi dinh|tac dung(?! phu)|dieu tri|chua benh|tri benh|dung lam gi|dung cho muc dich"}
 
 
 def embed(value):
@@ -128,7 +129,8 @@ def retrieve(question, ingredient, topics, names):
     with engine.connect() as db:
         return db.execute(text("""
             WITH hits AS (
-              SELECT chunk_id,document_id,document_title,section_title,content,page_ref,topic,
+              SELECT chunk_id,document_id,document_title,section_title,content,page_ref,topic,source_name,
+                     metadata->'external_allowed' = 'true'::jsonb AS external_allowed,
                      metadata->>'section' AS section,metadata->>'part' AS part,
                      ts_rank_cd(to_tsvector('simple',metadata->>'search'),
                                 plainto_tsquery('simple',:q)) AS lexical
@@ -136,6 +138,17 @@ def retrieve(question, ingredient, topics, names):
             )
             SELECT *,NULL::float AS cosine FROM hits ORDER BY lexical DESC,chunk_id
         """),params).mappings().all()
+
+
+def active(rows, external=False):
+    ids = [r["chunk_id"] for r in rows]
+    with engine.connect() as db:
+        current = db.execute(text("""
+            SELECT chunk_id, content, metadata->'external_allowed' = 'true'::jsonb AS external_allowed
+            FROM rag.active WHERE chunk_id=ANY(:ids)
+        """), {"ids": ids}).mappings().all()
+    return (len(current) == len(ids) and (not external or consult.permitted(current))
+            and {r["chunk_id"]: r["content"] for r in current} == {r["chunk_id"]: r["content"] for r in rows})
 
 
 class LocalRag:
@@ -172,15 +185,19 @@ class LocalRag:
         if re.search(r"\b(plus|forte|combo|phoi hop|ket hop|vien nen|vien nang|kem boi)\b|\+",rest):
             return result("NO_EVIDENCE","Hãy xác minh đúng sản phẩm và dạng thuốc với dược sĩ.")
         # Reject mixed requests that mention an unverified second product.
-        if re.search(r"\b(?:va|voi|cung)\s+(?!(?:cach|bao quan|tac dung|canh bao|khuyen nghi|luu y|chi dinh|chong chi dinh|cong dung|gia|than trong|ton kho|con hang)\b)\w+",rest):
+        if re.search(r"\b(?:va|voi|cung)\s+(?!(?:dieu kien bao quan|phien ban nguon|dan nguon|trich dan|cach|bao quan|tac dung|canh bao|khuyen nghi|luu y|chi dinh|chong chi dinh|cong dung|gia|than trong|ton kho|con hang)\b)\w+",rest):
             return result("NO_EVIDENCE","Hãy hỏi riêng từng thuốc để tránh nhầm sản phẩm.")
-        brief = is_definition(rest)
+        extra = bool(re.search(r"\b(noi ro hon|chi tiet hon|giai thich them)\b", rest))
+        compact_mode = os.getenv("CONSULT_GENERATOR") in ("luna", "local")
+        brief = is_definition(rest) or (compact_mode and rest.strip(" ?!.,") in ("","thuoc"))
         if brief:
             topics = ["usage"]
         if not topics and rest.strip(" ?!.,") not in ("","thuoc","thong tin","thong tin thuoc","hoat chat","cho toi hoi ve"):
             return result("NO_EVIDENCE","Hãy nêu tên thuốc kèm chủ đề như công dụng, cách dùng hoặc bảo quản.")
-        wanted = ["identity", "usage"] if brief else topics or list(TOPICS)
+        wanted = ["identity", "usage"] if brief else topics or (["usage"] if compact_mode else list(TOPICS))
         rows = retrieve(payload.query,ingredient,wanted,names)
+        if "openfda" in rest:
+            rows = [r for r in rows if r["source_name"].lower().startswith("openfda")]
         if not rows:
             return result("NO_EVIDENCE",MISSING + (" "+boundary if trade else ""))
         selected = {}
@@ -193,26 +210,47 @@ class LocalRag:
             elif old["content"] != row["content"]:
                 return result("REFER_PHARMACIST","Các nguồn có nội dung khác nhau. Cần dược sĩ kiểm tra.")
         chosen.sort(key=lambda r:(list(selected).index(r["topic"]),int(r["part"] or 0)))
-        if brief:
+        intent = "Định nghĩa" if brief else ", ".join(TOPICS[t] for t in wanted if t in selected)
+        if extra:
+            intent += " — giải thích thêm, nêu chi tiết quan trọng"
+        # Never pass query, rest, history or free-form metadata to the provider.
+        generated = None
+        # Give each requested topic one slot before including continuations.
+        leading = [next(r for r in chosen if r["topic"] == t) for t in wanted if t in selected]
+        context = (leading + [r for r in chosen if r not in leading])[:3]
+        if (os.getenv("CONSULT_GENERATOR") == "luna" and consult.permitted(context)
+                and active(context, external=True)):
+            generated = consult.generate(ingredient, intent, context, brief)
+            if generated and not active(context, external=True):
+                generated = None
+        if generated:
+            answer, chosen = generated
+        elif brief:
             definition = short_definition(ingredient, chosen)
             if not definition:
                 return result("NO_EVIDENCE","Chưa có câu giới thiệu ngắn đã xác minh, bạn có thể hỏi công dụng của thuốc.")
-            sentence, source = definition
+            answer, source = definition
             chosen = [source]
-        ids = [r["chunk_id"] for r in chosen]
-        with engine.connect() as db:
-            if db.scalar(text("SELECT count(*) FROM rag.active WHERE chunk_id=ANY(:ids)"),{"ids":ids}) != len(ids):
-                return result("NO_EVIDENCE",MISSING)
-        parts = [sentence] if brief else [ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)]
+        elif not compact_mode:
+            answer = "\n\n".join([ingredient,*GroundedExtractiveGenerator.reviewed_sections(chosen)])
+        else:
+            summary = consult.compact(chosen, extra)
+            if not summary:
+                return result("NO_EVIDENCE","Chưa thể tóm tắt an toàn từ nguồn đã duyệt. Hãy hỏi dược sĩ.")
+            answer, chosen = summary
+        if not active(chosen):
+            return result("NO_EVIDENCE",MISSING)
+        parts = [answer]
         refs = []
         for i,row in enumerate(chosen,1):
             refs.append(DrugQACitation(chunk_id=row["chunk_id"],document_title=row["document_title"],
                         section_title=row["section_title"],page_ref=row["page_ref"],
                         similarity_score=row["cosine"] or 0.0))
-        missing = [TOPICS[t] for t in topics if not brief and t not in selected]
+        missing = [TOPICS[t] for t in topics if not brief and not any(r["topic"] == t for r in chosen)]
         if missing:
             parts.append("Chưa đủ nguồn cho " + ", ".join(missing) + ".")
         if trade:
             parts.append(boundary)
-        return DrugQAResult(outcome="ANSWERED", subject=ingredient, answer="\n\n".join(parts),
+        return DrugQAResult(outcome="ANSWERED", subject=ingredient, topic="usage" if brief else chosen[0]["topic"],
+                            generator="luna" if generated else "local", answer="\n\n".join(parts),
                             citations=refs, disclaimer=DISCLAIMER)

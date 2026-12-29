@@ -23,6 +23,8 @@ class DrugQACitationRead(BaseModel):
 
 class DrugQAResponse(BaseModel):
     outcome: DrugQAOutcome
+    topic: str | None = None
+    generator: Literal["local", "luna"] | None = None
     subject: str | None = None
     answer: str
     citations: list[DrugQACitationRead] = Field(default_factory=list)

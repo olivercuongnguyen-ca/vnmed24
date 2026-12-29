@@ -1,0 +1,100 @@
+"""Compact answers from already selected, active rows only."""
+import json
+import logging
+import os
+import re
+import time
+
+import httpx
+
+from app.dav import fold
+from app.rag.generator import OpenAIGroundedGenerator
+
+log = logging.getLogger("vnmed24.consult")
+MODEL = "gpt-6-luna"
+DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|g|ml|iu|viên|lần)\b", re.I)
+
+
+def permitted(rows):
+    return bool(rows) and all(row.get("external_allowed") is True for row in rows)
+
+
+def validate(raw, rows, brief):
+    claims = json.loads(raw)["claims"]
+    if not isinstance(claims, list) or not 1 <= len(claims) <= (1 if brief else 3):
+        raise ValueError("Invalid number of claims")
+    used, sentences = [], []
+    for claim in claims:
+        match = re.fullmatch(r"\[CIT-([1-3])\]", claim["cite"])
+        if not match:
+            raise ValueError("Invalid citation")
+        row = rows[int(match[1])-1]
+        sentence, quote = claim["text"].strip(), claim["quote"].strip()
+        if (len(quote) < 8 or " ".join(quote.split()) not in " ".join(row["content"].split())
+                or not 5 <= len(sentence) <= 235 or re.search(r"[\[\]\n!?]|[.](?!\d).|https?://", sentence)
+                or DOSE.search(sentence) or re.search(r"\b(ban nen|hay uong|tang lieu|giam lieu|ngung thuoc)\b", fold(sentence))
+                or set(re.findall(r"\d+", sentence)) - set(re.findall(r"\d+", quote))):
+            raise ValueError("Unsupported claim")
+        # Reject an unrelated answer paired with an otherwise valid quote.
+        words = set(re.findall(r"\w+", fold(sentence))) - {"la","thuoc","dung","cho","duoc","co","de","va","o"}
+        if not words or len(words.intersection(re.findall(r"\w+", fold(quote)))) < len(words) * 0.5:
+            raise ValueError("Unrelated evidence")
+        if re.search(r"\b(khong duoc|chong chi dinh|khong nen)\b", fold(quote)) and not re.search(
+                r"\b(khong|chong chi dinh|tranh)\b", fold(sentence)):
+            raise ValueError("Missing restriction")
+        if row not in used:
+            used.append(row)
+        sentences.append(sentence.rstrip(".") + f". [{used.index(row)+1}]")
+    return " ".join(sentences), used
+
+
+def generate(ingredient, intent, rows, brief):
+    """Call only with canonical DB values and a server-built intent."""
+    key = os.getenv("CONSULT_LUNA_KEY")
+    if os.getenv("CONSULT_GENERATOR") != "luna" or not key or not permitted(rows):
+        return None
+    if len(rows) > 3 or any(len(row["content"]) > 1500 for row in rows):
+        return None
+    client = OpenAIGroundedGenerator(api_key=key, model=MODEL, timeout_s=12)
+    start = time.monotonic()
+    status = "fallback"
+    try:
+        raw = client.generate_consult(ingredient, intent, [row["content"] for row in rows])
+        answer = validate(raw, rows, brief)
+        status = "ok"
+        return answer
+    except (httpx.HTTPError, ValueError, TypeError, AttributeError, KeyError, IndexError, RuntimeError) as exc:
+        status = type(exc).__name__
+        return None
+    finally:
+        log.info("generator=luna status=%s elapsed_ms=%d tokens=%s", status,
+                 (time.monotonic()-start)*1000, client.last_usage.get("total_tokens", 0))
+
+
+def compact(rows, expand=False):
+    """Keep whole sentences with references, never slice a sentence at a character limit."""
+    lines, used = [], []
+    limit = 3 if expand else min(3, max(1, len({r["topic"] for r in rows})))
+    seen = set()
+    for row in rows:
+        if row["topic"] in seen and not expand:
+            continue
+        if str(row["part"] or 1) != "1" and row["topic"] not in seen:
+            continue
+        body = re.sub(r"^[^\n]*\s[–—-]\s(?:Công dụng|Lưu ý|Bảo quản|Tác dụng phụ|Cách dùng|Chống chỉ định)\s*\n",
+                      "", row["content"].strip(), count=1, flags=re.I)
+        for line in re.split(r"(?<=\.)\s+", body):
+            line = " ".join(line.split())
+            if (not line.endswith(".") or len(line) > 260 or len(line) < 8
+                    or line.count("(") != line.count(")") or DOSE.search(line)
+                    or re.search(r"(?:\b[A-Za-z]|[,:;])\.$", line)):
+                break
+            if row not in used:
+                used.append(row)
+            seen.add(row["topic"])
+            lines.append(f"{line} [{used.index(row)+1}]")
+            if len(lines) == limit:
+                return " ".join(lines), used
+            if not expand:
+                break
+    return (" ".join(lines), used) if lines else None
