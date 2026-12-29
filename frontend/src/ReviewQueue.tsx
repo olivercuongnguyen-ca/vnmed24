@@ -5,7 +5,8 @@ type Source={article:string,key:string,title:string,edition:string,label:string,
 const verdicts:Record<string,string>={AI_REVIEWED:"Đọc lại",NEEDS_DECISION:"Cần quyết định",REFERENCE_ONLY:"Chỉ tham khảo"}
 type Assessment={verdict:string,reasons:string[],suggestion?:string,model:string,evidence:{difference?:string[],ocr?:string[][]}}
 type Row={verdict?:string,id:number,title:string,topic:string,part:number,state:string,comparison:string,edition:string,legacy_id?:number}
-type Item=Row & {ai?:Assessment,history:{note?:string,reference?:string}[],content:string,original:string,revision:number,source:Source,alternatives:Source[],publishable:boolean}
+type Decision=""|"source"|"edited"
+type Item=Row & {ai?:Assessment,history:{action:string,before?:string,after?:string,note?:string,reference?:string,decision?:Decision}[],content:string,original:string,revision:number,source:Source,alternatives:Source[],publishable:boolean,needs_decision:boolean,suggested_notes:Record<string,string>}
 type Props={request:(path:string,data?:object,method?:string)=>Promise<any>,refresh:()=>Promise<void>,updated:number}
 const topics:Record<string,string>={usage:"Công dụng",contra:"Chống chỉ định",effects:"Tác dụng phụ",warnings:"Lưu ý",storage:"Bảo quản",administration:"Cách dùng",identity:"Nhận dạng",form:"Dạng thuốc",mechanism:"Dược lực học",kinetics:"Dược động học",pregnancy:"Mang thai",nursing:"Cho con bú",interactions:"Tương tác",overdose:"Quá liều",management:"Xử trí ADR",incompatible:"Tương kỵ"}
 const statuses:Record<string,string>={MATCHED:"Trùng văn bản",DIFFERENT:"Khác văn bản",ONLY_2018:"Chỉ bản 2018",ONLY_2022:"Chỉ bản 2022",AMBIGUOUS:"Chưa rõ liên kết",OCR_ERROR:"Kiểm tra OCR",WRONG_TOPIC:"Gán sai chủ đề",LEGACY:"Đã ngừng sử dụng"}
@@ -24,6 +25,17 @@ function Panel({src,other}:{src?:Source,other?:Source}){
   </section>
 }
 
+function initialDraft(data:Item){
+  const last=data.history[data.history.length-1]
+  const ref=data.alternatives.length===1?data.alternatives[0].key:last?.reference||""
+  const fresh=data.publishable&&data.state!=="published"&&data.content===data.original&&
+    data.history.every(h=>h.action==="changes"&&h.before===h.after)
+  const body=(fresh&&data.ai?.suggestion)||data.content
+  const note=last?.note||data.suggested_notes[ref]||""
+  const decision:Decision=data.state==="draft"&&last?.reference===ref?last.decision||"":""
+  return {body,note,ref,decision}
+}
+
 export function ReviewQueue({request,refresh,updated}:Props){
   const [filters,setFilters]=useState({q:"",topic:"",comparison:"",state:"",verdict:""})
   const [page,setPage]=useState(1)
@@ -32,6 +44,18 @@ export function ReviewQueue({request,refresh,updated}:Props){
   const [body,setBody]=useState("")
   const [ref,setRef]=useState("")
   const [note,setNote]=useState("")
+  const [decision,setDecision]=useState<Decision>("")
+  const initial=item&&initialDraft(item)
+  const dirty=initial&&(initial.body!==body||initial.note!==note||initial.ref!==ref||initial.decision!==decision)
+  const proposed=item?.suggested_notes[ref]||""
+  function changeBody(value:string){
+    setBody(value);setDecision("");setMsg("");setError("")
+  }
+  function changeReference(next:string){
+    if(!item)return
+    if(note&&note!==proposed&&!confirm("Đổi nguồn sẽ thay ghi chú hiện tại bằng gợi ý cho nguồn mới. Tiếp tục?"))return
+    setRef(next);setNote(item.suggested_notes[next]||"");setDecision("")
+  }
   const [busy,setBusy]=useState(false)
   const [msg,setMsg]=useState("")
   const [error,setError]=useState("")
@@ -49,20 +73,19 @@ export function ReviewQueue({request,refresh,updated}:Props){
   useEffect(()=>{void run(()=>load(1))},[updated])
   async function open(id:number){
     const data:Item=await request(base+"drafts/"+id)
-    const last=data.history[data.history.length-1]
-    setItem(data);setBody(data.content);setNote(last?.note||"")
-    setRef(data.alternatives.length===1?data.alternatives[0].key:last?.reference||"")
+    const start=initialDraft(data)
+    setItem(data);setBody(start.body);setNote(start.note);setRef(start.ref);setDecision(start.decision)
   }
   async function save(changes:boolean){
     if(!item)return
-    await request(base+"drafts/"+item.id,{content:body,revision:item.revision,changes,resolution:note,reference:ref},"PUT")
+    await request(base+"drafts/"+item.id,{content:body,revision:item.revision,changes,resolution:note,reference:ref,decision},"PUT")
     await open(item.id);await load(page);setMsg(changes?"Đã yêu cầu sửa.":"Đã lưu nháp.")
   }
   async function publish(){
     if(!item||!confirm("Xác nhận ký duyệt bằng tài khoản dược sĩ hiện tại và đưa đoạn này vào kho tư vấn local?"))return
     const s=item.source
     await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified:true,
-      monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref})
+      monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision})
     await open(item.id);await load(page);await refresh();setMsg("Đã duyệt và kích hoạt.")
   }
   const ai=item?.ai
@@ -90,9 +113,9 @@ export function ReviewQueue({request,refresh,updated}:Props){
       {page} / {Math.max(1,Math.ceil(result.total/20))}
       <button disabled={busy||page*20>=result.total} onClick={()=>void run(()=>load(page+1))}>Tiếp</button></div></section>:
     <>
-      <div className="row"><button disabled={busy} onClick={()=>{if((body===item.content&&!note)||confirm("Bỏ nội dung chưa lưu?")){setItem(undefined);setMsg("");setError("")}}}>← Hàng chờ</button>
+      <div className="row"><button disabled={busy} onClick={()=>{if(!dirty||confirm("Bỏ nội dung chưa lưu?")){setItem(undefined);setMsg("");setError("")}}}>← Hàng chờ</button>
         <strong>{statuses[item.comparison]} · {states[item.state]}</strong></div>
-      {item.alternatives.length>1&&<select aria-label="Nguồn đối chiếu" value={ref} onChange={e=>{setRef(e.target.value);setNote("")}}>
+      {item.alternatives.length>1&&<select aria-label="Nguồn đối chiếu" value={ref} onChange={e=>changeReference(e.target.value)}>
         <option value="">Chọn đoạn đối chiếu</option>{item.alternatives.map(a=><option key={a.key} value={a.key}>{a.title} · {a.label} · {a.spans[0].page}</option>)}</select>}
       {ai&&<section className="ai-review">
         <h3>Sơ duyệt tự động · {verdicts[ai.verdict]}</h3>
@@ -115,9 +138,9 @@ export function ReviewQueue({request,refresh,updated}:Props){
           {item.publishable&&item.state!=="published"&&<DraftEdits
             key={item.id+"-"+item.revision} body={body} original={item.original}
             suggestion={ai?.suggestion} hints={primary?ai?.evidence.ocr??[]:[]}
-            onChange={value=>{setBody(value);setMsg("");setError("")}}/>}
+            onChange={changeBody}/>}
           <label>Nội dung tiếng Việt · {body.length}/1500
-            <textarea rows={8} value={body} maxLength={1500} required minLength={10} onChange={e=>setBody(e.target.value)}/>
+            <textarea rows={8} value={body} maxLength={1500} required minLength={10} onChange={e=>changeBody(e.target.value)}/>
           </label>
           <div className="actions">
             <button type="button" onClick={()=>void run(()=>save(false))}>Lưu nháp</button>
@@ -125,10 +148,24 @@ export function ReviewQueue({request,refresh,updated}:Props){
           </div>
           {item.publishable&&item.state!=="published"&&<>
             <label>Kết quả đối chiếu và cách xử lý khác biệt
-              <textarea rows={2} maxLength={1000} required={ai?.verdict==="NEEDS_DECISION"||item.comparison!=="MATCHED"||!!item.source.flags.length} value={note} onChange={e=>setNote(e.target.value)}/>
+              <textarea rows={5} maxLength={1000} placeholder="Chọn nguồn đối chiếu để nhận gợi ý" value={note} onChange={e=>{setNote(e.target.value);setDecision("")}}/>
             </label>
-            <label className="verify"><input key={JSON.stringify([body,note,ref])} type="checkbox" required/>Tôi đã kiểm tra bản gốc, quyền sử dụng, hoạt chất, dạng thuốc, đường dùng và đã xử lý mọi khác biệt.</label>
-            <button className="solid" disabled={!!item.alternatives.length&&!alt}>Ký duyệt và kích hoạt</button>
+            {proposed&&note===proposed?<small>Ghi chú được điền sẵn. Bạn có thể sửa nếu cần.</small>:
+              proposed&&<button type="button" onClick={()=>{
+                if(!note.trim()||confirm("Thay ghi chú đang soạn bằng ghi chú đề xuất?")){setNote(proposed);setDecision("")}
+              }}>Dùng ghi chú đề xuất</button>}
+            {item.needs_decision&&<div className="draft-edits" role="group" aria-label="Cách xử lý khác biệt">
+              <strong>Chọn cách xử lý trước khi ký</strong>
+              <div className="actions chooser">
+                <button type="button" aria-pressed={decision==="source"} onClick={()=>setDecision("source")}>Giữ theo bản {item.source.edition}</button>
+                <button type="button" aria-pressed={decision==="edited"} onClick={()=>setDecision("edited")}>Dùng nội dung đã biên tập</button>
+              </div>
+              <small>Lựa chọn chỉ ghi nhận quyết định. Hệ thống sẽ dùng đúng nội dung trong ô tiếng Việt. Nếu chưa đủ căn cứ, chọn Yêu cầu sửa.</small>
+            </div>}
+            {!!item.alternatives.length&&!alt&&<p className="waiting">Chọn nguồn đối chiếu ở đầu trang.</p>}
+            {!note.trim()&&proposed&&<p className="waiting">Chọn Dùng ghi chú đề xuất để điền lại.</p>}
+            <label className="verify"><input key={JSON.stringify([body,note,ref,decision])} type="checkbox" required/>Tôi đã kiểm tra bản gốc, quyền sử dụng, hoạt chất, dạng thuốc, đường dùng và đã xử lý mọi khác biệt.</label>
+            <button className="solid" disabled={(!!item.alternatives.length&&!alt)||(item.needs_decision&&!decision)||!note.trim()}>Ký duyệt và kích hoạt</button>
           </>}
           </fieldset>
         </form>

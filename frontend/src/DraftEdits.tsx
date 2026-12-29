@@ -86,7 +86,7 @@ export function DraftEdits({original,body,suggestion,hints,onChange}:Props){
       format?"Gợi ý trình bày từ AI":"Đối chiếu nội dung đang soạn"}</strong>
     {fix.present>0&&<p>Ô soạn đã đúng theo bản 2018 tại {fix.present} vị trí được đánh dấu. Không cần sửa lại các vị trí này.</p>}
     {format&&!fix.count&&<p>Chỉ chuẩn hóa cách trình bày. Ghi chú đối chiếu được giữ riêng.</p>}
-    {!applicable&&<p>{proposal.length>1500?"Đề xuất vượt 1.500 ký tự. Hãy biên tập thủ công.":
+    {!applicable&&<p>{body===suggestion?"Ô nội dung tiếng Việt đã có bản đề xuất. Chọn Xem trước / Sau để đối chiếu với bản gốc.":proposal.length>1500?"Đề xuất vượt 1.500 ký tự. Hãy biên tập thủ công.":
       "Không có thay đổi tự động phù hợp với nội dung hiện tại."}</p>}
     <div className="actions">
       <button type="button" aria-expanded={preview} disabled={compareFrom===compareTo}

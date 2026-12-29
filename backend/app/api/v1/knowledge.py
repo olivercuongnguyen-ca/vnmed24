@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from io import BytesIO
 from threading import Lock
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -20,6 +21,9 @@ router = APIRouter(prefix="/knowledge", tags=["knowledge"], dependencies=[Depend
 pdf_lock = Lock()
 
 
+Decision = Literal["", "source", "edited"]
+
+
 class Publication(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     ingredient: str = Field(min_length=2,max_length=100)
@@ -30,6 +34,7 @@ class Publication(BaseModel):
     monograph: str | None = None
     section: str | None = None
     review_id: int | None = None
+    decision: Decision = ""
     revision: int | None = None
     resolution: str = Field(default="",max_length=1000)
     reference: str = Field(default="",max_length=100)
@@ -129,6 +134,7 @@ def page_numbers(spans):
 
 
 class Edit(BaseModel):
+    decision: Decision = ""
     revision: int
     content: str = Field(max_length=1500)
     changes: StrictBool=False
@@ -179,6 +185,29 @@ def source_section(article,key):
     return dict(article=article,title=item["title"],edition=item["edition"],flags=item["flags"],**section)
 
 
+def suggested_note(source, other, ai):
+    """Describe evidence only. Never assert pharmacist verification."""
+    location=source["page_ref"]
+    if other:
+        location+=" ↔ "+other["page_ref"]
+    reasons=" ".join(ai["reasons"]) if ai else ""
+    evidence=ai["evidence"] if ai else {}
+    fragments=[]
+    if other:
+        for before,after in evidence.get("ocr",[])[:2]:
+            fragments.append(f'OCR 2022 “{before}”, bản 2018 “{after}”.')
+        if not fragments and evidence.get("difference"):
+            left,right=evidence["difference"]
+            fragments.append(f'Khác biệt đầu tiên: “{left[:90]}” / “{right[:90]}”.')
+    if not other:
+        action="Xác minh phạm vi và hiệu lực của nguồn. Nếu thiếu căn cứ, yêu cầu sửa."
+    elif ai and ai["verdict"]=="AI_REVIEWED":
+        action="Đọc lại nội dung theo bản gốc trước khi ký."
+    else:
+        action="Kiểm tra ảnh gốc và các điều kiện áp dụng. Chỉ giữ nội dung có căn cứ, yêu cầu sửa nếu chưa rõ."
+    return "\n".join(filter(None,[location[:180],reasons[:400]," ".join(fragments)[:260],"Đề xuất: "+action]))
+
+
 @router.get("/drafts/{rid}")
 def review_item(rid:int):
     with engine.connect() as db:
@@ -186,20 +215,28 @@ def review_item(rid:int):
             LEFT JOIN rag.ai_reviews a ON a.review_id=r.id WHERE r.id=:id"""),dict(id=rid)).mappings().first()
     if not row:
         raise HTTPException(404,"Không tìm thấy đoạn.")
-    return dict(row,source=source_section(row.article,row.section),
-                alternatives=[source_section(c["article"],c["section"]) for c in row.candidates],
-                publishable=row.topic in rag.TOPICS and not row.legacy_id)
+    source=source_section(row.article,row.section)
+    alternatives=[source_section(c["article"],c["section"]) for c in row.candidates]
+    publishable=row.topic in rag.TOPICS and not row.legacy_id
+    notes={}
+    if publishable:
+        for other in alternatives or [None]:
+            notes[other["key"] if other else ""]=suggested_note(source,other,row.ai)
+    return dict(row,source=source,alternatives=alternatives,publishable=publishable,
+                suggested_notes=notes,needs_decision=bool(publishable and row.ai and
+                    (row.ai["verdict"]=="NEEDS_DECISION" or row.comparison!="MATCHED" or source["flags"])))
 
 
-def revise(db,rid,revision,content,state,uid,doc=None,note="",reference=""):
+def revise(db,rid,revision,content,state,uid,doc=None,note="",reference="",decision=""):
     found=db.scalar(text("""
         UPDATE rag.review SET history=history || jsonb_build_array(jsonb_build_object(
             'before',content,'after',CAST(:body AS text),'actor',CAST(:uid AS bigint),
             'at',now(),'action',CAST(:state AS text),'note',CAST(:note AS text),
-            'reference',CAST(:reference AS text))),
+            'reference',CAST(:reference AS text),'decision',CAST(:decision AS text))),
             state=:state,revision=revision+1,content=:body,document_id=:doc
         WHERE id=:id AND revision=:rev AND state!='published' RETURNING revision
-    """),dict(id=rid,rev=revision,body=content,uid=uid,state=state,doc=doc,note=note,reference=reference))
+    """),dict(id=rid,rev=revision,body=content,uid=uid,state=state,doc=doc,note=note,
+              reference=reference,decision=decision))
     if not found:
         raise HTTPException(409,"Đoạn đã thay đổi, hãy mở lại.")
     return found
@@ -210,7 +247,8 @@ def save_review(rid:int,data:Edit,user=Depends(staff)):
     with engine.begin() as db:
         return {"revision":revise(db,rid,data.revision,data.content,
                                   "changes" if data.changes else "draft",user.id,
-                                  note=data.resolution,reference=data.reference)}
+                                  note=data.resolution,reference=data.reference,
+                                  decision="" if data.changes else data.decision)}
 
 
 @router.get("/{key}")
@@ -272,8 +310,11 @@ def publish(key:int, data:Publication, user=Depends(staff)):
             ai=db.scalar(text("SELECT verdict FROM rag.ai_reviews WHERE review_id=:id"),dict(id=r.id))
             if ai=="REFERENCE_ONLY":
                 raise HTTPException(422,"Nội dung chỉ dành cho tham khảo.")
-            if (r.comparison!="MATCHED" or article["flags"] or ai=="NEEDS_DECISION") and not data.resolution:
-                raise HTTPException(422,"Ghi rõ kết quả xác minh khác biệt.")
+            requires_review=r.comparison!="MATCHED" or article["flags"] or ai=="NEEDS_DECISION"
+            if requires_review and ai and not data.decision:
+                raise HTTPException(422,"Chọn cách xử lý khác biệt trước khi ký.")
+            if requires_review and not data.resolution:
+                raise HTTPException(422,"Dùng ghi chú đề xuất hoặc bổ sung kết quả đối chiếu.")
             provenance.update(review_id=r.id,part=r.part,reference=data.reference)
         elif row["ref"].startswith("dtqg:") and (row["version"]=="2018" or db.scalar(
                 text("SELECT EXISTS(SELECT 1 FROM rag.review)"))):
@@ -296,5 +337,5 @@ def publish(key:int, data:Publication, user=Depends(staff)):
             VALUES (:doc,:key,:uid,:names,:topic,:model)
         """),dict(doc=doc["id"],key=key,uid=user.id,names=names,topic=data.topic,model="lexical-v1"))
         if data.review_id is not None:
-            revise(db,r.id,r.revision,data.content,"published",user.id,doc["id"],data.resolution,data.reference)
+            revise(db,r.id,r.revision,data.content,"published",user.id,doc["id"],data.resolution,data.reference,data.decision)
     return {"document_id":doc["id"]}
