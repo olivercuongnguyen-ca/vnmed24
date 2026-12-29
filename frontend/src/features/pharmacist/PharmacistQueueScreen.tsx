@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import {
   AlertTriangle,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   MessageSquareWarning,
   Package,
@@ -21,7 +24,8 @@ import {
   getLowStockThreshold,
   getRestockPresets,
   isInventoryAlert,
-  searchInventoryItems,
+  normalizeSearchText,
+  sortInventoryByLowestStock,
 } from "../../mocks/demoData"
 import type { InventoryItem, ReturnRequest } from "../../types/pharmacy"
 
@@ -374,10 +378,19 @@ export function PharmacistQueueScreen() {
   )
 }
 
-const INVENTORY_MIN_QUERY_LEN = 5
-const INVENTORY_DEBOUNCE_MS = 350
-const INVENTORY_PAGE_SIZE = 5
-const DEMO_INVENTORY_KEYWORD = "Paracetamol"
+const INVENTORY_PAGE_SIZE = 10
+
+function buildPaginationRange(current: number, total: number): (number | "...")[] {
+  if (total <= 5) return Array.from({ length: total }, (_, idx) => idx + 1)
+  const pages: (number | "...")[] = [1]
+  if (current > 3) pages.push("...")
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  for (let p = start; p <= end; p++) pages.push(p)
+  if (current < total - 2) pages.push("...")
+  pages.push(total)
+  return pages
+}
 
 export function PharmacistInventoryScreen() {
   const {
@@ -390,84 +403,57 @@ export function PharmacistInventoryScreen() {
   const [restockTarget, setRestockTarget] = useState<InventoryItem | null>(null)
   const [addQty, setAddQty] = useState<number>(20)
   const [searchQuery, setSearchQuery] = useState("")
-  const [matchedIds, setMatchedIds] = useState<string[]>([])
-  const [isSearching, setIsSearching] = useState(false)
-  const [hasSearched, setHasSearched] = useState(false)
-  const [visibleCount, setVisibleCount] = useState(INVENTORY_PAGE_SIZE)
+  const [currentPage, setCurrentPage] = useState(1)
 
   const searchInputRef = useRef<HTMLInputElement | null>(null)
-  const inventoryRef = useRef(inventory)
-  inventoryRef.current = inventory
-
-  const handleSearchChange = (nextValue: string) => {
-    if (nextValue.length < searchQuery.length) {
-      setSearchQuery(nextValue)
-      return
-    }
-    if (nextValue.length > searchQuery.length) {
-      const added = nextValue.length - searchQuery.length
-      const nextLen = Math.min(DEMO_INVENTORY_KEYWORD.length, searchQuery.length + added)
-      setSearchQuery(DEMO_INVENTORY_KEYWORD.slice(0, nextLen))
-      return
-    }
-    setSearchQuery(DEMO_INVENTORY_KEYWORD.slice(0, Math.min(DEMO_INVENTORY_KEYWORD.length, nextValue.length)))
-  }
+  const listScrollRef = useRef<HTMLElement | null>(null)
 
   const trimmedQuery = searchQuery.trim()
-  const charCount = trimmedQuery.length
-  const isAlertView = inventoryFilter === "alerts" && charCount === 0
+  const normalizedQuery = normalizeSearchText(trimmedQuery)
+  const isAlertFilter = inventoryFilter === "alerts"
 
   const outCount = inventory.filter((i) => i.status === "OUT_OF_STOCK").length
   const lowCount = inventory.filter((i) => i.status === "LOW_STOCK").length
   const alertCount = outCount + lowCount
 
   useEffect(() => {
-    if (charCount < INVENTORY_MIN_QUERY_LEN) {
-      setMatchedIds([])
-      setIsSearching(false)
-      setHasSearched(false)
-      setVisibleCount(INVENTORY_PAGE_SIZE)
-      return
-    }
+    setCurrentPage(1)
+  }, [normalizedQuery, inventoryFilter])
 
-    const controller = new AbortController()
-    setIsSearching(true)
-    setVisibleCount(INVENTORY_PAGE_SIZE)
+  const filteredInventory = useMemo(() => {
+    const base = isAlertFilter ? inventory.filter(isInventoryAlert) : inventory
+    const matched = !normalizedQuery
+      ? base
+      : base.filter((item) => {
+          const nameNorm = normalizeSearchText(item.name)
+          const ingredientNorm = normalizeSearchText(item.activeIngredient ?? "")
+          const codeNorm = normalizeSearchText(item.code ?? "")
+          const categoryNorm = normalizeSearchText(item.category)
+          return (
+            nameNorm.includes(normalizedQuery) ||
+            ingredientNorm.includes(normalizedQuery) ||
+            codeNorm.includes(normalizedQuery) ||
+            categoryNorm.includes(normalizedQuery)
+          )
+        })
+    return sortInventoryByLowestStock(matched)
+  }, [inventory, isAlertFilter, normalizedQuery])
 
-    const timer = window.setTimeout(async () => {
-      try {
-        const results = await searchInventoryItems(
-          inventoryRef.current,
-          trimmedQuery,
-          controller.signal
-        )
-        if (!controller.signal.aborted) {
-          setMatchedIds(results.map((item) => item.id))
-          setHasSearched(true)
-          setIsSearching(false)
-        }
-      } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") {
-          return
-        }
-        if (!controller.signal.aborted) {
-          setIsSearching(false)
-        }
-      }
-    }, INVENTORY_DEBOUNCE_MS)
+  const totalItems = filteredInventory.length
+  const totalPages = Math.max(1, Math.ceil(totalItems / INVENTORY_PAGE_SIZE))
+  const safePage = Math.min(currentPage, totalPages)
+  const startIndex = (safePage - 1) * INVENTORY_PAGE_SIZE
+  const paginatedItems = filteredInventory.slice(
+    startIndex,
+    startIndex + INVENTORY_PAGE_SIZE
+  )
+  const pageRange = buildPaginationRange(safePage, totalPages)
 
-    return () => {
-      window.clearTimeout(timer)
-      controller.abort()
-    }
-  }, [trimmedQuery, charCount])
-
-  const alertItems = inventory.filter(isInventoryAlert)
-  const matchedItems = matchedIds
-    .map((id) => inventory.find((item) => item.id === id))
-    .filter((item): item is InventoryItem => Boolean(item))
-  const paginatedItems = matchedItems.slice(0, visibleCount)
-  const remainingCount = Math.max(0, matchedItems.length - visibleCount)
+  const goToPage = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage))
+    setCurrentPage(clamped)
+    listScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+  }
 
   const restockPresets = restockTarget ? getRestockPresets(restockTarget.unit) : [10, 20, 50]
 
@@ -543,7 +529,7 @@ export function PharmacistInventoryScreen() {
           className="self-end h-8 px-3 rounded-lg bg-[#F0FDFA] border border-[#00A896]/40 text-[#00A896] text-[12px] font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-[#00A896]/10"
         >
           <Plus className="w-3.5 h-3.5" />
-          <span>Nhập thêm kho</span>
+          <span>Nhập Kho Thêm</span>
         </motion.button>
       </article>
     )
@@ -553,24 +539,21 @@ export function PharmacistInventoryScreen() {
     <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
       <SubHeader
         title="Kho thuốc nội bộ"
-        subtitle="Tìm theo tên thuốc, hoạt chất hoặc mã"
+        subtitle="Sắp xếp tồn kho ít nhất trước • 10 SP/trang"
         onBack={goBack}
         rightSlot={
           <motion.button
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => {
-              if (inventoryFilter === "alerts" && charCount === 0) {
-                setInventoryFilter("all")
-              } else {
-                setSearchQuery("")
-                setInventoryFilter("alerts")
-              }
+              setInventoryFilter(isAlertFilter ? "all" : "alerts")
             }}
-            aria-label="Mở nhanh danh sách cảnh báo"
+            aria-label="Lọc nhanh danh sách cảnh báo"
             className={`px-2.5 py-1 rounded-full border text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
               alertCount > 0
-                ? "bg-[#FFFBEB] border-[#FCD34D] text-[#B45309] hover:bg-[#FEF3C7]"
+                ? isAlertFilter
+                  ? "bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]"
+                  : "bg-[#FFFBEB] border-[#FCD34D] text-[#B45309] hover:bg-[#FEF3C7]"
                 : "bg-[#F0FDFA] border-[#00A896]/25 text-[#00897B]"
             }`}
           >
@@ -579,20 +562,19 @@ export function PharmacistInventoryScreen() {
         }
       />
 
-      {/* Prominent Search Bar + Character Threshold Progress */}
-      <div className="shrink-0 w-full bg-white/80 border-b border-[#E2E8F0]/80">
-        <div className="app-container px-4 md:px-6 pt-3 pb-2.5 flex flex-col gap-1.5">
+      {/* Search Bar + Filter Pills & Sort Hint */}
+      <div className="shrink-0 w-full bg-white/85 border-b border-[#E2E8F0]/80">
+        <div className="app-container px-4 md:px-6 pt-3 pb-2.5 flex flex-col gap-2">
           <div className="relative flex items-center">
             <Search className="w-4 h-4 text-[#00A896] absolute left-3.5 pointer-events-none" />
             <input
               ref={searchInputRef}
               type="text"
-              autoFocus={inventoryFilter !== "alerts"}
               value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Tìm tên thuốc, hoạt chất hoặc mã (VD: Parac, MED-001)..."
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm tên thuốc, hoạt chất hoặc mã thuốc..."
               aria-label="Tìm kiếm thuốc trong kho nội bộ"
-              className="w-full h-11 rounded-2xl bg-white border border-[#E2E8F0] pl-10 pr-10 text-[13.5px] text-[#1E293B] placeholder:text-slate-400 shadow-xs focus:border-[#00A896] focus:outline-none focus:ring-2 focus:ring-[#00A896]/20"
+              className="w-full h-10 rounded-2xl bg-white border border-[#E2E8F0] pl-10 pr-10 text-[13.5px] text-[#1E293B] placeholder:text-slate-400 shadow-xs focus:border-[#00A896] focus:outline-none focus:ring-2 focus:ring-[#00A896]/20"
             />
             {searchQuery.length > 0 && (
               <motion.button
@@ -610,172 +592,159 @@ export function PharmacistInventoryScreen() {
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-[11.5px] text-[#5B697E] truncate">
-              {charCount === 0
-                ? "Tối thiểu 5 ký tự để tìm kiếm nhanh"
-                : charCount < INVENTORY_MIN_QUERY_LEN
-                ? `Cần thêm ${INVENTORY_MIN_QUERY_LEN - charCount} ký tự để tìm kiếm`
-                : isSearching
-                ? "Đang tìm kiếm trong kho..."
-                : `Đã tìm thấy ${matchedItems.length} thuốc`}
-            </span>
-            <span
-              data-testid="search-char-progress"
-              className={`shrink-0 px-2 py-0.5 rounded-full text-[10.5px] font-bold tabular-nums border ${
-                charCount >= INVENTORY_MIN_QUERY_LEN
-                  ? "bg-[#F0FDFA] text-[#00897B] border-[#00A896]/30"
-                  : "bg-[#F4F8FB] text-[#5B697E] border-[#E2E8F0]"
-              }`}
-            >
-              {charCount >= INVENTORY_MIN_QUERY_LEN
-                ? `${charCount}/${INVENTORY_MIN_QUERY_LEN}`
-                : `${charCount}/${INVENTORY_MIN_QUERY_LEN}`}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setInventoryFilter("all")}
+                className={`px-3 py-1 rounded-full text-[11.5px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                  !isAlertFilter
+                    ? "bg-[#00A896] text-white shadow-xs"
+                    : "bg-[#F4F8FB] border border-[#E2E8F0] text-[#5B697E] hover:border-[#00A896]/40"
+                }`}
+              >
+                Tất cả ({inventory.length})
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setInventoryFilter("alerts")}
+                className={`px-3 py-1 rounded-full text-[11.5px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                  isAlertFilter
+                    ? "bg-[#F59E0B] text-white shadow-xs"
+                    : "bg-[#FFFBEB] border border-[#FCD34D] text-[#B45309] hover:bg-[#FEF3C7]"
+                }`}
+              >
+                Cảnh báo ({alertCount})
+              </motion.button>
+            </div>
+
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5B697E] whitespace-nowrap shrink-0">
+              <ArrowUpDown className="w-3 h-3 text-[#00A896]" />
+              <span>Ít hàng trước</span>
             </span>
           </div>
         </div>
       </div>
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-24">
+      <main
+        ref={listScrollRef}
+        className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(6.5rem+env(safe-area-inset-bottom))]"
+      >
         <div className="app-container px-4 md:px-6 pt-3 flex flex-col gap-3">
-          {/* Case 1: Pre-filtered Alert View (from KPI card or quick button) */}
-          {isAlertView ? (
-            <>
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[12.5px] font-semibold text-[#1E293B]">
-                  Danh sách cảnh báo (Hết hàng &amp; Sắp hết)
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInventoryFilter("all")
-                    searchInputRef.current?.focus()
-                  }}
-                  className="text-[12px] font-semibold text-[#00529B] hover:underline cursor-pointer shrink-0"
-                >
-                  Quay lại tìm kiếm
-                </button>
-              </div>
+          {isAlertFilter && alertCount > 0 && (
+            <div className="bg-[#FFFBEB] border border-[#FCD34D] rounded-[18px] p-3 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#B45309] mt-0.5 shrink-0" />
+              <p className="text-[12px] text-[#B45309] leading-snug">
+                Có <strong>{outCount} thuốc hết hàng</strong> và{" "}
+                <strong>{lowCount} thuốc sắp hết</strong> (Hộp ≤ 20, Vỉ ≤ 30, Viên ≤ 100) cần nhập bổ sung.
+              </p>
+            </div>
+          )}
 
-              {alertCount > 0 ? (
-                <>
-                  <div className="bg-[#FFFBEB] border border-[#FCD34D] rounded-[18px] p-3 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-[#B45309] mt-0.5 shrink-0" />
-                    <p className="text-[12px] text-[#B45309] leading-snug">
-                      Có <strong>{outCount} thuốc hết hàng</strong> và{" "}
-                      <strong>{lowCount} thuốc sắp hết</strong> (Hộp ≤ 20, Vỉ ≤ 30, Viên ≤ 100) cần nhập bổ sung.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
-                    {alertItems.map(renderInventoryCard)}
-                  </div>
-                </>
-              ) : (
-                <div className="mt-2 bg-white rounded-[20px] border border-[#E2E8F0] p-8 text-center shadow-card flex flex-col items-center gap-3">
-                  <p className="text-[13.5px] font-medium text-[#00897B]">
-                    Tất cả thuốc trong kho đều đã đạt ngưỡng an toàn.
-                  </p>
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => {
-                      setInventoryFilter("all")
-                      searchInputRef.current?.focus()
-                    }}
-                    className="h-9 px-4 rounded-xl bg-[#F0FDFA] border border-[#00A896]/35 text-[#00897B] text-[12.5px] font-bold cursor-pointer"
-                  >
-                    Quay lại tìm kiếm
-                  </motion.button>
-                </div>
-              )}
-            </>
-          ) : charCount < INVENTORY_MIN_QUERY_LEN ? (
-            /* Case 2: Default Prompt State (< 5 characters) */
-            <div className="mt-2 bg-white rounded-[20px] border border-[#E2E8F0] p-6 text-center shadow-card flex flex-col items-center gap-3">
-              <span className="w-12 h-12 rounded-2xl bg-[#F0FDFA] border border-[#00A896]/20 flex items-center justify-center text-[#00A896]">
-                <Search className="w-6 h-6" />
-              </span>
-              <div className="flex flex-col gap-1 max-w-[320px]">
-                <p className="text-[14px] font-semibold text-[#1E293B] leading-snug">
-                  Nhập ít nhất 5 ký tự (tên thuốc, hoạt chất hoặc mã) để tìm kiếm
-                </p>
-                <p className="text-[12px] text-[#5B697E] leading-relaxed">
-                  Chế độ Demo: gõ phím bất kỳ để tự nhập <strong>Paracetamol</strong>
-                </p>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F8FB] border border-[#E2E8F0] text-[11.5px] font-semibold text-[#5B697E] tabular-nums">
-                Tiến độ: <strong className="text-[#00529B]">{charCount}/5</strong> ký tự
-              </div>
-              {alertCount > 0 && (
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => {
-                    setSearchQuery("")
-                    setInventoryFilter("alerts")
-                  }}
-                  className="mt-1 h-9 px-4 rounded-xl bg-[#FFFBEB] border border-[#FCD34D] text-[#B45309] text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FEF3C7]"
-                >
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  <span>Xem {alertCount} thuốc Hết &amp; Sắp hết</span>
-                </motion.button>
-              )}
-            </div>
-          ) : isSearching ? (
-            /* Case 3: Searching Skeleton */
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0" aria-busy="true">
-              {[0, 1, 2].map((idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-[20px] border border-[#E2E8F0] p-4 shadow-card flex flex-col gap-2.5"
-                >
-                  <div className="h-4 w-2/3 rounded shimmer-skeleton" />
-                  <div className="h-3 w-1/2 rounded shimmer-skeleton" />
-                  <div className="h-2 w-full rounded shimmer-skeleton mt-1" />
-                </div>
-              ))}
-            </div>
-          ) : hasSearched && matchedItems.length === 0 ? (
-            /* Case 4: No Matches */
+          {totalItems === 0 ? (
             <div className="mt-2 bg-white rounded-[20px] border border-[#E2E8F0] p-7 text-center shadow-card flex flex-col items-center gap-2.5">
               <p className="text-[14.5px] font-semibold text-[#1E293B]">
-                Không tìm thấy thuốc phù hợp
+                {normalizedQuery
+                  ? "Không tìm thấy thuốc phù hợp"
+                  : isAlertFilter
+                  ? "Tất cả thuốc trong kho đều đạt ngưỡng an toàn"
+                  : "Kho thuốc hiện chưa có sản phẩm"}
               </p>
               <p className="text-[12.5px] text-[#5B697E] max-w-[300px] leading-relaxed">
-                Kiểm tra lại chính tả hoặc thử tìm theo hoạt chất, mã thuốc (ví dụ: <strong>Parac</strong>, <strong>MED-001</strong>).
+                {normalizedQuery
+                  ? "Thử xóa từ khóa hoặc tìm theo hoạt chất, mã thuốc (ví dụ: Paracetamol, MED-001)."
+                  : "Chuyển sang mục Tất cả để xem toàn bộ danh sách thuốc trong kho."}
               </p>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   setSearchQuery("")
-                  searchInputRef.current?.focus()
+                  setInventoryFilter("all")
                 }}
                 className="mt-1 h-9 px-4 rounded-xl bg-[#F0FDFA] border border-[#00A896]/35 text-[#00897B] text-[12.5px] font-bold cursor-pointer"
               >
-                Xóa từ khóa
+                {normalizedQuery ? "Xóa từ khóa" : "Xem tất cả thuốc"}
               </motion.button>
             </div>
           ) : (
-            /* Case 5: Paginated Search Results */
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
                 {paginatedItems.map(renderInventoryCard)}
               </div>
 
-              <div className="flex flex-col items-center gap-2 pt-1 pb-2">
-                <p className="text-[11.5px] text-[#5B697E] tabular-nums">
-                  Hiển thị {paginatedItems.length} / {matchedItems.length} thuốc
+              {/* Pagination Bar (10 items / page) */}
+              <div className="mt-1 bg-white rounded-2xl border border-[#E2E8F0] px-3.5 py-3 shadow-xs flex flex-col items-center gap-2.5">
+                <p className="text-[11.5px] text-[#5B697E] tabular-nums text-center">
+                  Hiển thị <strong>{startIndex + 1}–{startIndex + paginatedItems.length}</strong> /{" "}
+                  <strong>{totalItems}</strong> sản phẩm • Trang{" "}
+                  <strong>{safePage}/{totalPages}</strong>
                 </p>
-                {remainingCount > 0 && (
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => setVisibleCount((prev) => prev + INVENTORY_PAGE_SIZE)}
-                    className="h-10 px-5 rounded-xl bg-white border border-[#00A896] text-[#00897B] text-[13px] font-bold shadow-xs hover:bg-[#F0FDFA] cursor-pointer transition-colors"
+
+                {totalPages > 1 && (
+                  <nav
+                    aria-label="Phân trang kho thuốc"
+                    className="flex items-center justify-center gap-1.5 flex-wrap"
                   >
-                    Tải thêm ({Math.min(INVENTORY_PAGE_SIZE, remainingCount)} thuốc)
-                  </motion.button>
+                    <motion.button
+                      type="button"
+                      whileTap={safePage > 1 ? { scale: 0.94 } : undefined}
+                      disabled={safePage <= 1}
+                      onClick={() => goToPage(safePage - 1)}
+                      aria-label="Trang trước"
+                      className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center transition-colors ${
+                        safePage <= 1
+                          ? "bg-slate-50 border-slate-200 text-slate-300 cursor-not-allowed"
+                          : "bg-[#F4F8FB] border-[#E2E8F0] text-[#1E293B] hover:border-[#00A896]/50 cursor-pointer"
+                      }`}
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </motion.button>
+
+                    {pageRange.map((entry, idx) =>
+                      entry === "..." ? (
+                        <span
+                          key={`ellipsis-${idx}`}
+                          className="w-7 h-9 inline-flex items-center justify-center text-[12px] font-semibold text-slate-400"
+                        >
+                          …
+                        </span>
+                      ) : (
+                        <motion.button
+                          key={entry}
+                          type="button"
+                          whileTap={{ scale: 0.94 }}
+                          onClick={() => goToPage(entry)}
+                          aria-label={`Trang ${entry}`}
+                          aria-current={safePage === entry ? "page" : undefined}
+                          className={`min-w-[36px] h-9 px-2.5 rounded-xl text-[12.5px] tabular-nums transition-colors cursor-pointer ${
+                            safePage === entry
+                              ? "bg-[#00A896] text-white font-bold shadow-xs"
+                              : "bg-[#F4F8FB] border border-[#E2E8F0] text-[#1E293B] font-semibold hover:border-[#00A896]/50"
+                          }`}
+                        >
+                          {entry}
+                        </motion.button>
+                      )
+                    )}
+
+                    <motion.button
+                      type="button"
+                      whileTap={safePage < totalPages ? { scale: 0.94 } : undefined}
+                      disabled={safePage >= totalPages}
+                      onClick={() => goToPage(safePage + 1)}
+                      aria-label="Trang sau"
+                      className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center transition-colors ${
+                        safePage >= totalPages
+                          ? "bg-slate-50 border-slate-200 text-slate-300 cursor-not-allowed"
+                          : "bg-[#F4F8FB] border-[#E2E8F0] text-[#1E293B] hover:border-[#00A896]/50 cursor-pointer"
+                      }`}
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </motion.button>
+                  </nav>
                 )}
               </div>
             </>
@@ -786,7 +755,7 @@ export function PharmacistInventoryScreen() {
       <AppBottomSheet
         open={Boolean(restockTarget)}
         onClose={() => setRestockTarget(null)}
-        title="Nhập thêm kho nội bộ"
+        title="Nhập Kho Thêm"
         subtitle={
           restockTarget
             ? `${restockTarget.name} • Hiện còn ${restockTarget.stockCount} ${restockTarget.unit}`

@@ -72,6 +72,7 @@ interface DemoAppContextValue {
   confirmOrder: (orderId: string) => void
   cancelOrder: (orderId: string) => void
   reorderCancelledOrder: (orderId: string) => void
+  acceptConsultOrder: (orderId: string) => void
   sendChatMessage: (sender: "buyer" | "pharmacist", text: string) => void
   publishRevisedOrder: (orderId: string, substitute: SubstituteOption, note: string) => void
   simulatePharmacistSendRevised: () => void
@@ -347,6 +348,11 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
                 ...order,
                 status: "PENDING_APPROVAL",
                 items: validItems,
+                ...(order.consultStage ||
+                order.status === "OUT_OF_STOCK_BLOCKED" ||
+                order.status === "REVISED_PENDING"
+                  ? { consultStage: "COMPLETED" as const, consultOutcome: "CONFIRMED" as const }
+                  : {}),
               }
             : order
         )
@@ -366,7 +372,17 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     (orderId: string) => {
       setOrders((prev) =>
         prev.map((order) =>
-          order.id === orderId ? { ...order, status: "CANCELLED" } : order
+          order.id === orderId
+            ? {
+                ...order,
+                status: "CANCELLED",
+                ...(order.consultStage ||
+                order.status === "OUT_OF_STOCK_BLOCKED" ||
+                order.status === "REVISED_PENDING"
+                  ? { consultStage: "COMPLETED" as const, consultOutcome: "CANCELLED" as const }
+                  : {}),
+              }
+            : order
         )
       )
       setSuccessModal(null)
@@ -375,6 +391,25 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setScreen("buyer-home")
     },
     [showToast]
+  )
+
+  const acceptConsultOrder = useCallback(
+    (orderId: string) => {
+      setOrders((prev) =>
+        prev.map((order) => {
+          if (order.id !== orderId) return order
+          if (
+            order.consultStage === "URGENT" ||
+            (!order.consultStage && order.status === "OUT_OF_STOCK_BLOCKED")
+          ) {
+            return { ...order, consultStage: "IN_PROGRESS" }
+          }
+          return order
+        })
+      )
+      navigate("pharmacist-chat-11", orderId)
+    },
+    [navigate]
   )
 
   const reorderCancelledOrder = useCallback(
@@ -441,6 +476,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
           return {
             ...order,
             status: "REVISED_PENDING",
+            consultStage: "IN_PROGRESS",
             items: nextItems,
             revisionNote: note,
             replacedPair: {
@@ -506,6 +542,11 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
                 status: "REJECTED",
                 rejectionReason: cleaned || order.rejectionReason,
                 rejectedAt,
+                ...(order.consultStage ||
+                order.status === "OUT_OF_STOCK_BLOCKED" ||
+                order.status === "REVISED_PENDING"
+                  ? { consultStage: "COMPLETED" as const, consultOutcome: "CANCELLED" as const }
+                  : {}),
               }
             : order
         )
@@ -709,6 +750,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       confirmOrder,
       cancelOrder,
       reorderCancelledOrder,
+      acceptConsultOrder,
       sendChatMessage,
       publishRevisedOrder,
       simulatePharmacistSendRevised,
@@ -756,6 +798,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       confirmOrder,
       cancelOrder,
       reorderCancelledOrder,
+      acceptConsultOrder,
       sendChatMessage,
       publishRevisedOrder,
       simulatePharmacistSendRevised,

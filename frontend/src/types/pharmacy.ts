@@ -28,6 +28,10 @@ export type InventoryFilter = "all" | "alerts" | "in_stock"
 
 export type BuyerOrderFilter = "all" | "pending" | "delivering" | "delivered" | "cancelled"
 
+export type ConsultStage = "URGENT" | "IN_PROGRESS" | "COMPLETED"
+
+export type ConsultOutcome = "CONFIRMED" | "CANCELLED"
+
 export type OrderStatus =
   | "PENDING_CONFIRM"
   | "OUT_OF_STOCK_BLOCKED"
@@ -116,6 +120,8 @@ export interface Order {
   sourceFileName?: string
   rejectionReason?: string
   rejectedAt?: string
+  consultStage?: ConsultStage
+  consultOutcome?: ConsultOutcome
 }
 
 export interface ChatMessage {

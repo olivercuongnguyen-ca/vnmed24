@@ -38,7 +38,11 @@ interface MenuRowProps {
   iconBoxClassName?: string
   icon: ReactNode
   title: string
+  titleClassName?: string
   subtitle?: string
+  chevronClassName?: string
+  showChevron?: boolean
+  rowClassName?: string
   onClick: () => void
   isLast?: boolean
 }
@@ -48,7 +52,11 @@ function MenuRow({
   iconBoxClassName = "",
   icon,
   title,
+  titleClassName = "font-medium text-[#1E293B]",
   subtitle,
+  chevronClassName = "text-[#94A3B8]",
+  showChevron = true,
+  rowClassName = "bg-white hover:bg-slate-50 active:bg-slate-100",
   onClick,
   isLast = false,
 }: MenuRowProps) {
@@ -57,7 +65,7 @@ function MenuRow({
       type="button"
       whileTap={{ scale: 0.99 }}
       onClick={onClick}
-      className={`w-full h-auto min-h-fit bg-white px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-slate-50 active:bg-slate-100 transition-colors cursor-pointer ${
+      className={`w-full h-auto min-h-fit px-4 py-3.5 flex items-center gap-3.5 text-left transition-colors cursor-pointer ${rowClassName} ${
         isLast ? "" : "border-b border-[#F1F5F9]"
       }`}
     >
@@ -68,14 +76,14 @@ function MenuRow({
         {icon}
       </span>
       <div className="flex-1 min-w-0">
-        <p className="text-[15px] leading-snug font-medium text-[#1E293B] break-words">
+        <p className={`text-[15px] leading-snug break-words ${titleClassName}`}>
           {title}
         </p>
         {subtitle && (
           <p className="text-[12px] text-on-surface-muted leading-snug break-words mt-0.5">{subtitle}</p>
         )}
       </div>
-      <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+      {showChevron && <ChevronRight className={`w-4 h-4 shrink-0 ${chevronClassName}`} />}
     </motion.button>
   )
 }
@@ -166,7 +174,7 @@ export function BuyerProfileScreen() {
             <MenuRow
               iconBg="#CCFBF1"
               icon={<AppIcon name="chat" size={20} />}
-              title="Chat với bác sĩ"
+              title="Chat với dược sĩ"
               onClick={() =>
                 navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", "order-092")
               }
@@ -244,16 +252,22 @@ export function BuyerProfileScreen() {
           </h2>
           <div className="bg-white border-y border-slate-100 divide-y divide-[#F1F5F9] md:border md:rounded-2xl md:overflow-hidden md:shadow-card">
             <MenuRow
-              iconBoxClassName="bg-amber-50 text-amber-600"
+              iconBoxClassName="bg-[#FEF2F2] text-[#DC2626]"
               icon={<Database className="w-[18px] h-[18px]" />}
-              title="Xóa dữ liệu bản thân"
+              title="Xóa dữ liệu cá nhân"
+              titleClassName="font-medium text-[#DC2626]"
+              rowClassName="bg-white hover:bg-red-50/50 active:bg-red-50/80"
+              showChevron={false}
               onClick={() => setActiveSheet("delete-data")}
               isLast
             />
             <MenuRow
-              iconBoxClassName="bg-red-50 text-[#DC2626]"
+              iconBoxClassName="bg-[#FEF2F2] text-[#DC2626]"
               icon={<UserX className="w-[18px] h-[18px]" />}
               title="Xóa tài khoản"
+              titleClassName="font-medium text-[#DC2626]"
+              rowClassName="bg-white hover:bg-red-50/50 active:bg-red-50/80"
+              showChevron={false}
               onClick={() => setActiveSheet("delete-account")}
               isLast
             />
@@ -261,6 +275,7 @@ export function BuyerProfileScreen() {
               iconBoxClassName="bg-blue-50 text-[#00529B]"
               icon={<LogOut className="w-[18px] h-[18px]" />}
               title="Đăng xuất"
+              showChevron={false}
               onClick={() => setActiveSheet("logout")}
               isLast
             />
@@ -482,11 +497,11 @@ export function BuyerProfileScreen() {
         </div>
       </AppBottomSheet>
 
-      {/* Bottom Sheet: Xác nhận xóa dữ liệu bản thân */}
+      {/* Bottom Sheet: Xác nhận xóa dữ liệu cá nhân */}
       <AppBottomSheet
         open={activeSheet === "delete-data"}
         onClose={() => setActiveSheet(null)}
-        title="Xóa dữ liệu bản thân?"
+        title="Xóa dữ liệu cá nhân?"
         subtitle="Thao tác cục bộ (Demo)"
         footer={
           <div className="grid grid-cols-2 gap-2.5">
@@ -508,16 +523,16 @@ export function BuyerProfileScreen() {
                 setOldPass("")
                 setNewPass("")
                 setActiveSheet(null)
-                showToast("Đã xóa dữ liệu bản thân cục bộ (Demo)")
+                showToast("Đã xóa dữ liệu cá nhân cục bộ (Demo)")
               }}
-              className="h-11 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
+              className="h-11 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
             >
               Xác nhận xóa
             </motion.button>
           </div>
         }
       >
-        <div className="bg-[#FFFBEB] rounded-2xl border border-[#F59E0B]/30 p-4 text-[13px] leading-relaxed text-[#78350F] flex flex-col gap-2">
+        <div className="bg-[#FEF2F2] rounded-2xl border border-[#EF4444]/30 p-4 text-[13px] leading-relaxed text-[#991B1B] flex flex-col gap-2">
           <p>
             Thao tác này sẽ xóa dữ liệu cá nhân cục bộ như địa chỉ giao hàng đã lưu, tùy chỉnh ảnh đại diện và bộ đệm phiên demo.
           </p>
