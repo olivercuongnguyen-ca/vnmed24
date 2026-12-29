@@ -1,4 +1,16 @@
-.dav { overflow-wrap:anywhere }
+.dav { overflow-wrap:anywhere; color:#173b40; background:#f2f7f7; min-height:100vh }
+.dav main,.dav header>div { max-width:1080px; margin:auto; padding:24px }
+.dav header { background:white; border-bottom:1px solid #d8e5e3 }
+.dav header>div,.dav nav { display:flex; align-items:center; justify-content:space-between; gap:14px }
+.dav header b { font-size:20px }
+.dav header i,.dav header span { color:#008972 }
+.dav h1 { font-size:clamp(24px,4vw,34px); font-weight:700; letter-spacing:-.03em }
+.dav h2 { font-size:19px; font-weight:600; margin:12px 0 6px }
+.dav section { background:white; border:1px solid #d8e5e3; border-radius:16px; padding:20px; margin:20px 0 }
+.dav button { background:#006753; color:white; padding:10px 18px; border-radius:8px; cursor:pointer }
+.dav .warning { font-weight:600; font-size:14px; color:#934300 }
+.dav .pack { border-top:1px solid #d8e5e3; margin-top:16px; padding-top:14px }
+.dav small { color:#486466 }
 .dav a { color:#006753; font-weight:600; text-underline-offset:3px }
 .dav header a, .dav .results a { text-decoration:none; color:inherit }
 .dav form { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }

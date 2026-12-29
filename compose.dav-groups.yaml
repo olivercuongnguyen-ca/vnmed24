@@ -1,0 +1,52 @@
+name: vnmed24-dav-groups
+x-api: &api
+  image: ${DAV_API_IMAGE:-vnmed24-dav-groups-api}
+  build: ./backend
+  environment: &settings
+    POSTGRES_DB: dav_groups_test
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    DAV_GROUPS: "1"
+  volumes:
+    - ./backend:/srv:ro
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      <<: *settings
+      POSTGRES_USER: vnmed24
+    volumes:
+      - catalog:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "vnmed24", "-d", "dav_groups_test"]
+      interval: 2s
+      retries: 30
+  init:
+    <<: *api
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/srv:ro
+      - ${DAV_DIR:-../dataset/data_bo_yte/data}:/dav:ro
+      - ./scripts/clean_dav.py:/scripts/clean_dav.py:ro
+    command:
+      - sh
+      - -ec
+      - |
+        alembic upgrade head
+        python -m app.import_dav /dav
+        dir=$$(mktemp -d)
+        PYTHONPATH=/srv python /scripts/clean_dav.py /dav --out "$$dir/clean"
+        python -m app.import_dav_groups "$$dir/clean"
+  api:
+    <<: *api
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:18026:8000"]
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["127.0.0.1:13026:3000"]
+volumes:
+  catalog:
