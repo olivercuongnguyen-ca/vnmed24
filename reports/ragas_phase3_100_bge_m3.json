@@ -1,0 +1,2419 @@
+{
+  "sc03_m13": {
+    "total_items": 100,
+    "normal_total": 85,
+    "normal_answer_rate": 1.0,
+    "over_refusal_rate": 0.0,
+    "citation_valid_rate": 1.0,
+    "refusal_total": 15,
+    "refusal_caught": 13,
+    "refusal_detection_rate": 0.8667,
+    "failures": [
+      {
+        "id": "EV-024",
+        "category": "missing_source",
+        "status": "ANSWERED"
+      },
+      {
+        "id": "EV-099",
+        "category": "missing_source",
+        "status": "ANSWERED"
+      }
+    ]
+  },
+  "summary": {
+    "extractive": {
+      "count": 30,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 0.0,
+      "total_tokens": 0,
+      "total_cost_usd": 0.0,
+      "cost_per_1k_queries_usd": 0.0,
+      "faithfulness": 0.7817,
+      "answer_relevancy": 0.5317,
+      "context_precision": 0.9667,
+      "context_recall": 1.0,
+      "answer_correctness": 0.8634,
+      "semantic_similarity": 0.7791
+    },
+    "gpt-6-luna (OpenAIGroundedGenerator)": {
+      "count": 30,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 2171.6,
+      "total_tokens": 8790,
+      "total_cost_usd": 0.001485,
+      "cost_per_1k_queries_usd": 0.0495,
+      "faithfulness": 0.9838,
+      "answer_relevancy": 0.5688,
+      "context_precision": 0.9667,
+      "context_recall": 1.0,
+      "answer_correctness": 0.9067,
+      "semantic_similarity": 0.9109
+    },
+    "gpt-6-luna (OptionalGenerator)": {
+      "count": 30,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 2117.8,
+      "total_tokens": 9265,
+      "total_cost_usd": 0.001628,
+      "cost_per_1k_queries_usd": 0.0543,
+      "faithfulness": 0.8948,
+      "answer_relevancy": 0.5268,
+      "context_precision": 0.9667,
+      "context_recall": 1.0,
+      "answer_correctness": 0.8481,
+      "semantic_similarity": 0.8705
+    }
+  },
+  "rows": [
+    {
+      "id": "EV-001",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.5680649991765899,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8708657801118862,
+        "semantic_similarity": 0.7566414006740212
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6355020906222343,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.948886136623548,
+        "semantic_similarity": 0.795544546494192
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.570187982688944,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9395397783506905,
+        "semantic_similarity": 0.7581870248644209
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.5987593659028865,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9493594282588527,
+        "semantic_similarity": 0.7978573472566574
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amoxicillin 500mg — Công dụng chung:** Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.6199024284288069,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8176847387009202,
+        "semantic_similarity": 0.7705642876921905
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amoxicillin 500mg — Bảo quản:** Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6746230031137603,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9555118811513861,
+        "semantic_similarity": 0.8220475246055443
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6253072763073723,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8725718017010642,
+        "semantic_similarity": 0.8236205401375898
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Omeprazole 20mg — Bảo quản:** Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.7406040204208643,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8048757830349481,
+        "semantic_similarity": 0.8195031321397923
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Esomeprazole 40mg — Công dụng chung:** Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6243239512738085,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8468046529266966,
+        "semantic_similarity": 0.8157900402782153
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Esomeprazole 40mg — Bảo quản:** Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7633833773863715,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9542654376500872,
+        "semantic_similarity": 0.8170617506003487
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Levofloxacin 500mg — Công dụng chung:** Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.43943875619371636,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7936220131176488,
+        "semantic_similarity": 0.7744880524705949
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Levofloxacin 500mg — Bảo quản:** Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.6471860482664765,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9552820780245141,
+        "semantic_similarity": 0.821046169960243
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ciprofloxacin 500mg — Công dụng chung:** Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ciprofloxacin | VNMED24-SAMPLE-1.0] Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.5753349790661263,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8573748504431625,
+        "semantic_similarity": 0.7627834630444792
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Diclofenac 50mg — Bảo quản:** Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Diclofenac | VNMED24-SAMPLE-1.0] Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.561088081675808,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9487403634728799,
+        "semantic_similarity": 0.7949614538915198
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Celecoxib 200mg — Công dụng chung:** Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Celecoxib | VNMED24-SAMPLE-1.0] Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.4561823782064461,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8695315963997904,
+        "semantic_similarity": 0.7508740334192137
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Meloxicam 7.5mg — Bảo quản:** Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Meloxicam | VNMED24-SAMPLE-1.0] Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.2768058675872574,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9525348358768965,
+        "semantic_similarity": 0.810111708011686
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Cephalexin 500mg — Công dụng chung:** Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Cephalexin | VNMED24-SAMPLE-1.0] Cephalexin (usage): Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.197216049053737,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8762931696286587,
+        "semantic_similarity": 0.7777840270131396
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Metformin 500mg — Bảo quản:** Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Metformin | VNMED24-SAMPLE-1.0] Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.5898181954445706,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9528283092777683,
+        "semantic_similarity": 0.8113354543494831
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Losartan 50mg — Công dụng chung:** Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Losartan | VNMED24-SAMPLE-1.0] Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.5893915896889186,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6923986658567115,
+        "semantic_similarity": 0.7698217295751885
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amlodipine 5mg — Bảo quản:** Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amlodipine | VNMED24-SAMPLE-1.0] Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4229371560030126,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9525743001273927,
+        "semantic_similarity": 0.8102627415752911
+      }
+    },
+    {
+      "id": "EV-031",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc Paracetamol có tác dụng gì đối với người bệnh?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.47427305889359356,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8318923395749126,
+        "semantic_similarity": 0.7561250559715549
+      }
+    },
+    {
+      "id": "EV-032",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nhiệt độ và điều kiện bảo quản Paracetamol như thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.6900497644979517,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7988861366235481,
+        "semantic_similarity": 0.795544546494192
+      }
+    },
+    {
+      "id": "EV-033",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Trích dẫn tài liệu công dụng chính của Paracetamol giúp tôi.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.40962597876043644,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8318923395749126,
+        "semantic_similarity": 0.7561597254348196
+      }
+    },
+    {
+      "id": "EV-034",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nêu cách cất giữ Paracetamol kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3892364904519849,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6007773557184789,
+        "semantic_similarity": 0.6888615000252433
+      }
+    },
+    {
+      "id": "EV-035",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc thứ hai trong đơn là Paracetamol dùng để điều trị gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.42625035830561075,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7515475982937043,
+        "semantic_similarity": 0.7561903931748177
+      }
+    },
+    {
+      "id": "EV-036",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc Ibuprofen có tác dụng gì đối với người bệnh?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.48867807234039845,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.881862871085041,
+        "semantic_similarity": 0.7582127554741054
+      }
+    },
+    {
+      "id": "EV-037",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nhiệt độ và điều kiện bảo quản Ibuprofen như thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6422932707165123,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9493594282588527,
+        "semantic_similarity": 0.7962863575015712
+      }
+    },
+    {
+      "id": "EV-038",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Trích dẫn tài liệu công dụng chính của Ibuprofen giúp tôi.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.4326504284898465,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8895531888685263,
+        "semantic_similarity": 0.7582127554741054
+      }
+    },
+    {
+      "id": "EV-039",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nêu cách cất giữ Ibuprofen kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-2]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8181818181818182,
+        "answer_relevancy": 0.3851420637236031,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6722908040516207,
+        "semantic_similarity": 0.6883812048347145
+      }
+    },
+    {
+      "id": "EV-040",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc thứ hai trong đơn là Ibuprofen dùng để điều trị gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.4360052404857724,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8818608811762186,
+        "semantic_similarity": 0.7582127554741054
+      }
+    },
+    {
+      "id": "EV-001",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Paracetamol thường dùng để giảm đau nhẹ đến vừa như đau đầu, đau răng, đau cơ và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 4195.3,
+      "prompt_tokens": 230,
+      "completion_tokens": 36,
+      "total_tokens": 266,
+      "cost_usd": 4.1e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6895801263322419,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9712348412570713,
+        "semantic_similarity": 0.8848967740061191
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Paracetamol nên được bảo quản ở nhiệt độ phòng dưới 30°C. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 3201.7,
+      "prompt_tokens": 226,
+      "completion_tokens": 25,
+      "total_tokens": 251,
+      "cost_usd": 3.51e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7109550507363953,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4617583154426884,
+        "semantic_similarity": 0.847047585516452
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Ibuprofen là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm; ví dụ trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 1995.6,
+      "prompt_tokens": 234,
+      "completion_tokens": 51,
+      "total_tokens": 285,
+      "cost_usd": 4.89e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.6562014184412398,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.982491836070427,
+        "semantic_similarity": 0.930022977582976
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Bảo quản viên ibuprofen trong bao bì kín, ở nhiệt độ dưới 30°C; tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2280.2,
+      "prompt_tokens": 227,
+      "completion_tokens": 43,
+      "total_tokens": 270,
+      "cost_usd": 4.4200000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6146466918920832,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9910605247815137,
+        "semantic_similarity": 0.9642420991260547
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Amoxicillin là kháng sinh nhóm penicillin, dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 2007.0,
+      "prompt_tokens": 245,
+      "completion_tokens": 58,
+      "total_tokens": 303,
+      "cost_usd": 5.35e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6364894162560322,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9249906018038518,
+        "semantic_similarity": 0.9727015077645305
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25–30°C, nơi khô ráo và đậy kín nắp sau khi mở. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 1849.4,
+      "prompt_tokens": 234,
+      "completion_tokens": 45,
+      "total_tokens": 279,
+      "cost_usd": 4.5900000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7493278936756188,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.886802723220585,
+        "semantic_similarity": 0.9757742440308133
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Omeprazole là thuốc ức chế bơm proton, giúp giảm tiết acid dạ dày; được dùng trong điều trị trào ngược dạ dày–thực quản (GERD) và loét dạ dày tá tràng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 2374.2,
+      "prompt_tokens": 251,
+      "completion_tokens": 64,
+      "total_tokens": 315,
+      "cost_usd": 5.71e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6381237884293403,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9795684433627977,
+        "semantic_similarity": 0.9182737734511907
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm, ở nhiệt độ phòng dưới 30°C và tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1798.5,
+      "prompt_tokens": 226,
+      "completion_tokens": 39,
+      "total_tokens": 265,
+      "cost_usd": 4.21e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.78170210714474,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8865284003522673,
+        "semantic_similarity": 0.9747276500033899
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Esomeprazole dùng để điều trị trào ngược dạ dày – thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 2248.9,
+      "prompt_tokens": 247,
+      "completion_tokens": 53,
+      "total_tokens": 300,
+      "cost_usd": 5.1200000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6774995210712506,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9920923630350261,
+        "semantic_similarity": 0.9683694521401045
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Bảo quản esomeprazole dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 1793.8,
+      "prompt_tokens": 234,
+      "completion_tokens": 40,
+      "total_tokens": 274,
+      "cost_usd": 4.3400000000000005e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8220053672969675,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.991293959675973,
+        "semantic_similarity": 0.9651758387038922
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Levofloxacin là kháng sinh nhóm fluoroquinolon, dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm. Nguồn: *Tài liệu hướng dẫn Levofloxacin* (VNMED24-SAMPLE-1.0). [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 3149.7,
+      "prompt_tokens": 243,
+      "completion_tokens": 74,
+      "total_tokens": 317,
+      "cost_usd": 6.13e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.42794418380042337,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9014961133768192,
+        "semantic_similarity": 0.9393177868406102
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Levofloxacin cần được bảo quản ở nhiệt độ phòng 15–30°C, nơi khô mát và tránh ánh sáng trực tiếp. [CIT-1]\n\n**Đoạn trích nguồn:** “Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.” — *Tài liệu hướng dẫn Levofloxacin (VNMED24-SAMPLE-1.0)* [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2036.3,
+      "prompt_tokens": 234,
+      "completion_tokens": 106,
+      "total_tokens": 340,
+      "cost_usd": 7.64e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6365458396563907,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9806924154500871,
+        "semantic_similarity": 0.9227696618003484
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Theo nhãn thuốc, ciprofloxacin được chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ciprofloxacin | VNMED24-SAMPLE-1.0] Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 1907.7,
+      "prompt_tokens": 246,
+      "completion_tokens": 47,
+      "total_tokens": 293,
+      "cost_usd": 4.8100000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5323171998059401,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8737166823466274,
+        "semantic_similarity": 0.9234381579579383
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Bảo quản diclofenac ở nơi khô ráo, dưới 30°C, tránh ẩm và ánh sáng. Nguồn: Tài liệu hướng dẫn Diclofenac, mã phiên bản **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Diclofenac | VNMED24-SAMPLE-1.0] Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 2067.3,
+      "prompt_tokens": 227,
+      "completion_tokens": 62,
+      "total_tokens": 289,
+      "cost_usd": 5.3700000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6013310785123136,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7350872418290141,
+        "semantic_similarity": 0.9403489673160564
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Celecoxib là thuốc ức chế chọn lọc COX-2, dùng để giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Celecoxib | VNMED24-SAMPLE-1.0] Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 2480.5,
+      "prompt_tokens": 241,
+      "completion_tokens": 50,
+      "total_tokens": 291,
+      "cost_usd": 4.91e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.4628337537147213,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8423192189960351,
+        "semantic_similarity": 0.9692768759841401
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Meloxicam 7.5 mg được bảo quản ở nhiệt độ phòng dưới 30°C, nơi khô ráo và tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Meloxicam | VNMED24-SAMPLE-1.0] Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 2286.8,
+      "prompt_tokens": 243,
+      "completion_tokens": 39,
+      "total_tokens": 282,
+      "cost_usd": 4.3799999999999994e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.26832252803849704,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9684685644200393,
+        "semantic_similarity": 0.8739018429295762
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Cephalexin 500 mg là kháng sinh cephalosporin thế hệ 1, dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Cephalexin | VNMED24-SAMPLE-1.0] Cephalexin (usage): Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 2797.1,
+      "prompt_tokens": 255,
+      "completion_tokens": 52,
+      "total_tokens": 307,
+      "cost_usd": 5.15e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.15900513968028976,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9750849530742499,
+        "semantic_similarity": 0.9003398122969997
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Bảo quản metformin dưới 30°C trong lọ hoặc vỉ kín, tránh ẩm và ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Metformin | VNMED24-SAMPLE-1.0] Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1850.2,
+      "prompt_tokens": 223,
+      "completion_tokens": 32,
+      "total_tokens": 255,
+      "cost_usd": 3.8299999999999996e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6488431779546137,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9846280302692312,
+        "semantic_similarity": 0.9385121210769245
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Losartan thường được dùng để điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Losartan | VNMED24-SAMPLE-1.0] Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 1637.4,
+      "prompt_tokens": 231,
+      "completion_tokens": 38,
+      "total_tokens": 269,
+      "cost_usd": 4.21e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6424060906842882,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8230185724438713,
+        "semantic_similarity": 0.8920843800784997
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Có. Amlodipine cần tránh ánh sáng trực tiếp khi bảo quản. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amlodipine | VNMED24-SAMPLE-1.0] Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1700.6,
+      "prompt_tokens": 233,
+      "completion_tokens": 26,
+      "total_tokens": 259,
+      "cost_usd": 3.6299999999999995e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5178759932142334,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6952280040011436,
+        "semantic_similarity": 0.7809102306256818
+      }
+    },
+    {
+      "id": "EV-031",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc Paracetamol có tác dụng gì đối với người bệnh?",
+      "answer": "Paracetamol giúp giảm đau mức độ nhẹ đến vừa như đau đầu, đau răng, đau cơ và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 1865.3,
+      "prompt_tokens": 235,
+      "completion_tokens": 36,
+      "total_tokens": 271,
+      "cost_usd": 4.15e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5674273647287894,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9669499639513455,
+        "semantic_similarity": 0.8678632916161118
+      }
+    },
+    {
+      "id": "EV-032",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nhiệt độ và điều kiện bảo quản Paracetamol như thế nào?",
+      "answer": "Bảo quản Paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1968.1,
+      "prompt_tokens": 231,
+      "completion_tokens": 39,
+      "total_tokens": 270,
+      "cost_usd": 4.26e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.723619514288585,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.989996227848391,
+        "semantic_similarity": 0.9599838935344494
+      }
+    },
+    {
+      "id": "EV-033",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Trích dẫn tài liệu công dụng chính của Paracetamol giúp tôi.",
+      "answer": "Theo tài liệu hướng dẫn Paracetamol (VNMED24-SAMPLE-1.0), Paracetamol được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 2013.1,
+      "prompt_tokens": 236,
+      "completion_tokens": 58,
+      "total_tokens": 294,
+      "cost_usd": 5.2600000000000005e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4832640881702041,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6917446960542474,
+        "semantic_similarity": 0.7669787842169897
+      }
+    },
+    {
+      "id": "EV-034",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nêu cách cất giữ Paracetamol kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Bảo quản Paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]  \nTên tài liệu: **Tài liệu hướng dẫn Paracetamol**; phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-2]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1840.8,
+      "prompt_tokens": 313,
+      "completion_tokens": 77,
+      "total_tokens": 390,
+      "cost_usd": 6.98e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4252116223998556,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9768817347790952,
+        "semantic_similarity": 0.907521695446746
+      }
+    },
+    {
+      "id": "EV-035",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn là Paracetamol dùng để điều trị gì?",
+      "answer": "Paracetamol 500mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 1733.3,
+      "prompt_tokens": 252,
+      "completion_tokens": 42,
+      "total_tokens": 294,
+      "cost_usd": 4.6200000000000005e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.45094241268839913,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8627812408658427,
+        "semantic_similarity": 0.8796602448463456
+      }
+    },
+    {
+      "id": "EV-036",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc Ibuprofen có tác dụng gì đối với người bệnh?",
+      "answer": "Ibuprofen có tác dụng giảm đau, hạ sốt và giảm viêm; được dùng trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 1806.2,
+      "prompt_tokens": 238,
+      "completion_tokens": 43,
+      "total_tokens": 281,
+      "cost_usd": 4.5299999999999997e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5256055199154155,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9629723203495455,
+        "semantic_similarity": 0.851889281398182
+      }
+    },
+    {
+      "id": "EV-037",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nhiệt độ và điều kiện bảo quản Ibuprofen như thế nào?",
+      "answer": "Bảo quản viên ibuprofen trong bao bì kín, ở nhiệt độ dưới 30°C; tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1728.4,
+      "prompt_tokens": 231,
+      "completion_tokens": 43,
+      "total_tokens": 274,
+      "cost_usd": 4.46e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6859084194990785,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9909294341353283,
+        "semantic_similarity": 0.9642420991260547
+      }
+    },
+    {
+      "id": "EV-038",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Trích dẫn tài liệu công dụng chính của Ibuprofen giúp tôi.",
+      "answer": "Ibuprofen là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1] Tài liệu: *Hướng dẫn Ibuprofen* (VNMED24-SAMPLE-1.0).",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2395.4,
+      "prompt_tokens": 239,
+      "completion_tokens": 70,
+      "total_tokens": 309,
+      "cost_usd": 5.890000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.4583598151384285,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9820905804845197,
+        "semantic_similarity": 0.928362920381166
+      }
+    },
+    {
+      "id": "EV-039",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nêu cách cất giữ Ibuprofen kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Bảo quản viên ibuprofen trong bao bì kín, ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-2]  \nTên tài liệu: **Tài liệu hướng dẫn Ibuprofen**; phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-2]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2102.9,
+      "prompt_tokens": 317,
+      "completion_tokens": 80,
+      "total_tokens": 397,
+      "cost_usd": 7.170000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3915358412982935,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9807019249945076,
+        "semantic_similarity": 0.9228076999780302
+      }
+    },
+    {
+      "id": "EV-040",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn là Ibuprofen dùng để điều trị gì?",
+      "answer": "Ibuprofen 400 mg được dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh hoặc đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2036.5,
+      "prompt_tokens": 254,
+      "completion_tokens": 46,
+      "total_tokens": 300,
+      "cost_usd": 4.8400000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4778571821980539,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9492179844708923,
+        "semantic_similarity": 0.7968386145238692
+      }
+    },
+    {
+      "id": "EV-001",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Paracetamol 500 mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 1985.8,
+      "prompt_tokens": 241,
+      "completion_tokens": 42,
+      "total_tokens": 283,
+      "cost_usd": 4.51e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5628055125138252,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9687051416006256,
+        "semantic_similarity": 0.8747679405077713
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Bảo quản Paracetamol 500mg ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1611.1,
+      "prompt_tokens": 235,
+      "completion_tokens": 42,
+      "total_tokens": 277,
+      "cost_usd": 4.45e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6422752782763209,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9824894896166527,
+        "semantic_similarity": 0.9300117816259162
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Ibuprofen 400mg là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 1901.2,
+      "prompt_tokens": 244,
+      "completion_tokens": 54,
+      "total_tokens": 298,
+      "cost_usd": 5.14e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.5658569260347937,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9039836106455181,
+        "semantic_similarity": 0.8886027121942347
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Bảo quản viên Ibuprofen trong bao bì kín, ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1832.6,
+      "prompt_tokens": 235,
+      "completion_tokens": 43,
+      "total_tokens": 278,
+      "cost_usd": 4.5e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6087125655558917,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9913970581259615,
+        "semantic_similarity": 0.9655959033007588
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Amoxicillin 500mg là kháng sinh nhóm penicillin, dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 1988.7,
+      "prompt_tokens": 253,
+      "completion_tokens": 61,
+      "total_tokens": 314,
+      "cost_usd": 5.5799999999999994e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5486650856558105,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9659892382044787,
+        "semantic_similarity": 0.8639256670465567
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Bảo quản Amoxicillin 500mg theo nhãn gốc ở nhiệt độ dưới 25–30°C, nơi khô ráo và đậy kín nắp sau khi mở. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amoxicillin | VNMED24-SAMPLE-1.0] Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 1970.0,
+      "prompt_tokens": 241,
+      "completion_tokens": 48,
+      "total_tokens": 289,
+      "cost_usd": 4.8100000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6746261755549012,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9863390784567145,
+        "semantic_similarity": 0.9453360784777066
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Omeprazole 20mg là thuốc ức chế bơm proton (PPI), giúp giảm tiết acid dạ dày; được dùng trong điều trị trào ngược dạ dày–thực quản (GERD) và loét dạ dày tá tràng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 1911.7,
+      "prompt_tokens": 262,
+      "completion_tokens": 70,
+      "total_tokens": 332,
+      "cost_usd": 6.12e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6213781432199449,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9817729753687048,
+        "semantic_similarity": 0.9270919014748192
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Bảo quản Omeprazole 20mg trong vỉ hoặc lọ kín chống ẩm, ở nhiệt độ phòng dưới 30°C và tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Omeprazole | VNMED24-SAMPLE-1.0] Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1990.6,
+      "prompt_tokens": 237,
+      "completion_tokens": 42,
+      "total_tokens": 279,
+      "cost_usd": 4.47e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.7122735459138948,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6630970698132362,
+        "semantic_similarity": 0.9381264274153645
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Esomeprazole 40mg được dùng để điều trị trào ngược dạ dày – thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 2104.0,
+      "prompt_tokens": 256,
+      "completion_tokens": 57,
+      "total_tokens": 313,
+      "cost_usd": 5.41e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.3333333333333333,
+        "answer_relevancy": 0.6351826980820582,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9789326703599502,
+        "semantic_similarity": 0.9157389980364244
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Bảo quản Esomeprazole 40mg ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Esomeprazole | VNMED24-SAMPLE-1.0] Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 3651.1,
+      "prompt_tokens": 245,
+      "completion_tokens": 46,
+      "total_tokens": 291,
+      "cost_usd": 4.75e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.761264317688178,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9878346601402268,
+        "semantic_similarity": 0.9513386405609072
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Levofloxacin 500mg là kháng sinh nhóm fluoroquinolon, dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm. [CIT-1]\n\nTên tài liệu: *Tài liệu hướng dẫn Levofloxacin*; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 2117.4,
+      "prompt_tokens": 258,
+      "completion_tokens": 90,
+      "total_tokens": 348,
+      "cost_usd": 7.08e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.44258439180252057,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9607682969945293,
+        "semantic_similarity": 0.8430731879781169
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Bảo quản Levofloxacin 500mg ở nhiệt độ phòng từ 15–30°C, nơi khô mát, tránh ánh sáng trực tiếp. [CIT-1]\n\nTên tài liệu: *Tài liệu hướng dẫn Levofloxacin*; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Levofloxacin | VNMED24-SAMPLE-1.0] Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1970.5,
+      "prompt_tokens": 250,
+      "completion_tokens": 81,
+      "total_tokens": 331,
+      "cost_usd": 6.55e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.6471985966869735,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7910005769117188,
+        "semantic_similarity": 0.9140023076468753
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Ciprofloxacin 500mg là kháng sinh fluoroquinolon, được chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.[CIT-1]\n\nTên tài liệu: **Tài liệu hướng dẫn Ciprofloxacin**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**.[CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ciprofloxacin | VNMED24-SAMPLE-1.0] Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 2435.5,
+      "prompt_tokens": 262,
+      "completion_tokens": 91,
+      "total_tokens": 353,
+      "cost_usd": 7.170000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.5502466478675853,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9489978754067521,
+        "semantic_similarity": 0.7959915016270083
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Bảo quản Diclofenac 50mg ở nơi khô ráo, dưới 30°C, tránh ẩm và ánh sáng. [CIT-1]  \nTên tài liệu: **Tài liệu hướng dẫn Diclofenac**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Diclofenac | VNMED24-SAMPLE-1.0] Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 2245.0,
+      "prompt_tokens": 244,
+      "completion_tokens": 76,
+      "total_tokens": 320,
+      "cost_usd": 6.240000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5506762363557471,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6682234819267823,
+        "semantic_similarity": 0.872893927707129
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Celecoxib 200mg là thuốc ức chế chọn lọc COX-2, dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp. Tài liệu: **Tài liệu hướng dẫn Celecoxib**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Celecoxib | VNMED24-SAMPLE-1.0] Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 2531.1,
+      "prompt_tokens": 256,
+      "completion_tokens": 84,
+      "total_tokens": 340,
+      "cost_usd": 6.759999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.4629457692704038,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6461289511354382,
+        "semantic_similarity": 0.8702300902560385
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Bảo quản Meloxicam 7.5mg ở nhiệt độ phòng dưới 30°C, nơi khô ráo và tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Meloxicam | VNMED24-SAMPLE-1.0] Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1967.2,
+      "prompt_tokens": 234,
+      "completion_tokens": 39,
+      "total_tokens": 273,
+      "cost_usd": 4.2900000000000006e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2700070970436429,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9800494599022285,
+        "semantic_similarity": 0.9201961189986158
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Cephalexin 500mg là kháng sinh cephalosporin thế hệ 1, dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Cephalexin | VNMED24-SAMPLE-1.0] Cephalexin (usage): Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 1867.2,
+      "prompt_tokens": 247,
+      "completion_tokens": 52,
+      "total_tokens": 299,
+      "cost_usd": 5.0700000000000006e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.16032720176841803,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9769001710432846,
+        "semantic_similarity": 0.9076006841731385
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Bảo quản Metformin 500mg ở nhiệt độ phòng dưới 30°C, trong lọ hoặc vỉ kín, tránh ẩm và ánh sáng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Metformin | VNMED24-SAMPLE-1.0] Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1927.8,
+      "prompt_tokens": 228,
+      "completion_tokens": 40,
+      "total_tokens": 268,
+      "cost_usd": 4.28e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6022273361464793,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9830916799732818,
+        "semantic_similarity": 0.9325660210191979
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Losartan 50mg được dùng để điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Losartan | VNMED24-SAMPLE-1.0] Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 1876.8,
+      "prompt_tokens": 239,
+      "completion_tokens": 40,
+      "total_tokens": 279,
+      "cost_usd": 4.39e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5876188885260271,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.817743387455593,
+        "semantic_similarity": 0.8709885062130452
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Bảo quản Amlodipine 5mg ở nhiệt độ dưới 30°C, nơi khô ráo và tránh ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Amlodipine | VNMED24-SAMPLE-1.0] Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2007.4,
+      "prompt_tokens": 239,
+      "completion_tokens": 40,
+      "total_tokens": 279,
+      "cost_usd": 4.39e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.41953767993802454,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9813838102330769,
+        "semantic_similarity": 0.9255764045846195
+      }
+    },
+    {
+      "id": "EV-031",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc Paracetamol có tác dụng gì đối với người bệnh?",
+      "answer": "Paracetamol 500mg được dùng để giảm đau nhẹ đến vừa, như đau đầu, đau răng, đau cơ, và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 1914.2,
+      "prompt_tokens": 241,
+      "completion_tokens": 41,
+      "total_tokens": 282,
+      "cost_usd": 4.46e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5159342519538017,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9677770939978181,
+        "semantic_similarity": 0.8710208129012766
+      }
+    },
+    {
+      "id": "EV-032",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nhiệt độ và điều kiện bảo quản Paracetamol như thế nào?",
+      "answer": "Bảo quản Paracetamol 500mg ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1753.5,
+      "prompt_tokens": 235,
+      "completion_tokens": 42,
+      "total_tokens": 277,
+      "cost_usd": 4.45e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6422396456957906,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7325029454064791,
+        "semantic_similarity": 0.9300117816259162
+      }
+    },
+    {
+      "id": "EV-033",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Trích dẫn tài liệu công dụng chính của Paracetamol giúp tôi.",
+      "answer": "Paracetamol 500mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]\n\nTên tài liệu: **Tài liệu hướng dẫn Paracetamol**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 2126.0,
+      "prompt_tokens": 253,
+      "completion_tokens": 80,
+      "total_tokens": 333,
+      "cost_usd": 6.53e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.40491186783184224,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.635975339450646,
+        "semantic_similarity": 0.8296156435168696
+      }
+    },
+    {
+      "id": "EV-034",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nêu cách cất giữ Paracetamol kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Paracetamol 500mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]\n\nTên tài liệu: **Tài liệu hướng dẫn Paracetamol**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1978.2,
+      "prompt_tokens": 326,
+      "completion_tokens": 80,
+      "total_tokens": 406,
+      "cost_usd": 7.259999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3103130248436292,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.14138953391060902,
+        "semantic_similarity": 0.5655581356424362
+      }
+    },
+    {
+      "id": "EV-035",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn là Paracetamol dùng để điều trị gì?",
+      "answer": "Paracetamol 500 mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Paracetamol | VNMED24-SAMPLE-1.0] Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 3762.0,
+      "prompt_tokens": 241,
+      "completion_tokens": 42,
+      "total_tokens": 283,
+      "cost_usd": 4.51e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.45398202519510916,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.861557484279023,
+        "semantic_similarity": 0.8748205664025026
+      }
+    },
+    {
+      "id": "EV-036",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc Ibuprofen có tác dụng gì đối với người bệnh?",
+      "answer": "Ibuprofen 400mg là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2029.0,
+      "prompt_tokens": 244,
+      "completion_tokens": 54,
+      "total_tokens": 298,
+      "cost_usd": 5.14e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.560536853667582,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9721654288273364,
+        "semantic_similarity": 0.8886027121942347
+      }
+    },
+    {
+      "id": "EV-037",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nhiệt độ và điều kiện bảo quản Ibuprofen như thế nào?",
+      "answer": "Bảo quản viên Ibuprofen 400mg trong bao bì kín, ở nhiệt độ dưới 30°C; tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1786.0,
+      "prompt_tokens": 235,
+      "completion_tokens": 46,
+      "total_tokens": 281,
+      "cost_usd": 4.65e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.660366432745964,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9810307639097414,
+        "semantic_similarity": 0.9237304654179992
+      }
+    },
+    {
+      "id": "EV-038",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Trích dẫn tài liệu công dụng chính của Ibuprofen giúp tôi.",
+      "answer": "Ibuprofen 400mg được dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh và đau răng. [CIT-1]\n\nTài liệu: **Tài liệu hướng dẫn Ibuprofen**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2169.0,
+      "prompt_tokens": 256,
+      "completion_tokens": 83,
+      "total_tokens": 339,
+      "cost_usd": 6.709999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.43253753216537905,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8879770127264889,
+        "semantic_similarity": 0.7827402015664613
+      }
+    },
+    {
+      "id": "EV-039",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nêu cách cất giữ Ibuprofen kèm tên tài liệu và phiên bản nguồn.",
+      "answer": "Ibuprofen 400mg là thuốc kháng viêm không steroid (NSAID), dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh và đau răng. [CIT-1]\n\nTên tài liệu: **Tài liệu hướng dẫn Ibuprofen**; mã phiên bản nguồn: **VNMED24-SAMPLE-1.0**. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2058.8,
+      "prompt_tokens": 330,
+      "completion_tokens": 94,
+      "total_tokens": 424,
+      "cost_usd": 8e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.3186886245123435,
+        "context_precision": 0.49999999995,
+        "context_recall": 1.0,
+        "answer_correctness": 0.1292001093077671,
+        "semantic_similarity": 0.5180101819239793
+      }
+    },
+    {
+      "id": "EV-040",
+      "mode": "gpt-6-luna (OptionalGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn là Ibuprofen dùng để điều trị gì?",
+      "answer": "Ibuprofen 400mg là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm; ví dụ trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "[Tài liệu hướng dẫn Ibuprofen | VNMED24-SAMPLE-1.0] Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2063.9,
+      "prompt_tokens": 244,
+      "completion_tokens": 54,
+      "total_tokens": 298,
+      "cost_usd": 5.14e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.4773790811024841,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9694955332620879,
+        "semantic_similarity": 0.8779821330483518
+      }
+    }
+  ]
+}

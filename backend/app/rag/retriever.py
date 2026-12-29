@@ -190,6 +190,9 @@ class HybridRetriever:
         known_ings = {r.normalized_ingredient for r in pool}
         mentioned = extract_mentioned_ingredients(question, self.aliases, known_ings)
 
+        if len(mentioned) == 1:
+            pool = [r for r in pool if r.normalized_ingredient in mentioned]
+
         # Detect same-name different-strength ambiguity when asking generally or on multi-strength order
         if len(mentioned) == 1 and ord_idx is None:
             ing = next(iter(mentioned))
@@ -260,7 +263,7 @@ class HybridRetriever:
             key=lambda x: -x[1],
         )
         # Safety gate: if exact/ordinal did not hit and top vector/kw match is weak, refuse
-        if not exact_hits and ranked[0][1] < (self.w_kw / (self.rrf_k + 2)):
-            return [], "INSUFFICIENT_EVIDENCE"
+        if not exact_hits and (not vec_scores or vec_scores[0][1] < 0.65):
+            return [], "MISSING_SOURCE"
 
         return ranked[:top_k], None

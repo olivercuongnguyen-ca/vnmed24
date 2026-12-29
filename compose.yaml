@@ -16,6 +16,9 @@ x-api: &backend
   build: ./backend
   environment:
     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    RAG_GENERATOR_MODE: ${RAG_GENERATOR_MODE:-extractive}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
   volumes:
     - ./fixtures:/srv/fixtures:ro
     - ./knowledge/metadata:/srv/knowledge/metadata:ro

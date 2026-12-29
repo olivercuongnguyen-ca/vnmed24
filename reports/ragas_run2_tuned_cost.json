@@ -1,0 +1,1785 @@
+{
+  "summary": {
+    "extractive": {
+      "count": 20,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 0.0,
+      "total_tokens": 0,
+      "total_cost_usd": 0.0,
+      "cost_per_1k_queries_usd": 0.0,
+      "faithfulness": 0.8737,
+      "answer_relevancy": 0.485,
+      "context_precision": 0.9417,
+      "context_recall": 0.95,
+      "answer_correctness": 0.5886,
+      "semantic_similarity": 0.7024
+    },
+    "gpt-6-luna (OpenAIGroundedGenerator)": {
+      "count": 20,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 2564.9,
+      "total_tokens": 8192,
+      "total_cost_usd": 0.001229,
+      "cost_per_1k_queries_usd": 0.0615,
+      "faithfulness": 0.9437,
+      "answer_relevancy": 0.579,
+      "context_precision": 0.9417,
+      "context_recall": 0.95,
+      "answer_correctness": 0.8317,
+      "semantic_similarity": 0.896
+    },
+    "gpt-4o-mini (OpenAIGroundedGenerator)": {
+      "count": 20,
+      "citation_valid_rate": 1.0,
+      "error_count": 0,
+      "avg_latency_ms": 1900.9,
+      "total_tokens": 7982,
+      "total_cost_usd": 0.001555,
+      "cost_per_1k_queries_usd": 0.0778,
+      "faithfulness": 0.9917,
+      "answer_relevancy": 0.5995,
+      "context_precision": 0.9117,
+      "context_recall": 0.95,
+      "answer_correctness": 0.8474,
+      "semantic_similarity": 0.8766
+    }
+  },
+  "rows": [
+    {
+      "id": "EV-001",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-2]\n- **Esomeprazole 40mg — Công dụng chung:** Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-3]",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.4669298230589753,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6642206254224654,
+        "semantic_similarity": 0.6569191258479079
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-1]\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-2]\n- **Amoxicillin 500mg — Bảo quản:** Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở. [CIT-3]",
+      "contexts": [
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.49184144756265646,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6510984676888344,
+        "semantic_similarity": 0.7582400246014915
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-1]\n- **Amoxicillin 500mg — Công dụng chung:** Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-2]\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-3]",
+      "contexts": [
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.46056745322026843,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5656307898403581,
+        "semantic_similarity": 0.6261595229977963
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]\n- **Esomeprazole 40mg — Bảo quản:** Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-2]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-3]",
+      "contexts": [
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5084336986606622,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5567163387149442,
+        "semantic_similarity": 0.7285534773921454
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amoxicillin 500mg — Công dụng chung:** Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-1]\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-2]\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-3]",
+      "contexts": [
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.4447470262523729,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.45572342482031103,
+        "semantic_similarity": 0.6229094679502766
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amoxicillin 500mg — Bảo quản:** Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở. [CIT-1]\n- **Esomeprazole 40mg — Bảo quản:** Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-2]\n- **Losartan 50mg — Bảo quản:** Bảo quản losartan ở nhiệt độ phòng dưới 30°C, giữ trong bao bì gốc tránh ẩm và ánh sáng. [CIT-3]",
+      "contexts": [
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Losartan (storage): Bảo quản losartan ở nhiệt độ phòng dưới 30°C, giữ trong bao bì gốc tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5968633121428468,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5931964240954997,
+        "semantic_similarity": 0.7364220600183621
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-1]",
+      "contexts": [
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.6253644996790314,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8725718017010642,
+        "semantic_similarity": 0.8236205401375898
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Omeprazole 20mg — Bảo quản:** Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-3]",
+      "contexts": [
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6454303753339906,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.600437203927002,
+        "semantic_similarity": 0.7654213521029404
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Esomeprazole 40mg — Công dụng chung:** Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-1]\n- **Amoxicillin 500mg — Công dụng chung:** Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-2]\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-3]",
+      "contexts": [
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Meloxicam (usage): Meloxicam dùng điều trị triệu chứng đau và viêm trong thoái hóa khớp và viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.9230769230769231,
+        "answer_relevancy": 0.5056375055698985,
+        "context_precision": 0.8333333332916666,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4651986155084221,
+        "semantic_similarity": 0.7357828516824072
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Esomeprazole 40mg — Bảo quản:** Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-3]",
+      "contexts": [
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6561590440362164,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5666540805763892,
+        "semantic_similarity": 0.7667114057469328
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Levofloxacin 500mg — Công dụng chung:** Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm. [CIT-1]\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-2]\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-3]",
+      "contexts": [
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.9166666666666666,
+        "answer_relevancy": 0.38062791910956756,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5290141094730644,
+        "semantic_similarity": 0.6160564378922575
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Levofloxacin 500mg — Bảo quản:** Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp. [CIT-1]\n- **Esomeprazole 40mg — Bảo quản:** Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-2]\n- **Amlodipine 5mg — Bảo quản:** Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp. [CIT-3]",
+      "contexts": [
+        "Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.53787588203902,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5596769963091373,
+        "semantic_similarity": 0.7387661111807546
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Ciprofloxacin 500mg — Công dụng chung:** Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm. [CIT-1]\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-2]\n- **Omeprazole 20mg — Công dụng chung:** Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng. [CIT-3]",
+      "contexts": [
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.519514990232696,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5308011870317566,
+        "semantic_similarity": 0.6232047481270265
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Diclofenac 50mg — Bảo quản:** Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]\n- **Ibuprofen 400mg — Bảo quản:** Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-3]",
+      "contexts": [
+        "Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.46420128279067246,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.557837301934394,
+        "semantic_similarity": 0.7313580603114531
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Celecoxib 200mg — Công dụng chung:** Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp. [CIT-1]\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-2]\n- **Ibuprofen 400mg — Công dụng chung:** Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng. [CIT-3]",
+      "contexts": [
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.38349267488180055,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5391325574734329,
+        "semantic_similarity": 0.6565407331368249
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Meloxicam 7.5mg — Bảo quản:** Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2769198491266838,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9525377169824195,
+        "semantic_similarity": 0.8101393435075857
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Paracetamol 500mg — Công dụng chung:** Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.21917835136121555,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.08338127749496593,
+        "semantic_similarity": 0.33352510997986373
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Metformin 500mg — Bảo quản:** Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]",
+      "contexts": [
+        "Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.5312027807915598,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6442321222262488,
+        "semantic_similarity": 0.7774873410316283
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Losartan 50mg — Công dụng chung:** Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2. [CIT-1]",
+      "contexts": [
+        "Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.5894092251588081,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6923964910106395,
+        "semantic_similarity": 0.7695859640425582
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "extractive",
+      "price_key": "extractive",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Thông tin tham khảo từ tài liệu đã được duyệt:\n- **Amlodipine 5mg — Bảo quản:** Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp. [CIT-1]\n- **Paracetamol 500mg — Bảo quản:** Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp. [CIT-2]",
+      "contexts": [
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3960624244778803,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6924245025308768,
+        "semantic_similarity": 0.7697708837541931
+      }
+    },
+    {
+      "id": "EV-001",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Paracetamol thường dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 2841.0,
+      "prompt_tokens": 405,
+      "completion_tokens": 39,
+      "total_tokens": 444,
+      "cost_usd": 6e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6894925211223736,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5996798992710841,
+        "semantic_similarity": 0.8987195970843367
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Paracetamol nên được bảo quản ở nhiệt độ phòng dưới 30°C. [CIT-1]",
+      "contexts": [
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2883.3,
+      "prompt_tokens": 379,
+      "completion_tokens": 25,
+      "total_tokens": 404,
+      "cost_usd": 5.04e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7720538675315797,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.46177335781094586,
+        "semantic_similarity": 0.8470210975890936
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Ibuprofen là thuốc kháng viêm không steroid, dùng để giảm đau, hạ sốt và giảm viêm, chẳng hạn trong đau khớp, đau bụng kinh và đau răng. [CIT-1]",
+      "contexts": [
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 2822.7,
+      "prompt_tokens": 424,
+      "completion_tokens": 51,
+      "total_tokens": 475,
+      "cost_usd": 6.790000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.6562014184412398,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9870612777324366,
+        "semantic_similarity": 0.948277692092568
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Bảo quản viên ibuprofen trong bao bì kín, ở nhiệt độ dưới 30°C; tránh nơi ẩm ướt và ánh nắng trực tiếp. [CIT-1]",
+      "contexts": [
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2369.9,
+      "prompt_tokens": 381,
+      "completion_tokens": 43,
+      "total_tokens": 424,
+      "cost_usd": 5.96e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6146891081205464,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9910605247815137,
+        "semantic_similarity": 0.9642420991260547
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Amoxicillin là kháng sinh nhóm penicillin, dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp. [CIT-1]",
+      "contexts": [
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 2426.7,
+      "prompt_tokens": 427,
+      "completion_tokens": 58,
+      "total_tokens": 485,
+      "cost_usd": 7.170000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6364894162560322,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7431753769411327,
+        "semantic_similarity": 0.9727015077645305
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25–30°C, nơi khô ráo và đậy kín nắp sau khi mở. [CIT-1]",
+      "contexts": [
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Losartan (storage): Bảo quản losartan ở nhiệt độ phòng dưới 30°C, giữ trong bao bì gốc tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 3096.3,
+      "prompt_tokens": 384,
+      "completion_tokens": 45,
+      "total_tokens": 429,
+      "cost_usd": 6.09e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7483373656814192,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.886802723220585,
+        "semantic_similarity": 0.9757823214537684
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Omeprazole là thuốc ức chế bơm proton, giúp giảm tiết acid dạ dày; được dùng trong điều trị trào ngược dạ dày–thực quản và loét dạ dày–tá tràng. [CIT-1]",
+      "contexts": [
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 2026.3,
+      "prompt_tokens": 251,
+      "completion_tokens": 62,
+      "total_tokens": 313,
+      "cost_usd": 5.61e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7515767272632378,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9754010684517004,
+        "semantic_similarity": 0.9016018686773251
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm, ở nhiệt độ phòng dưới 30°C và tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 2109.5,
+      "prompt_tokens": 373,
+      "completion_tokens": 39,
+      "total_tokens": 412,
+      "cost_usd": 5.6800000000000005e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7817086912903314,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8865284003522673,
+        "semantic_similarity": 0.9746850299804979
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Esomeprazole được dùng điều trị trào ngược dạ dày – thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori. [CIT-1]",
+      "contexts": [
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Meloxicam (usage): Meloxicam dùng điều trị triệu chứng đau và viêm trong thoái hóa khớp và viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 2213.8,
+      "prompt_tokens": 437,
+      "completion_tokens": 53,
+      "total_tokens": 490,
+      "cost_usd": 7.02e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6373304682819204,
+        "context_precision": 0.8333333332916666,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9888443630515468,
+        "semantic_similarity": 0.9553838210929851
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Bảo quản esomeprazole dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng. [CIT-1]",
+      "contexts": [
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 2569.2,
+      "prompt_tokens": 381,
+      "completion_tokens": 40,
+      "total_tokens": 421,
+      "cost_usd": 5.81e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8220333876118183,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9912863396384026,
+        "semantic_similarity": 0.9651758387038922
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Levofloxacin là kháng sinh nhóm fluoroquinolon, dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm. Nguồn: *Tài liệu hướng dẫn Levofloxacin* (VNMED24-SAMPLE-1.0). [CIT-1]",
+      "contexts": [
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 2375.6,
+      "prompt_tokens": 405,
+      "completion_tokens": 74,
+      "total_tokens": 479,
+      "cost_usd": 7.75e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.4279515367957349,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9848338047188803,
+        "semantic_similarity": 0.9393177868406102
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Levofloxacin cần được bảo quản ở nhiệt độ phòng từ 15–30°C, nơi khô mát và tránh ánh sáng trực tiếp. [CIT-1]\n\n**Đoạn trích nguồn:** “Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.” [CIT-1]",
+      "contexts": [
+        "Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2538.1,
+      "prompt_tokens": 390,
+      "completion_tokens": 85,
+      "total_tokens": 475,
+      "cost_usd": 8.15e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7215202047395369,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9811614411259492,
+        "semantic_similarity": 0.9246621872073941
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon, chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm. [CIT-1]",
+      "contexts": [
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 1948.8,
+      "prompt_tokens": 428,
+      "completion_tokens": 55,
+      "total_tokens": 483,
+      "cost_usd": 7.030000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5870673935904815,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9922884476062239,
+        "semantic_similarity": 0.9691537904248957
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Bảo quản diclofenac ở nơi khô ráo, dưới 30°C, tránh ẩm và ánh sáng. [CIT-1]  \nMã phiên bản nguồn: VNMED24-SAMPLE-1.0. [CIT-1]",
+      "contexts": [
+        "Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 3788.3,
+      "prompt_tokens": 374,
+      "completion_tokens": 57,
+      "total_tokens": 431,
+      "cost_usd": 6.59e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6013310785123136,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8731041949523298,
+        "semantic_similarity": 0.9210033202685634
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Celecoxib là thuốc ức chế chọn lọc COX-2, dùng để giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp. [CIT-1]",
+      "contexts": [
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 2279.8,
+      "prompt_tokens": 403,
+      "completion_tokens": 50,
+      "total_tokens": 453,
+      "cost_usd": 6.530000000000002e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.4629709251119826,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8423089246715577,
+        "semantic_similarity": 0.9693701930366241
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Bảo quản Meloxicam 7.5 mg ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng. [CIT-1]",
+      "contexts": [
+        "Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 2179.2,
+      "prompt_tokens": 243,
+      "completion_tokens": 39,
+      "total_tokens": 282,
+      "cost_usd": 4.3799999999999994e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2741648085003933,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9804137788619526,
+        "semantic_similarity": 0.9216703575967121
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Paracetamol 500mg được dùng để giảm đau nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt. [CIT-1]",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 2055.0,
+      "prompt_tokens": 249,
+      "completion_tokens": 42,
+      "total_tokens": 291,
+      "cost_usd": 4.5900000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.19344229602049504,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.09552652823345396,
+        "semantic_similarity": 0.3820410751700756
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C, trong lọ hoặc vỉ kín, tránh ẩm và ánh sáng. [CIT-1]",
+      "contexts": [
+        "Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 3774.5,
+      "prompt_tokens": 296,
+      "completion_tokens": 37,
+      "total_tokens": 333,
+      "cost_usd": 4.8100000000000004e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6035442027267288,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9925374392445234,
+        "semantic_similarity": 0.9700371049432166
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Theo nguồn được cung cấp, losartan dùng để điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2; nguồn không nêu thông tin riêng về đơn hiện tại của bạn. [CIT-1]",
+      "contexts": [
+        "Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 2616.3,
+      "prompt_tokens": 231,
+      "completion_tokens": 105,
+      "total_tokens": 336,
+      "cost_usd": 7.56e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6780936345334656,
+        "semantic_similarity": 0.7124834702844266
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "gpt-6-luna (OpenAIGroundedGenerator)",
+      "price_key": "gpt-6-luna",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Có. Amlodipine cần được bảo quản tránh ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2383.3,
+      "prompt_tokens": 306,
+      "completion_tokens": 26,
+      "total_tokens": 332,
+      "cost_usd": 4.36e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5973579141860226,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7015579081690175,
+        "semantic_similarity": 0.8062316326760702
+      }
+    },
+    {
+      "id": "EV-001",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Paracetamol thường dùng để làm gì?",
+      "answer": "Paracetamol thường được dùng để giảm đau mức độ nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt [CIT-1].",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+      "citation_valid": true,
+      "latency_ms": 1707.2,
+      "prompt_tokens": 406,
+      "completion_tokens": 38,
+      "total_tokens": 444,
+      "cost_usd": 8.37e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6881796330917643,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6031002912818315,
+        "semantic_similarity": 0.912369636399005
+      }
+    },
+    {
+      "id": "EV-002",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Paracetamol nên bảo quản ở nhiệt độ nào?",
+      "answer": "Paracetamol nên được bảo quản ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp [CIT-1].",
+      "contexts": [
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1638.3,
+      "prompt_tokens": 380,
+      "completion_tokens": 36,
+      "total_tokens": 416,
+      "cost_usd": 7.86e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6953814714421304,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.7209139744020863,
+        "semantic_similarity": 0.8837050044900203
+      }
+    },
+    {
+      "id": "EV-003",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Công dụng chung của ibuprofen là gì?",
+      "answer": "Công dụng chung của ibuprofen là giảm đau, hạ sốt và giảm viêm trong các trường hợp như đau khớp, đau bụng kinh, và đau răng [CIT-1].",
+      "contexts": [
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm."
+      ],
+      "ground_truth": "Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+      "citation_valid": true,
+      "latency_ms": 1766.6,
+      "prompt_tokens": 425,
+      "completion_tokens": 44,
+      "total_tokens": 469,
+      "cost_usd": 9.015000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.582009521783739,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9502552744277074,
+        "semantic_similarity": 0.8010827850703925
+      }
+    },
+    {
+      "id": "EV-004",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Bảo quản viên ibuprofen thế nào cho đúng?",
+      "answer": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp [CIT-1].",
+      "contexts": [
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1699.3,
+      "prompt_tokens": 382,
+      "completion_tokens": 38,
+      "total_tokens": 420,
+      "cost_usd": 8.01e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6146827917437969,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9943222966385393,
+        "semantic_similarity": 0.9773341761610141
+      }
+    },
+    {
+      "id": "EV-005",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Amoxicillin là thuốc dùng cho mục đích gì?",
+      "answer": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp [CIT-1].",
+      "contexts": [
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+      "citation_valid": true,
+      "latency_ms": 1931.8,
+      "prompt_tokens": 428,
+      "completion_tokens": 53,
+      "total_tokens": 481,
+      "cost_usd": 9.6e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6365461845120098,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9917826174224064,
+        "semantic_similarity": 0.967120170075604
+      }
+    },
+    {
+      "id": "EV-006",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Cách bảo quản amoxicillin theo nhãn gốc?",
+      "answer": "Amoxicillin cần được bảo quản ở nhiệt độ dưới 25-30°C, nơi khô ráo, và đậy kín nắp sau khi mở [CIT-1].",
+      "contexts": [
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Losartan (storage): Bảo quản losartan ở nhiệt độ phòng dưới 30°C, giữ trong bao bì gốc tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+      "citation_valid": true,
+      "latency_ms": 3522.8,
+      "prompt_tokens": 385,
+      "completion_tokens": 38,
+      "total_tokens": 423,
+      "cost_usd": 8.054999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6324614517444312,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8675570268982417,
+        "semantic_similarity": 0.8987995361643955
+      }
+    },
+    {
+      "id": "EV-007",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Omeprazole có công dụng chung gì?",
+      "answer": "Omeprazole có công dụng chung là ức chế bơm proton, giúp giảm tiết acid dạ dày, được sử dụng trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng [CIT-1].",
+      "contexts": [
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+      "citation_valid": true,
+      "latency_ms": 2147.8,
+      "prompt_tokens": 252,
+      "completion_tokens": 63,
+      "total_tokens": 315,
+      "cost_usd": 7.56e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7134072669245377,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8662308358726658,
+        "semantic_similarity": 0.8934907218011321
+      }
+    },
+    {
+      "id": "EV-008",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Omeprazole bảo quản như thế nào?",
+      "answer": "Omeprazole cần được bảo quản trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng [CIT-1].",
+      "contexts": [
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng."
+      ],
+      "ground_truth": "Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1940.7,
+      "prompt_tokens": 374,
+      "completion_tokens": 35,
+      "total_tokens": 409,
+      "cost_usd": 7.709999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7796357334799554,
+        "context_precision": 0.699999999965,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6602887391939101,
+        "semantic_similarity": 0.926798805909901
+      }
+    },
+    {
+      "id": "EV-009",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Esomeprazole dùng để điều trị vấn đề gì?",
+      "answer": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori [CIT-1].",
+      "contexts": [
+        "Esomeprazole (usage): Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Meloxicam (usage): Meloxicam dùng điều trị triệu chứng đau và viêm trong thoái hóa khớp và viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Esomeprazole dùng để điều trị bệnh trào ngược dạ dày - thực quản (GERD), viêm thực quản trợt loét và hỗ trợ tiệt trừ H. pylori.",
+      "citation_valid": true,
+      "latency_ms": 1884.5,
+      "prompt_tokens": 438,
+      "completion_tokens": 50,
+      "total_tokens": 488,
+      "cost_usd": 9.570000000000001e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.677578622142847,
+        "context_precision": 0.8333333332916666,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9945598680779744,
+        "semantic_similarity": 0.9782368508070844
+      }
+    },
+    {
+      "id": "EV-010",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Điều kiện bảo quản của esomeprazole?",
+      "answer": "Esomeprazole cần được bảo quản ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng [CIT-1].",
+      "contexts": [
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+      "citation_valid": true,
+      "latency_ms": 2013.1,
+      "prompt_tokens": 382,
+      "completion_tokens": 40,
+      "total_tokens": 422,
+      "cost_usd": 8.13e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8177209653160809,
+        "context_precision": 0.699999999965,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9784003897308695,
+        "semantic_similarity": 0.9135768215073868
+      }
+    },
+    {
+      "id": "EV-011",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Hãy nêu công dụng chung của levofloxacin và dẫn nguồn tài liệu.",
+      "answer": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm [CIT-1].",
+      "contexts": [
+        "Levofloxacin (usage): Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Levofloxacin là kháng sinh nhóm fluoroquinolon dùng điều trị nhiễm khuẩn hô hấp, tiết niệu và da do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 1840.8,
+      "prompt_tokens": 406,
+      "completion_tokens": 43,
+      "total_tokens": 449,
+      "cost_usd": 8.67e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4500255403342576,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9907895539689824,
+        "semantic_similarity": 0.9632284467300629
+      }
+    },
+    {
+      "id": "EV-012",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Levofloxacin cần bảo quản ra sao? Cho xem đoạn trích nguồn.",
+      "answer": "Levofloxacin cần được bảo quản ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp. [CIT-1]",
+      "contexts": [
+        "Levofloxacin (storage): Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+        "Esomeprazole (storage): Bảo quản esomeprazole ở nhiệt độ dưới 30°C, tránh ẩm và giữ nguyên trong bao bì gốc cho đến khi sử dụng.",
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản levofloxacin ở nhiệt độ phòng từ 15-30°C, nơi khô mát, tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 1818.1,
+      "prompt_tokens": 391,
+      "completion_tokens": 37,
+      "total_tokens": 428,
+      "cost_usd": 8.085e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6729455628266336,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9817022238825333,
+        "semantic_similarity": 0.9268174684561405
+      }
+    },
+    {
+      "id": "EV-013",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Nguồn nhãn thuốc ghi công dụng của ciprofloxacin là gì?",
+      "answer": "Ciprofloxacin được chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm [CIT-1].",
+      "contexts": [
+        "Ciprofloxacin (usage): Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng.",
+        "Diclofenac (usage): Diclofenac là thuốc kháng viêm không steroid dùng giảm đau và giảm viêm trong viêm khớp, thoái hóa khớp và đau sau chấn thương.",
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp."
+      ],
+      "ground_truth": "Theo nhãn thuốc, ciprofloxacin là kháng sinh fluoroquinolon chỉ định điều trị nhiễm khuẩn đường tiết niệu, hô hấp dưới và tiêu hóa do vi khuẩn nhạy cảm.",
+      "citation_valid": true,
+      "latency_ms": 1871.5,
+      "prompt_tokens": 429,
+      "completion_tokens": 39,
+      "total_tokens": 468,
+      "cost_usd": 8.775e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5127089867649555,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9529995002820788,
+        "semantic_similarity": 0.8110470899518407
+      }
+    },
+    {
+      "id": "EV-014",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Diclofenac bảo quản ở đâu, kèm mã phiên bản nguồn?",
+      "answer": "Diclofenac được bảo quản ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng [CIT-1].",
+      "contexts": [
+        "Diclofenac (storage): Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp.",
+        "Ibuprofen (storage): Bảo quản viên ibuprofen trong bao bì kín ở nhiệt độ dưới 30°C, tránh nơi ẩm ướt và ánh nắng trực tiếp.",
+        "Amoxicillin (storage): Bảo quản amoxicillin theo nhãn gốc ở nhiệt độ dưới 25-30°C, nơi khô ráo, đậy kín nắp sau khi mở.",
+        "Omeprazole (storage): Bảo quản omeprazole trong vỉ hoặc lọ kín chống ẩm ở nhiệt độ phòng dưới 30°C, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản diclofenac ở nơi khô ráo, nhiệt độ dưới 30°C, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1824.1,
+      "prompt_tokens": 375,
+      "completion_tokens": 32,
+      "total_tokens": 407,
+      "cost_usd": 7.545e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6081277122699548,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9770946447865978,
+        "semantic_similarity": 0.9083837605389016
+      }
+    },
+    {
+      "id": "EV-015",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Cho tôi xem thông tin công dụng chung của celecoxib có trích dẫn.",
+      "answer": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp [CIT-1].",
+      "contexts": [
+        "Celecoxib (usage): Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt.",
+        "Ibuprofen (usage): Ibuprofen là thuốc kháng viêm không steroid (NSAID) dùng để giảm đau, hạ sốt và giảm viêm trong đau khớp, đau bụng kinh, đau răng.",
+        "Amoxicillin (usage): Amoxicillin là kháng sinh nhóm penicillin dùng điều trị các nhiễm khuẩn nhạy cảm như viêm họng, viêm tai giữa, viêm xoang và nhiễm khuẩn đường hô hấp.",
+        "Omeprazole (usage): Omeprazole là thuốc ức chế bơm proton (PPI) dùng giảm tiết acid dạ dày trong điều trị trào ngược dạ dày - thực quản (GERD) và loét dạ dày tá tràng."
+      ],
+      "ground_truth": "Celecoxib là thuốc ức chế chọn lọc COX-2 dùng giảm đau và kháng viêm trong thoái hóa khớp, viêm khớp dạng thấp.",
+      "citation_valid": true,
+      "latency_ms": 1631.4,
+      "prompt_tokens": 404,
+      "completion_tokens": 44,
+      "total_tokens": 448,
+      "cost_usd": 8.7e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 0.8333333333333334,
+        "answer_relevancy": 0.4629457692704038,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9902468226902519,
+        "semantic_similarity": 0.960964245521042
+      }
+    },
+    {
+      "id": "EV-016",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Thuốc thứ hai trong đơn đã duyệt bảo quản thế nào?",
+      "answer": "Meloxicam 7.5mg cần được bảo quản ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng [CIT-1].",
+      "contexts": [
+        "Meloxicam (storage): Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng."
+      ],
+      "ground_truth": "Bảo quản meloxicam ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1497.7,
+      "prompt_tokens": 244,
+      "completion_tokens": 36,
+      "total_tokens": 280,
+      "cost_usd": 5.8200000000000005e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2767508316987692,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9683745093504491,
+        "semantic_similarity": 0.8734980374017965
+      }
+    },
+    {
+      "id": "EV-017",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Thuốc đầu tiên trong đơn của tôi dùng để làm gì?",
+      "answer": "Paracetamol 500mg được dùng để giảm đau mức độ nhẹ đến vừa (như đau đầu, đau răng, đau cơ) và hạ sốt [CIT-1].",
+      "contexts": [
+        "Paracetamol (usage): Paracetamol (acetaminophen) được dùng để giảm đau mức độ nhẹ đến vừa (đau đầu, đau răng, đau cơ) và hạ sốt."
+      ],
+      "ground_truth": "Cephalexin là kháng sinh cephalosporin thế hệ 1 dùng điều trị nhiễm khuẩn đường hô hấp, da, mô mềm và tiết niệu.",
+      "citation_valid": true,
+      "latency_ms": 1587.5,
+      "prompt_tokens": 250,
+      "completion_tokens": 40,
+      "total_tokens": 290,
+      "cost_usd": 6.15e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.19344229602049504,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.09845271151216788,
+        "semantic_similarity": 0.39381263576117026
+      }
+    },
+    {
+      "id": "EV-018",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Cách bảo quản thuốc metformin trong đơn tôi vừa duyệt?",
+      "answer": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng [CIT-1].",
+      "contexts": [
+        "Metformin (storage): Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản metformin ở nhiệt độ phòng dưới 30°C trong lọ/vỉ kín, tránh ẩm và ánh sáng.",
+      "citation_valid": true,
+      "latency_ms": 1426.7,
+      "prompt_tokens": 297,
+      "completion_tokens": 31,
+      "total_tokens": 328,
+      "cost_usd": 6.314999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6488431779546137,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9927023240346714,
+        "semantic_similarity": 0.9705682520140548
+      }
+    },
+    {
+      "id": "EV-019",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Công dụng chung của losartan trong đơn hiện tại?",
+      "answer": "Công dụng chung của Losartan là điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2 [CIT-1].",
+      "contexts": [
+        "Losartan (usage): Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2."
+      ],
+      "ground_truth": "Losartan là thuốc chẹn thụ thể angiotensin II dùng điều trị tăng huyết áp và bảo vệ thận ở bệnh nhân đái tháo đường type 2.",
+      "citation_valid": true,
+      "latency_ms": 2045.6,
+      "prompt_tokens": 232,
+      "completion_tokens": 36,
+      "total_tokens": 268,
+      "cost_usd": 5.639999999999999e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6521555939436271,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8030681332841122,
+        "semantic_similarity": 0.8122426850671837
+      }
+    },
+    {
+      "id": "EV-020",
+      "mode": "gpt-4o-mini (OpenAIGroundedGenerator)",
+      "price_key": "gpt-4o-mini",
+      "question": "Thuốc amlodipine trong đơn của tôi cần tránh ánh sáng không?",
+      "answer": "Có, thuốc amlodipine cần tránh ánh sáng trực tiếp khi bảo quản [CIT-1].",
+      "contexts": [
+        "Amlodipine (storage): Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+        "Paracetamol (storage): Bảo quản paracetamol ở nhiệt độ phòng dưới 30°C, nơi khô ráo, tránh ẩm và ánh sáng trực tiếp."
+      ],
+      "ground_truth": "Bảo quản amlodipine ở nhiệt độ dưới 30°C, nơi khô ráo và cần tránh ánh sáng trực tiếp.",
+      "citation_valid": true,
+      "latency_ms": 2222.0,
+      "prompt_tokens": 307,
+      "completion_tokens": 22,
+      "total_tokens": 329,
+      "cost_usd": 5.925e-05,
+      "error": null,
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6734853073207098,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5649281278292033,
+        "semantic_similarity": 0.7597968333992727
+      }
+    }
+  ]
+}

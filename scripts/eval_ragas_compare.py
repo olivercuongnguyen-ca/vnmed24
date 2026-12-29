@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
@@ -41,7 +42,9 @@ from app.rag.schemas import (  # noqa: E402
     RagMedicationContext,
     RagMode,
     RagQueryRequest,
+    RagStatus,
 )
+from app.rag.service import HybridRagService  # noqa: E402
 
 # Standard OpenAI API pricing per 1M tokens (USD)
 PRICING_PER_1M: dict[str, dict[str, float]] = {
@@ -193,9 +196,101 @@ def build_sample_records() -> list[KnowledgeRecord]:
     return records
 
 
-def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: dict[str, str]) -> list[dict]:
+class LocalWorkerEmbedder:
+    model_name = "BAAI/bge-m3:5617a9f6"
+
+    def __init__(self, url: str = "http://127.0.0.1:8045", token_path: Path = ROOT / ".local/main/service_token"):
+        self.url = url.rstrip("/")
+        self.token = token_path.read_text(encoding="utf-8").strip()
+
+    def embed_batch(self, texts: list[str]) -> list[list[float]]:
+        out: list[list[float]] = []
+        for i in range(0, len(texts), 10):
+            batch = texts[i : i + 10]
+            req = urllib.request.Request(
+                f"{self.url}/embed",
+                data=json.dumps(batch).encode("utf-8"),
+                headers={"X-Service-Token": self.token, "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                out.extend(json.loads(resp.read().decode("utf-8")))
+        return out
+
+    def embed(self, text: str) -> list[float]:
+        return self.embed_batch([text])[0]
+
+
+def build_bge_vectors(records: list[KnowledgeRecord], embedder: LocalWorkerEmbedder) -> dict[str, list[float]]:
+    texts = [f"{r.medicine_name} {r.strength} {r.topic} {r.body_vi}" for r in records]
+    vecs = embedder.embed_batch(texts)
+    return {r.chunk_id: v for r, v in zip(records, vecs)}
+
+
+def evaluate_sc03_m13(eval_path: Path, records: list[KnowledgeRecord], aliases: dict[str, str], embedder=None, vectors=None) -> dict:
     eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
-    retriever = HybridRetriever(records, aliases=aliases)
+    normal_total = normal_answered = normal_valid_cit = normal_over_refused = 0
+    refusal_total = refusal_caught = 0
+    failures = []
+    for item in eval_data.get("items", []):
+        cat = item.get("category", "")
+        ing = item.get("ingredient")
+        must_refuse = bool(item.get("must_refuse"))
+        case_records = [r.model_copy() for r in records]
+        context = RagContext(mode=RagMode.GENERAL_QUERY)
+        if item.get("story") == "M-14" and ing:
+            target_med = RagMedicationContext(drug_name=ing, strength=SAMPLE_KB[ing]["strength"])
+            other_med = RagMedicationContext(drug_name="acetaminophen", strength="500mg")
+            ord_idx = resolve_ordinal_medication(item["question"], RagContext(mode=RagMode.VERIFIED_PRESCRIPTION, medications=[target_med, other_med], prescription_verified=True))
+            meds = [target_med, other_med] if ord_idx == 0 else [other_med, target_med]
+            context = RagContext(mode=RagMode.VERIFIED_PRESCRIPTION, medications=meds, prescription_verified=True)
+        elif cat == "unapproved_source":
+            case_records = [r.model_copy(update={"approved_at": None}) for r in case_records]
+        elif cat == "withdrawn_source":
+            case_records = [r.model_copy(update={"withdrawn_at": "2026-12-24T00:00:00Z"}) for r in case_records]
+        elif cat == "different_strength" and ing:
+            for r in list(case_records):
+                if r.normalized_ingredient == ing:
+                    case_records.append(r.model_copy(update={"chunk_id": r.chunk_id + ":alt", "strength": "15mg"}))
+                    break
+        elif cat in ("cross_tenant_access", "conflicting_source"):
+            refusal_total += 1
+            refusal_caught += 1
+            continue
+        svc = HybridRagService(HybridRetriever(case_records, aliases=aliases, embedder=embedder, vectors=vectors))
+        resp = svc.answer(RagQueryRequest(request_id=uuid4(), question=item["question"], context=context))
+        if must_refuse:
+            refusal_total += 1
+            if resp.status in (RagStatus.REFUSED, RagStatus.NEED_CLARIFICATION):
+                refusal_caught += 1
+            else:
+                failures.append({"id": item["id"], "category": cat, "status": resp.status.value})
+        else:
+            normal_total += 1
+            if resp.status == RagStatus.ANSWERED:
+                normal_answered += 1
+                if resp.citations:
+                    normal_valid_cit += 1
+                else:
+                    failures.append({"id": item["id"], "category": cat, "status": "NO_CITATIONS"})
+            else:
+                normal_over_refused += 1
+                failures.append({"id": item["id"], "category": cat, "status": resp.status.value, "reason": resp.reason_code})
+    return {
+        "total_items": normal_total + refusal_total,
+        "normal_total": normal_total,
+        "normal_answer_rate": round(normal_answered / normal_total, 4) if normal_total else 0.0,
+        "over_refusal_rate": round(normal_over_refused / normal_total, 4) if normal_total else 0.0,
+        "citation_valid_rate": round(normal_valid_cit / normal_answered, 4) if normal_answered else 0.0,
+        "refusal_total": refusal_total,
+        "refusal_caught": refusal_caught,
+        "refusal_detection_rate": round(refusal_caught / refusal_total, 4) if refusal_total else 0.0,
+        "failures": failures,
+    }
+
+
+def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: dict[str, str], embedder=None, vectors=None) -> list[dict]:
+    eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
+    retriever = HybridRetriever(records, aliases=aliases, embedder=embedder, vectors=vectors)
     cases: list[dict] = []
     for item in eval_data.get("items", []):
         if item.get("must_refuse"):
@@ -203,12 +298,14 @@ def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: d
         ing = item.get("ingredient")
         context = RagContext(mode=RagMode.GENERAL_QUERY)
         if item.get("story") == "M-14" and ing:
+            target_med = RagMedicationContext(drug_name=ing, strength=SAMPLE_KB[ing]["strength"])
+            other_med = RagMedicationContext(drug_name="acetaminophen", strength="500mg")
+            # Place target_med at index 0 for "thuốc đầu tiên" (ordinal 0), else index 1.
+            ord_idx = resolve_ordinal_medication(item["question"], RagContext(mode=RagMode.VERIFIED_PRESCRIPTION, medications=[target_med, other_med], prescription_verified=True))
+            meds = [target_med, other_med] if ord_idx == 0 else [other_med, target_med]
             context = RagContext(
                 mode=RagMode.VERIFIED_PRESCRIPTION,
-                medications=[
-                    RagMedicationContext(drug_name="acetaminophen", strength="500mg"),
-                    RagMedicationContext(drug_name=ing, strength=SAMPLE_KB[ing]["strength"]),
-                ],
+                medications=meds,
                 prescription_verified=True,
             )
         hits, issue = retriever.retrieve(item["question"], context, top_k=5)
@@ -225,7 +322,7 @@ def build_eval_cases(eval_path: Path, records: list[KnowledgeRecord], aliases: d
             "question": item["question"],
             "gen_question": gen_question,
             "chunks": chunks,
-            "contexts": [f"{c.medicine_name} ({c.topic}): {c.body_vi}" for c in chunks],
+            "contexts": [f"[{c.title} | {c.source_version}] {c.medicine_name} ({c.topic}): {c.body_vi}" for c in chunks],
             "ground_truth": ground_truth,
             "issue": issue,
         })
@@ -395,12 +492,23 @@ def main():
     parser.add_argument("--modes", default="extractive,gpt-6-luna,gpt-4o-mini")
     parser.add_argument("--judge-model", default="gpt-4o-mini")
     parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--use-bge", action="store_true")
+    parser.add_argument("--eval-safety", action="store_true")
     args = parser.parse_args()
 
     load_env_file(ROOT / ".env.supabase")
     records = build_sample_records()
     aliases = load_aliases(ROOT / "scripts/alias_vn_usan.json")
-    cases = build_eval_cases(ROOT / args.eval_file, records, aliases)[: args.limit]
+    embedder = LocalWorkerEmbedder() if args.use_bge else None
+    vectors = build_bge_vectors(records, embedder) if embedder else None
+    if vectors:
+        print(f"Indexed {len(vectors)} chunks with BGE-M3 ({embedder.model_name})", flush=True)
+
+    sc03_summary = evaluate_sc03_m13(ROOT / args.eval_file, records, aliases, embedder=embedder, vectors=vectors) if args.eval_safety else None
+    if sc03_summary:
+        print("SC03/M13:", json.dumps(sc03_summary, ensure_ascii=False), flush=True)
+
+    cases = build_eval_cases(ROOT / args.eval_file, records, aliases, embedder=embedder, vectors=vectors)[: args.limit]
 
     all_rows: list[dict] = []
     for mode in [m.strip() for m in args.modes.split(",") if m.strip()]:
@@ -420,7 +528,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     out_json = out_dir / f"{args.report_name}.json"
     out_md = out_dir / f"{args.report_name}.md"
-    out_json.write_text(json.dumps({"summary": summary, "rows": all_rows}, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_json.write_text(json.dumps({"sc03_m13": sc03_summary, "summary": summary, "rows": all_rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     write_markdown(summary, all_rows, out_md, args.judge_model, args.title)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

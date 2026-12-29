@@ -51,6 +51,7 @@ class HybridRagService:
             "rag_version": RAG_VERSION,
             "knowledge_base_version": self.kb_version,
             "processing_time_ms": resp.processing_time_ms,
+            "generator_mode": getattr(self.generator, "last_generator", type(self.generator).__name__),
         })
 
     def answer(self, req: RagQueryRequest) -> RagResponse:
