@@ -1,8 +1,9 @@
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
 import { CheckCircle2 } from "lucide-react"
 import { formatVnd } from "../mocks/demoData"
 import type { SuccessModalPayload } from "../types/pharmacy"
-import { BottomSheet } from "./BottomSheet"
+import { AppBottomSheet } from "./AppBottomSheet"
 
 interface ConfirmModalProps {
   open: boolean
@@ -23,17 +24,24 @@ export function ConfirmModal({
   onConfirm,
   onClose,
 }: ConfirmModalProps) {
-  return (
+  const portalTarget =
+    typeof document !== "undefined"
+      ? document.getElementById("vnmed24-pwa-frame") ?? document.body
+      : null
+
+  if (!portalTarget) return null
+
+  return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center px-5">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-5">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 backdrop-blur-sm bg-slate-900/30"
+            className="absolute inset-0 bg-slate-950/45"
           />
 
           <motion.section
@@ -71,7 +79,8 @@ export function ConfirmModal({
           </motion.section>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    portalTarget
   )
 }
 
@@ -85,11 +94,11 @@ export function ConfirmBottomSheet({
   onClose,
 }: ConfirmModalProps) {
   return (
-    <BottomSheet
+    <AppBottomSheet
       open={open}
       onClose={onClose}
       title={title}
-      heightClass="max-h-[45%]"
+      heightClass="max-h-[55dvh]"
       footer={
         <div className="flex items-center gap-2.5">
           <motion.button
@@ -112,7 +121,7 @@ export function ConfirmBottomSheet({
       }
     >
       <p className="text-[13.5px] leading-relaxed text-[#5B697E]">{description}</p>
-    </BottomSheet>
+    </AppBottomSheet>
   )
 }
 
@@ -127,16 +136,23 @@ export function OrderSuccessModal({
   onViewDetail,
   onGoHome,
 }: OrderSuccessModalProps) {
-  return (
+  const portalTarget =
+    typeof document !== "undefined"
+      ? document.getElementById("vnmed24-pwa-frame") ?? document.body
+      : null
+
+  if (!portalTarget) return null
+
+  return createPortal(
     <AnimatePresence>
       {payload && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center px-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-0 backdrop-blur-sm bg-slate-900/30"
+            className="absolute inset-0 bg-slate-950/45"
           />
 
           <motion.section
@@ -215,6 +231,7 @@ export function OrderSuccessModal({
           </motion.section>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    portalTarget
   )
 }

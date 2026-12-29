@@ -36,7 +36,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
   const total = calcOrderTotal(order)
 
   return (
-    <div className="flex-1 flex flex-col bg-surface overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-[#F4F8FB] overflow-hidden">
       <SubHeader
         title="Báo giá đơn thuốc"
         subtitle={order.code}
@@ -45,8 +45,9 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
       />
 
       {/* Horizontal Mini-Stepper */}
-      <section className="shrink-0 bg-surface-card border-b border-outline-variant px-4 py-3">
-        <ol className="grid grid-cols-4 gap-1 items-start text-center">
+      <section className="shrink-0 bg-white border-b border-[#E2E8F0] px-3 sm:px-4 md:px-6 py-2.5">
+        <div className="app-container">
+        <ol className="grid grid-cols-4 gap-1 items-start text-center md:max-w-[640px] md:mx-auto">
           <li className="flex flex-col items-center gap-1">
             <span className="w-6 h-6 rounded-full bg-success text-white flex items-center justify-center">
               <Check className="w-3.5 h-3.5" strokeWidth={3} />
@@ -72,16 +73,18 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
             <span className="text-[10.5px] text-on-surface-muted">Giao hàng</span>
           </li>
         </ol>
+        </div>
       </section>
 
       {/* Scrollable Drug List */}
-      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-60 flex flex-col gap-3">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[224px] md:pb-[160px]">
+        <div className="app-container px-4 md:px-6 pt-3 md:pt-4 flex flex-col gap-2.5 md:gap-3.5">
         {hasOutOfStock && (
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             role="alert"
-            className="bg-error-container border border-error/30 rounded-2xl p-3.5 flex items-start gap-2.5"
+            className="shrink-0 bg-error-container border border-error/30 rounded-2xl p-3.5 flex items-start gap-2.5"
           >
             <AlertTriangle className="w-4 h-4 text-on-error-container mt-0.5 shrink-0" />
             <p className="text-[12px] leading-snug text-on-error-container">
@@ -90,48 +93,52 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
           </motion.div>
         )}
 
-        <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-semibold text-on-surface">
+        <div className="shrink-0 flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#1E293B]">
             Đơn thuốc ({order.items.length})
           </h2>
-          <span className="text-[11.5px] text-on-surface-muted tabular-nums">
-            Tạm tính: <strong className="font-mono text-primary">{formatVnd(subtotal)}</strong>
+          <span className="text-[11.5px] text-on-surface-muted tabular-nums whitespace-nowrap">
+            Tạm tính: <strong className="font-mono text-[#00529B]">{formatVnd(subtotal)}</strong>
           </span>
         </div>
 
-        <AnimatePresence initial={false}>
-          {order.items.map((item) => (
-            <DrugItemCard
-              key={item.id}
-              item={item}
-              canDelete={order.items.length > 1}
-              onDelete={() => removeDrugFromOrder(order.id, item.id)}
-              onOpenBrandSwap={item.brandOptions ? () => setSwapDrug(item) : undefined}
-            />
-          ))}
-        </AnimatePresence>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3 shrink-0">
+          <AnimatePresence initial={false}>
+            {order.items.map((item) => (
+              <DrugItemCard
+                key={item.id}
+                item={item}
+                canDelete={order.items.length > 1}
+                onDelete={() => removeDrugFromOrder(order.id, item.id)}
+                onOpenBrandSwap={item.brandOptions ? () => setSwapDrug(item) : undefined}
+              />
+            ))}
+          </AnimatePresence>
+        </div>
 
         {/* Policy hint */}
-        <div className="bg-primary-container/65 border border-primary/15 rounded-2xl p-3 flex items-start gap-2">
-          <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+        <div className="shrink-0 bg-[#EFF6FF] border border-[#00529B]/15 rounded-2xl p-3 flex items-start gap-2">
+          <Info className="w-4 h-4 text-[#00529B] mt-0.5 shrink-0" />
           <p className="text-[12px] leading-snug text-on-primary-container">
             Bạn có thể <strong>Hủy đơn</strong> miễn phí trước khi trạng thái chuyển sang{" "}
             <em>Đang giao</em>.
           </p>
         </div>
+        </div>
       </main>
 
       {/* Fixed Bottom Action Dock above Bottom Nav */}
-      <section className="absolute bottom-[calc(64px+env(safe-area-inset-bottom))] left-0 right-0 bg-surface-card border-t border-outline-variant rounded-t-2xl px-4 py-3 shadow-[0_-6px_20px_rgba(0,82,155,0.08)] z-30 flex flex-col gap-2.5">
-        <div className="flex flex-col gap-1">
+      <section className="fixed bottom-[64px] left-0 right-0 w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
+        <div className="app-container px-4 md:px-6 pt-3 pb-4 md:pb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6">
+        <div className="flex flex-col gap-1 md:min-w-[230px] md:shrink-0">
           <div className="flex items-center justify-between text-[12px]">
             <span className="text-on-surface-muted">Phí giao hàng cố định</span>
-            <span className="font-mono text-on-surface tabular-nums">
+            <span className="font-mono text-on-surface tabular-nums whitespace-nowrap">
               {formatVnd(order.shippingFee)}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <span className="text-[12.5px] font-semibold text-on-surface block">
                 {hasOutOfStock ? "Ước lượng tạm tính" : "Tổng tạm tính"}
               </span>
@@ -141,19 +148,19 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
                 </span>
               )}
             </div>
-            <span className="font-mono text-[20px] font-bold text-primary tabular-nums">
+            <span className="font-mono text-[18px] sm:text-[20px] font-bold text-[#00529B] tabular-nums whitespace-nowrap shrink-0">
               {formatVnd(total)}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 md:shrink-0">
           {/* Mandatory Destructive Outline (text only, no X icon) */}
           <motion.button
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={() => setCancelModalOpen(true)}
-            className="w-[32%] shrink-0 h-12 rounded-xl btn-destructive-outline text-[13.5px] font-bold cursor-pointer"
+            className="shrink-0 px-3 py-2.5 h-auto min-h-[44px] rounded-xl btn-destructive-outline text-[13px] font-bold whitespace-nowrap cursor-pointer"
           >
             Hủy đơn
           </motion.button>
@@ -165,7 +172,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
               onClick={() =>
                 navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", order.id)
               }
-              className="flex-1 h-12 rounded-xl bg-[linear-gradient(135deg,#00529B_0%,#0077B6_100%)] text-white text-[13.5px] font-bold shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 min-w-0 px-3 py-2.5 h-auto min-h-[44px] rounded-xl bg-[linear-gradient(135deg,#00529B_0%,#0077B6_100%)] text-white text-[13px] font-bold whitespace-nowrap shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>Chat với Dược sĩ ngay</span>
@@ -175,11 +182,12 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => confirmOrder(order.id)}
-              className="flex-1 h-12 rounded-xl bg-primary hover:bg-primary-mid text-white text-[14px] font-bold shadow-sm cursor-pointer transition-colors"
+              className="flex-1 min-w-0 px-3 py-2.5 h-auto min-h-[44px] rounded-xl bg-primary hover:bg-primary-mid text-white text-[13px] font-bold whitespace-nowrap shadow-sm cursor-pointer transition-colors"
             >
               Xác nhận đặt đơn
             </motion.button>
           )}
+        </div>
         </div>
       </section>
 

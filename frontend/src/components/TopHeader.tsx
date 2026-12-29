@@ -28,7 +28,8 @@ export function TopHeader() {
   }
 
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] h-[60px] z-50 bg-white/95 backdrop-blur-md border-b border-teal-100/80 shadow-[0_2px_10px_rgba(0,168,150,0.06)] px-4 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 w-full h-[60px] z-50 bg-white border-b border-teal-100/80 shadow-[0_2px_10px_rgba(0,168,150,0.06)]">
+      <div className="app-container h-full px-4 md:px-6 flex items-center justify-between">
       <motion.button
         type="button"
         whileTap={{ scale: 0.96 }}
@@ -39,7 +40,10 @@ export function TopHeader() {
         <img
           src="/assets/vnmed24-logo.png"
           alt="VNMED24"
-          className="w-[152px] h-auto object-contain -my-3"
+          width={150}
+          height={72}
+          decoding="sync"
+          className="w-[150px] h-[72px] object-contain -my-1.5 select-none [image-rendering:-webkit-optimize-contrast]"
         />
       </motion.button>
 
@@ -53,6 +57,7 @@ export function TopHeader() {
         <AppIcon name="bell" size={22} />
         <span className="w-2.5 h-2.5 rounded-full bg-secondary border-2 border-white absolute top-1.5 right-2" />
       </motion.button>
+      </div>
     </header>
   )
 }
@@ -82,12 +87,13 @@ export function SubHeader({
 }: SubHeaderProps) {
   return (
     <div
-      className={`shrink-0 sticky top-0 z-30 px-4 py-2.5 flex items-center justify-between gap-2 border-b ${
+      className={`shrink-0 sticky top-0 z-30 border-b ${
         dark
           ? "bg-camera-bg border-white/10 text-on-camera"
           : "bg-white/95 backdrop-blur-md border-slate-100 text-on-surface"
       }`}
     >
+      <div className="app-container px-4 md:px-6 py-2.5 flex items-center justify-between gap-2">
       <div className="flex items-center gap-2.5 min-w-0">
         {onBack && (
           <motion.button
@@ -123,6 +129,7 @@ export function SubHeader({
         </div>
       </div>
       {rightSlot && <div className="shrink-0 flex items-center gap-1.5">{rightSlot}</div>}
+      </div>
     </div>
   )
 }

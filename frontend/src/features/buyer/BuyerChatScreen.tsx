@@ -52,7 +52,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-[#F4F8FB] overflow-hidden">
       {/* Top Chat Header */}
       <SubHeader
         title="Dược sĩ Lan Anh"
@@ -89,8 +89,9 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
           aria-label="Đơn mới đã được Dược sĩ điều chỉnh"
-          className="shrink-0 relative z-20 bg-[#F4F8FB] px-4 py-2.5 border-b border-slate-100"
+          className="shrink-0 relative z-20 bg-[#F4F8FB] border-b border-slate-100"
         >
+          <div className="app-container-narrow px-4 py-2.5">
           <article className="bg-[#F0FDFA] rounded-[18px] border-[1.5px] border-[#00A896] shadow-sm p-3 flex flex-col gap-2">
             <header className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -171,14 +172,16 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
               )}
             </AnimatePresence>
           </article>
+          </div>
         </motion.section>
       )}
 
       {/* Independent Scrollable Chat Thread */}
       <main
         ref={scrollRef}
-        className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3.5"
+        className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-4"
       >
+        <div className="app-container-narrow px-4 pt-3.5 flex flex-col gap-3.5">
         {/* 9A: Out-of-stock summary card */}
         {mode === "9a" && (
           <article className="bg-white rounded-[18px] border border-[#FECACA] overflow-hidden shadow-card shrink-0">
@@ -288,16 +291,17 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
             <span>Giả lập Dược sĩ gửi đơn mới (→ 9B)</span>
           </motion.button>
         )}
+        </div>
       </main>
 
       {/* Pinned Bottom Input Bar */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
+      <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
         <form
           onSubmit={(e) => {
             e.preventDefault()
             handleSend()
           }}
-          className="flex items-center gap-2"
+          className="app-container-narrow px-3 flex items-center gap-2"
         >
           <motion.button
             type="button"

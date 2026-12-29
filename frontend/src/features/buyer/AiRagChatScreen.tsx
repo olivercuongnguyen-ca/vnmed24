@@ -27,10 +27,10 @@ export function AiRagChatScreen() {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-surface overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-surface overflow-hidden">
       <SubHeader
         title="Hỏi đáp Thuốc AI"
-        subtitle="Tra cứu Dược Thư Quốc Gia VN"
+        subtitle="Tra cứu Dược Thư Quốc Gia"
         onBack={goBack}
         leftSlot={
           <div className="w-8 h-8 rounded-full border border-outline-variant bg-white p-1 flex items-center justify-center shrink-0">
@@ -41,18 +41,14 @@ export function AiRagChatScreen() {
             />
           </div>
         }
-        rightSlot={
-          <span className="px-2 py-1 rounded-full bg-primary-container text-primary text-[10px] font-bold whitespace-nowrap">
-            RAG Chuẩn Y Khoa
-          </span>
-        }
       />
 
       {/* Chat Thread */}
       <main
         ref={scrollRef}
-        className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3.5"
+        className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-4"
       >
+        <div className="app-container-narrow px-4 pt-3.5 flex flex-col gap-3.5">
         {ragMessages.map((msg) => {
           if (msg.sender === "user") {
             return (
@@ -141,11 +137,12 @@ export function AiRagChatScreen() {
             <div className="h-3 w-5/6 rounded shimmer-skeleton" />
           </motion.div>
         )}
+        </div>
       </main>
 
       {/* Quick Prompts + Pinned Disclaimer + Input Dock */}
       <section className="shrink-0 bg-surface-card border-t border-outline-variant shadow-[0_-4px_16px_rgba(0,82,155,0.06)] z-30">
-        <div className="px-3 pt-2 pb-1.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="app-container-narrow px-3 pt-2 pb-1.5 flex gap-1.5 overflow-x-auto no-scrollbar">
           {RAG_QUICK_PROMPTS.map((prompt) => (
             <motion.button
               key={prompt}
@@ -159,11 +156,13 @@ export function AiRagChatScreen() {
           ))}
         </div>
 
-        <div className="bg-warning-container/85 px-4 py-1.5 border-y border-warning/20 flex items-center gap-1.5">
-          <Info className="w-3.5 h-3.5 text-on-warning-container shrink-0" />
-          <p className="text-[11px] text-on-warning-container font-medium">
-            Chỉ mang tính tham khảo. Không kê đơn hoặc đổi liều.
-          </p>
+        <div className="bg-warning-container/85 py-1.5 border-y border-warning/20">
+          <div className="app-container-narrow px-4 flex items-center gap-1.5">
+            <Info className="w-3.5 h-3.5 text-on-warning-container shrink-0" />
+            <p className="text-[11px] text-on-warning-container font-medium">
+              Chỉ mang tính tham khảo. Không kê đơn hoặc đổi liều.
+            </p>
+          </div>
         </div>
 
         <form
@@ -171,7 +170,7 @@ export function AiRagChatScreen() {
             e.preventDefault()
             handleSend()
           }}
-          className="px-3 py-2.5 flex items-center gap-2"
+          className="app-container-narrow px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-2"
         >
           <input
             type="text"

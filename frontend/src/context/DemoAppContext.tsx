@@ -8,11 +8,14 @@ import {
   INVENTORY_ITEMS,
   RAG_KNOWLEDGE_BASE,
   calcOrderTotal,
+  computeInventoryStatus,
   createInitialOrders,
 } from "../mocks/demoData"
 import type {
   BrandOption,
+  BuyerOrderFilter,
   ChatMessage,
+  InventoryFilter,
   InventoryItem,
   Order,
   RagMessage,
@@ -38,6 +41,8 @@ interface DemoAppContextValue {
   ragMessages: RagMessage[]
   ragLoading: boolean
   inventory: InventoryItem[]
+  inventoryFilter: InventoryFilter
+  buyerOrderFilter: BuyerOrderFilter
   returns: ReturnRequest[]
   successModal: SuccessModalPayload | null
   originalRxOpen: boolean
@@ -47,6 +52,10 @@ interface DemoAppContextValue {
   logout: () => void
   navigate: (nextScreen: ScreenId, orderId?: string) => void
   goBack: () => void
+  setInventoryFilter: (filter: InventoryFilter) => void
+  openInventoryAlerts: () => void
+  setBuyerOrderFilter: (filter: BuyerOrderFilter) => void
+  openCancelledOrders: () => void
   setOriginalRxOpen: (open: boolean) => void
   closeSuccessModal: () => void
   showToast: (msg: string) => void
@@ -62,14 +71,15 @@ interface DemoAppContextValue {
   restockInventoryItem: (itemId: string, addQty: number) => void
   confirmOrder: (orderId: string) => void
   cancelOrder: (orderId: string) => void
+  reorderCancelledOrder: (orderId: string) => void
   sendChatMessage: (sender: "buyer" | "pharmacist", text: string) => void
   publishRevisedOrder: (orderId: string, substitute: SubstituteOption, note: string) => void
   simulatePharmacistSendRevised: () => void
   approveOrderPharmacist: (orderId: string) => void
-  rejectOrderPharmacist: (orderId: string) => void
+  rejectOrderPharmacist: (orderId: string, reason?: string) => void
   requestRequotePharmacist: (orderId: string) => void
   advanceShipperStep: (nextStep: ShipperStep) => void
-  handleReturnDecision: (returnId: string, status: "APPROVED" | "REJECTED") => void
+  handleReturnDecision: (returnId: string, status: "APPROVED" | "REJECTED", reason?: string) => void
   askAiRag: (question: string) => void
   resetDemo: () => void
 }
@@ -103,6 +113,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const [ragMessages, setRagMessages] = useState<RagMessage[]>(INITIAL_RAG_MESSAGES)
   const [ragLoading, setRagLoading] = useState<boolean>(false)
   const [inventory, setInventory] = useState<InventoryItem[]>(INVENTORY_ITEMS)
+  const [inventoryFilter, setInventoryFilter] = useState<InventoryFilter>("all")
+  const [buyerOrderFilter, setBuyerOrderFilter] = useState<BuyerOrderFilter>("all")
   const [returns, setReturns] = useState<ReturnRequest[]>(INITIAL_RETURNS)
   const [successModal, setSuccessModal] = useState<SuccessModalPayload | null>(null)
   const [originalRxOpen, setOriginalRxOpen] = useState<boolean>(false)
@@ -285,6 +297,16 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     [showToast]
   )
 
+  const openInventoryAlerts = useCallback(() => {
+    setInventoryFilter("alerts")
+    navigate("pharmacist-inventory")
+  }, [navigate])
+
+  const openCancelledOrders = useCallback(() => {
+    setBuyerOrderFilter("cancelled")
+    navigate("buyer-orders")
+  }, [navigate])
+
   const restockInventoryItem = useCallback(
     (itemId: string, addQty: number) => {
       if (addQty <= 0) return
@@ -293,8 +315,11 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         prev.map((item) => {
           if (item.id !== itemId) return item
           const nextCount = item.stockCount + addQty
-          const nextStatus =
-            nextCount === 0 ? "OUT_OF_STOCK" : nextCount <= 10 ? "LOW_STOCK" : "IN_STOCK"
+          const nextStatus = computeInventoryStatus(
+            nextCount,
+            item.unit,
+            item.low_stock_threshold
+          )
           targetLabel = `Đã nhập thêm +${addQty} ${item.unit} ${item.name} vào kho nội bộ`
           return {
             ...item,
@@ -350,6 +375,26 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setScreen("buyer-home")
     },
     [showToast]
+  )
+
+  const reorderCancelledOrder = useCallback(
+    (orderId: string) => {
+      const target = orders.find((o) => o.id === orderId && o.status === "CANCELLED")
+      if (!target) return
+      const hasOutOfStock = target.items.some((i) => i.stockStatus === "OUT_OF_STOCK")
+      const nextStatus = hasOutOfStock ? "OUT_OF_STOCK_BLOCKED" : "PENDING_CONFIRM"
+      setOrders((prev) =>
+        prev.map((order) =>
+          order.id === orderId ? { ...order, status: nextStatus } : order
+        )
+      )
+      setActiveOrderId(orderId)
+      setNavDirection(1)
+      setHistory((prev) => (prev[prev.length - 1] === screen ? prev : [...prev.slice(-12), screen]))
+      setScreen(hasOutOfStock ? "buyer-quote-4b" : "buyer-quote-4a")
+      showToast(`Đã mở lại đơn đã hủy ${target.code}`)
+    },
+    [orders, screen, showToast]
   )
 
   const sendChatMessage = useCallback((sender: "buyer" | "pharmacist", text: string) => {
@@ -450,13 +495,26 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   )
 
   const rejectOrderPharmacist = useCallback(
-    (orderId: string) => {
+    (orderId: string, reason?: string) => {
+      const cleaned = reason?.trim()
+      const rejectedAt = nowTimeLabel()
       setOrders((prev) =>
         prev.map((order) =>
-          order.id === orderId ? { ...order, status: "REJECTED" } : order
+          order.id === orderId
+            ? {
+                ...order,
+                status: "REJECTED",
+                rejectionReason: cleaned || order.rejectionReason,
+                rejectedAt,
+              }
+            : order
         )
       )
-      showToast("Đã từ chối đơn hàng và thông báo cho khách")
+      showToast(
+        cleaned
+          ? `Đã từ chối đơn hàng: ${cleaned}`
+          : "Đã từ chối đơn hàng và thông báo cho khách"
+      )
       setNavDirection(-1)
       setScreen("pharmacist-queue")
     },
@@ -504,13 +562,30 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   )
 
   const handleReturnDecision = useCallback(
-    (returnId: string, status: "APPROVED" | "REJECTED") => {
+    (returnId: string, status: "APPROVED" | "REJECTED", reason?: string) => {
+      const cleaned = reason?.trim()
+      const rejectedAt = nowTimeLabel()
       setReturns((prev) =>
-        prev.map((r) => (r.id === returnId ? { ...r, status } : r))
+        prev.map((r) =>
+          r.id === returnId
+            ? {
+                ...r,
+                status,
+                ...(status === "REJECTED"
+                  ? {
+                      rejectionReason: cleaned || r.rejectionReason,
+                      rejectedAt,
+                    }
+                  : {}),
+              }
+            : r
+        )
       )
       showToast(
         status === "APPROVED"
           ? "Đã duyệt hoàn trả & hoàn tồn kho nội bộ"
+          : cleaned
+          ? `Đã từ chối hoàn trả: ${cleaned}`
           : "Đã từ chối yêu cầu hoàn trả"
       )
     },
@@ -577,6 +652,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     setRagMessages(INITIAL_RAG_MESSAGES)
     setRagLoading(false)
     setInventory(INVENTORY_ITEMS)
+    setInventoryFilter("all")
+    setBuyerOrderFilter("all")
     setReturns(INITIAL_RETURNS)
     setSuccessModal(null)
     setOriginalRxOpen(false)
@@ -606,6 +683,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       ragMessages,
       ragLoading,
       inventory,
+      inventoryFilter,
+      buyerOrderFilter,
       returns,
       successModal,
       originalRxOpen,
@@ -615,6 +694,10 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       logout,
       navigate,
       goBack,
+      setInventoryFilter,
+      openInventoryAlerts,
+      setBuyerOrderFilter,
+      openCancelledOrders,
       setOriginalRxOpen,
       closeSuccessModal: () => setSuccessModal(null),
       showToast,
@@ -625,6 +708,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       restockInventoryItem,
       confirmOrder,
       cancelOrder,
+      reorderCancelledOrder,
       sendChatMessage,
       publishRevisedOrder,
       simulatePharmacistSendRevised,
@@ -650,6 +734,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       ragMessages,
       ragLoading,
       inventory,
+      inventoryFilter,
+      buyerOrderFilter,
       returns,
       successModal,
       originalRxOpen,
@@ -659,6 +745,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       logout,
       navigate,
       goBack,
+      openInventoryAlerts,
+      openCancelledOrders,
       showToast,
       removeDrugFromOrder,
       updateDrugQuantity,
@@ -667,6 +755,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       restockInventoryItem,
       confirmOrder,
       cancelOrder,
+      reorderCancelledOrder,
       sendChatMessage,
       publishRevisedOrder,
       simulatePharmacistSendRevised,

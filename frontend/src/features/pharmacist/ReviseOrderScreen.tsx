@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { ArrowLeftRight, Minus, Plus, Send, Trash2 } from "lucide-react"
 import { motion } from "framer-motion"
-import { ConfirmBottomSheet } from "../../components/ConfirmModal"
+import { RejectReasonBottomSheet } from "../../components/RejectReasonBottomSheet"
 import { StatusBadge } from "../../components/StatusBadge"
 import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
@@ -54,7 +54,7 @@ export function ReviseOrderScreen() {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-[#F4F8FB] overflow-hidden">
       <div className="shrink-0 bg-white border-b border-slate-100 sticky top-0 z-30">
         <SubHeader
           title="Điều chỉnh đơn thuốc"
@@ -64,11 +64,11 @@ export function ReviseOrderScreen() {
         />
 
         {/* Segmented Capsule Toggle */}
-        <div className="px-4 py-2.5">
+        <div className="app-container px-4 md:px-6 py-2.5">
           <div
             role="tablist"
             aria-label="Chế độ xem đơn thuốc"
-            className="grid grid-cols-2 p-1 rounded-xl bg-[#E2E8F0]/60 gap-1"
+            className="grid grid-cols-2 p-1 rounded-xl bg-[#E2E8F0]/60 gap-1 md:max-w-md md:mx-auto"
           >
             {(
               [
@@ -103,9 +103,11 @@ export function ReviseOrderScreen() {
         </div>
       </div>
 
-      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-4">
+        <div className="app-container px-4 md:px-6 pt-3.5 flex flex-col gap-3">
         {tab === "ai" ? (
           <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
             {order.items.map((item) => {
               const isOut = item.stockStatus === "OUT_OF_STOCK"
               const isLow = item.stockStatus === "LOW_STOCK"
@@ -222,6 +224,7 @@ export function ReviseOrderScreen() {
                 </article>
               )
             })}
+            </div>
 
             <section className="flex flex-col gap-1.5 pt-1">
               <label
@@ -240,7 +243,7 @@ export function ReviseOrderScreen() {
             </section>
           </>
         ) : (
-          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-2.5 shadow-card">
+          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-2.5 shadow-card md:max-w-[440px] md:mx-auto w-full">
             <img
               src="/assets/prescription-sample.png"
               alt="Ảnh chụp đơn thuốc gốc"
@@ -248,16 +251,18 @@ export function ReviseOrderScreen() {
             />
           </div>
         )}
+        </div>
       </main>
 
       {/* Sticky Footer CTA */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,168,150,0.06)] z-30 flex flex-col gap-2.5">
-        <div className="flex flex-col gap-0.5">
-          <div className="flex items-center justify-between text-[11.5px] text-[#5B697E] tabular-nums">
+      <footer className="shrink-0 bg-white border-t border-slate-100 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,168,150,0.06)] z-30">
+        <div className="app-container px-4 md:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-6">
+        <div className="flex flex-col gap-0.5 md:min-w-[240px] shrink-0">
+          <div className="flex items-center justify-between gap-3 text-[11.5px] text-[#5B697E] tabular-nums">
             <span>Tạm tính: {formatVnd(revisedSubtotal)}</span>
             <span>Phí ship cố định: {formatVnd(FIXED_SHIPPING_FEE)}</span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <span className="text-[13px] font-semibold text-[#1E293B]">
               Tổng thanh toán mới
             </span>
@@ -267,7 +272,7 @@ export function ReviseOrderScreen() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 md:w-[360px] md:shrink-0">
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
@@ -286,6 +291,7 @@ export function ReviseOrderScreen() {
             <span className="truncate">Gửi xác nhận đơn mới vào chat</span>
           </motion.button>
         </div>
+        </div>
       </footer>
 
       <SubstitutePickerSheet
@@ -302,16 +308,24 @@ export function ReviseOrderScreen() {
         }}
       />
 
-      <ConfirmBottomSheet
+      <RejectReasonBottomSheet
         open={rejectOpen}
         title="Từ chối đơn hàng này?"
-        description={`Đơn ${order.code} sẽ chuyển sang trạng thái Từ chối và thông báo đến khách hàng ${order.customerName}.`}
-        confirmLabel="Từ chối"
+        subtitle={`${order.code} • ${order.customerName}`}
+        description={`Đơn ${order.code} sẽ chuyển sang trạng thái Từ chối và gửi thông báo kèm lý do đến khách hàng ${order.customerName}.`}
+        quickReasons={[
+          "Hết thuốc trong kho",
+          "Đơn/ảnh không rõ nét",
+          "Sai hàm lượng/liều dùng",
+          "Khách yêu cầu hủy",
+          "Sản phẩm không đủ điều kiện hoàn trả",
+        ]}
+        confirmLabel="Xác nhận từ chối"
         cancelLabel="Quay lại"
         onClose={() => setRejectOpen(false)}
-        onConfirm={() => {
+        onConfirm={(reason) => {
           setRejectOpen(false)
-          rejectOrderPharmacist(order.id)
+          rejectOrderPharmacist(order.id, reason)
         }}
       />
     </div>

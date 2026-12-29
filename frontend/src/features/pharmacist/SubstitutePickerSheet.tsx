@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { CheckCircle2, Search } from "lucide-react"
 import { motion } from "framer-motion"
-import { BottomSheet } from "../../components/BottomSheet"
+import { AppBottomSheet } from "../../components/AppBottomSheet"
 import { StatusBadge } from "../../components/StatusBadge"
 import { ALPHA_CHOAY_SUBSTITUTES, formatVnd } from "../../mocks/demoData"
 import type { SubstituteOption } from "../../types/pharmacy"
@@ -39,7 +39,7 @@ export function SubstitutePickerSheet({
     ALPHA_CHOAY_SUBSTITUTES.find((i) => i.id === pickedId) ?? ALPHA_CHOAY_SUBSTITUTES[0]
 
   return (
-    <BottomSheet
+    <AppBottomSheet
       open={open}
       onClose={onClose}
       title="Chọn thuốc tương tự thay thế"
@@ -48,7 +48,7 @@ export function SubstitutePickerSheet({
           Thay cho: {replacedDrugName} (Hết hàng)
         </span>
       }
-      heightClass="max-h-[82%]"
+      heightClass="max-h-[82dvh]"
       footer={
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-col gap-1">
@@ -138,6 +138,6 @@ export function SubstitutePickerSheet({
           })}
         </div>
       </div>
-    </BottomSheet>
+    </AppBottomSheet>
   )
 }

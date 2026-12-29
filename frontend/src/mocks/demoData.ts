@@ -12,6 +12,129 @@ import type {
 
 export const FIXED_SHIPPING_FEE = 20000
 
+export function getLowStockThreshold(unit: string, overrideThreshold?: number): number {
+  if (
+    typeof overrideThreshold === "number" &&
+    Number.isFinite(overrideThreshold) &&
+    overrideThreshold >= 0
+  ) {
+    return overrideThreshold
+  }
+  const normalized = unit.trim().toLowerCase()
+  if (normalized === "hộp" || normalized === "hop") return 20
+  if (normalized === "vỉ" || normalized === "vi") return 30
+  if (normalized === "viên" || normalized === "vien") return 100
+  return 20
+}
+
+export function computeInventoryStatus(
+  stockCount: number,
+  unit: string,
+  overrideThreshold?: number
+): "OUT_OF_STOCK" | "LOW_STOCK" | "IN_STOCK" {
+  if (stockCount <= 0) return "OUT_OF_STOCK"
+  if (stockCount <= getLowStockThreshold(unit, overrideThreshold)) return "LOW_STOCK"
+  return "IN_STOCK"
+}
+
+export function isInventoryAlert(item: Pick<InventoryItem, "status">): boolean {
+  return item.status === "OUT_OF_STOCK" || item.status === "LOW_STOCK"
+}
+
+export function getRestockPresets(unit: string): number[] {
+  const normalized = unit.trim().toLowerCase()
+  if (normalized === "viên" || normalized === "vien") return [50, 100, 200]
+  if (normalized === "vỉ" || normalized === "vi") return [15, 30, 60]
+  return [10, 20, 50]
+}
+
+export function normalizeSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+}
+
+function statusPriority(status: InventoryItem["status"]): number {
+  if (status === "OUT_OF_STOCK") return 0
+  if (status === "LOW_STOCK") return 1
+  return 2
+}
+
+function isWordStartMatch(haystack: string, query: string): boolean {
+  if (!haystack) return false
+  if (haystack.startsWith(query)) return true
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  return new RegExp(`(?:^|[\\s\\-/(])${escaped}`).test(haystack)
+}
+
+export function searchInventoryItems(
+  items: InventoryItem[],
+  rawQuery: string,
+  signal?: AbortSignal
+): Promise<InventoryItem[]> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"))
+      return
+    }
+
+    const q = normalizeSearchText(rawQuery.trim())
+    if (q.length < 5) {
+      resolve([])
+      return
+    }
+
+    const onAbort = () => {
+      window.clearTimeout(timer)
+      reject(new DOMException("Aborted", "AbortError"))
+    }
+
+    const timer = window.setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort)
+      const scored = items
+        .map((item) => {
+          const nameNorm = normalizeSearchText(item.name)
+          const ingredientNorm = normalizeSearchText(item.activeIngredient ?? "")
+          const codeNorm = normalizeSearchText(item.code ?? "")
+          const categoryNorm = normalizeSearchText(item.category)
+
+          const matched =
+            nameNorm.includes(q) ||
+            ingredientNorm.includes(q) ||
+            codeNorm.includes(q) ||
+            categoryNorm.includes(q)
+
+          if (!matched) return null
+
+          const prefixMatch =
+            isWordStartMatch(nameNorm, q) ||
+            isWordStartMatch(ingredientNorm, q) ||
+            isWordStartMatch(codeNorm, q)
+
+          return {
+            item,
+            statusRank: statusPriority(item.status),
+            prefixRank: prefixMatch ? 0 : 1,
+          }
+        })
+        .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+        .sort((a, b) => {
+          if (a.statusRank !== b.statusRank) return a.statusRank - b.statusRank
+          if (a.prefixRank !== b.prefixRank) return a.prefixRank - b.prefixRank
+          return a.item.name.localeCompare(b.item.name, "vi")
+        })
+        .map((entry) => entry.item)
+
+      resolve(scored)
+    }, 60)
+
+    signal?.addEventListener("abort", onAbort, { once: true })
+  })
+}
+
 export function formatVnd(amount: number): string {
   return `${Math.round(amount).toLocaleString("vi-VN")}đ`
 }
@@ -409,6 +532,147 @@ export function createInitialOrders(): Order[] {
         },
       ],
     },
+    {
+      id: "order-081",
+      code: "#VN-2026-081",
+      customerName: "Nguyễn Văn Minh",
+      customerPhone: "0912 345 678",
+      customerAddress: "45 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM",
+      distanceKm: 1.2,
+      createdAt: "Hôm qua, 18:15",
+      summaryLabel: "2 thuốc • Panadol Extra, Vitamin C",
+      status: "CANCELLED",
+      shippingFee: FIXED_SHIPPING_FEE,
+      sourceFileName: "Don_Cam_Cum_081.jpg",
+      items: [
+        {
+          id: "item-081-1",
+          name: "Panadol Extra 500mg",
+          activeIngredient: "Paracetamol 500mg + Cafein 65mg",
+          dosage: "1 viên khi đau đầu hoặc sốt, cách nhau 4–6 giờ",
+          quantity: 10,
+          unitLabel: "viên",
+          unitPrice: 6500,
+          quantityLabel: "SL: 10 viên",
+          packagingLabel: "Vỉ 10 viên",
+          category: "Giảm đau - Hạ sốt",
+          price: 65000,
+          stockCount: 40,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
+        },
+        {
+          id: "item-081-2",
+          name: "Vitamin C 1000mg",
+          activeIngredient: "Acid ascorbic 1000mg",
+          dosage: "1 viên sủi/ngày sau bữa sáng",
+          quantity: 1,
+          unitLabel: "tuýp",
+          unitPrice: 145000,
+          quantityLabel: "SL: 1 tuýp",
+          packagingLabel: "Tuýp 20 viên sủi",
+          category: "Vitamin & Khoáng chất",
+          price: 145000,
+          stockCount: 35,
+          stockUnit: "tuýp",
+          stockStatus: "IN_STOCK",
+        },
+      ],
+    },
+    {
+      id: "order-078",
+      code: "#VN-2026-078",
+      customerName: "Nguyễn Văn Minh",
+      customerPhone: "0912 345 678",
+      customerAddress: "45 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM",
+      distanceKm: 1.2,
+      createdAt: "2 ngày trước, 20:40",
+      summaryLabel: "2 thuốc • Smecta, Men vi sinh Enterogermina",
+      status: "CANCELLED",
+      shippingFee: FIXED_SHIPPING_FEE,
+      sourceFileName: "Don_Tieu_Hoa_078.jpg",
+      items: [
+        {
+          id: "item-078-1",
+          name: "Smecta 3g",
+          activeIngredient: "Diosmectite 3g",
+          dosage: "1 gói × 3 lần/ngày pha với 50ml nước",
+          quantity: 10,
+          unitLabel: "gói",
+          unitPrice: 5500,
+          quantityLabel: "SL: 10 gói",
+          packagingLabel: "Hộp 30 gói",
+          category: "Tiêu hóa",
+          price: 55000,
+          stockCount: 42,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
+        },
+        {
+          id: "item-078-2",
+          name: "Enterogermina 2 tỷ",
+          activeIngredient: "Bacillus clausii",
+          dosage: "1 ống × 2 lần/ngày uống trực tiếp",
+          quantity: 10,
+          unitLabel: "ống",
+          unitPrice: 9500,
+          quantityLabel: "SL: 10 ống",
+          packagingLabel: "Hộp 20 ống uống",
+          category: "Tiêu hóa",
+          price: 95000,
+          stockCount: 30,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
+        },
+      ],
+    },
+    {
+      id: "order-075",
+      code: "#VN-2026-075",
+      customerName: "Nguyễn Văn Minh",
+      customerPhone: "0912 345 678",
+      customerAddress: "45 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM",
+      distanceKm: 1.2,
+      createdAt: "4 ngày trước, 09:10",
+      summaryLabel: "2 thuốc • Cetirizin 10mg, Xịt mũi Sterimar",
+      status: "CANCELLED",
+      shippingFee: FIXED_SHIPPING_FEE,
+      sourceFileName: "Don_Di_Ung_075.jpg",
+      items: [
+        {
+          id: "item-075-1",
+          name: "Cetirizin 10mg",
+          activeIngredient: "Cetirizin hydroclorid 10mg",
+          dosage: "1 viên/ngày vào buổi tối",
+          quantity: 10,
+          unitLabel: "viên",
+          unitPrice: 2500,
+          quantityLabel: "SL: 10 viên",
+          packagingLabel: "Vỉ 10 viên",
+          category: "Chống dị ứng",
+          price: 25000,
+          stockCount: 55,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
+        },
+        {
+          id: "item-075-2",
+          name: "Xịt mũi Sterimar 50ml",
+          activeIngredient: "Nước biển sâu tinh khiết",
+          dosage: "Xịt 1–2 nhát mỗi bên mũi, 2–3 lần/ngày",
+          quantity: 1,
+          unitLabel: "chai",
+          unitPrice: 135000,
+          quantityLabel: "SL: 1 chai",
+          packagingLabel: "Chai xịt 50ml",
+          category: "Tai Mũi Họng",
+          price: 135000,
+          stockCount: 28,
+          stockUnit: "chai",
+          stockStatus: "IN_STOCK",
+        },
+      ],
+    },
   ]
 }
 
@@ -544,58 +808,172 @@ export const HEALTH_NEWS: NewsItem[] = [
 export const INVENTORY_ITEMS: InventoryItem[] = [
   {
     id: "inv-1",
+    code: "MED-001",
     name: "Alpha Choay 4.2mg",
+    activeIngredient: "Chymotrypsin 4.2mg",
     category: "Kháng viêm phù nề",
     packaging: "Hộp 2 vỉ x 10 viên",
     stockCount: 0,
     maxStock: 50,
     unit: "hộp",
     price: 60000,
-    status: "OUT_OF_STOCK",
+    status: computeInventoryStatus(0, "hộp"),
   },
   {
     id: "inv-2",
+    code: "MED-002",
     name: "Omeprazol 20mg",
+    activeIngredient: "Omeprazol 20mg",
     category: "Dạ dày",
     packaging: "Vỉ 10 viên",
     stockCount: 5,
-    maxStock: 100,
+    maxStock: 200,
     unit: "viên",
     price: 75000,
-    status: "LOW_STOCK",
+    status: computeInventoryStatus(5, "viên"),
   },
   {
     id: "inv-3",
+    code: "MED-003",
     name: "Augmentin 1g",
+    activeIngredient: "Amoxicillin + Acid Clavulanic",
     category: "Kháng sinh",
     packaging: "Hộp 14 viên GSK",
     stockCount: 42,
     maxStock: 100,
     unit: "hộp",
     price: 210000,
-    status: "IN_STOCK",
+    status: computeInventoryStatus(42, "hộp"),
   },
   {
     id: "inv-4",
+    code: "MED-004",
     name: "Paracetamol 500mg (Hapacol)",
+    activeIngredient: "Paracetamol 500mg",
     category: "Giảm đau, hạ sốt",
     packaging: "Vỉ 10 viên DHG",
     stockCount: 85,
-    maxStock: 100,
+    maxStock: 120,
     unit: "vỉ",
     price: 45000,
-    status: "IN_STOCK",
+    status: computeInventoryStatus(85, "vỉ"),
   },
   {
     id: "inv-5",
+    code: "MED-005",
     name: "Serratiopeptidase 10mg",
+    activeIngredient: "Serratiopeptidase 10mg",
     category: "Kháng viêm phù nề",
     packaging: "Hộp 2 vỉ x 10 viên",
     stockCount: 30,
     maxStock: 100,
     unit: "hộp",
     price: 55000,
-    status: "IN_STOCK",
+    status: computeInventoryStatus(30, "hộp"),
+  },
+  {
+    id: "inv-6",
+    code: "MED-006",
+    name: "Paracetamol 500mg Imexpharm",
+    activeIngredient: "Paracetamol 500mg",
+    category: "Giảm đau, hạ sốt",
+    packaging: "Hộp 10 vỉ x 10 viên",
+    stockCount: 48,
+    maxStock: 100,
+    unit: "hộp",
+    price: 30000,
+    status: computeInventoryStatus(48, "hộp"),
+  },
+  {
+    id: "inv-7",
+    code: "MED-007",
+    name: "Panadol Extra 500mg",
+    activeIngredient: "Paracetamol 500mg + Cafein 65mg",
+    category: "Giảm đau, hạ sốt",
+    packaging: "Hộp 15 vỉ x 12 viên",
+    stockCount: 64,
+    maxStock: 100,
+    unit: "hộp",
+    price: 65000,
+    status: computeInventoryStatus(64, "hộp"),
+  },
+  {
+    id: "inv-8",
+    code: "MED-008",
+    name: "Efferalgan 500mg",
+    activeIngredient: "Paracetamol 500mg",
+    category: "Giảm đau, hạ sốt",
+    packaging: "Tuýp 16 viên sủi",
+    stockCount: 36,
+    maxStock: 80,
+    unit: "hộp",
+    price: 52000,
+    status: computeInventoryStatus(36, "hộp"),
+  },
+  {
+    id: "inv-9",
+    code: "MED-009",
+    name: "Hapacol 250mg trẻ em",
+    activeIngredient: "Paracetamol 250mg",
+    category: "Hạ sốt trẻ em",
+    packaging: "Hộp 24 gói",
+    stockCount: 54,
+    maxStock: 100,
+    unit: "hộp",
+    price: 80000,
+    status: computeInventoryStatus(54, "hộp"),
+  },
+  {
+    id: "inv-10",
+    code: "MED-010",
+    name: "Tylenol Extra 500mg",
+    activeIngredient: "Paracetamol 500mg",
+    category: "Giảm đau, hạ sốt",
+    packaging: "Vỉ 10 viên",
+    stockCount: 44,
+    maxStock: 100,
+    unit: "vỉ",
+    price: 49000,
+    status: computeInventoryStatus(44, "vỉ"),
+  },
+  {
+    id: "inv-11",
+    code: "MED-011",
+    name: "Amoxicillin 500mg Domesco",
+    activeIngredient: "Amoxicillin 500mg",
+    category: "Kháng sinh",
+    packaging: "Hộp 10 vỉ x 10 viên",
+    stockCount: 38,
+    maxStock: 100,
+    unit: "hộp",
+    price: 95000,
+    status: computeInventoryStatus(38, "hộp"),
+  },
+  {
+    id: "inv-12",
+    code: "MED-012",
+    name: "Viên sủi Vitamin C 1000mg",
+    activeIngredient: "Acid Ascorbic 1000mg",
+    category: "Vitamin & Khoáng chất",
+    packaging: "Tuýp 10 viên",
+    stockCount: 72,
+    maxStock: 120,
+    unit: "hộp",
+    price: 145000,
+    status: computeInventoryStatus(72, "hộp"),
+  },
+  {
+    id: "inv-13",
+    code: "MED-013",
+    name: "Paracetamol 650mg Boston",
+    activeIngredient: "Paracetamol 650mg",
+    category: "Giảm đau, hạ sốt",
+    packaging: "Hộp 10 vỉ x 10 viên",
+    stockCount: 150,
+    maxStock: 250,
+    unit: "viên",
+    price: 38000,
+    status: computeInventoryStatus(150, "viên"),
   },
 ]
 

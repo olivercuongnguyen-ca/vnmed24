@@ -16,7 +16,8 @@ const HIDE_BOTTOM_NAV: ScreenId[] = [
 ]
 
 export function BottomNav() {
-  const { role, screen, navigate, revisedOrderSent } = useDemoApp()
+  const { role, screen, navigate, revisedOrderSent, setInventoryFilter, setBuyerOrderFilter } =
+    useDemoApp()
 
   if (HIDE_BOTTOM_NAV.includes(screen)) return null
 
@@ -64,9 +65,9 @@ export function BottomNav() {
     return (
       <nav
         aria-label="Điều hướng Dược sĩ"
-        className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-1.5 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
+        className="fixed bottom-0 left-0 right-0 w-full bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-1.5 md:px-6 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
       >
-        <div className="grid grid-cols-5 items-center">
+        <div className="grid grid-cols-5 items-center md:max-w-[560px] md:mx-auto">
           {items.map((item) => {
             const active = item.matchScreens.includes(screen)
             return (
@@ -74,7 +75,12 @@ export function BottomNav() {
                 key={item.id}
                 type="button"
                 whileTap={{ scale: 0.94 }}
-                onClick={() => navigate(item.id)}
+                onClick={() => {
+                  if (item.id === "pharmacist-inventory") {
+                    setInventoryFilter("all")
+                  }
+                  navigate(item.id)
+                }}
                 className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
                   active
                     ? "text-secondary bg-secondary-container/75"
@@ -125,9 +131,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
+      className="fixed bottom-0 left-0 right-0 w-full bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-2 md:px-6 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
     >
-      <div className="grid grid-cols-5 items-end">
+      <div className="grid grid-cols-5 items-end md:max-w-[560px] md:mx-auto">
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
@@ -147,7 +153,10 @@ export function BottomNav() {
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
-          onClick={() => navigate("buyer-orders")}
+          onClick={() => {
+            setBuyerOrderFilter("all")
+            navigate("buyer-orders")
+          }}
           className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
             buyerIsOrders
               ? "text-secondary bg-secondary-container/75"

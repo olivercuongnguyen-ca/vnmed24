@@ -30,15 +30,15 @@ export function PopupModal({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center px-4 py-6">
-          {/* Frosted translucent backdrop covering TopHeader, BottomNav and CameraFab */}
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4 py-6">
+          {/* Dim-only backdrop (no blur) covering TopHeader, BottomNav and CameraFab */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 backdrop-blur-sm bg-slate-900/40"
+            className="absolute inset-0 bg-slate-950/45"
           />
 
           {/* Centered Spring Scale Popup */}
@@ -49,7 +49,7 @@ export function PopupModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 8 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="relative z-10 w-full max-w-[360px] max-h-[82%] bg-surface-card rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.28)] flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-[360px] md:max-w-[440px] max-h-[82%] bg-surface-card rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.28)] flex flex-col overflow-hidden"
           >
             <header className="px-5 pt-4 pb-3 flex items-start justify-between gap-2 shrink-0 border-b border-slate-100">
               <div className="min-w-0">

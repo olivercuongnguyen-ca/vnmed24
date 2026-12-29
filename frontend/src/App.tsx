@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react"
 import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import { BottomNav } from "./components/BottomNav"
 import { BottomSheet } from "./components/BottomSheet"
@@ -85,21 +86,49 @@ function ScreenRouter() {
     }
   }
 
+  const isCameraScreen = screen === "buyer-camera"
+  const showTopHeader = screen !== "login" && !isCameraScreen
+
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    const body = document.body
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+
+    if (isCameraScreen) {
+      html.classList.add("camera-active")
+      html.style.backgroundColor = "#070D14"
+      body.style.backgroundColor = "#070D14"
+      themeMeta?.setAttribute("content", "#070D14")
+    } else {
+      html.classList.remove("camera-active")
+      html.style.backgroundColor = ""
+      body.style.backgroundColor = ""
+      themeMeta?.setAttribute("content", "#F4F8FB")
+    }
+
+    return () => {
+      html.classList.remove("camera-active")
+      html.style.backgroundColor = ""
+      body.style.backgroundColor = ""
+      themeMeta?.setAttribute("content", "#F4F8FB")
+    }
+  }, [isCameraScreen])
+
   return (
-    <MobileFrame>
-      {/* Global fixed TopHeader on all post-login screens */}
-      {screen !== "login" && <TopHeader />}
+    <MobileFrame dark={isCameraScreen}>
+      {/* Global fixed TopHeader on all post-login screens except full-screen camera */}
+      {showTopHeader && <TopHeader />}
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={screen}
-          initial={{ opacity: 0, x: navDirection * 22 }}
+          initial={{ opacity: 0, x: isCameraScreen ? 0 : navDirection * 22 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: navDirection * -16 }}
+          exit={{ opacity: 0, x: isCameraScreen ? 0 : navDirection * -16 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className={`flex-1 flex flex-col h-full min-h-0 overflow-hidden ${
-            screen !== "login" ? "pt-[60px]" : ""
-          }`}
+            showTopHeader ? "pt-[60px]" : ""
+          } ${isCameraScreen ? "bg-[#070D14]" : ""}`}
         >
           {renderScreen()}
         </motion.div>
@@ -149,7 +178,11 @@ function ScreenRouter() {
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.18 }}
             role="status"
-            className="absolute top-[70px] left-4 right-4 z-50 pointer-events-none flex justify-center"
+            className={`fixed ${
+              showTopHeader
+                ? "top-[70px]"
+                : "top-[calc(env(safe-area-inset-top)+60px)]"
+            } left-4 right-4 z-[60] pointer-events-none flex justify-center`}
           >
             <div className="px-4 py-2 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-semibold shadow-lg text-center">
               {toastMessage}

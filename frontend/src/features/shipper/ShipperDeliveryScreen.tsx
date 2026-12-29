@@ -37,10 +37,10 @@ export function ShipperDeliveryScreen() {
   const stepIndex = STEP_ORDER.findIndex((s) => s.key === shipperStep)
 
   return (
-    <div className="flex-1 flex flex-col bg-surface overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-surface overflow-hidden">
       {/* Header Gradient */}
-      <header className="shrink-0 bg-gradient-to-br from-primary via-primary-mid to-secondary-deep text-white px-4 pt-5 pb-6">
-        <div className="flex items-center justify-between gap-2">
+      <header className="shrink-0 bg-gradient-to-br from-primary via-primary-mid to-secondary-deep text-white pt-5 pb-6">
+        <div className="app-container px-4 md:px-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-bold text-[14px]">
               PH
@@ -60,9 +60,10 @@ export function ShipperDeliveryScreen() {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-28 flex flex-col gap-3.5">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-28">
+        <div className="app-container px-4 md:px-6 pt-3.5 md:pt-5 flex flex-col gap-3.5 md:grid md:grid-cols-2 md:items-start md:gap-4">
         {/* Trip Summary Card */}
-        <section className="bg-surface-card rounded-2xl border border-outline-variant p-4 shadow-card flex flex-col gap-3">
+        <section className="shrink-0 h-auto min-h-fit bg-surface-card rounded-2xl border border-outline-variant p-4 shadow-card flex flex-col gap-3">
           <header className="flex items-center justify-between gap-2 pb-2.5 border-b border-outline-variant">
             <div>
               <span className="text-[11px] font-semibold text-on-surface-muted uppercase tracking-wide">
@@ -156,6 +157,8 @@ export function ShipperDeliveryScreen() {
           </div>
         </section>
 
+        {/* Right column wrapper for Progress & Parcel */}
+        <div className="flex flex-col gap-3.5 min-w-0">
         {/* 3-Step Delivery Progress */}
         <section className="bg-surface-card rounded-2xl border border-outline-variant p-4 shadow-card flex flex-col gap-3">
           <h2 className="text-[14px] font-bold text-on-surface">
@@ -226,10 +229,13 @@ export function ShipperDeliveryScreen() {
             Đã bao gồm phí giao hàng cố định {formatVnd(order.shippingFee)}.
           </p>
         </section>
+        </div>
+        </div>
       </main>
 
       {/* Bottom Action Bar */}
-      <footer className="absolute bottom-0 left-0 right-0 bg-surface-card border-t border-outline-variant px-4 pt-3 pb-5 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
+      <footer className="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline-variant pt-3 pb-5 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
+        <div className="app-container px-4 md:px-6 md:max-w-md md:mx-auto">
         {shipperStep === "PICKED_UP" && (
           <motion.button
             type="button"
@@ -269,6 +275,7 @@ export function ShipperDeliveryScreen() {
             </motion.button>
           </div>
         )}
+        </div>
       </footer>
     </div>
   )

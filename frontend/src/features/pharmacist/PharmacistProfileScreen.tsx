@@ -5,20 +5,23 @@ import {
   BadgeCheck,
   Camera,
   ChevronRight,
+  Database,
   FileText,
   Lock,
+  LogOut,
   MapPin,
   ShieldCheck,
   Truck,
   User,
+  UserX,
 } from "lucide-react"
 import { motion } from "framer-motion"
+import { AppBottomSheet } from "../../components/AppBottomSheet"
 import { AppIcon } from "../../components/AppIcon"
-import { PopupModal } from "../../components/PopupModal"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { DEMO_ACCOUNTS, PHARMACY_PICKUP_POINT } from "../../mocks/demoData"
 
-type ProfileModal =
+type ProfileSheet =
   | null
   | "shift"
   | "info"
@@ -26,9 +29,13 @@ type ProfileModal =
   | "role"
   | "terms"
   | "privacy"
+  | "delete-data"
+  | "delete-account"
+  | "logout"
 
 interface MenuRowProps {
-  iconBg: string
+  iconBg?: string
+  iconBoxClassName?: string
   icon: ReactNode
   title: string
   subtitle?: string
@@ -38,6 +45,7 @@ interface MenuRowProps {
 
 function MenuRow({
   iconBg,
+  iconBoxClassName = "",
   icon,
   title,
   subtitle,
@@ -49,22 +57,24 @@ function MenuRow({
       type="button"
       whileTap={{ scale: 0.99 }}
       onClick={onClick}
-      className={`w-full px-4 py-3.5 flex items-center gap-3.5 text-left active:bg-slate-50 transition-colors cursor-pointer ${
-        isLast ? "" : "border-b border-slate-100"
+      className={`w-full h-auto min-h-fit bg-white px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-slate-50 active:bg-slate-100 transition-colors cursor-pointer ${
+        isLast ? "" : "border-b border-[#F1F5F9]"
       }`}
     >
       <span
-        style={{ backgroundColor: iconBg }}
-        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+        style={iconBg ? { backgroundColor: iconBg } : undefined}
+        className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${iconBoxClassName}`}
       >
         {icon}
       </span>
       <div className="flex-1 min-w-0">
-        <p className="text-[15px] leading-snug font-medium text-[#1E293B] truncate">
+        <p className="text-[15px] leading-snug font-medium text-[#1E293B] break-words">
           {title}
         </p>
         {subtitle && (
-          <p className="text-[12px] text-on-surface-muted truncate mt-0.5">{subtitle}</p>
+          <p className="text-[12px] text-on-surface-muted leading-snug break-words mt-0.5">
+            {subtitle}
+          </p>
         )}
       </div>
       <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
@@ -82,16 +92,16 @@ export function PharmacistProfileScreen() {
   const { navigate, switchRole, logout, showToast } = useDemoApp()
   const account = DEMO_ACCOUNTS.pharmacist
 
-  const [activeModal, setActiveModal] = useState<ProfileModal>(null)
+  const [activeSheet, setActiveSheet] = useState<ProfileSheet>(null)
   const [shift, setShift] = useState<string>("Ca trực sáng")
   const [altAvatar, setAltAvatar] = useState(false)
   const [oldPass, setOldPass] = useState("")
   const [newPass, setNewPass] = useState("")
 
   return (
-    <div className="flex-1 overflow-y-auto no-scrollbar bg-[#F4F8FB] pb-28">
+    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-[#F4F8FB] pb-[calc(7rem+env(safe-area-inset-bottom))]">
       {/* Curved Teal Brand Header + Centered Avatar */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#00A896] to-[#26A69A] rounded-b-[32px] px-4 pt-5 pb-6 flex flex-col items-center text-center shadow-[0_6px_20px_rgba(0,168,150,0.18)]">
+      <section className="shrink-0 relative overflow-hidden bg-gradient-to-b from-[#00A896] to-[#26A69A] rounded-b-[32px] px-4 pt-5 md:pt-6 pb-6 md:pb-7 flex flex-col items-center text-center shadow-[0_6px_20px_rgba(0,168,150,0.18)]">
         {/* Subtle decorative leaf & medical plus shapes (~15% opacity) */}
         <svg
           aria-hidden="true"
@@ -155,103 +165,121 @@ export function PharmacistProfileScreen() {
         </span>
       </section>
 
-      {/* Group 1 — Quản lý công việc & hỗ trợ */}
-      <section className="mt-3">
-        <h2 className="px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
-          Quản lý công việc &amp; hỗ trợ
-        </h2>
-        <div className="bg-white border-y border-slate-100">
-          <MenuRow
-            iconBg="#FEF3C7"
-            icon={<AppIcon name="queue" size={20} />}
-            title="Hàng đợi duyệt đơn"
-            onClick={() => navigate("pharmacist-queue")}
-          />
-          <MenuRow
-            iconBg="#CCFBF1"
-            icon={<AppIcon name="chat" size={20} />}
-            title="Tiếp nhận tư vấn khách hàng"
-            onClick={() => navigate("pharmacist-consult-10")}
-          />
-          <MenuRow
-            iconBg="#DBEAFE"
-            icon={<MapPin className="w-[18px] h-[18px] text-[#00529B]" />}
-            title="Kho nhà thuốc & ca trực"
-            subtitle={`${PHARMACY_PICKUP_POINT.name} • ${shift}`}
-            onClick={() => setActiveModal("shift")}
-            isLast
-          />
-        </div>
-      </section>
+      <div className="app-container md:px-6 md:pt-4 md:grid md:grid-cols-2 md:gap-4 md:items-start">
+        {/* Group 1 — Quản lý công việc & hỗ trợ */}
+        <section className="shrink-0 mt-3 md:mt-0">
+          <h2 className="px-4 md:px-1 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
+            Quản lý công việc &amp; hỗ trợ
+          </h2>
+          <div className="bg-white border-y border-slate-100 md:border md:rounded-2xl md:overflow-hidden md:shadow-card">
+            <MenuRow
+              iconBg="#FEF3C7"
+              icon={<AppIcon name="queue" size={20} />}
+              title="Hàng đợi duyệt đơn"
+              onClick={() => navigate("pharmacist-queue")}
+            />
+            <MenuRow
+              iconBg="#CCFBF1"
+              icon={<AppIcon name="chat" size={20} />}
+              title="Tiếp nhận tư vấn khách hàng"
+              onClick={() => navigate("pharmacist-consult-10")}
+            />
+            <MenuRow
+              iconBg="#DBEAFE"
+              icon={<MapPin className="w-[18px] h-[18px] text-[#00529B]" />}
+              title="Kho nhà thuốc & ca trực"
+              subtitle={`${PHARMACY_PICKUP_POINT.name} • ${shift}`}
+              onClick={() => setActiveSheet("shift")}
+              isLast
+            />
+          </div>
+        </section>
 
-      {/* Group 2 — Tài khoản & Cài đặt */}
-      <section className="mt-3">
-        <h2 className="px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
-          Tài khoản &amp; Cài đặt
-        </h2>
-        <div className="bg-white border-y border-slate-100">
-          <MenuRow
-            iconBg="#E0F2FE"
-            icon={<User className="w-[18px] h-[18px] text-[#0077B6]" />}
-            title="Thông tin dược sĩ"
-            subtitle="Vai trò: Dược sĩ duyệt • Chuẩn GPP"
-            onClick={() => setActiveModal("info")}
-          />
-          <MenuRow
-            iconBg="#CCFBF1"
-            icon={<Lock className="w-[18px] h-[18px] text-[#00897B]" />}
-            title="Đổi mật khẩu"
-            onClick={() => setActiveModal("password")}
-          />
-          <MenuRow
-            iconBg="#EDE9FE"
-            icon={<ArrowLeftRight className="w-[18px] h-[18px] text-violet-600" />}
-            title="Chuyển vai trò (Demo)"
-            subtitle="Khách hàng • Shipper"
-            onClick={() => setActiveModal("role")}
-            isLast
-          />
-        </div>
-      </section>
+        {/* Group 2 — Tài khoản & Cài đặt */}
+        <section className="shrink-0 mt-3 md:mt-0">
+          <h2 className="px-4 md:px-1 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
+            Tài khoản &amp; Cài đặt
+          </h2>
+          <div className="bg-white border-y border-slate-100 md:border md:rounded-2xl md:overflow-hidden md:shadow-card">
+            <MenuRow
+              iconBg="#E0F2FE"
+              icon={<User className="w-[18px] h-[18px] text-[#0077B6]" />}
+              title="Thông tin dược sĩ"
+              subtitle="Vai trò: Dược sĩ duyệt • Chuẩn GPP"
+              onClick={() => setActiveSheet("info")}
+            />
+            <MenuRow
+              iconBg="#CCFBF1"
+              icon={<Lock className="w-[18px] h-[18px] text-[#00897B]" />}
+              title="Đổi mật khẩu"
+              onClick={() => setActiveSheet("password")}
+            />
+            <MenuRow
+              iconBg="#EDE9FE"
+              icon={<ArrowLeftRight className="w-[18px] h-[18px] text-violet-600" />}
+              title="Chuyển vai trò (Demo)"
+              subtitle="Khách hàng • Shipper"
+              onClick={() => setActiveSheet("role")}
+              isLast
+            />
+          </div>
+        </section>
 
-      {/* Group 3 — Điều khoản & quy định */}
-      <section className="mt-3">
-        <h2 className="px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
-          Điều khoản &amp; quy định
-        </h2>
-        <div className="bg-white border-y border-slate-100">
-          <MenuRow
-            iconBg="#DBEAFE"
-            icon={<FileText className="w-[18px] h-[18px] text-[#00529B]" />}
-            title="Quy định sử dụng"
-            onClick={() => setActiveModal("terms")}
-          />
-          <MenuRow
-            iconBg="#FEE2E2"
-            icon={<ShieldCheck className="w-[18px] h-[18px] text-[#EF4444]" />}
-            title="Chính sách bảo mật dữ liệu y tế"
-            onClick={() => setActiveModal("privacy")}
-            isLast
-          />
-        </div>
-      </section>
+        {/* Group 3 — Điều khoản & quy định */}
+        <section className="shrink-0 mt-3 md:mt-0 md:col-span-2">
+          <h2 className="px-4 md:px-1 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
+            Điều khoản &amp; quy định
+          </h2>
+          <div className="bg-white border-y border-slate-100 md:border md:rounded-2xl md:overflow-hidden md:shadow-card">
+            <MenuRow
+              iconBg="#DBEAFE"
+              icon={<FileText className="w-[18px] h-[18px] text-[#00529B]" />}
+              title="Quy định sử dụng"
+              onClick={() => setActiveSheet("terms")}
+            />
+            <MenuRow
+              iconBg="#FEE2E2"
+              icon={<ShieldCheck className="w-[18px] h-[18px] text-[#EF4444]" />}
+              title="Chính sách bảo mật dữ liệu y tế"
+              onClick={() => setActiveSheet("privacy")}
+              isLast
+            />
+          </div>
+        </section>
 
-      {/* Logout Button (Destructive Outline, text only, no icon) */}
-      <div className="px-4 pt-5">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.97 }}
-          onClick={logout}
-          className="w-full h-12 rounded-xl btn-destructive-outline text-[14px] font-bold cursor-pointer"
-        >
-          Đăng xuất
-        </motion.button>
+        {/* Group 4 — Quản lý dữ liệu (đồng bộ Hồ sơ Người dùng) */}
+        <section className="shrink-0 mt-3 md:mt-0 md:col-span-2">
+          <h2 className="px-4 md:px-1 py-2 text-[12px] font-bold uppercase tracking-wide text-on-surface-muted">
+            Quản lý dữ liệu
+          </h2>
+          <div className="bg-white border-y border-slate-100 md:border md:rounded-2xl md:overflow-hidden md:shadow-card">
+            <MenuRow
+              iconBoxClassName="bg-amber-50 text-amber-600"
+              icon={<Database className="w-[18px] h-[18px]" />}
+              title="Xóa dữ liệu bản thân"
+              onClick={() => setActiveSheet("delete-data")}
+            />
+            <MenuRow
+              iconBoxClassName="bg-red-50 text-[#DC2626]"
+              icon={<UserX className="w-[18px] h-[18px]" />}
+              title="Xóa tài khoản"
+              onClick={() => setActiveSheet("delete-account")}
+            />
+            <MenuRow
+              iconBoxClassName="bg-blue-50 text-[#00529B]"
+              icon={<LogOut className="w-[18px] h-[18px]" />}
+              title="Đăng xuất"
+              onClick={() => setActiveSheet("logout")}
+              isLast
+            />
+          </div>
+        </section>
       </div>
 
-      {/* Popup: Kho nhà thuốc & ca trực */}
-      <PopupModal
-        open={activeModal === "shift"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Kho nhà thuốc & ca trực */}
+      <AppBottomSheet
+        open={activeSheet === "shift"}
+        onClose={() => setActiveSheet(null)}
         title="Kho nhà thuốc & ca trực"
         subtitle="Thông tin kho nội bộ và chọn nhanh ca trực (Demo)"
       >
@@ -274,7 +302,7 @@ export function PharmacistProfileScreen() {
                   whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setShift(option.value)
-                    setActiveModal(null)
+                    setActiveSheet(null)
                     showToast("Đã cập nhật ca trực")
                   }}
                   className={`w-full h-11 px-3.5 rounded-xl border text-[13px] font-semibold text-left transition-colors cursor-pointer ${
@@ -289,18 +317,18 @@ export function PharmacistProfileScreen() {
             })}
           </div>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
 
-      {/* Popup: Thông tin dược sĩ */}
-      <PopupModal
-        open={activeModal === "info"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Thông tin dược sĩ */}
+      <AppBottomSheet
+        open={activeSheet === "info"}
+        onClose={() => setActiveSheet(null)}
         title="Thông tin dược sĩ"
         footer={
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
-            onClick={() => setActiveModal(null)}
+            onClick={() => setActiveSheet(null)}
             className="w-full h-11 rounded-xl bg-surface border border-outline-variant text-on-surface text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer"
           >
             Đóng
@@ -334,12 +362,12 @@ export function PharmacistProfileScreen() {
             </span>
           </div>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
 
-      {/* Popup: Đổi mật khẩu */}
-      <PopupModal
-        open={activeModal === "password"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Đổi mật khẩu */}
+      <AppBottomSheet
+        open={activeSheet === "password"}
+        onClose={() => setActiveSheet(null)}
         title="Đổi mật khẩu"
         subtitle="Thiết lập mật khẩu mới (giả lập)"
         footer={
@@ -349,7 +377,7 @@ export function PharmacistProfileScreen() {
             onClick={() => {
               setOldPass("")
               setNewPass("")
-              setActiveModal(null)
+              setActiveSheet(null)
               showToast("Đã cập nhật mật khẩu (Demo)")
             }}
             className="w-full h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[14px] font-bold cursor-pointer transition-colors"
@@ -380,12 +408,12 @@ export function PharmacistProfileScreen() {
             />
           </label>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
 
-      {/* Popup: Chuyển vai trò Demo */}
-      <PopupModal
-        open={activeModal === "role"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Chuyển vai trò Demo */}
+      <AppBottomSheet
+        open={activeSheet === "role"}
+        onClose={() => setActiveSheet(null)}
         title="Chuyển vai trò (Demo)"
         subtitle="Chuyển nhanh để kiểm thử các luồng nghiệp vụ"
       >
@@ -394,7 +422,7 @@ export function PharmacistProfileScreen() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => {
-              setActiveModal(null)
+              setActiveSheet(null)
               switchRole("buyer")
             }}
             className="w-full h-12 px-4 rounded-xl bg-primary-container text-primary font-semibold text-[13.5px] flex items-center gap-3 cursor-pointer"
@@ -406,7 +434,7 @@ export function PharmacistProfileScreen() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => {
-              setActiveModal(null)
+              setActiveSheet(null)
               switchRole("shipper")
             }}
             className="w-full h-12 px-4 rounded-xl bg-secondary-container text-on-secondary-container font-semibold text-[13.5px] flex items-center gap-3 cursor-pointer"
@@ -415,18 +443,18 @@ export function PharmacistProfileScreen() {
             <span>Shipper (Phạm Văn Hùng)</span>
           </motion.button>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
 
-      {/* Popup: Quy định sử dụng */}
-      <PopupModal
-        open={activeModal === "terms"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Quy định sử dụng */}
+      <AppBottomSheet
+        open={activeSheet === "terms"}
+        onClose={() => setActiveSheet(null)}
         title="Quy định sử dụng"
         footer={
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
-            onClick={() => setActiveModal(null)}
+            onClick={() => setActiveSheet(null)}
             className="w-full h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
           >
             Đã hiểu
@@ -444,18 +472,18 @@ export function PharmacistProfileScreen() {
             • Mọi tư vấn trên khung chat tuân thủ quy chuẩn chuyên môn GPP của nhà thuốc VNMED24.
           </p>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
 
-      {/* Popup: Chính sách bảo mật dữ liệu y tế */}
-      <PopupModal
-        open={activeModal === "privacy"}
-        onClose={() => setActiveModal(null)}
+      {/* Bottom Sheet: Chính sách bảo mật dữ liệu y tế */}
+      <AppBottomSheet
+        open={activeSheet === "privacy"}
+        onClose={() => setActiveSheet(null)}
         title="Chính sách bảo mật dữ liệu y tế"
         footer={
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
-            onClick={() => setActiveModal(null)}
+            onClick={() => setActiveSheet(null)}
             className="w-full h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
           >
             Đã hiểu
@@ -467,10 +495,130 @@ export function PharmacistProfileScreen() {
             • Ảnh đơn thuốc, hồ sơ bệnh nhân và lịch sử tư vấn phải được bảo mật chuẩn GPP, không chia sẻ ra ngoài phạm vi xử lý đơn hàng.
           </p>
           <p>
-            • Phiên bản Demo UI v1.3 chạy hoàn toàn bằng dữ liệu giả lập cục bộ, không kết nối thanh toán hoặc đơn thuốc thật.
+            • Phiên bản Demo UI v1.3 hiện chạy hoàn toàn bằng dữ liệu giả lập cục bộ, không kết nối thanh toán hoặc đơn thuốc thật.
           </p>
         </div>
-      </PopupModal>
+      </AppBottomSheet>
+
+      {/* Bottom Sheet: Xác nhận xóa dữ liệu bản thân */}
+      <AppBottomSheet
+        open={activeSheet === "delete-data"}
+        onClose={() => setActiveSheet(null)}
+        title="Xóa dữ liệu bản thân?"
+        subtitle="Thao tác cục bộ (Demo)"
+        footer={
+          <div className="grid grid-cols-2 gap-2.5">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setActiveSheet(null)}
+              className="h-11 rounded-xl bg-surface border border-outline-variant text-on-surface text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer transition-colors"
+            >
+              Hủy
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                setShift("Ca trực sáng")
+                setAltAvatar(false)
+                setOldPass("")
+                setNewPass("")
+                setActiveSheet(null)
+                showToast("Đã xóa dữ liệu bản thân cục bộ (Demo)")
+              }}
+              className="h-11 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
+            >
+              Xác nhận xóa
+            </motion.button>
+          </div>
+        }
+      >
+        <div className="bg-[#FFFBEB] rounded-2xl border border-[#F59E0B]/30 p-4 text-[13px] leading-relaxed text-[#78350F] flex flex-col gap-2">
+          <p>
+            Thao tác này sẽ xóa dữ liệu cá nhân cục bộ như tùy chỉnh ca trực, ảnh đại diện và bộ đệm phiên demo.
+          </p>
+          <p>
+            Tài khoản Dược sĩ của bạn vẫn được giữ nguyên (chưa gọi API xóa thật).
+          </p>
+        </div>
+      </AppBottomSheet>
+
+      {/* Bottom Sheet: Xác nhận xóa tài khoản */}
+      <AppBottomSheet
+        open={activeSheet === "delete-account"}
+        onClose={() => setActiveSheet(null)}
+        title="Xóa tài khoản vĩnh viễn?"
+        subtitle="Không thể hoàn tác"
+        footer={
+          <div className="grid grid-cols-2 gap-2.5">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setActiveSheet(null)}
+              className="h-11 rounded-xl bg-surface border border-outline-variant text-on-surface text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer transition-colors"
+            >
+              Hủy
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                setActiveSheet(null)
+                showToast("Đã xóa tài khoản (Demo)")
+                logout()
+              }}
+              className="h-11 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[13.5px] font-bold cursor-pointer transition-colors"
+            >
+              Xóa tài khoản
+            </motion.button>
+          </div>
+        }
+      >
+        <div className="bg-[#FEF2F2] rounded-2xl border border-[#EF4444]/30 p-4 text-[13px] leading-relaxed text-[#991B1B] flex flex-col gap-2">
+          <p>
+            Tài khoản Dược sĩ cùng toàn bộ lịch sử phiên trực và cấu hình cá nhân sẽ bị xóa vĩnh viễn và không thể khôi phục.
+          </p>
+          <p>
+            Trên bản Demo, thao tác này sẽ mô phỏng xóa và đăng xuất khỏi phiên hiện tại.
+          </p>
+        </div>
+      </AppBottomSheet>
+
+      {/* Bottom Sheet: Xác nhận đăng xuất */}
+      <AppBottomSheet
+        open={activeSheet === "logout"}
+        onClose={() => setActiveSheet(null)}
+        title="Đăng xuất khỏi tài khoản?"
+        subtitle={account.name}
+        footer={
+          <div className="grid grid-cols-2 gap-2.5">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setActiveSheet(null)}
+              className="h-11 rounded-xl bg-surface border border-outline-variant text-on-surface text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer transition-colors"
+            >
+              Quay lại
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                setActiveSheet(null)
+                logout()
+              }}
+              className="h-11 rounded-xl btn-destructive-outline text-[13.5px] font-bold cursor-pointer"
+            >
+              Đăng xuất
+            </motion.button>
+          </div>
+        }
+      >
+        <p className="text-[13.5px] leading-relaxed text-[#5B697E]">
+          Bạn sẽ thoát khỏi phiên làm việc Dược sĩ và quay về màn hình đăng nhập.
+        </p>
+      </AppBottomSheet>
     </div>
   )
 }

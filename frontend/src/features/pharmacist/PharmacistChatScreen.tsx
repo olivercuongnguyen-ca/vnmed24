@@ -50,7 +50,7 @@ export function PharmacistChatScreen() {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F4F8FB] overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-[#F4F8FB] overflow-hidden">
       <SubHeader
         title={order.customerName}
         subtitle={order.code}
@@ -71,18 +71,21 @@ export function PharmacistChatScreen() {
 
       {/* Slim Out-of-Stock Alert Strip */}
       {flaggedItems.length > 0 && (
-        <div className="shrink-0 bg-[#FEF2F2] border-b border-[#FECACA] px-4 py-2 flex items-center gap-2 text-[12px] text-[#DC2626] font-medium">
-          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">
-            Cảnh báo hết hàng: <strong>{flaggedItems.map((i) => i.name).join(", ")}</strong>
-          </span>
+        <div className="shrink-0 bg-[#FEF2F2] border-b border-[#FECACA] py-2">
+          <div className="app-container-narrow px-4 flex items-center gap-2 text-[12px] text-[#DC2626] font-medium">
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">
+              Cảnh báo hết hàng: <strong>{flaggedItems.map((i) => i.name).join(", ")}</strong>
+            </span>
+          </div>
         </div>
       )}
 
       <main
         ref={scrollRef}
-        className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3.5 pb-4 flex flex-col gap-3.5"
+        className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-4"
       >
+        <div className="app-container-narrow px-4 pt-3.5 flex flex-col gap-3.5">
         {/* OUT_OF_STOCK_HANDOFF Card */}
         <article className="bg-white rounded-[18px] border border-[#FECACA] overflow-hidden shadow-card shrink-0">
           <header className="bg-[#FEF2F2]/80 px-3.5 py-2 border-b border-[#FECACA] flex items-center justify-between gap-2">
@@ -187,16 +190,17 @@ export function PharmacistChatScreen() {
             </motion.div>
           )
         })}
+        </div>
       </main>
 
       {/* Pinned Bottom Input Bar */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
+      <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
         <form
           onSubmit={(e) => {
             e.preventDefault()
             handleSend()
           }}
-          className="flex items-center gap-2"
+          className="app-container-narrow px-3 flex items-center gap-2"
         >
           <motion.button
             type="button"

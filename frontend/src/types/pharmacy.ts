@@ -24,6 +24,10 @@ export type ScreenId =
 
 export type StockStatus = "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK" | "SUBSTITUTED"
 
+export type InventoryFilter = "all" | "alerts" | "in_stock"
+
+export type BuyerOrderFilter = "all" | "pending" | "delivering" | "delivered" | "cancelled"
+
 export type OrderStatus =
   | "PENDING_CONFIRM"
   | "OUT_OF_STOCK_BLOCKED"
@@ -110,6 +114,8 @@ export interface Order {
   shipperPhone?: string
   etaMinutes?: string
   sourceFileName?: string
+  rejectionReason?: string
+  rejectedAt?: string
 }
 
 export interface ChatMessage {
@@ -153,12 +159,15 @@ export interface NewsItem {
 
 export interface InventoryItem {
   id: string
+  code?: string
   name: string
+  activeIngredient?: string
   category: string
   packaging: string
   stockCount: number
   maxStock: number
   unit: string
+  low_stock_threshold?: number
   price: number
   status: StockStatus
 }
@@ -177,6 +186,8 @@ export interface ReturnRequest {
   requestedAt: string
   amount: number
   status: "PENDING" | "APPROVED" | "REJECTED"
+  rejectionReason?: string
+  rejectedAt?: string
 }
 
 export interface SuccessModalPayload {
