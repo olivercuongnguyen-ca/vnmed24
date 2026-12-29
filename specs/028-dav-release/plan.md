@@ -1,0 +1,8 @@
+# Đề xuất triển khai và quay lui
+
+1. Xác nhận phạm vi với người phụ trách và PO/PM. Máy đã có PostgreSQL 17 trong Docker và cấu hình session pooler đúng dự án. Còn thiếu .local/supabase/ca.crt, admin_password và app_password theo docs/supabase.md. Chỉ dùng bí mật hiện hữu từ kho của nhóm, không đặt lại mật khẩu. Không đưa bí mật vào Git, chat, tham số lệnh hoặc báo cáo.
+2. Kết nối TLS verify-full. Kiểm tra vai trò ứng dụng và quản trị tách biệt. Dùng pg_dump 17 định dạng custom cho schema vnmed24 trong thư mục riêng hạn chế truy cập ngoài Git. Lưu danh mục đối tượng và SHA-256, thử phục hồi vào PostgreSQL 17 biệt lập với role và extension cần thiết. Đối chiếu bảng, view, quyền, số dòng, ID và mã kiểm tra. Bản sao mô phỏng không thay thế bước này.
+3. Sau khi được duyệt sửa code, chuẩn bị bộ phát hành riêng có kiểm tra đúng dự án, schema và phiên bản. Không dùng cloud_init, seed, import lại dữ liệu gốc hoặc bỏ chốt chặn của công cụ local. Đối chiếu lại 11 CSV, toàn bộ khóa, giá, nhóm và xung đột. Kiểm thử bộ phát hành trên bản phục hồi trước khi ghi cloud.
+4. Chỉ sau khi được duyệt ghi và đủ bằng chứng phục hồi, tạo mới vnmed24.registration_groups_v1 và vnmed24.price_status_v1 trong một giao dịch, dừng nếu bảng đã tồn tại hoặc dữ liệu thay đổi. Xác minh số lượng, ánh xạ và quyền trước commit. Không cấp quyền cho anon hoặc authenticated.
+5. Bật API staging bằng cấu hình tách biệt. Kiểm tra quyền thật, danh sách, tìm kiếm, cảnh báo, ID cũ, giá xung đột và phản hồi lỗi. Chỉ công bố khi đạt nghiệm thu.
+6. Nếu lỗi trước commit, rollback giao dịch. Nếu lỗi sau phát hành, tắt nhóm và giữ cơ chế ẩn giá chưa xác minh. Khi chưa bảo đảm ẩn được giá, tạm ngừng hiển thị giá. Không tự xóa bảng hoặc phục hồi đè lên cloud. Báo cáo sai lệch và chờ quyết định.
