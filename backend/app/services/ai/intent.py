@@ -99,10 +99,12 @@ def refers_back(q, prediction):
     if followup(q):
         return True
     # Do not silently substitute the last drug for an unrecognised product.
-    if not prediction or not (prediction.previous or prediction.action in ("repeat","topics")
-                              or any(x in q for x in ("thuoc nay","thuoc do","con nay","loai nay"))):
+    if not (any(x in q for x in (" no ", "tu lanh", "thuoc nay", "thuoc do", "con nay", "loai nay"))
+            or prediction and (prediction.previous or prediction.action in ("repeat","topics"))):
         return False
     vocabulary = set(("a ai anh ban bao benh bi biet cam can cach cai cat chi chong cho chua co con "
+                      "dau bung gay chong mat buon ngu non chan da day lai xe sau mo nap anh sang "
+                      "giam ha sot an bua truoc sang hon ro giai thich tong hop rut gon them "
                       "cong cung cua day de dieu dinh do don dung duoc gi giai gian giup gon hai hay "
                       "hieu hon hoi khong ky lam lieu loai loi luc luu minh muon nao nay nen ngan nhe "
                       "nhu nhung noi phan phai phu quan ra ro sao so su tac tat the thi thich "

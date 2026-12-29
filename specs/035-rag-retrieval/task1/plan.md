@@ -1,0 +1,2 @@
+# Thiết kế
+Giữ nguyên API và kiểm soát nguồn. Ý định chuẩn hóa được kiểm tra trong máy, bao gồm kiểu diễn đạt, trọng tâm và an toàn. Xác minh từng ý, trích dẫn và chủ đề, thử lại tối đa một lần khi sai bằng chứng. Tách bản đo khỏi cổng 13028 và 13035. Khi đo, so sánh ID, nội dung và quyền với kho chính bằng truy vấn chỉ đọc. Tách nhãn phát triển và bộ kiểm định độc lập, không dùng câu thật để chấm.

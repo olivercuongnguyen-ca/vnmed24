@@ -9,6 +9,7 @@ import httpx
 
 from app.dav import fold
 from app.rag.generator import OpenAIGroundedGenerator
+from . import answer_policy
 
 log = logging.getLogger("vnmed24.consult")
 
@@ -29,33 +30,40 @@ def permitted(rows):
     return bool(rows) and all(row.get("external_allowed") is True for row in rows)
 
 
-def validate(raw, rows, brief):
+def validate(raw, rows, brief, intent=""):
     claims = json.loads(raw)["claims"]
     if not isinstance(claims, list) or not 1 <= len(claims) <= (1 if brief else 3):
         raise ValueError("Invalid number of claims")
-    used, sentences = [], []
+    used, sentences, supported = [], [], []
     for claim in claims:
         match = re.fullmatch(r"\[CIT-([1-3])\]", claim["cite"])
         if not match:
             raise ValueError("Invalid citation")
         row = rows[int(match[1])-1]
-        sentence, quote = claim["text"].strip(), claim["quote"].strip()
-        if (len(quote) < 8 or " ".join(quote.split()) not in " ".join(row["content"].split())
+        sentence, quote = " ".join(claim["text"].split()), " ".join(claim["quote"].split())
+        source = " ".join(row["content"].split())
+        if (len(quote) < 8 or quote not in source
                 or not 5 <= len(sentence) <= 235 or re.search(r"[\[\]\n!?]|[.](?!\d).|https?://", sentence)
-                or DOSE.search(sentence) or re.search(r"\b(ban nen|hay uong|tang lieu|giam lieu|ngung thuoc)\b", fold(sentence))
-                or set(re.findall(r"\d+", sentence)) - set(re.findall(r"\d+", quote))):
+                or DOSE.search(sentence) or re.search(r"\b(ban nen|hay uong|tang lieu|giam lieu|ngung thuoc)\b", fold(sentence))):
             raise ValueError("Unsupported claim")
+        if brief and (len(sentence)>180 or ";" in sentence):
+            raise ValueError("Expected one short statement")
+        if any(fold(sentence)==fold(old) for old,_ in supported):
+            raise ValueError("Repeated claim")
+        answer_policy.check_meaning(sentence,quote,source)
+        supported.append((sentence,quote))
         # Reject an unrelated answer paired with an otherwise valid quote.
         words = set(re.findall(r"\w+", fold(sentence))) - {"la","thuoc","dung","cho","duoc","co","de","va","o"}
         if not words or len(words.intersection(re.findall(r"\w+", fold(quote)))) < len(words) * 0.5:
             raise ValueError("Unrelated evidence")
-        if re.search(r"\b(khong duoc|chong chi dinh|khong nen)\b", fold(quote)) and not re.search(
-                r"\b(khong|chong chi dinh|tranh)\b", fold(sentence)):
-            raise ValueError("Missing restriction")
         if row not in used:
             used.append(row)
         sentences.append(sentence.rstrip(".") + f". [{used.index(row)+1}]")
-    return " ".join(sentences), used
+    answer_policy.check_focus(intent,supported)
+    expected={r["topic"] for r in rows}
+    if not intent.startswith("Định nghĩa") and expected != {r["topic"] for r in used}:
+        raise ValueError("Missing topic")
+    return ("\n\n" if len(expected)>1 else " ").join(sentences), used
 
 
 def generate(ingredient, intent, rows, brief):
@@ -72,7 +80,7 @@ def generate(ingredient, intent, rows, brief):
     status = "error"
     try:
         raw = client.generate_consult(ingredient, intent, [row["content"] for row in rows])
-        answer = validate(raw, rows, brief)
+        answer = validate(raw, rows, brief, intent)
         status = "ok"
         return answer
     except httpx.HTTPError as exc:

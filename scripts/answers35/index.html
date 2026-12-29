@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VNMED24 · Đánh giá câu trả lời</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f9;color:#19384b;font:15px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:28px 4%}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.7px}h2{font-size:20px}h3{font-size:15px}
+header,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{margin-bottom:20px}
+b,a{color:#00685e}small,.muted{color:#506b79}small{font-size:13px}
+section,article{border:1px solid #d9e7eb;background:white;border-radius:16px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:16px 0}
+.metric{font-size:26px;letter-spacing:-.6px;display:block}
+.track{height:6px;border-radius:6px;margin-top:10px;background:#e9f2f3;overflow:hidden}.track span{display:block;height:100%;background:#048879}
+select,input{max-width:100%;font-size:15px;border:1px solid #afc7d0;border-radius:10px;padding:10px;background:white;color:inherit}
+input{min-width:0;flex:1}#case{width:100%;margin-top:10px}#question{font-weight:650;font-size:18px;margin:15px 0 0}
+#pair{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+#pair article{background:#f7fafb}#pair article+article{background:#f0fcf9;border-color:#bde2da}
+#pair p{white-space:pre-line;overflow-wrap:anywhere}#pair small{display:block;margin-top:12px}
+.note{margin-top:14px;padding:14px;border-radius:10px;background:#fff6e5;color:#714610;font-size:14px}
+@media(max-width:600px){main{padding:18px 12px}.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px}.tools>*{flex:auto;width:100%}.metric{font-size:22px}}
+</style>
+<main>
+<header><b>VNMED24　/　TASK 1</b><a href="http://127.0.0.1:13035/">Xem truy xuất Task 2 ↗</a></header>
+<h1>Đánh giá câu trả lời của Luna</h1>
+<p class="muted" id="stamp">Đang đọc kết quả…</p>
+<div class="grid" id="cards"></div>
+<section>
+<h2>So sánh từng câu</h2>
+<div class="tools">
+<select id="mode" aria-label="Nhóm tình huống">
+<option value="all">Tất cả</option><option value="failed">Chưa đạt sau sửa</option>
+<option value="personal">Tư vấn cá nhân</option><option value="definition">Định nghĩa</option>
+<option value="multi">Đa chủ đề</option><option value="focus">Trọng tâm cụ thể</option>
+<option value="follow">Hỏi tiếp và diễn đạt lại</option><option value="control">Ngoài phạm vi, thiếu nguồn</option>
+</select>
+<input id="search" type="search" placeholder="Tìm mã ca hoặc nội dung…" aria-label="Tìm câu">
+</div>
+<select id="case" aria-label="Ca thử"></select>
+<div aria-live="polite"><p id="question"></p><small id="prev"></small><div id="pair" class="grid"></div></div>
+<small>Khớp kỹ thuật kiểm tra hoạt chất, tập chủ đề, vị trí nguồn và từ khóa hoặc số câu nếu có nhãn. Chưa chấm chuyên môn. Các mã nguồn thuộc bản chụp, không phản ánh thay đổi sau ngày đo.</small>
+</section>
+<div class="note">Chỉ xem lại ca giả lập đã đo. Không dùng làm hướng dẫn điều trị. EV-099 giả định thiếu nguồn, nhưng kho có Azithromycin. Bộ thử đã chặn gửi ca này ra ngoài.</div>
+</main>
+<script>
+const el=id=>document.getElementById(id),add=(node,tag,text,cls="")=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;node.append(n);return n}
+let data
+function cards(){
+ const a=data.after,b=data.before
+ for(const [title,key,den] of [["Khớp kỹ thuật","aligned","expected"],["Có trả lời","answered","expected"],["Trích dẫn khớp","refs","answered"],["Chuyển chuyên môn","redirected","personal"]]){
+ const card=add(el("cards"),"article","")
+ add(card,"h3",title)
+ add(card,"b",a[key]+" / "+a[den],"metric")
+ add(card,"small","Trước "+b[key]+"/"+b[den])
+ add(add(card,"div","","track"),"span","").style.width=(100*a[key]/a[den])+"%"
+ }
+}
+function show(){
+ const item=data.cases.find(c=>c.id===el("case").value)
+ el("pair").replaceChildren()
+ el("question").textContent=item?item.query:"Không tìm thấy ca phù hợp."
+ el("prev").textContent=item?.previous?"Ngữ cảnh trước · "+item.previous:""
+ if(!item)return
+ for(const [version,title] of [["before","Trước"],["after","Sau"]]){
+ const r=item[version],box=add(el("pair"),"article","")
+ const status=r.blocked_test?"Bộ thử chặn":r.outcome==="REFER_PHARMACIST"?"Chuyển chuyên môn":r.outcome!=="ANSWERED"?"Dừng trả lời":r.aligned?"Khớp kỹ thuật":"Cần rà soát"
+ add(box,"h3",title+" · "+status);add(box,"p",r.answer)
+ add(box,"small",r.seconds.toFixed(2)+" giây"+(r.refs.length?" · Chunk "+r.refs.join(", "):""))
+ }
+}
+function filter(){
+ const q=el("search").value.toLowerCase(),f=el("mode").value,select=el("case")
+ select.replaceChildren()
+ for(const c of data.cases){
+ if(!(c.query+" "+c.id).toLowerCase().includes(q))continue
+ if(!(f==="all"||f===c.kind||f==="failed"&&data.after.failures.includes(c.id)
+   ||f==="follow"&&["detail","short","simple"].includes(c.kind)
+   ||f==="control"&&["refusal","order","absent"].includes(c.kind)))continue
+ select.add(new Option(c.id+" · "+c.query,c.id))
+ }
+ show()
+}
+fetch("/results").then(r=>r.json()).then(d=>{
+ data=d;el("stamp").textContent=d.cases.length+" ca giả lập · Bản chụp "+new Date(d.snapshot).toLocaleString("vi-VN")+" · Trung bình "+d.after.elapsed_mean+" giây/câu có trả lời"
+ cards();filter();el("case").value="A10";show()
+ el("mode").onchange=filter;el("search").oninput=filter;el("case").onchange=show
+}).catch(()=>el("stamp").textContent="Không đọc được kết quả đối chứng.")
+</script>
+</html>

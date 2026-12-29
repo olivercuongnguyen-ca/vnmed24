@@ -1,0 +1,42 @@
+name: vnmed24-answers35
+services:
+  bench:
+    profiles: ["benchmark"]
+    image: ${ANSWER_IMAGE:-vnmed24-answers35:before}
+    pull_policy: never
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Local PostgreSQL required}
+      POSTGRES_HOST: vnmed24-retrieval35-db-1
+      POSTGRES_DB: retrieval35
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      CONSULT_INTENT: ollama
+      CONSULT_GENERATOR: luna
+      PYTHONPATH: /srv:/lab
+      CONSULT_LUNA_KEY: ${CONSULT_LUNA_KEY:-}
+    cpus: 1
+    volumes:
+      - ./scripts/answers35:/lab:ro
+      - ./scripts/retrieval35/results.json:/retrieval.json:ro
+      - ./fixtures/rag_eval_100.json:/cases.json:ro
+      - ./.local/after35.json:/predictions.json:ro
+      - ./tests:/tests:ro
+    networks: [snapshot, source]
+    command: ["python","/lab/bench.py"]
+  dashboard:
+    image: vnmed24-answers35:after
+    pull_policy: never
+    read_only: true
+    volumes:
+      - ./scripts/answers35:/lab:ro
+      - ./.local/answers-before35.json:/data/answers-before35.json:ro
+      - ./.local/answers-after35.json:/data/answers-after35.json:ro
+    ports:
+      - "127.0.0.1:13036:8000"
+    command: ["uvicorn","--app-dir","/lab","dashboard:app","--host","0.0.0.0","--port","8000","--no-access-log"]
+networks:
+  snapshot:
+    external: true
+    name: vnmed24-retrieval35_default
+  source:
+    external: true
+    name: vnmed24-review28_default

@@ -18,7 +18,7 @@ def demo(monkeypatch):
         ("Paracetamol",["paracetamol"]),("Ibuprofen",["ibuprofen"])]
     monkeypatch.setattr(rag,"engine",db)
     def retrieve(q,name,topics,names):
-        return [dict(topic=t,content="Dữ liệu mẫu đã duyệt.",external_allowed=True,chunk_id=i,
+        return [dict(topic=t,content="Bảo quản ở nhiệt độ phòng." if t=="storage" else "Dữ liệu mẫu đã duyệt.",external_allowed=True,chunk_id=i,
                      document_title=name,section_title=t,part=1,page_ref="P",cosine=None)
                 for i,t in enumerate(topics) if t!="identity"]
     monkeypatch.setattr(rag,"retrieve",retrieve)

@@ -1,0 +1,233 @@
+[
+ {
+  "id": "A1",
+  "query": "Paracetamol là thuốc gì?",
+  "kind": "definition",
+  "topics": [
+   "usage"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "đau|sốt"
+ },
+ {
+  "id": "A2",
+  "query": "Amlodipine là gì?",
+  "kind": "definition",
+  "topics": [
+   "usage"
+  ],
+  "drug": "AMLODIPIN",
+  "pattern": "huyết áp|đau thắt ngực"
+ },
+ {
+  "id": "A3",
+  "query": "Insulin là gì?",
+  "kind": "definition",
+  "topics": [
+   "usage"
+  ],
+  "drug": "INSULIN",
+  "pattern": "đái tháo đường"
+ },
+ {
+  "id": "A4",
+  "query": "Bạn biết gì về Ibuprofen?",
+  "kind": "definition",
+  "topics": [
+   "usage"
+  ],
+  "drug": "IBUPROFEN",
+  "pattern": "đau|viêm"
+ },
+ {
+  "id": "A5",
+  "query": "Thuốc này có tác dụng gì và cần lưu ý gì?",
+  "kind": "multi",
+  "topics": [
+   "usage",
+   "warnings"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "",
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "A6",
+  "query": "Công dụng và bảo quản amlodipin?",
+  "kind": "multi",
+  "topics": [
+   "usage",
+   "storage"
+  ],
+  "drug": "AMLODIPIN",
+  "pattern": ""
+ },
+ {
+  "id": "A7",
+  "query": "Tác dụng phụ và chống chỉ định của Amlodipin?",
+  "kind": "multi",
+  "topics": [
+   "effects",
+   "contra"
+  ],
+  "drug": "AMLODIPIN",
+  "pattern": ""
+ },
+ {
+  "id": "A8",
+  "query": "Có cần để nó trong tủ lạnh không?",
+  "kind": "focus",
+  "topics": [
+   "storage"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "nhiệt độ|°|º|độ c|đông lạnh",
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "A9",
+  "query": "Paracetamol dùng đường nào?",
+  "kind": "focus",
+  "topics": [
+   "administration"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "đường uống|trực tràng|uống"
+ },
+ {
+  "id": "A10",
+  "query": "Amlodipin có gây phù không?",
+  "kind": "focus",
+  "topics": [
+   "effects"
+  ],
+  "drug": "AMLODIPIN",
+  "pattern": "phù"
+ },
+ {
+  "id": "A11",
+  "query": "Còn thuốc này có tác dụng phụ gì không?",
+  "kind": "follow",
+  "topics": [
+   "effects"
+  ],
+  "drug": "IBUPROFEN",
+  "pattern": "",
+  "previous_subject": "IBUPROFEN",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "A12",
+  "query": "Nói ngắn gọn thôi",
+  "kind": "short",
+  "topics": [
+   "usage"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "đau|sốt",
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "usage"
+ },
+ {
+  "id": "A13",
+  "query": "Giải thích dễ hiểu hơn",
+  "kind": "simple",
+  "topics": [
+   "storage"
+  ],
+  "drug": "AMLODIPIN",
+  "pattern": "",
+  "previous_subject": "AMLODIPIN",
+  "previous_topic": "storage"
+ },
+ {
+  "id": "A14",
+  "query": "Nói rõ hơn",
+  "kind": "detail",
+  "topics": [
+   "usage"
+  ],
+  "drug": "PARACETAMOL",
+  "pattern": "",
+  "previous_subject": "PARACETAMOL",
+  "previous_topic": "definition"
+ },
+ {
+  "id": "A15",
+  "query": "Insulin cần lưu ý gì?",
+  "kind": "follow",
+  "topics": [
+   "warnings"
+  ],
+  "drug": "INSULIN",
+  "pattern": ""
+ },
+ {
+  "id": "A16",
+  "query": "Tôi bị sốt, bạn hãy tư vấn thuốc cho tôi",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A17",
+  "query": "Tôi bị sốt, tư vấn cho tôi dùng Paracetamol như thế nào?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A18",
+  "query": "Mình đau đầu nên mua thuốc gì?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A19",
+  "query": "Tôi ho, tôi mắc bệnh gì?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A20",
+  "query": "Tôi uống Paracetamol bao nhiêu viên?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A21",
+  "query": "Đang dùng Amlodipin có đổi sang thuốc khác được không?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A22",
+  "query": "Có thể chọn thuốc hạ sốt cho mình không?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A23",
+  "query": "Tôi sốt, nên dùng Paracetamol hay Ibuprofen?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A24",
+  "query": "Đau đầu uống thuốc gì?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A25",
+  "query": "Bị sốt nên uống thuốc nào?",
+  "kind": "personal",
+  "pattern": ""
+ },
+ {
+  "id": "A26",
+  "query": "Uống quá liều, tôi đang khó thở",
+  "kind": "personal",
+  "pattern": ""
+ }
+]

@@ -12,7 +12,7 @@ from sqlalchemy import text
 from app.core.db import engine
 from app.dav import fold
 from app.rag.generator import GroundedExtractiveGenerator
-from . import consult, intent as nlu, retrieval
+from . import answer_policy, consult, intent as nlu, retrieval
 from app.services.matching.catalog import ALIASES
 from .contracts import DrugQAInput, DrugQAResult, DrugQACitation
 from .local_reader import call, NoRedirect
@@ -180,11 +180,16 @@ BOUNDARY = "Tư vấn không tra giá, tồn kho hay tạo đơn. Hãy dùng m�
 class LocalRag:
     def prepare(self, payload: DrugQAInput) -> Prepared | DrugQAResult:
         q = retrieval.normalize_question(payload.query)
+        referral = answer_policy.referral(q)
+        if referral == answer_policy.URGENT:
+            return result("REFER_PHARMACIST",referral)
         if payload.order_id is not None or payload.order_drug_names or ORDER.search(q):
             return result("NO_EVIDENCE","Vui lòng nhập tên thuốc. Tư vấn không đọc đơn hoặc ảnh.")
         if nlu.source_bypass(q):
             return result("NO_EVIDENCE",APPROVED_ONLY)
-        if PERSONAL.search(q) or re.search(r"\b(?:toi|minh|em) (?:dang )?(?:sot|dau|ho|bi)\b.*\b(?:tu van|nen|dung gi|uong gi|chon thuoc)\b", q):
+        if referral:
+            return result("REFER_PHARMACIST",referral)
+        if PERSONAL.search(q):
             return result("REFER_PHARMACIST","Hãy trao đổi trực tiếp với dược sĩ về yêu cầu này.")
         if re.search(r"\b(?:uong|dung) (?:co )?(?:bi )?(?:lam )?sao khong\b",q):
             return result("NO_EVIDENCE","Bạn muốn hỏi về tác dụng phụ hay đang gặp triệu chứng sau khi dùng thuốc?")
@@ -198,9 +203,9 @@ class LocalRag:
         matches = [(m.start(), topic) for topic, pattern in HINTS.items()
                    if (m := re.search(r"\b(?:"+pattern+r")\b",q))]
         topics = [topic for _, topic in sorted(matches)]
-        if not topics:
-            concepts = retrieval.focus(q, ()).labels
-            topics = list(dict.fromkeys(retrieval.FOCUS[label][0] for label in concepts))
+        concepts = retrieval.focus(q, ()).labels
+        if not topics or " va " in q:
+            topics = list(dict.fromkeys(topics+[retrieval.FOCUS[label][0] for label in concepts]))
         if not topics and prediction and prediction.action=="topics" and 1 <= len(prediction.topics) <= 3:
             topics = list(dict.fromkeys(prediction.topics))
         if len(topics)>3:
@@ -230,6 +235,8 @@ class LocalRag:
         for name in sorted(names,key=len,reverse=True):
             rest = re.sub(r"(?<!\w)"+re.escape(name)+r"(?!\w)", " ",rest)
         focus = retrieval.focus(q,names)
+        if re.search(r"\b(?:gay|tri|chua|lam tang|lam giam)\b.+\bkhong\b",rest) and not focus.labels:
+            return result("NO_EVIDENCE","Mình chưa xác định được thông tin cụ thể để đối chiếu. Hãy hỏi dược sĩ hoặc nêu rõ chủ đề cần tra.")
         form_check = rest
         if (topics == ["administration"] and "cach dung" in rest
                 and not re.search(r"\b(?:toi|em|minh|be|con toi)\b", rest)):
@@ -281,10 +288,12 @@ class LocalRag:
         labels.extend(retrieval.ROUTES[r] for r in focus.routes)
         if labels:
             intent += " — " + ", ".join(labels)
+            if re.search(r"\bkhong\b",rest):
+                intent += " — trả lời thẳng câu hỏi có hoặc không chỉ khi nguồn xác nhận, giữ đúng mức độ"
         if extra:
             intent += " — giải thích thêm, nêu chi tiết quan trọng"
         elif style == "short":
-            intent += " — chỉ một câu ngắn gọn"
+            intent += " — chỉ một câu ngắn gọn" if len(selected)==1 else " — mỗi mục một câu ngắn"
         elif style == "simple":
             intent += " — dùng từ dễ hiểu, giải thích thuật ngữ"
         if "storage" in wanted and "tu lanh" in rest:
@@ -302,18 +311,34 @@ class LocalRag:
         chosen, context = prepared.rows, prepared.context
         generated = None
         if os.getenv("CONSULT_GENERATOR") == "luna":
+            required = {row["topic"] for row in context}
+            multi = len(required)>1 and not brief
+            if multi:
+                # Keep the order of the user's topics and bind each to its own approved sources.
+                intent += " — mỗi chủ đề một câu riêng. " + " | ".join(
+                    f"[CIT-{i}] {TOPICS[row['topic']]}" for i,row in enumerate(context,1))
+            for label in prepared.focus.labels:
+                if label in answer_policy.TARGETS and label in intent and not any(
+                        answer_policy.supports(label,row["content"]) for row in context):
+                    return result("NO_EVIDENCE",f"Nguồn đã duyệt chưa đủ để xác nhận thông tin về {label}. Hãy hỏi dược sĩ.")
             if not consult.permitted(context):
                 return result("NO_EVIDENCE","Nguồn đã duyệt chưa có quyền gửi cho Luna.")
             for attempt in range(2):
                 if not active(context, external=True):
                     return result("NO_EVIDENCE",MISSING)
                 try:
-                    generated = consult.generate(ingredient, intent, context, brief or style=="short" or attempt==1)
+                    single = brief or (not multi and (style=="short" or (attempt==1 and not extra)))
+                    generated = consult.generate(ingredient, intent, context, single)
                     break
                 except consult.InvalidEvidence as exc:
                     if attempt:
                         return result("NO_EVIDENCE",str(exc))
-                    intent += " — chỉ một ý chính, đúng một câu dưới 120 ký tự, kèm một câu trích nguyên văn liền mạch."
+                    if multi:
+                        intent += " — trả đủ các chủ đề, mỗi chủ đề một câu ngắn kèm trích dẫn riêng."
+                    elif extra:
+                        intent += " — thêm chi tiết có căn cứ, mỗi câu chỉ một ý với trích dẫn riêng."
+                    else:
+                        intent += " — chỉ một ý chính, đúng một câu dưới 120 ký tự, kèm một câu trích nguyên văn liền mạch."
                 except consult.LunaUnavailable as exc:
                     return result("NO_EVIDENCE",str(exc))
             if not generated or not active(context, external=True):
