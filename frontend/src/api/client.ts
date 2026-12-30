@@ -55,6 +55,13 @@ export interface ApiOrderItem {
   pricing_status: "PRICED" | "PENDING_PRICE"
   unit_price: number | null
   line_total: number | null
+  extracted_json?: {
+    strength?: string | null
+    dosage_form?: string | null
+    unit?: string | null
+    raw_text?: string | null
+    needs_review?: boolean
+  }
 }
 
 export interface ApiOrderDetail {
@@ -248,21 +255,28 @@ export function mapApiStatusToUi(o: ApiOrderDetail): OrderStatus {
 
 export function mapApiOrderToUi(o: ApiOrderDetail): Order {
   const items: DrugItem[] = (o.items ?? []).map((it) => {
+    const ext = it.extracted_json
     const qty = it.quantity ?? 1
+    const unit = ext?.unit || "đơn vị"
+    const detailParts = [
+      it.dosage || ext?.strength || "",
+      ext?.dosage_form || "",
+      it.pricing_status === "PENDING_PRICE" ? "Chờ Dược sĩ báo giá" : "",
+    ].filter(Boolean)
     return {
       id: `api-item-${it.id}`,
       apiItemId: it.id,
       medicineId: it.medicine_id,
       pricingStatus: it.pricing_status,
-      name: it.drug_name,
-      dosage: it.dosage ?? undefined,
+      name: it.drug_name || "(Chưa rõ tên thuốc)",
+      dosage: it.dosage ?? ext?.strength ?? undefined,
       quantity: qty,
-      unitLabel: "đơn vị",
+      unitLabel: unit,
       unitPrice: it.unit_price ?? 0,
-      quantityLabel: `SL: ${qty}`,
-      packagingLabel: it.dosage ? `${it.dosage} • ${it.pricing_status}` : it.pricing_status,
+      quantityLabel: it.quantity != null ? `SL: ${qty} ${unit}` : "SL: Chưa rõ",
+      packagingLabel: detailParts.length > 0 ? detailParts.join(" • ") : it.pricing_status,
       price: it.line_total ?? 0,
-      stockStatus: "IN_STOCK",
+      stockStatus: ext?.needs_review ? "LOW_STOCK" : "IN_STOCK",
     }
   })
 

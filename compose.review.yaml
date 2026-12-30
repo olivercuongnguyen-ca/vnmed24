@@ -4,7 +4,7 @@ services:
       RAG_PROVIDER: local
       CONSULT_GENERATOR: luna
       CONSULT_SIGNED_DTQG_EXPORT: "1"
-      CONSULT_INTENT: ${CONSULT_INTENT:-ollama}
+      CONSULT_INTENT: ${CONSULT_INTENT:-luna}
       CONSULT_LUNA_KEY: ${CONSULT_LUNA_KEY:-}
       OPENAI_MODEL: gpt-6-luna
       OPENAI_API_KEY: ""

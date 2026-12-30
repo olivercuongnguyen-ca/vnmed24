@@ -8,8 +8,8 @@ import "./conversation.css"
 
 type Citation={chunk_id:number,document_title:string,section_title:string,page_ref:string}
 type Source=Citation & {source_name:string,content:string,metadata:{source_url?:string,edition:string}}
-type Answer={outcome:string,subject?:string|null,topic?:keyof typeof topics|"definition",generator?:"local"|"luna",answer:string,disclaimer:string,citations:Citation[]}
-type Turn={query:string,result:Answer}
+type Answer={outcome:string,subject?:string|null,topic?:keyof typeof topics|"definition",generator?:"local"|"luna",answer:string,disclaimer:string,citations:Citation[],reason?:string,intent?:string,suggestions?:{ingredient:string,score:number}[]}
+type Turn={query:string,result:Answer & {focus?:string[]}}
 type Draft={id:number,heading:string,page_ref:string,source_name:string,source_url?:string,volume?:number,original:string,total:number}
 const topics={usage:"Công dụng",administration:"Cách dùng",warnings:"Lưu ý",contra:"Chống chỉ định",effects:"Tác dụng phụ",storage:"Bảo quản"}
 
@@ -94,8 +94,10 @@ function Conversation(){
   const list=useRef<HTMLDivElement>(null)
   const input=useRef<HTMLInputElement>(null)
   const busy=!!pending
-  const last=history[history.length-1]?.result
-  const subject=last?.outcome==="ANSWERED"?(last.subject||""):""
+  const tail=history[history.length-1]
+  const waiting=["DRUG_REQUIRED","DRUG_CONFIRMATION_REQUIRED","AMBIGUOUS_PRODUCT"].includes(tail?.result.reason||"")
+  const last=waiting?undefined:[...history].reverse().find(turn=>turn.result.outcome==="ANSWERED")?.result
+  const subject=last?.subject||""
   useLayoutEffect(()=>{
     const log=list.current
     if(!log)return
@@ -112,13 +114,13 @@ function Conversation(){
   function reset(){
     setHistory([]);setQ("");setError("");input.current?.focus()
   }
-  async function ask(text:string){
+  async function ask(text:string,confirmed?:string){
     const query=text.trim()
     if(busy||!query)return
     setPending(query);setError("");setQ("")
     try{
-      const context=subject&&last?.topic?{previous_subject:subject,previous_topic:last.topic}:{}
-      const result=await request("chat/drug-qa",{query,...context})
+      const context=waiting?{pending_topic:tail.result.intent}:subject&&last?.topic?{previous_subject:subject,previous_topic:last.topic,previous_focus:last.focus?.length?last.focus:undefined}:{}
+      const result=await request("chat/drug-qa",{query:confirmed?tail.query:query,...context,confirmed_ingredient:confirmed})
       setHistory(prev=>[...prev,{query,result}].slice(-12))
     }catch(e){setError(message(e));setQ(query)}
     finally{setPending("")}
@@ -136,6 +138,11 @@ function Conversation(){
         <div className="reply">
           <strong><MoonStar size={16}/>{result.outcome==="ANSWERED"?"Luna":result.outcome==="REFER_PHARMACIST"?"Cần dược sĩ tư vấn":"Luna · Thông báo"}</strong>
           <p>{result.answer}</p>
+          {i===history.length-1&&!!result.suggestions?.length&&<div className="luna-follow" aria-label="Xác nhận tên thuốc">
+            {result.suggestions?.map(s=><button key={s.ingredient} disabled={busy}
+              onClick={()=>void ask(s.ingredient,s.ingredient)}>{s.ingredient}</button>)}
+            <button disabled={busy} onClick={()=>{setQ("");input.current?.focus()}}>Nhập lại tên</button>
+          </div>}
           {result.citations.length>0&&<div className="luna-sources">{result.citations.map((c,j)=>
             <Reference key={c.chunk_id} citation={c} index={j}/>)}</div>}
           {result.citations.length>0&&<small>{result.disclaimer}</small>}

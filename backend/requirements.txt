@@ -10,3 +10,4 @@ python-dotenv>=1,<2
 pillow>=11,<14
 numpy>=1.26,<3
 pypdfium2>=4.30,<6
+rapidfuzz==3.14.3

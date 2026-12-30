@@ -1,6 +1,7 @@
 """Deterministic ranking of signed chunks. Free text and scores stay local."""
 from dataclasses import dataclass
 import re
+from rapidfuzz import fuzz
 
 from app.dav import fold
 
@@ -21,9 +22,37 @@ def normalize_question(question):
                                  (r"\bbao qu[a]?nr?\b", "bao quan"),
                                  (r"\btac dug phu\b", "tac dung phu"),
                                  (r"\bhdsd\b", "cach dung"),
-                                 (r"\badr\b", "tac dung phu")):
+                                 (r"\bchong (?:chinh|chi) dinh\b", "chong chi dinh"),
+                                 (r"\bkhong duoc su dung\b", "khong duoc dung"),
+                                 (r"\b(?:adr|tac dung (?:khong mong muon|ngoai y muon)|phan ung (?:phu|bat loi|co hai|khong mong muon))\b", "tac dung phu"),
+                                 (r"\b(?:cat giu|cat o dau|luu tru)\b","bao quan"),
+                                 (r"\bdung theo duong nao\b","dung duong nao"),
+                                 (r"\b(?:dung voi muc dich gi|tri gi|chua gi)\b","cong dung")):
         text = re.sub(pattern, replacement, text)
     return text
+
+
+def suggest_name(fragment, labels):
+    """Rank verified spellings locally. A score never authorizes retrieval."""
+    key = re.sub(r"[\s-]+", "", fold(fragment))
+    if len(key)<3 or len(key)>250:
+        return []
+    scores={}
+    for label,names in labels:
+        for spelling in names:
+            name=re.sub(r"[\s-]+","",spelling)
+            if len(key)<5:
+                score=80 if name.startswith(key) else 0
+            else:
+                score=fuzz.ratio(key,name,score_cutoff=75)
+                if name.startswith(key):
+                    score=max(score,78)
+            if score:
+                scores[label]=max(scores.get(label,0),round(score))
+    ranked=sorted(scores,key=lambda name:(-scores[name],len(name),name))[:3]
+    if len(ranked)>1 and scores[ranked[0]]>=90 and scores[ranked[0]]-scores[ranked[1]]>=8:
+        ranked=ranked[:1]
+    return [dict(ingredient=name,score=scores[name]) for name in ranked]
 
 
 def match_names(query, labels):

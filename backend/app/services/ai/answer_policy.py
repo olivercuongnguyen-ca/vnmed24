@@ -50,7 +50,7 @@ def referral(normalized, original=""):
     if re.search(r"\b(qua lieu|ngo doc thuoc|uong nham thuoc|bat tinh|khong tho duoc|"
                  r"(?:dang|bi|toi|minh|em) kho tho|soc phan ve sau khi)\b",q):
         return URGENT
-    if re.search(r"\b(chan doan|mac benh gi|bi benh gi|toi bi gi|la dau hieu cua benh)\b",q):
+    if re.search(r"\b(chan doan|mac benh gi|bi benh gi|toi bi gi|la benh gi|la dau hieu cua benh)\b",q):
         return DIAGNOSE
     # Folding Vietnamese collapses "dừng" (stop) and "dùng" (use).
     if re.search(r"\b(?:dừng|ngưng)\b", original, re.I):
@@ -62,7 +62,7 @@ def referral(normalized, original=""):
                  r"bao nhieu vien|uong bao nhieu|uong may|dung may|may lan|gap doi|"
                  r"(?<!tai )lieu(?: luong)? (?:dung|cho|uong|bao nhieu))\b", q):
         return TREATMENT
-    if re.search(r"\b(ke don|chon thuoc|goi y thuoc|de xuat thuoc|tu van thuoc|"
+    if re.search(r"\b(ke don|chon thuoc|chon cho (?:toi|minh|em) (?:mot )?(?:loai )?thuoc|goi y thuoc|de xuat thuoc|tu van thuoc|"
                  r"(?:tu van|goi y|chon|ke) giup (?:loai )?thuoc|"
                  r"(?:sot|ho|dau|cam|non|dau bung|dau hong) .{0,45}?(?:uong|dung|mua) gi|"
                  r"(?:dung|uong|mua|lay) (?:loai )?thuoc (?:gi|nao)|"

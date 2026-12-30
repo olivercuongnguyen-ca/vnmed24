@@ -1,0 +1,26 @@
+name: vnmed24-intent39
+services:
+  preview:
+    image: vnmed24-answers35:quality39
+    pull_policy: never
+    read_only: true
+    environment:
+      PYTHONPATH: /srv
+      SESSION_COOKIE_NAME: vnmed24_review28
+      POSTGRES_HOST: vnmed24-review28-db-1
+      POSTGRES_DB: vnmed24
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing local database password}
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      CONSULT_INTENT: ollama
+      CONSULT_GENERATOR: luna
+      CONSULT_LUNA_KEY: ${CONSULT_LUNA_KEY:?missing local Luna key}
+    volumes:
+      - ./.local/web39:/web39:ro
+      - ./scripts/validation37:/validation:ro
+    ports:
+      - "127.0.0.1:13039:8000"
+    command: ["uvicorn","--app-dir","/validation","preview39:app","--host","0.0.0.0","--port","8000","--no-access-log"]
+networks:
+  default:
+    external: true
+    name: vnmed24-review28_default
