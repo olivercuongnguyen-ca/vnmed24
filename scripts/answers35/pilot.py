@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextvars import ContextVar
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 from unittest.mock import patch
@@ -12,6 +13,26 @@ from app.services.ai import rag
 from app.api.v1.chat import get_knowledge_source
 
 current=ContextVar("case")
+
+
+def verify_preview(bundle, data, catalog):
+    if "approval" not in bundle and not os.getenv("TEST_APPROVED_SHA256"):
+        return {}
+    digest=hashlib.sha256(data).hexdigest()
+    if (bundle.get("approval")!="TEST_APPROVED" or bundle.get("clinical_approval") is not False
+            or bundle.get("purpose")!="technical_only" or digest!=os.getenv("TEST_APPROVED_SHA256")
+            or len(bundle["cases"])!=200):
+        raise ValueError("Invalid test-only freeze")
+    for case in bundle["cases"]:
+        if case["approval"]!="TEST_APPROVED":
+            raise ValueError("Mixed approval modes")
+        rows=[catalog[i] for i in case["ids"]]
+        if any(r.version not in case["supplement"][0] for r in rows):
+            raise ValueError("Snapshot version mismatch")
+        if case["expected"]=="ANSWERED" and (not rows or any(r.active_ingredient!=case["drug"] for r in rows)):
+            raise ValueError("Incorrect reference")
+        case["topics"]=sorted({r.topic for r in rows})
+    return dict(approval="TEST_APPROVED",clinical_approval=False,input_sha256=bundle["input_sha256"])
 
 
 def main():
@@ -25,6 +46,7 @@ def main():
             assert connection.scalar(text("show transaction_read_only"))=="on"
         stamp=db.scalar(text("select captured_at from rag.snapshot")).isoformat()
         catalog={r.chunk_id:r for r in db.execute(text("select chunk_id,active_ingredient,topic,version from rag.active"))}
+    mode=verify_preview(bundle,data,catalog)
     active,prepare=rag.active,rag.LocalRag.prepare
     def guard(rows,external=False):
         record=current.get()
@@ -75,7 +97,7 @@ def main():
                                  and set(record["refs"])<=set(case["ids"]))
         return record
 
-    print(json.dumps(dict(snapshot=stamp,sha256=hashlib.sha256(data).hexdigest())),flush=True)
+    print(json.dumps(dict(snapshot=stamp,sha256=hashlib.sha256(data).hexdigest(),**mode)),flush=True)
     with (patch.object(rag,"active",guard),patch.object(rag.LocalRag,"prepare",observe),
           ThreadPoolExecutor(max_workers=2) as workers):
         for result in workers.map(run,bundle["cases"]):

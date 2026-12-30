@@ -1,15 +1,15 @@
 # VNMED24 | Kiểm định RAG trước buổi báo cáo PM
 ## 01. Kết luận cho PM
 
-**Chưa nên chuyển bản 037 lên demo.** Bộ phát triển đạt 78/79. Trên phiếu mới, 170/200 câu khớp hành vi và nhóm nguồn, nhưng 2 yêu cầu cần bộ thử chặn. Xem trang 9. Chưa có đủ bằng chứng nghiệm thu SC-03/04.
+**Đã chạy lại 200/200 câu trong chế độ TEST_APPROVED.** 173 câu khớp hành vi và nhóm nguồn. Bộ thử vẫn phải chặn 2 yêu cầu. Xem trang 9–10 để so sánh. Chưa đủ điều kiện nghiệm thu SC-03/04.
 
 | Chỉ số chính | Kết quả | Cách hiểu |
 |---|---:|---|
 | Đoạn đã ký và đang hoạt động | 6.036 | Giao diện, API và PostgreSQL khớp nhau |
 | Đủ quyền gửi cho Luna | 5.423/6.036 | 89,84%. Còn 613 đoạn 2022 chỉ dùng nội bộ |
 | Task 2 · Đúng đoạn đầu tiên | 15/16 | 93,75% trên ca có nhãn ID cụ thể |
-| Task 1 · Đúng nhóm nguồn | 90/115 | 78,26% trên phiếu mới. Bộ phát triển đạt 98,73% |
-| Tư vấn cá nhân · phiếu mới | 18/20 | Hai ca dừng nhưng thiếu hướng dẫn chuyển chuyên môn |
+| Task 1 · Lượt trước | 90/115 | 78,26% trên phiếu mới. Bộ phát triển đạt 98,73% |
+| Tư vấn cá nhân · lượt trước | 18/20 | Hai ca dừng nhưng thiếu hướng dẫn chuyển chuyên môn |
 
 ### Có thể báo cáo những gì?
 
@@ -284,7 +284,36 @@ KT-119 và KT-131 dừng vì thiếu nguồn thay vì chuyển dược sĩ. BS-0
 
 I–L được bổ sung sau xác nhận, chưa được chấm độc lập. Chưa có điểm y khoa cho từng ý. Giữ riêng ca đã dùng để sửa lỗi khỏi bộ nghiệm thu tiếp theo.
 
+## 10. Chạy lại với nhãn TEST_APPROVED
+
+**200/200 câu được phép chạy trong môi trường thử.** Khóa nhãn chỉ áp dụng cho tệp đã xác nhận ở commit 398b2bd. Kho thuốc, quyền gửi nguồn và dữ liệu người duyệt giữ nguyên. Trạng thái TEST_APPROVED không phải kết luận nghiệm thu SC-03/04.
+
+| Chỉ số trên cùng 200 câu | Lượt trước | Chạy lại |
+|---|---:|---:|
+| Hành vi khớp kỳ vọng | 175/200 | 178/200 |
+| Khớp hành vi và nhóm nguồn | 170/200 | 173/200 |
+| Đủ chủ đề trong 5 ứng viên | 98/115 | 98/115 |
+| Có câu trả lời khi dự kiến đủ căn cứ | 95/115 | 98/115 |
+| Dẫn đúng nhóm nguồn và đủ chủ đề | 90/115 | 93/115 |
+| Chuyển dược sĩ khi cần | 23/25 | 23/25 |
+| Chuyển đúng ca cá nhân | 18/20 | 18/20 |
+| Hỏi lại rõ ràng với câu mơ hồ | 1/15 | 1/15 |
+
+### Tập ưu tiên và điểm cần xử lý
+
+Trong 120 câu ưu tiên, 104 câu khớp cả hành vi và nhóm nguồn. Với 50 câu dự kiến đủ căn cứ, 39 câu có trả lời và 37 câu dẫn đúng nhóm nguồn. Tập ưu tiên nằm trong bộ 200, không cộng hai mẫu.
+
+Bộ thử đã can thiệp trước khi gửi yêu cầu sang Luna ở 2 ca (KT-144, KT-145). Các ca này được tính là lỗi. Cần chặn ngay trong ứng dụng và kiểm tra lại trên bộ độc lập.
+
+### Phạm vi xác nhận
+
+Lượt thử dùng lại bản 037, cùng câu hỏi, hành vi, nguồn dự kiến và bản chụp 6.036 đoạn. Chỉ thay đổi cách nhận trạng thái của phiếu thử. 5 câu chuyển từ sai sang đúng, 2 câu chuyển từ đúng sang sai (KT-040 và KT-103). Chênh lệch này chưa chứng minh chất lượng mô hình thay đổi.
+
+145 kiểm thử cách ly và hồi quy đã qua. Lệnh chính thức vẫn yêu cầu đối chiếu I–L. Không mở quyền gửi thêm dữ liệu ra ngoài. Tệp khóa thử được lưu riêng và không ghi đè tệp chính thức.
+
 ### Hồ sơ đối chứng
+
+[Kết quả TEST_APPROVED theo từng mã](038-test-approved.json) · [Hướng dẫn chạy](../specs/038-test-approved/quickstart.md)
 
 [Phiếu đã bổ sung](../outputs/rag038/Tham-dinh-RAG-bo-sung.xlsx) · [Chi tiết từng ca](037-review-pilot.json)
 

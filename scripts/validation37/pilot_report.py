@@ -1,5 +1,6 @@
 """Keep only IDs and measurements in the shared technical report."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 
@@ -19,10 +20,22 @@ def score(pairs):
 
 
 if __name__=="__main__":
-    payload=Path(".local/pilot38.json").read_bytes()
-    cases=json.loads(payload)["cases"]
-    meta,*actual=map(json.loads,Path(".local/pilot38-results.jsonl").read_bytes().splitlines())
-    assert meta["sha256"]==hashlib.sha256(payload).hexdigest()
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--test-approved",action="store_true")
+    args=cli.parse_args()
+    stem="test-approved38" if args.test_approved else "pilot38"
+    payload=Path(".local",stem+".json").read_bytes()
+    bundle=json.loads(payload)
+    cases=bundle["cases"]
+    meta,*actual=map(json.loads,Path(".local",stem+"-results.jsonl").read_bytes().splitlines())
+    if meta["sha256"]!=hashlib.sha256(payload).hexdigest():
+        raise ValueError("Results do not match frozen inputs")
+    if args.test_approved:
+        if any(obj.get("approval")!="TEST_APPROVED" or obj.get("clinical_approval") is not False
+               for obj in (meta,bundle)) or meta["input_sha256"]!=bundle["input_sha256"]:
+            raise ValueError("Unmarked test run")
+    elif "approval" in meta or "approval" in bundle:
+        raise ValueError("Use the test-only reporting mode")
     pairs=list(zip(cases,actual,strict=True))
     assert len(pairs)==200 and all(c["id"]==r["id"] and c["expected"]==r["expected"] for c,r in pairs)
     report={**meta,"scope":"technical only, candidate IDs grouped by topic, no clinical grades",
@@ -30,4 +43,5 @@ if __name__=="__main__":
     print(report)
     report["audit"]=[{**{k:v for k,v in r.items() if k not in ("answer","subject")},
                       "priority":c["priority"],"candidate_ids":c["ids"]} for c,r in pairs]
-    Path("reports/037-review-pilot.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")
+    name="038-test-approved.json" if args.test_approved else "037-review-pilot.json"
+    Path("reports",name).write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")

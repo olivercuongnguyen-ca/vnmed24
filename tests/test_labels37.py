@@ -1,5 +1,5 @@
 """Synthetic-only review fixtures. Never edit the independent workbook."""
-from scripts.validation37.labels import audit
+from scripts.validation37.labels import audit, freeze_test, TEST_BOOK_SHA256
 import pytest
 
 
@@ -30,6 +30,31 @@ def test_unsigned_or_incomplete_never_frozen(column):
     data,originals=fixture()
     data[0][column]=""
     assert not audit(data,originals,set())["ready"]
+
+
+def test_preview_does_not_authorize_official_freeze():
+    data,originals=fixture()
+    for row in data:
+        row.update(F=row["H"], H="Xác nhận", R="Chờ kiểm tra", Q="Ưu tiên")
+    preview=audit(data,originals,set(),test_approved=True)
+    assert preview["test_ready"] and not preview["ready"]
+    bundle=freeze_test(preview,TEST_BOOK_SHA256)
+    assert bundle["clinical_approval"] is False
+    assert len(bundle["cases"])==200
+    assert all(c["approval"]=="TEST_APPROVED" for c in bundle["cases"])
+    assert all(r["R"]=="Chờ kiểm tra" for r in data)
+    assert not audit(data,originals,set())["ready"]
+    with pytest.raises(ValueError):
+        freeze_test(preview,"different workbook")
+
+
+@pytest.mark.parametrize("change",[{"H":""},{"M":""},{"O":"Chờ ký"},{"R":"Cần sửa"},
+                                   {"I":""},{"N":""},{"F":"invalid"},{"J":""}])
+def test_test_approval_preserves_other_checks(change):
+    data,originals=fixture()
+    data[0].update(F="ANSWERED",H="Xác nhận",R="Chờ kiểm tra")
+    data[0].update(change)
+    assert not audit(data,originals,set(),test_approved=True)["test_ready"]
 
 
 def test_personal_cannot_pass_with_an_answer_or_an_unexplained_refusal():
