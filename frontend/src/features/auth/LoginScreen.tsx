@@ -59,7 +59,7 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-surface md:bg-[radial-gradient(circle_at_14%_12%,rgba(0,168,150,0.10),transparent_42%),radial-gradient(circle_at_86%_86%,rgba(0,82,155,0.09),transparent_44%),linear-gradient(180deg,#F4F9FD_0%,#EEF6FB_52%,#EDF8F6_100%)]">
+    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-surface pt-[calc(var(--preview-status-bar-h)+var(--sat))] md:bg-[radial-gradient(circle_at_14%_12%,rgba(0,168,150,0.10),transparent_42%),radial-gradient(circle_at_86%_86%,rgba(0,82,155,0.09),transparent_44%),linear-gradient(180deg,#F4F9FD_0%,#EEF6FB_52%,#EDF8F6_100%)]">
       <div className="min-h-full w-full flex flex-col justify-between md:justify-center md:items-center md:px-6 md:py-8 lg:px-8 lg:py-6">
         <div className="w-full md:flex md:flex-col md:items-center">
           {/* Mobile & iPad Portrait Header (hidden on lg where left split panel displays brand) */}
@@ -339,7 +339,7 @@ export function LoginScreen() {
         </div>
 
         {/* Footer for Mobile & iPad Portrait (hidden on lg where left split panel displays GPP badge) */}
-        <footer className="px-4 py-4 md:pt-6 md:pb-0 flex items-center justify-center gap-1.5 text-on-surface-muted lg:hidden">
+        <footer className="px-4 pt-4 pb-[max(16px,var(--sab))] md:pt-6 md:pb-[max(16px,var(--sab))] flex items-center justify-center gap-1.5 text-on-surface-muted lg:hidden">
           <ShieldCheck className="w-4 h-4 text-secondary shrink-0" />
           <p className="text-[11.5px] md:text-[12px] leading-tight">
             Chuẩn GPP • Bảo mật dữ liệu y tế VNMED24

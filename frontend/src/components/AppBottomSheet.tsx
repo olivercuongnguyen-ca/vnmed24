@@ -1,8 +1,29 @@
 import { useEffect } from "react"
 import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
-import { AnimatePresence, motion, useDragControls } from "framer-motion"
+import { AnimatePresence, MotionConfig, motion, useDragControls } from "framer-motion"
 import { X } from "lucide-react"
+
+const OVERLAY_VARIANTS = {
+  closed: { pointerEvents: "none" as const },
+  open: { pointerEvents: "auto" as const },
+}
+
+const BACKDROP_VARIANTS = {
+  closed: { opacity: 0, transition: { duration: 0.34, ease: [0.4, 0, 0.2, 1] as const } },
+  open: { opacity: 1, transition: { duration: 0.26, ease: "easeOut" as const } },
+}
+
+const SHEET_VARIANTS = {
+  closed: {
+    y: "100%",
+    transition: { duration: 0.36, ease: [0.4, 0, 0.2, 1] as const },
+  },
+  open: {
+    y: 0,
+    transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] as const },
+  },
+}
 
 export interface AppBottomSheetProps {
   open: boolean
@@ -44,52 +65,65 @@ export function AppBottomSheet({
   if (!portalTarget) return null
 
   return createPortal(
-    <AnimatePresence>
+    <MotionConfig reducedMotion="never">
+      <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col justify-end">
+        <motion.div
+          key="app-bottom-sheet"
+          initial="closed"
+          animate="open"
+          exit="closed"
+          variants={OVERLAY_VARIANTS}
+          className="fixed inset-0 z-[60] flex flex-col justify-end pt-[calc(var(--preview-status-bar-h)+var(--sat)+16px)]"
+        >
           {/* Dim-only backdrop (no blur) */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            variants={BACKDROP_VARIANTS}
             onClick={onClose}
             data-sheet-backdrop="true"
             className="absolute inset-0 bg-slate-950/45"
           />
 
-          {/* Spring Bottom Sheet */}
+          {/* Spring Bottom Sheet wrapper with external drag handle above white card */}
           <motion.section
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            variants={SHEET_VARIANTS}
             drag="y"
             dragControls={dragControls}
             dragListener={false}
             dragConstraints={{ top: 0 }}
             dragElastic={{ top: 0, bottom: 0.45 }}
             onDragEnd={(_, info) => {
-              if (info.offset.y > 120 || info.velocity.y > 500) {
+              if (info.offset.y > 100 || info.velocity.y > 450) {
                 onClose()
               }
             }}
-            className={`relative z-10 w-full md:max-w-[560px] md:mx-auto ${heightClass} bg-white rounded-t-[28px] shadow-[0_-12px_36px_rgba(15,23,42,0.22)] flex flex-col overflow-hidden`}
+            className={`relative z-10 w-full md:max-w-[560px] md:mx-auto ${heightClass} flex flex-col will-change-transform`}
           >
-            {/* Drag Handle + Header region */}
+            {/* External Drag Handle (above the white card) */}
             <div
               onPointerDown={(e) => dragControls.start(e)}
               data-sheet-drag-handle="true"
-              className="shrink-0 touch-none select-none cursor-grab active:cursor-grabbing"
+              className="shrink-0 pt-1 pb-2.5 flex justify-center touch-none select-none cursor-grab active:cursor-grabbing"
             >
-              <div className="pt-3 pb-2 flex justify-center">
-                <div className="w-11 h-1.5 rounded-full bg-slate-300" />
-              </div>
+              <div
+                data-sheet-handle-pill="true"
+                className="w-12 h-1.5 rounded-full bg-white/85 shadow-sm"
+              />
+            </div>
 
-              <header className="px-5 pb-3 flex items-start justify-between gap-2 border-b border-slate-100">
+            {/* White Rounded Sheet Card */}
+            <div
+              data-sheet-card="true"
+              className="flex-1 min-h-0 bg-white rounded-t-[28px] shadow-[0_-12px_36px_rgba(15,23,42,0.22)] flex flex-col overflow-hidden"
+            >
+              {/* Header (also draggable) */}
+              <header
+                onPointerDown={(e) => dragControls.start(e)}
+                className="shrink-0 touch-none select-none cursor-grab active:cursor-grabbing px-5 pt-4 pb-3 flex items-start justify-between gap-2 border-b border-slate-100"
+              >
                 <div className="min-w-0 flex flex-col gap-1">
                   <h2 className="text-[17px] leading-tight font-bold text-[#1E293B]">
                     {title}
@@ -112,27 +146,28 @@ export function AppBottomSheet({
                   <X className="w-4 h-4" />
                 </motion.button>
               </header>
-            </div>
 
-            {/* Scrollable Body */}
-            <div
-              className={`flex-1 min-h-0 overflow-y-auto px-5 py-3.5 no-scrollbar ${
-                footer ? "" : "pb-[max(20px,env(safe-area-inset-bottom))]"
-              }`}
-            >
-              {children}
-            </div>
+              {/* Scrollable Body */}
+              <div
+                className={`flex-1 min-h-0 overflow-y-auto px-5 py-3.5 no-scrollbar ${
+                  footer ? "" : "pb-[max(20px,var(--sab))]"
+                }`}
+              >
+                {children}
+              </div>
 
-            {/* Sticky Footer */}
-            {footer && (
-              <footer className="px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] border-t border-slate-100 bg-white shrink-0">
-                {footer}
-              </footer>
-            )}
+              {/* Sticky Footer */}
+              {footer && (
+                <footer className="px-5 pt-3 pb-[max(20px,var(--sab))] border-t border-slate-100 bg-white shrink-0">
+                  {footer}
+                </footer>
+              )}
+            </div>
           </motion.section>
-        </div>
+        </motion.div>
       )}
-    </AnimatePresence>,
+    </AnimatePresence>
+    </MotionConfig>,
     portalTarget
   )
 }

@@ -30,10 +30,24 @@ export function BuyerOrdersScreen() {
     reorderCancelledOrder,
   } = useDemoApp()
   const tabRefs = useRef<Map<BuyerOrderFilter, HTMLButtonElement | null>>(new Map())
+  const pillBarRef = useRef<HTMLDivElement | null>(null)
+  const hasMountedFilterRef = useRef(false)
 
   useEffect(() => {
+    const container = pillBarRef.current
     const activeEl = tabRefs.current.get(filter)
-    activeEl?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" })
+    if (!container || !activeEl) return
+
+    const targetLeft =
+      activeEl.offsetLeft - (container.clientWidth - activeEl.offsetWidth) / 2
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth)
+    const clampedLeft = Math.max(0, Math.min(targetLeft, maxScroll))
+
+    container.scrollTo({
+      left: clampedLeft,
+      behavior: hasMountedFilterRef.current ? "smooth" : "auto",
+    })
+    hasMountedFilterRef.current = true
   }, [filter])
 
   const buyerOrders = orders.filter((o) => o.customerName === "Nguyễn Văn Minh")
@@ -98,7 +112,10 @@ export function BuyerOrdersScreen() {
 
       {/* Segmented Pill Bar */}
       <div className="shrink-0 w-full">
-        <div className="app-container px-4 md:px-6 pt-3 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div
+          ref={pillBarRef}
+          className="app-container px-4 md:px-6 pt-3 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar"
+        >
           {tabs.map((tab) => {
             const active = filter === tab.id
             return (
@@ -132,7 +149,7 @@ export function BuyerOrdersScreen() {
         </div>
       </div>
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(9.5rem+env(safe-area-inset-bottom))]">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)]">
         <div className="app-container px-4 md:px-6 py-1.5 flex flex-col gap-3">
           {filtered.length === 0 ? (
             <div className="shrink-0 h-auto min-h-fit mt-6 md:max-w-md md:mx-auto w-full bg-white rounded-[20px] border border-[#E2E8F0] shadow-card px-6 py-10 flex flex-col items-center text-center gap-3.5">

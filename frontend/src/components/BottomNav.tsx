@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { useDemoApp } from "../context/DemoAppContext"
 import type { ScreenId } from "../types/pharmacy"
 import { AppIcon } from "./AppIcon"
@@ -26,9 +26,9 @@ export function BottomNav() {
     hasUnreadPharmacistChat,
   } = useDemoApp()
 
-  if (HIDE_BOTTOM_NAV.includes(screen)) return null
+  const hidden = HIDE_BOTTOM_NAV.includes(screen)
 
-  if (role === "pharmacist") {
+  const renderPharmacistNav = () => {
     const items: {
       id: ScreenId
       label: string
@@ -70,11 +70,16 @@ export function BottomNav() {
     ]
 
     return (
-      <nav
+      <motion.nav
+        key="pharmacist-bottom-nav"
+        initial={{ y: "100%", opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: "100%", opacity: 0 }}
+        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Điều hướng Dược sĩ"
-        className="fixed bottom-0 left-0 right-0 w-full bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-1.5 md:px-6 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
+        className="fixed bottom-0 left-0 right-0 w-full min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-1.5 md:px-6 pt-2 pb-[var(--sab)] z-50 will-change-transform"
       >
-        <div className="grid grid-cols-5 items-center md:max-w-[560px] md:mx-auto">
+        <div className="grid grid-cols-5 items-center pb-2 md:max-w-[560px] md:mx-auto">
           {items.map((item) => {
             const active = item.matchScreens.includes(screen)
             return (
@@ -125,7 +130,7 @@ export function BottomNav() {
             )
           })}
         </div>
-      </nav>
+      </motion.nav>
     )
   }
 
@@ -139,12 +144,17 @@ export function BottomNav() {
   const buyerIsChat = screen === "buyer-chat-list"
   const buyerIsProfile = screen === "buyer-profile"
 
-  return (
-    <nav
+  const renderBuyerNav = () => (
+    <motion.nav
+      key="buyer-bottom-nav"
+      initial={{ y: "100%", opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={{ y: "100%", opacity: 0 }}
+      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Điều hướng chính"
-      className="fixed bottom-0 left-0 right-0 w-full bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-2 md:px-6 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-50"
+      className="fixed bottom-0 left-0 right-0 w-full min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-2 md:px-6 pt-2 pb-[var(--sab)] z-50 will-change-transform"
     >
-      <div className="grid grid-cols-5 items-end md:max-w-[560px] md:mx-auto">
+      <div className="grid grid-cols-5 items-end pb-2 md:max-w-[560px] md:mx-auto">
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
@@ -247,6 +257,12 @@ export function BottomNav() {
           </span>
         </motion.button>
       </div>
-    </nav>
+    </motion.nav>
+  )
+
+  return (
+    <AnimatePresence initial={false}>
+      {!hidden && (role === "pharmacist" ? renderPharmacistNav() : renderBuyerNav())}
+    </AnimatePresence>
   )
 }

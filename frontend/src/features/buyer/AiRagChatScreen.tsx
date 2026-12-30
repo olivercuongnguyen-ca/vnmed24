@@ -170,7 +170,7 @@ export function AiRagChatScreen() {
             e.preventDefault()
             handleSend()
           }}
-          className="app-container-narrow px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-2"
+          className="app-container-narrow px-3 pt-2.5 pb-[max(20px,var(--sab))] flex items-center gap-2"
         >
           <input
             type="text"

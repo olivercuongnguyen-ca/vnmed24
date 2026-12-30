@@ -84,7 +84,7 @@ export function ConsultInboxScreen() {
         </div>
       </div>
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)]">
         <div className="app-container px-4 md:px-6 py-1.5 flex flex-col gap-3">
           {filtered.length === 0 ? (
             <div className="mt-4 bg-white rounded-[20px] border border-[#E2E8F0] p-8 text-center shadow-card">

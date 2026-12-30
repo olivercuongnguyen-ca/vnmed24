@@ -7,6 +7,63 @@ import { OrderSuccessModal } from "./components/ConfirmModal"
 import { MobileFrame } from "./components/MobileFrame"
 import { TopHeader } from "./components/TopHeader"
 import { DemoAppProvider, useDemoApp } from "./context/DemoAppContext"
+import type { NavTransitionKind } from "./context/DemoAppContext"
+
+interface PageTransitionCustom {
+  direction: 1 | -1
+  kind: NavTransitionKind
+  topLayer: boolean
+}
+
+const PAGE_VARIANTS = {
+  enter: (custom: PageTransitionCustom) => {
+    const isForward = custom.direction === 1
+    if (custom.kind === "tab") {
+      return {
+        x: isForward ? "100%" : "-100%",
+        opacity: 1,
+        zIndex: custom.topLayer ? 55 : 20,
+      }
+    }
+    return {
+      x: isForward ? "100%" : "-28%",
+      opacity: isForward ? 1 : 0.88,
+      zIndex: custom.topLayer ? 55 : isForward ? 20 : 10,
+    }
+  },
+  center: (custom: PageTransitionCustom) => ({
+    x: "0%",
+    opacity: 1,
+    zIndex: custom.topLayer ? 55 : 20,
+    transition: {
+      duration: custom.kind === "tab" ? 0.34 : 0.36,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  }),
+  exit: (custom: PageTransitionCustom) => {
+    const isForward = custom.direction === 1
+    if (custom.kind === "tab") {
+      return {
+        x: isForward ? "-100%" : "100%",
+        opacity: 0.96,
+        zIndex: 10,
+        transition: {
+          duration: 0.34,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
+      }
+    }
+    return {
+      x: isForward ? "-28%" : "100%",
+      opacity: isForward ? 0.88 : 1,
+      zIndex: custom.topLayer ? 55 : isForward ? 10 : 20,
+      transition: {
+        duration: 0.36,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
+    }
+  },
+}
 import { LoginScreen } from "./features/auth/LoginScreen"
 import { AiRagChatScreen } from "./features/buyer/AiRagChatScreen"
 import { BuyerChatInboxScreen } from "./features/buyer/BuyerChatInboxScreen"
@@ -33,6 +90,8 @@ function ScreenRouter() {
   const {
     screen,
     navDirection,
+    navTransitionKind,
+    navTransitionId,
     successModal,
     closeSuccessModal,
     navigate,
@@ -91,6 +150,11 @@ function ScreenRouter() {
 
   const isCameraScreen = screen === "buyer-camera"
   const showTopHeader = screen !== "login" && !isCameraScreen
+  const transitionCustom: PageTransitionCustom = {
+    direction: navDirection,
+    kind: navTransitionKind,
+    topLayer: isCameraScreen || screen === "login",
+  }
 
   useLayoutEffect(() => {
     const html = document.documentElement
@@ -118,24 +182,69 @@ function ScreenRouter() {
   }, [isCameraScreen])
 
   return (
-    <MobileFrame dark={isCameraScreen}>
+    <MobileFrame
+      dark={isCameraScreen}
+      statusBarSurface={screen === "login" ? "surface" : "transparent"}
+    >
       {/* Global fixed TopHeader on all post-login screens except full-screen camera */}
-      {showTopHeader && <TopHeader />}
-
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={screen}
-          initial={{ opacity: 0, x: isCameraScreen ? 0 : navDirection * 22 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: isCameraScreen ? 0 : navDirection * -16 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className={`flex-1 flex flex-col h-full min-h-0 overflow-hidden ${
-            showTopHeader ? "pt-[60px]" : ""
-          } ${isCameraScreen ? "bg-[#070D14]" : ""}`}
-        >
-          {renderScreen()}
-        </motion.div>
+      <AnimatePresence initial={false}>
+        {showTopHeader && (
+          <motion.div
+            key="global-top-header"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            <TopHeader />
+          </motion.div>
+        )}
       </AnimatePresence>
+
+      {/* Subtle top progress bar on every page load / navigation */}
+      <motion.div
+        key={`page-progress-${navTransitionId}`}
+        aria-hidden="true"
+        initial={{ scaleX: 0, opacity: 0.95 }}
+        animate={{ scaleX: [0, 0.72, 1], opacity: [0.95, 1, 0] }}
+        transition={{ duration: 0.42, times: [0, 0.55, 1], ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed ${
+          showTopHeader
+            ? "top-[calc(var(--preview-status-bar-h)+var(--sat)+var(--header-h)-1px)]"
+            : "top-[calc(var(--preview-status-bar-h)+var(--sat))]"
+        } left-0 right-0 h-[2px] origin-left z-[58] pointer-events-none bg-gradient-to-r from-[#00A896] to-[#0077B6]`}
+      />
+
+      {/* Two-layer simultaneous slide stage */}
+      <div
+        data-testid="page-transition-stage"
+        className="relative flex-1 min-h-0 w-full overflow-clip"
+      >
+        <AnimatePresence initial={false} custom={transitionCustom}>
+          <motion.div
+            key={screen}
+            custom={transitionCustom}
+            variants={PAGE_VARIANTS}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            data-screen={screen}
+            className={`absolute inset-0 w-full h-full flex flex-col overflow-hidden will-change-transform ${
+              showTopHeader
+                ? "pt-[calc(var(--preview-status-bar-h)+var(--sat)+var(--header-h))]"
+                : ""
+            } ${
+              isCameraScreen
+                ? "bg-[#070D14]"
+                : navDirection === 1
+                  ? "bg-[#F4F8FB] shadow-[-14px_0_32px_rgba(15,23,42,0.12)]"
+                  : "bg-[#F4F8FB] shadow-[14px_0_32px_rgba(15,23,42,0.12)]"
+            }`}
+          >
+            {renderScreen()}
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
       {/* Buyer Camera FAB & Role Bottom Navigation */}
       <CameraFab />
@@ -183,8 +292,8 @@ function ScreenRouter() {
             role="status"
             className={`fixed ${
               showTopHeader
-                ? "top-[70px]"
-                : "top-[calc(env(safe-area-inset-top)+60px)]"
+                ? "top-[calc(var(--preview-status-bar-h)+var(--sat)+var(--header-h)+10px)]"
+                : "top-[calc(var(--preview-status-bar-h)+var(--sat)+60px)]"
             } left-4 right-4 z-[60] pointer-events-none flex justify-center`}
           >
             <div className="px-4 py-2 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-semibold shadow-lg text-center">
@@ -199,7 +308,7 @@ function ScreenRouter() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <DemoAppProvider>
         <ScreenRouter />
       </DemoAppProvider>

@@ -40,7 +40,7 @@ export function BuyerHomeScreen() {
     ) ?? null
 
   return (
-    <div className="relative flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(6.5rem+env(safe-area-inset-bottom))] bg-[#F8FAFC]">
+    <div className="relative flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)] bg-[#F8FAFC]">
       <div className="relative min-h-full">
         {/* Shared independent MyVinmec-style teal arch background */}
         <TealArchBackdrop />

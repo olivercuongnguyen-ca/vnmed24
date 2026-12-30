@@ -29,10 +29,60 @@ import type {
   UserRole,
 } from "../types/pharmacy"
 
+export type NavTransitionKind = "stack" | "tab"
+
+const BUYER_TAB_ORDER: Partial<Record<ScreenId, number>> = {
+  "buyer-home": 0,
+  "buyer-orders": 1,
+  "buyer-quote-4a": 1,
+  "buyer-quote-4b": 1,
+  "buyer-tracking-4d": 1,
+  "buyer-ai-rag": 2,
+  "buyer-chat-list": 3,
+  "buyer-profile": 4,
+}
+
+const BUYER_ROOT_TABS = new Set<ScreenId>([
+  "buyer-home",
+  "buyer-orders",
+  "buyer-ai-rag",
+  "buyer-chat-list",
+  "buyer-profile",
+])
+
+const PHARMACIST_TAB_ORDER: Partial<Record<ScreenId, number>> = {
+  "pharmacist-queue": 0,
+  "pharmacist-approval-7": 0,
+  "pharmacist-consult-10": 1,
+  "pharmacist-inventory": 2,
+  "pharmacist-returns": 3,
+  "pharmacist-profile": 4,
+}
+
+const PHARMACIST_ROOT_TABS = new Set<ScreenId>([
+  "pharmacist-queue",
+  "pharmacist-consult-10",
+  "pharmacist-inventory",
+  "pharmacist-returns",
+  "pharmacist-profile",
+])
+
+function getTabIndex(screenId: ScreenId): number | null {
+  if (screenId in BUYER_TAB_ORDER) return BUYER_TAB_ORDER[screenId] ?? null
+  if (screenId in PHARMACIST_TAB_ORDER) return PHARMACIST_TAB_ORDER[screenId] ?? null
+  return null
+}
+
+function isRootNavbarTab(screenId: ScreenId): boolean {
+  return BUYER_ROOT_TABS.has(screenId) || PHARMACIST_ROOT_TABS.has(screenId)
+}
+
 interface DemoAppContextValue {
   role: UserRole
   screen: ScreenId
   navDirection: 1 | -1
+  navTransitionKind: NavTransitionKind
+  navTransitionId: number
   orders: Order[]
   activeOrderId: string
   activeOrder: Order
@@ -113,6 +163,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const [screen, setScreen] = useState<ScreenId>("login")
   const [history, setHistory] = useState<ScreenId[]>([])
   const [navDirection, setNavDirection] = useState<1 | -1>(1)
+  const [navTransitionKind, setNavTransitionKind] = useState<NavTransitionKind>("stack")
+  const [navTransitionId, setNavTransitionId] = useState<number>(0)
   const [orders, setOrders] = useState<Order[]>(() => createInitialOrders())
   const [activeOrderId, setActiveOrderId] = useState<string>("order-089")
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(INITIAL_CHAT_MESSAGES)
@@ -182,7 +234,33 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback(
     (nextScreen: ScreenId, orderId?: string) => {
       if (orderId) setActiveOrderId(orderId)
-      setNavDirection(1)
+      if (nextScreen === screen) return
+
+      const currIdx = getTabIndex(screen)
+      const nextIdx = getTabIndex(nextScreen)
+      const sameGroup =
+        (screen in BUYER_TAB_ORDER && nextScreen in BUYER_TAB_ORDER) ||
+        (screen in PHARMACIST_TAB_ORDER && nextScreen in PHARMACIST_TAB_ORDER)
+
+      let nextDirection: 1 | -1 = 1
+      let nextKind: NavTransitionKind = "stack"
+
+      if (sameGroup && currIdx !== null && nextIdx !== null && isRootNavbarTab(nextScreen)) {
+        if (nextIdx > currIdx) {
+          nextDirection = 1
+          nextKind = "tab"
+        } else if (nextIdx < currIdx) {
+          nextDirection = -1
+          nextKind = "tab"
+        } else {
+          nextDirection = -1
+          nextKind = "stack"
+        }
+      }
+
+      setNavDirection(nextDirection)
+      setNavTransitionKind(nextKind)
+      setNavTransitionId((n) => n + 1)
       setHistory((prev) => (prev[prev.length - 1] === screen ? prev : [...prev.slice(-12), screen]))
       setScreen(nextScreen)
     },
@@ -190,21 +268,28 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   )
 
   const goBack = useCallback(() => {
-    setNavDirection(-1)
-    setHistory((prev) => {
-      if (prev.length === 0) {
-        setScreen(defaultHomeForRole(role))
-        return prev
-      }
-      const next = prev[prev.length - 1]
-      setScreen(next)
-      return prev.slice(0, -1)
-    })
-  }, [role])
+    const nextTarget =
+      history.length > 0 ? history[history.length - 1] : defaultHomeForRole(role)
+    const nextIdx = getTabIndex(nextTarget)
+
+    if (screen === "buyer-ai-rag" && nextIdx !== null && nextIdx > 2) {
+      setNavDirection(1)
+      setNavTransitionKind("tab")
+    } else {
+      setNavDirection(-1)
+      setNavTransitionKind("stack")
+    }
+
+    setNavTransitionId((n) => n + 1)
+    setHistory((prev) => (prev.length === 0 ? prev : prev.slice(0, -1)))
+    setScreen(nextTarget)
+  }, [history, role, screen])
 
   const loginAs = useCallback((nextRole: UserRole) => {
     setRole(nextRole)
     setNavDirection(1)
+    setNavTransitionKind("stack")
+    setNavTransitionId((n) => n + 1)
     setHistory([])
     setScreen(defaultHomeForRole(nextRole))
     if (nextRole === "buyer") setActiveOrderId("order-089")
@@ -216,6 +301,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     (nextRole: UserRole) => {
       setRole(nextRole)
       setNavDirection(1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setHistory([])
       setSuccessModal(null)
       setOriginalRxOpen(false)
@@ -233,6 +320,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setNavDirection(-1)
+    setNavTransitionKind("stack")
+    setNavTransitionId((n) => n + 1)
     setHistory([])
     setSuccessModal(null)
     setOriginalRxOpen(false)
@@ -447,6 +536,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       setSuccessModal(null)
       showToast("Đã hủy đơn hàng miễn phí")
       setNavDirection(-1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setScreen("buyer-home")
     },
     [showToast]
@@ -484,6 +575,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       )
       setActiveOrderId(orderId)
       setNavDirection(1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setHistory((prev) => (prev[prev.length - 1] === screen ? prev : [...prev.slice(-12), screen]))
       setScreen(hasOutOfStock ? "buyer-quote-4b" : "buyer-quote-4a")
       showToast(`Đã mở lại đơn đã hủy ${target.code}`)
@@ -585,6 +678,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     )
     setActiveOrderId("order-092")
     setNavDirection(1)
+    setNavTransitionKind("stack")
+    setNavTransitionId((n) => n + 1)
     setScreen("buyer-chat-9b")
   }, [publishRevisedOrder])
 
@@ -608,6 +703,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       })
       showToast("Đã duyệt bán & đẩy chuyến giao cho Shipper")
       setNavDirection(-1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setScreen("pharmacist-queue")
     },
     [orders, pushNotification, showToast]
@@ -640,6 +737,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
           : "Đã từ chối đơn hàng và thông báo cho khách"
       )
       setNavDirection(-1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setScreen("pharmacist-queue")
     },
     [showToast]
@@ -663,6 +762,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       })
       showToast("Đã gửi yêu cầu xác nhận lại giá cho khách hàng")
       setNavDirection(-1)
+      setNavTransitionKind("stack")
+      setNavTransitionId((n) => n + 1)
       setScreen("pharmacist-queue")
     },
     [orders, pushNotification, showToast]
@@ -795,6 +896,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     setNotifications(INITIAL_NOTIFICATIONS)
     setHistory([])
     setNavDirection(-1)
+    setNavTransitionKind("stack")
+    setNavTransitionId((n) => n + 1)
     setScreen(defaultHomeForRole(role))
     showToast("Đã đặt lại dữ liệu Demo mặc định")
   }, [role, showToast])
@@ -809,6 +912,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       role,
       screen,
       navDirection,
+      navTransitionKind,
+      navTransitionId,
       orders,
       activeOrderId,
       activeOrder,
@@ -867,6 +972,8 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       role,
       screen,
       navDirection,
+      navTransitionKind,
+      navTransitionId,
       orders,
       activeOrderId,
       activeOrder,

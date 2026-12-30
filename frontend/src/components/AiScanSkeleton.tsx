@@ -9,7 +9,7 @@ export function AiScanSkeleton({ mode }: { mode: "4a" | "4b" }) {
       exit={{ opacity: 0 }}
       className="absolute inset-0 z-50 bg-surface flex flex-col"
     >
-      <div className="px-4 py-4 bg-white border-b border-outline-variant flex items-center gap-2.5">
+      <div className="px-4 pt-[calc(var(--preview-status-bar-h)+var(--sat)+1rem)] pb-4 bg-white border-b border-outline-variant flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-full bg-ai-gradient flex items-center justify-center shrink-0">
           <Sparkles className="w-4 h-4 text-white animate-pulse" />
         </div>
@@ -69,7 +69,7 @@ export function AiScanSkeleton({ mode }: { mode: "4a" | "4b" }) {
       </div>
 
       {/* Bottom Summary Shimmer */}
-      <div className="p-4 bg-white border-t border-outline-variant flex flex-col gap-2.5">
+      <div className="px-4 pt-4 pb-[max(20px,var(--sab))] bg-white border-t border-outline-variant flex flex-col gap-2.5">
         <div className="h-4 w-full rounded-md shimmer-skeleton" />
         <div className="h-12 w-full rounded-xl shimmer-skeleton" />
       </div>

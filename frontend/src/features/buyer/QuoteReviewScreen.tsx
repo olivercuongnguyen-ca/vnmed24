@@ -78,7 +78,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
       </section>
 
       {/* Scrollable Drug List */}
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[224px] md:pb-[160px]">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(224px+var(--sab))] md:pb-[calc(160px+var(--sab))]">
         <div className="app-container px-4 md:px-6 pt-3 md:pt-4 flex flex-col gap-2.5 md:gap-3.5">
         {hasOutOfStock && (
           <motion.div
@@ -129,7 +129,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
       </main>
 
       {/* Fixed Bottom Action Dock above Bottom Nav */}
-      <section className="fixed bottom-[64px] left-0 right-0 w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
+      <section className="fixed bottom-[calc(var(--nav-h)+var(--sab))] left-0 right-0 w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
         <div className="app-container px-4 md:px-6 pt-3 pb-4 md:pb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6">
         <div className="flex flex-col gap-1 md:min-w-[230px] md:shrink-0">
           <div className="flex items-center justify-between text-[12px]">

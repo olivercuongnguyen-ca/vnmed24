@@ -68,7 +68,7 @@ export function OrderTrackingScreen() {
         rightSlot={<StatusBadge variant={badge.variant} label={badge.label} />}
       />
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-28">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)]">
         <div className="app-container px-4 md:px-6 pt-3.5 md:pt-5 flex flex-col gap-3.5 md:grid md:grid-cols-2 md:items-start md:gap-4 shrink-0">
           {/* Horizontal 5-Step Soft Stepper */}
           <section className="shrink-0 h-auto min-h-fit md:col-span-2 bg-white rounded-[20px] border border-[#E2E8F0] p-4 shadow-card flex flex-col gap-4">

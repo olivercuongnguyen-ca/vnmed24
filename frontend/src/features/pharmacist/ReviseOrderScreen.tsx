@@ -257,7 +257,7 @@ export function ReviseOrderScreen() {
       </main>
 
       {/* Sticky Footer CTA */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,168,150,0.06)] z-30">
+      <footer className="shrink-0 bg-white border-t border-slate-100 pt-3 pb-[max(20px,var(--sab))] shadow-[0_-6px_20px_rgba(0,168,150,0.06)] z-30">
         <div className="app-container px-4 md:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-6">
         <div className="flex flex-col gap-0.5 md:min-w-[240px] shrink-0">
           <div className="flex items-center justify-between gap-3 text-[11.5px] text-[#5B697E] tabular-nums">

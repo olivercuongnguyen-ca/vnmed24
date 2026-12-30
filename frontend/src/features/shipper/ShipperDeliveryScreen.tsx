@@ -60,7 +60,7 @@ export function ShipperDeliveryScreen() {
         </div>
       </header>
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-28">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(7rem+var(--sab))]">
         <div className="app-container px-4 md:px-6 pt-3.5 md:pt-5 flex flex-col gap-3.5 md:grid md:grid-cols-2 md:items-start md:gap-4">
         {/* Trip Summary Card */}
         <section className="shrink-0 h-auto min-h-fit bg-surface-card rounded-2xl border border-outline-variant p-4 shadow-card flex flex-col gap-3">
@@ -234,7 +234,7 @@ export function ShipperDeliveryScreen() {
       </main>
 
       {/* Bottom Action Bar */}
-      <footer className="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline-variant pt-3 pb-5 shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
+      <footer className="fixed bottom-0 left-0 right-0 bg-surface-card border-t border-outline-variant pt-3 pb-[max(20px,var(--sab))] shadow-[0_-6px_20px_rgba(0,82,155,0.08)]">
         <div className="app-container px-4 md:px-6 md:max-w-md md:mx-auto">
         {shipperStep === "PICKED_UP" && (
           <motion.button

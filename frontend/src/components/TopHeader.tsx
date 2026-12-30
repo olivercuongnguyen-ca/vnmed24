@@ -69,8 +69,8 @@ export function TopHeader() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 w-full h-[60px] z-50 bg-white border-b border-teal-100/80 shadow-[0_2px_10px_rgba(0,168,150,0.06)]">
-        <div className="app-container h-full px-4 md:px-6 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 w-full pt-[calc(var(--preview-status-bar-h)+var(--sat))] z-50 bg-white border-b border-teal-100/80 shadow-[0_2px_10px_rgba(0,168,150,0.06)]">
+        <div className="app-container h-[var(--header-h)] px-4 md:px-6 flex items-center justify-between">
           <motion.button
             type="button"
             whileTap={{ scale: 0.96 }}
@@ -230,6 +230,7 @@ export function SubHeader({
 }: SubHeaderProps) {
   return (
     <div
+      data-testid="screen-subheader"
       className={`shrink-0 sticky top-0 z-30 border-b ${
         dark
           ? "bg-camera-bg border-white/10 text-on-camera"

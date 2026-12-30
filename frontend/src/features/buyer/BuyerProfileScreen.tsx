@@ -100,7 +100,7 @@ export function BuyerProfileScreen() {
   const [newPass, setNewPass] = useState("")
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-[#F4F8FB] pb-[calc(9.5rem+env(safe-area-inset-bottom))]">
+    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-[#F4F8FB] pb-[calc(var(--sab)+96px)]">
       {/* Curved Teal Brand Header + Centered Avatar */}
       <section className="shrink-0 relative overflow-hidden bg-gradient-to-b from-[#00A896] to-[#26A69A] rounded-b-[32px] px-4 pt-5 md:pt-6 pb-6 md:pb-7 flex flex-col items-center text-center shadow-[0_6px_20px_rgba(0,168,150,0.18)]">
         {/* Subtle decorative leaf & medical plus shapes (~15% opacity) */}

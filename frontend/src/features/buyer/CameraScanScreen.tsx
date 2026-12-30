@@ -43,9 +43,9 @@ export function CameraScanScreen() {
   }
 
   return (
-    <div className="fixed inset-0 z-40 h-[100dvh] min-h-full w-full min-w-full bg-[#070D14] text-on-camera flex flex-col overflow-hidden">
-      {/* Tier 1: Top bar overlay (safe-area-inset-top) */}
-      <div className="shrink-0 w-full max-w-[760px] mx-auto px-4 md:px-6 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-2 z-20 flex flex-col gap-2">
+    <div className="fixed inset-0 z-40 h-[100dvh] max-h-full min-h-full w-full min-w-full bg-[#070D14] text-on-camera flex flex-col overflow-hidden">
+      {/* Tier 1: Top bar overlay (safe-area-inset-top + preview status bar) */}
+      <div className="shrink-0 w-full max-w-[760px] mx-auto px-4 md:px-6 pt-[calc(var(--preview-status-bar-h)+var(--sat)+0.75rem)] pb-2 z-20 flex flex-col gap-2">
         <header className="flex items-center justify-between gap-2">
           <motion.button
             type="button"
@@ -135,7 +135,7 @@ export function CameraScanScreen() {
       </main>
 
       {/* Tier 3: Bottom Camera Dock (safe-area-inset-bottom) */}
-      <footer className="shrink-0 w-full max-w-[760px] mx-auto px-4 sm:px-6 md:px-10 pt-2.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] flex items-center justify-between z-20">
+      <footer className="shrink-0 w-full max-w-[760px] mx-auto px-4 sm:px-6 md:px-10 pt-2.5 pb-[max(20px,var(--sab))] flex items-center justify-between z-20">
         <input
           ref={fileInputRef}
           type="file"

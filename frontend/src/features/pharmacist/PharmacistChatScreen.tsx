@@ -194,7 +194,7 @@ export function PharmacistChatScreen() {
       </main>
 
       {/* Pinned Bottom Input Bar */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
+      <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[max(20px,var(--sab))] z-30">
         <form
           onSubmit={(e) => {
             e.preventDefault()

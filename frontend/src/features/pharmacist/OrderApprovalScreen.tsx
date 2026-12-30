@@ -249,7 +249,7 @@ export function OrderApprovalScreen() {
       </main>
 
       {/* Sticky Footer above Pharmacist BottomNav */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 shadow-[0_-6px_20px_rgba(0,168,150,0.06)] pt-3 pb-[calc(78px+env(safe-area-inset-bottom))] z-30">
+      <footer className="shrink-0 bg-white border-t border-slate-100 shadow-[0_-6px_20px_rgba(0,168,150,0.06)] pt-3 pb-[calc(var(--nav-h)+14px+var(--sab))] z-30">
         <div className="app-container px-4 md:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-6">
         <div className="flex items-center justify-between md:flex-col md:items-start md:gap-0.5 text-[12px] tabular-nums shrink-0">
           <span className="text-[#5B697E]">

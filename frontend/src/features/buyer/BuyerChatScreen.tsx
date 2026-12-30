@@ -342,7 +342,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
 
       {/* Pinned Bottom Bar: Input (active) or Read-only status (closed) */}
       {isClosed ? (
-        <footer className="shrink-0 bg-white border-t border-slate-200/80 py-3 pb-[calc(0.875rem+env(safe-area-inset-bottom))] z-30">
+        <footer className="shrink-0 bg-white border-t border-slate-200/80 py-3 pb-[max(20px,var(--sab))] z-30">
           <div className="app-container-narrow px-4 flex flex-col items-center gap-2">
             <p className="text-[12px] text-[#5B697E] text-center">
               Đoạn chat này đã đóng. Bạn đang xem lại lịch sử tư vấn.
@@ -371,7 +371,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
           </div>
         </footer>
       ) : (
-        <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
+        <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[max(20px,var(--sab))] z-30">
           <form
             onSubmit={(e) => {
               e.preventDefault()

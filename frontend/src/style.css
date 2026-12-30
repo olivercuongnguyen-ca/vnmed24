@@ -52,6 +52,25 @@
   --shadow-card-lg: 0 8px 28px rgba(0, 168, 150, 0.14);
 }
 
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --preview-home-indicator-h: 0px;
+  --sab: max(env(safe-area-inset-bottom, 0px), var(--preview-home-indicator-h));
+  --header-h: 64px;
+  --nav-h: 64px;
+  --preview-status-bar-h: 0px;
+}
+
+@media (display-mode: standalone) {
+  :root {
+    --preview-status-bar-h: 0px !important;
+    --preview-home-indicator-h: 0px !important;
+  }
+  .vnmed-preview-only {
+    display: none !important;
+  }
+}
+
 @layer base {
   html,
   body {
