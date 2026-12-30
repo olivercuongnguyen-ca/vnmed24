@@ -7,6 +7,7 @@ export type BadgeVariant =
   | "SUBSTITUTED"
   | "DELIVERING"
   | "PENDING"
+  | "PHARMACIST_PENDING"
   | "WARNING"
   | "DELIVERED"
   | "CANCELLED"
@@ -36,6 +37,10 @@ const BADGE_MAP: Record<BadgeVariant, { label: string; className: string }> = {
     label: "Chờ duyệt",
     className: "bg-[#FFFBEB] text-[#D97706] border-[#D97706]/25",
   },
+  PHARMACIST_PENDING: {
+    label: "Chờ dược sĩ duyệt",
+    className: "bg-[#EEF2FF] text-[#4338CA] border-[#C7D2FE]",
+  },
   WARNING: {
     label: "Chờ xác nhận",
     className: "bg-[#FFFBEB] text-[#D97706] border-[#D97706]/25",
@@ -58,6 +63,8 @@ export function orderStatusLeftBorder(status: OrderStatus): string {
   switch (status) {
     case "DELIVERING":
       return "border-l-[#0077B6]"
+    case "PENDING_APPROVAL":
+      return "border-l-[#6366F1]"
     case "REVISED_PENDING":
       return "border-l-[#00A896]"
     case "DELIVERED":
@@ -75,6 +82,8 @@ export function orderStatusCardInteractive(status: OrderStatus): string {
   switch (status) {
     case "DELIVERING":
       return "hover:bg-[#EFF6FF] hover:border-[#0077B6]/55 hover:border-l-[#00529B] active:bg-[#DBEAFE]/80 active:border-[#00529B] active:border-l-[#00529B] focus-visible:outline-none focus-visible:bg-[#EFF6FF] focus-visible:border-[#00529B] focus-visible:border-l-[#00529B] focus-visible:ring-2 focus-visible:ring-[#00529B]/25"
+    case "PENDING_APPROVAL":
+      return "hover:bg-[#EEF2FF] hover:border-[#6366F1]/55 hover:border-l-[#4338CA] active:bg-[#E0E7FF]/80 active:border-[#4338CA] active:border-l-[#4338CA] focus-visible:outline-none focus-visible:bg-[#EEF2FF] focus-visible:border-[#4338CA] focus-visible:border-l-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#6366F1]/25"
     case "REVISED_PENDING":
       return "hover:bg-[#F0FDFA] hover:border-[#00A896]/60 hover:border-l-[#00897B] active:bg-[#CCFBF1]/70 active:border-[#00897B] active:border-l-[#00897B] focus-visible:outline-none focus-visible:bg-[#F0FDFA] focus-visible:border-[#00897B] focus-visible:border-l-[#00897B] focus-visible:ring-2 focus-visible:ring-[#00A896]/30"
     case "DELIVERED":
@@ -91,13 +100,13 @@ export function orderStatusCardInteractive(status: OrderStatus): string {
 export function orderStatusToBadge(status: OrderStatus): { variant: BadgeVariant; label: string } {
   switch (status) {
     case "PENDING_CONFIRM":
-      return { variant: "WARNING", label: "Chờ xác nhận" }
+      return { variant: "WARNING", label: "Chờ bạn duyệt mua" }
     case "OUT_OF_STOCK_BLOCKED":
       return { variant: "OUT_OF_STOCK", label: "Hết hàng" }
     case "PENDING_APPROVAL":
-      return { variant: "PENDING", label: "Chờ duyệt" }
+      return { variant: "PHARMACIST_PENDING", label: "Chờ dược sĩ duyệt" }
     case "REVISED_PENDING":
-      return { variant: "SUBSTITUTED", label: "Đơn mới chờ chốt" }
+      return { variant: "SUBSTITUTED", label: "Chờ bạn chốt đơn mới" }
     case "PICKING":
       return { variant: "SUBSTITUTED", label: "Đang chuẩn bị" }
     case "DELIVERING":

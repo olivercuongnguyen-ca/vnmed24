@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { AlertTriangle, Check, Info, MessageCircle } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ConfirmModal } from "../../components/ConfirmModal"
+import { ConfirmBottomSheet, ConfirmModal } from "../../components/ConfirmModal"
 import { DrugItemCard } from "../../components/DrugItemCard"
 import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
@@ -29,6 +29,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
     orders[0]
 
   const [swapDrug, setSwapDrug] = useState<DrugItem | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<DrugItem | null>(null)
   const [cancelModalOpen, setCancelModalOpen] = useState(false)
 
   const hasOutOfStock = order.items.some((item) => item.stockStatus === "OUT_OF_STOCK")
@@ -109,7 +110,7 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
                 key={item.id}
                 item={item}
                 canDelete={order.items.length > 1}
-                onDelete={() => removeDrugFromOrder(order.id, item.id)}
+                onDelete={() => setDeleteTarget(item)}
                 onOpenBrandSwap={item.brandOptions ? () => setSwapDrug(item) : undefined}
               />
             ))}
@@ -199,6 +200,26 @@ export function QuoteReviewScreen({ mode }: { mode: "4a" | "4b" }) {
         onClose={() => setSwapDrug(null)}
         onApply={(brand) => {
           if (swapDrug) swapDrugBrand(order.id, swapDrug.id, brand)
+        }}
+      />
+
+      {/* Delete Drug Confirmation Bottom Sheet */}
+      <ConfirmBottomSheet
+        open={Boolean(deleteTarget)}
+        title="Xóa thuốc khỏi đơn?"
+        description={
+          deleteTarget
+            ? `Bạn có chắc muốn xóa "${deleteTarget.name}" (${deleteTarget.quantityLabel}) khỏi đơn ${order.code}? Tổng tiền đơn hàng sẽ được cập nhật lại.`
+            : ""
+        }
+        cancelLabel="Giữ lại"
+        confirmLabel="Xóa thuốc"
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) {
+            removeDrugFromOrder(order.id, deleteTarget.id)
+          }
+          setDeleteTarget(null)
         }}
       />
 

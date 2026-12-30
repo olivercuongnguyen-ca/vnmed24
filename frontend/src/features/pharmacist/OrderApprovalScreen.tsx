@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { ArrowLeftRight, Minus, Plus, Trash2 } from "lucide-react"
 import { motion } from "framer-motion"
+import { ConfirmBottomSheet } from "../../components/ConfirmModal"
 import { RejectReasonBottomSheet } from "../../components/RejectReasonBottomSheet"
 import { StatusBadge } from "../../components/StatusBadge"
 import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { calcOrderTotal, formatVnd } from "../../mocks/demoData"
+import type { DrugItem } from "../../types/pharmacy"
 import { SubstitutePickerSheet } from "./SubstitutePickerSheet"
 
 export function OrderApprovalScreen() {
@@ -29,6 +31,7 @@ export function OrderApprovalScreen() {
   const [note, setNote] = useState(order.revisionNote ?? "")
   const [rejectOpen, setRejectOpen] = useState(false)
   const [pickerDrugId, setPickerDrugId] = useState<string | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<DrugItem | null>(null)
 
   const total = calcOrderTotal(order)
   const pickerDrug = order.items.find((i) => i.id === pickerDrugId) ?? null
@@ -195,7 +198,7 @@ export function OrderApprovalScreen() {
                         type="button"
                         whileTap={{ scale: 0.94 }}
                         disabled={order.items.length <= 1}
-                        onClick={() => removeDrugFromOrder(order.id, item.id)}
+                        onClick={() => setDeleteTarget(item)}
                         aria-label={`Xóa ${item.name}`}
                         className="h-9 px-3 rounded-xl bg-white border border-[#FECACA] text-[#DC2626] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                       >
@@ -317,6 +320,25 @@ export function OrderApprovalScreen() {
         onConfirm={(reason) => {
           setRejectOpen(false)
           rejectOrderPharmacist(order.id, reason)
+        }}
+      />
+
+      <ConfirmBottomSheet
+        open={Boolean(deleteTarget)}
+        title="Xóa thuốc khỏi đơn?"
+        description={
+          deleteTarget
+            ? `Bạn có chắc muốn xóa "${deleteTarget.name}" (${deleteTarget.quantityLabel}) khỏi đơn ${order.code}? Tổng thanh toán sẽ được tính lại.`
+            : ""
+        }
+        cancelLabel="Giữ lại"
+        confirmLabel="Xóa thuốc"
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) {
+            removeDrugFromOrder(order.id, deleteTarget.id)
+          }
+          setDeleteTarget(null)
         }}
       />
     </div>

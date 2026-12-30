@@ -9,6 +9,7 @@ import { TopHeader } from "./components/TopHeader"
 import { DemoAppProvider, useDemoApp } from "./context/DemoAppContext"
 import { LoginScreen } from "./features/auth/LoginScreen"
 import { AiRagChatScreen } from "./features/buyer/AiRagChatScreen"
+import { BuyerChatInboxScreen } from "./features/buyer/BuyerChatInboxScreen"
 import { BuyerChatScreen } from "./features/buyer/BuyerChatScreen"
 import { BuyerHomeScreen } from "./features/buyer/BuyerHomeScreen"
 import { BuyerOrdersScreen } from "./features/buyer/BuyerOrdersScreen"
@@ -61,6 +62,8 @@ function ScreenRouter() {
         return <OrderTrackingScreen />
       case "buyer-ai-rag":
         return <AiRagChatScreen />
+      case "buyer-chat-list":
+        return <BuyerChatInboxScreen />
       case "buyer-chat-9a":
         return <BuyerChatScreen mode="9a" />
       case "buyer-chat-9b":

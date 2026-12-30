@@ -6,7 +6,7 @@ import { AiScanSkeleton } from "../../components/AiScanSkeleton"
 import { AppIcon } from "../../components/AppIcon"
 
 export function CameraScanScreen() {
-  const { goBack, navigate, showToast } = useDemoApp()
+  const { goBack, navigate, showToast, pushNotification } = useDemoApp()
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [flashOn, setFlashOn] = useState(false)
   const [scenario, setScenario] = useState<"4a" | "4b">("4a")
@@ -17,8 +17,26 @@ export function CameraScanScreen() {
     window.setTimeout(() => {
       setScanning(false)
       if (mode === "4a") {
+        pushNotification({
+          role: "buyer",
+          kind: "ai_confirm",
+          title: "AI đã đọc xong đơn #VN-2026-089",
+          message:
+            "Hệ thống AI đã trích xuất đơn thuốc. Mời bạn kiểm tra báo giá và xác nhận mua.",
+          orderId: "order-089",
+          targetScreen: "buyer-quote-4a",
+        })
         navigate("buyer-quote-4a", "order-089")
       } else {
+        pushNotification({
+          role: "buyer",
+          kind: "ai_confirm",
+          title: "AI phát hiện đơn #VN-2026-092 có thuốc hết hàng",
+          message:
+            "Đơn có thuốc tạm hết trong kho. Bạn có thể chat với Dược sĩ hoặc bỏ thuốc để xác nhận.",
+          orderId: "order-092",
+          targetScreen: "buyer-quote-4b",
+        })
         navigate("buyer-quote-4b", "order-092")
       }
     }, 1250)

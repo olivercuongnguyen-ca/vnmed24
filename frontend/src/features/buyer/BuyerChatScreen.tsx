@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from "react"
 import {
   AlertTriangle,
   BadgeCheck,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   FileText,
+  Lock,
+  RotateCcw,
   Send,
   Sparkles,
 } from "lucide-react"
@@ -14,14 +17,22 @@ import { ConfirmBottomSheet } from "../../components/ConfirmModal"
 import { StatusBadge } from "../../components/StatusBadge"
 import { SubHeader } from "../../components/TopHeader"
 import { useDemoApp } from "../../context/DemoAppContext"
-import { calcOrderSubtotal, calcOrderTotal, formatVnd } from "../../mocks/demoData"
+import {
+  CLOSED_CHAT_HISTORIES,
+  calcOrderSubtotal,
+  calcOrderTotal,
+  formatVnd,
+} from "../../mocks/demoData"
 
 export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
   const {
     orders,
+    activeOrderId,
     chatMessages,
     sendChatMessage,
     goBack,
+    navigate,
+    reorderCancelledOrder,
     setOriginalRxOpen,
     simulatePharmacistSendRevised,
     confirmOrder,
@@ -29,7 +40,18 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
     showToast,
   } = useDemoApp()
 
-  const order = orders.find((o) => o.id === "order-092") ?? orders[0]
+  const order =
+    orders.find((o) => o.id === activeOrderId) ??
+    orders.find((o) => o.id === "order-092") ??
+    orders[0]
+  const closedMeta = CLOSED_CHAT_HISTORIES[order.id]
+  const isClosed =
+    Boolean(closedMeta) ||
+    (order.status !== "OUT_OF_STOCK_BLOCKED" && order.status !== "REVISED_PENDING")
+  const isCancelled = order.status === "CANCELLED" || order.status === "REJECTED"
+  const pharmacistName = closedMeta?.pharmacistName ?? "Dược sĩ Lan Anh"
+  const displayMessages = closedMeta ? closedMeta.messages : chatMessages
+
   const [input, setInput] = useState("")
   const [pinnedExpanded, setPinnedExpanded] = useState(true)
   const [cancelOpen, setCancelOpen] = useState(false)
@@ -40,7 +62,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
       top: scrollRef.current.scrollHeight,
       behavior: "smooth",
     })
-  }, [chatMessages])
+  }, [displayMessages.length, order.id])
 
   const subtotal = calcOrderSubtotal(order)
   const total = calcOrderTotal(order)
@@ -55,7 +77,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
     <div className="flex-1 min-h-0 flex flex-col bg-[#F4F8FB] overflow-hidden">
       {/* Top Chat Header */}
       <SubHeader
-        title="Dược sĩ Lan Anh"
+        title={pharmacistName}
         subtitle={order.code}
         subtitleMono
         onBack={goBack}
@@ -63,10 +85,12 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
           <div className="relative shrink-0">
             <img
               src="/assets/pharmacist-avatar.png"
-              alt="Dược sĩ Lan Anh"
+              alt={pharmacistName}
               className="w-9 h-9 rounded-full object-cover border border-[#E2E8F0]"
             />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-white absolute bottom-0 right-0" />
+            {!isClosed && (
+              <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-white absolute bottom-0 right-0" />
+            )}
           </div>
         }
         rightSlot={
@@ -82,8 +106,30 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         }
       />
 
+      {/* Closed conversation info banner */}
+      {isClosed && (
+        <div className="shrink-0 bg-slate-100/95 border-b border-slate-200/80 py-2">
+          <div className="app-container-narrow px-4 flex items-center justify-between gap-2 text-[12px]">
+            <span className="inline-flex items-center gap-1.5 text-slate-600 font-medium min-w-0 truncate">
+              <Lock className="w-3.5 h-3.5 shrink-0 text-slate-500" />
+              <span className="truncate">Hội thoại đã hỗ trợ xong &amp; đã đóng</span>
+            </span>
+            {isCancelled ? (
+              <span className="shrink-0 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 text-[10.5px] font-semibold">
+                Đã hủy đơn
+              </span>
+            ) : (
+              <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-[10.5px] font-semibold">
+                <CheckCircle2 className="w-3 h-3 shrink-0" />
+                <span>Đã chốt đơn</span>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* 9B: Sticky Pinned REVISED Order Card */}
-      {mode === "9b" && (
+      {!isClosed && mode === "9b" && (
         <motion.section
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -183,7 +229,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
       >
         <div className="app-container-narrow px-4 pt-3.5 flex flex-col gap-3.5">
         {/* 9A: Out-of-stock summary card */}
-        {mode === "9a" && (
+        {!isClosed && mode === "9a" && (
           <article className="bg-white rounded-[18px] border border-[#FECACA] overflow-hidden shadow-card shrink-0">
             <header className="bg-[#FEF2F2]/80 px-3.5 py-2 border-b border-[#FECACA] flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -242,7 +288,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         )}
 
         {/* Messages */}
-        {chatMessages.map((msg) => {
+        {displayMessages.map((msg) => {
           const isBuyer = msg.sender === "buyer"
           return (
             <motion.div
@@ -255,7 +301,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
               {!isBuyer && (
                 <img
                   src="/assets/pharmacist-avatar.png"
-                  alt="Dược sĩ Lan Anh"
+                  alt={pharmacistName}
                   className="w-7 h-7 rounded-full object-cover border border-[#E2E8F0] shrink-0"
                 />
               )}
@@ -280,7 +326,7 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         })}
 
         {/* Demo trigger from 9A -> 9B */}
-        {mode === "9a" && (
+        {!isClosed && mode === "9a" && (
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
@@ -294,41 +340,72 @@ export function BuyerChatScreen({ mode }: { mode: "9a" | "9b" }) {
         </div>
       </main>
 
-      {/* Pinned Bottom Input Bar */}
-      <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            handleSend()
-          }}
-          className="app-container-narrow px-3 flex items-center gap-2"
-        >
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.92 }}
-            onClick={() => showToast("Đã đính kèm ảnh đơn thuốc mẫu (Demo)")}
-            aria-label="Chụp hoặc đính kèm ảnh"
-            className="w-9 h-9 rounded-full bg-[#F0FDFA] hover:bg-[#00A896]/15 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+      {/* Pinned Bottom Bar: Input (active) or Read-only status (closed) */}
+      {isClosed ? (
+        <footer className="shrink-0 bg-white border-t border-slate-200/80 py-3 pb-[calc(0.875rem+env(safe-area-inset-bottom))] z-30">
+          <div className="app-container-narrow px-4 flex flex-col items-center gap-2">
+            <p className="text-[12px] text-[#5B697E] text-center">
+              Đoạn chat này đã đóng. Bạn đang xem lại lịch sử tư vấn.
+            </p>
+            {isCancelled ? (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => reorderCancelledOrder(order.id)}
+                className="w-full h-10 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-4 h-4 shrink-0" />
+                <span>Đặt lại đơn này</span>
+              </motion.button>
+            ) : (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => navigate("buyer-tracking-4d", order.id)}
+                className="w-full h-10 rounded-xl bg-[#F4F8FB] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#00529B] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>Xem chi tiết đơn hàng</span>
+              </motion.button>
+            )}
+          </div>
+        </footer>
+      ) : (
+        <footer className="shrink-0 bg-white border-t border-slate-100 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] z-30">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              handleSend()
+            }}
+            className="app-container-narrow px-3 flex items-center gap-2"
           >
-            <AppIcon name="camera" size={20} />
-          </motion.button>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Nhắn tin cho Dược sĩ..."
-            className="flex-1 h-10 rounded-full border border-[#E2E8F0] bg-[#F4F8FB] px-4 text-[13.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
-          />
-          <motion.button
-            type="submit"
-            whileTap={{ scale: 0.92 }}
-            aria-label="Gửi tin nhắn"
-            className="w-10 h-10 rounded-full bg-[#00A896] hover:bg-[#00897B] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-xs"
-          >
-            <Send className="w-4 h-4" />
-          </motion.button>
-        </form>
-      </footer>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={() => showToast("Đã đính kèm ảnh đơn thuốc mẫu (Demo)")}
+              aria-label="Chụp hoặc đính kèm ảnh"
+              className="w-9 h-9 rounded-full bg-[#F0FDFA] hover:bg-[#00A896]/15 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            >
+              <AppIcon name="camera" size={20} />
+            </motion.button>
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Nhắn tin cho Dược sĩ..."
+              className="flex-1 h-10 rounded-full border border-[#E2E8F0] bg-[#F4F8FB] px-4 text-[13.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
+            />
+            <motion.button
+              type="submit"
+              whileTap={{ scale: 0.92 }}
+              aria-label="Gửi tin nhắn"
+              className="w-10 h-10 rounded-full bg-[#00A896] hover:bg-[#00897B] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-xs"
+            >
+              <Send className="w-4 h-4" />
+            </motion.button>
+          </form>
+        </footer>
+      )}
 
       <ConfirmBottomSheet
         open={cancelOpen}

@@ -1,4 +1,5 @@
 import type {
+  AppNotification,
   BrandOption,
   ChatMessage,
   DemoAccount,
@@ -314,6 +315,54 @@ export function createInitialOrders(): Order[] {
           stockStatus: "IN_STOCK",
           brandOptions: PARACETAMOL_BRANDS,
           selectedBrandId: "brand-hapacol",
+        },
+      ],
+    },
+    {
+      id: "order-087",
+      code: "#VN-2026-087",
+      customerName: "Nguyễn Văn Minh",
+      customerPhone: "0912 345 678",
+      customerAddress: "45 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM",
+      distanceKm: 1.2,
+      createdAt: "Hôm nay, 09:50",
+      waitTimeLabel: "15 phút trước",
+      summaryLabel: "2 thuốc • Zinnat 500mg, Oresol 245",
+      status: "PENDING_APPROVAL",
+      shippingFee: FIXED_SHIPPING_FEE,
+      sourceFileName: "Don_Ho_Hap_087.jpg",
+      items: [
+        {
+          id: "item-087-1",
+          name: "Zinnat 500mg",
+          activeIngredient: "Cefuroxim 500mg",
+          dosage: "1 viên × 2 lần/ngày sau ăn",
+          quantity: 10,
+          unitLabel: "viên",
+          unitPrice: 22000,
+          quantityLabel: "SL: 10 viên",
+          packagingLabel: "Hộp 10 viên GSK",
+          category: "Kháng sinh",
+          price: 220000,
+          stockCount: 32,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
+        },
+        {
+          id: "item-087-2",
+          name: "Oresol 245 bù điện giải",
+          activeIngredient: "Glucose + Natri clorid",
+          dosage: "Pha 1 gói với 200ml nước đun sôi để nguội",
+          quantity: 10,
+          unitLabel: "gói",
+          unitPrice: 4200,
+          quantityLabel: "SL: 10 gói",
+          packagingLabel: "Hộp 20 gói",
+          category: "Tiêu hóa",
+          price: 42000,
+          stockCount: 58,
+          stockUnit: "hộp",
+          stockStatus: "IN_STOCK",
         },
       ],
     },
@@ -760,6 +809,145 @@ export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
     time: "10:32",
   },
 ]
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: "notif-b-1",
+    role: "buyer",
+    kind: "pharmacist_confirm",
+    title: "Dược sĩ nhờ bạn xác nhận đơn #VN-2026-092",
+    message:
+      "Dược sĩ Lan Anh đã kiểm tra kho và đề xuất đổi Alpha Choay sang Serratiopeptidase 10mg. Mời bạn xem và xác nhận chốt đơn.",
+    orderId: "order-092",
+    targetScreen: "buyer-chat-9a",
+    time: "2 phút trước",
+    read: false,
+  },
+  {
+    id: "notif-b-2",
+    role: "buyer",
+    kind: "ai_confirm",
+    title: "AI đã đọc xong đơn #VN-2026-089",
+    message:
+      "Hệ thống AI đã trích xuất đủ 2 thuốc còn hàng (275.000đ). Mời bạn kiểm tra báo giá và xác nhận mua.",
+    orderId: "order-089",
+    targetScreen: "buyer-quote-4a",
+    time: "5 phút trước",
+    read: false,
+  },
+  {
+    id: "notif-b-3",
+    role: "buyer",
+    kind: "delivery",
+    title: "Đơn #VN-2026-084 đang trên đường giao",
+    message:
+      "Shipper Phạm Hùng đang giao đơn Tim mạch định kỳ, dự kiến tới trong 10–15 phút.",
+    orderId: "order-084",
+    targetScreen: "buyer-tracking-4d",
+    time: "15 phút trước",
+    read: true,
+  },
+  {
+    id: "notif-p-1",
+    role: "pharmacist",
+    kind: "pharmacist_task",
+    title: "Đơn #VN-2026-092 cần tư vấn đổi thuốc",
+    message: "Khách Nguyễn Văn Minh có thuốc Alpha Choay 4.2mg hết hàng đang chờ tư vấn.",
+    orderId: "order-092",
+    targetScreen: "pharmacist-consult-10",
+    time: "2 phút trước",
+    read: false,
+  },
+  {
+    id: "notif-p-2",
+    role: "pharmacist",
+    kind: "pharmacist_task",
+    title: "Đơn #VN-2026-087 chờ duyệt đi ship",
+    message:
+      "Khách Nguyễn Văn Minh đã xác nhận mua 2 thuốc. Vui lòng kiểm duyệt để bàn giao Shipper.",
+    orderId: "order-087",
+    targetScreen: "pharmacist-approval-7",
+    time: "12 phút trước",
+    read: false,
+  },
+  {
+    id: "notif-s-1",
+    role: "shipper",
+    kind: "delivery",
+    title: "Chuyến giao #VN-2026-084 đang hoạt động",
+    message: "Giao đến 45 Lê Lợi, Q.1 (Nguyễn Văn Minh) • COD 420.000đ.",
+    orderId: "order-084",
+    targetScreen: "shipper-delivery",
+    time: "10 phút trước",
+    read: false,
+  },
+]
+
+export const CLOSED_CHAT_HISTORIES: Record<
+  string,
+  { pharmacistName: string; closedAt: string; messages: ChatMessage[] }
+> = {
+  "order-084": {
+    pharmacistName: "DS. Trần Thị Lan",
+    closedAt: "Hôm nay, 09:42",
+    messages: [
+      {
+        id: "hist-084-1",
+        sender: "buyer",
+        text: "Chào dược sĩ, đơn Tim mạch định kỳ của bố em lần này uống thuốc huyết áp lúc sáng hay tối thì tốt hơn ạ?",
+        time: "09:34",
+      },
+      {
+        id: "hist-084-2",
+        sender: "pharmacist",
+        text: "Chào Minh, với đơn #VN-2026-084 thuốc huyết áp nên uống cố định vào buổi sáng sau ăn nhẹ khoảng 30 phút để ổn định huyết áp cả ngày nhé.",
+        time: "09:36",
+      },
+      {
+        id: "hist-084-3",
+        sender: "buyer",
+        text: "Dạ em hiểu rồi ạ, kho đủ cả 3 loại thuốc luôn phải không dược sĩ?",
+        time: "09:39",
+      },
+      {
+        id: "hist-084-4",
+        sender: "pharmacist",
+        text: "Dạ kho nội bộ VNMED24 có đủ cả 3 thuốc chuẩn GPP. Mình đã xác nhận đơn và bàn giao Shipper Phạm Hùng giao trong 15 phút, cảm ơn Minh nhé!",
+        time: "09:41",
+      },
+    ],
+  },
+  "order-081": {
+    pharmacistName: "Dược sĩ Lan Anh",
+    closedAt: "Hôm qua, 18:22",
+    messages: [
+      {
+        id: "hist-081-1",
+        sender: "buyer",
+        text: "Dược sĩ ơi, Panadol Extra có uống chung với viên sủi Vitamin C 1000mg được không ạ?",
+        time: "18:16",
+      },
+      {
+        id: "hist-081-2",
+        sender: "pharmacist",
+        text: "Chào Minh, bạn có thể dùng cả hai nhưng nên uống Vitamin C vào buổi sáng sau ăn và giãn cách với Panadol Extra khoảng 1–2 giờ để tránh kích ứng dạ dày nhé.",
+        time: "18:18",
+      },
+      {
+        id: "hist-081-3",
+        sender: "buyer",
+        text: "Dạ em cảm ơn, ở nhà em vừa kiểm tra lại còn vỉ thuốc hạ sốt nên để hôm sau em đặt lại đơn này sau nhé ạ.",
+        time: "18:20",
+      },
+      {
+        id: "hist-081-4",
+        sender: "pharmacist",
+        text: "Dạ vâng, VNMED24 đã hỗ trợ hủy miễn phí đơn #VN-2026-081. Khi nào cần bạn có thể vào mục Đặt lại đơn bất cứ lúc nào nhé!",
+        time: "18:22",
+      },
+    ],
+  },
+}
 
 export const INITIAL_RAG_MESSAGES: RagMessage[] = [
   {

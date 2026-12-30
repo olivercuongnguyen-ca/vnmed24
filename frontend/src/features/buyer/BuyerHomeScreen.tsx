@@ -53,7 +53,7 @@ export function BuyerHomeScreen() {
                 Xin chào, Minh
               </h1>
               <p className="text-[12px] md:text-[13px] text-white/85 mt-0.5 truncate">
-                Chăm sóc sức khỏe gia đình cùng VNMED24
+                Nhà thuốc số chuẩn GPP 24/7
               </p>
             </div>
 

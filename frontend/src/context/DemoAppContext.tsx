@@ -1,8 +1,9 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import type { ReactNode } from "react"
 import {
   ALPHA_CHOAY_SUBSTITUTES,
   INITIAL_CHAT_MESSAGES,
+  INITIAL_NOTIFICATIONS,
   INITIAL_RAG_MESSAGES,
   INITIAL_RETURNS,
   INVENTORY_ITEMS,
@@ -12,6 +13,7 @@ import {
   createInitialOrders,
 } from "../mocks/demoData"
 import type {
+  AppNotification,
   BrandOption,
   BuyerOrderFilter,
   ChatMessage,
@@ -47,6 +49,12 @@ interface DemoAppContextValue {
   successModal: SuccessModalPayload | null
   originalRxOpen: boolean
   toastMessage: string | null
+  hasUnreadBuyerChat: boolean
+  hasUnreadPharmacistChat: boolean
+  notifications: AppNotification[]
+  pushNotification: (payload: Omit<AppNotification, "id" | "time" | "read">) => void
+  markNotificationRead: (id: string) => void
+  markAllNotificationsRead: (forRole?: UserRole) => void
   loginAs: (role: UserRole) => void
   switchRole: (role: UserRole) => void
   logout: () => void
@@ -120,6 +128,49 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
   const [successModal, setSuccessModal] = useState<SuccessModalPayload | null>(null)
   const [originalRxOpen, setOriginalRxOpen] = useState<boolean>(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const [hasUnreadBuyerChat, setHasUnreadBuyerChat] = useState<boolean>(true)
+  const [hasUnreadPharmacistChat, setHasUnreadPharmacistChat] = useState<boolean>(true)
+  const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS)
+
+  const pushNotification = useCallback(
+    (payload: Omit<AppNotification, "id" | "time" | "read">) => {
+      setNotifications((prev) => [
+        {
+          ...payload,
+          id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          time: nowTimeLabel(),
+          read: false,
+        },
+        ...prev,
+      ])
+    },
+    []
+  )
+
+  const markNotificationRead = useCallback((id: string) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    )
+  }, [])
+
+  const markAllNotificationsRead = useCallback(
+    (forRole?: UserRole) => {
+      const targetRole = forRole ?? role
+      setNotifications((prev) =>
+        prev.map((n) => (n.role === targetRole ? { ...n, read: true } : n))
+      )
+    },
+    [role]
+  )
+
+  useEffect(() => {
+    if (screen === "buyer-chat-9a" || screen === "buyer-chat-9b") {
+      setHasUnreadBuyerChat(false)
+    }
+    if (screen === "pharmacist-consult-10" || screen === "pharmacist-chat-11") {
+      setHasUnreadPharmacistChat(false)
+    }
+  }, [screen])
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg)
@@ -364,8 +415,16 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         total,
         shippingFee: target.shippingFee,
       })
+      pushNotification({
+        role: "pharmacist",
+        kind: "pharmacist_task",
+        title: `Đơn ${target.code} chờ duyệt đi ship`,
+        message: `Khách ${target.customerName} đã xác nhận mua. Vui lòng kiểm duyệt để bàn giao Shipper.`,
+        orderId: target.id,
+        targetScreen: "pharmacist-approval-7",
+      })
     },
-    [orders]
+    [orders, pushNotification]
   )
 
   const cancelOrder = useCallback(
@@ -444,6 +503,11 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         time: nowTimeLabel(),
       },
     ])
+    if (sender === "pharmacist") {
+      setHasUnreadBuyerChat(true)
+    } else {
+      setHasUnreadPharmacistChat(true)
+    }
   }, [])
 
   const publishRevisedOrder = useCallback(
@@ -488,6 +552,16 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
         })
       )
       setRevisedOrderSent(true)
+      setHasUnreadBuyerChat(true)
+      const targetOrder = orders.find((o) => o.id === orderId)
+      pushNotification({
+        role: "buyer",
+        kind: "pharmacist_confirm",
+        title: `Dược sĩ đã duyệt & điều chỉnh đơn ${targetOrder?.code ?? "#VN-2026-092"}`,
+        message: `Đã đổi thuốc sang ${substitute.name}. Nhờ bạn kiểm tra lại giá và xác nhận chốt đơn.`,
+        orderId,
+        targetScreen: "buyer-chat-9b",
+      })
       setChatMessages((prev) => [
         ...prev,
         {
@@ -499,7 +573,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       ])
       showToast("Đã gửi đơn mới (REVISED) vào chat khách hàng")
     },
-    [showToast]
+    [orders, pushNotification, showToast]
   )
 
   const simulatePharmacistSendRevised = useCallback(() => {
@@ -516,6 +590,7 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
 
   const approveOrderPharmacist = useCallback(
     (orderId: string) => {
+      const targetOrder = orders.find((o) => o.id === orderId)
       setOrders((prev) =>
         prev.map((order) =>
           order.id === orderId ? { ...order, status: "PICKING" } : order
@@ -523,11 +598,19 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       )
       setShipperOrderId(orderId)
       setShipperStep("PICKED_UP")
+      pushNotification({
+        role: "buyer",
+        kind: "order_approved",
+        title: `Dược sĩ đã duyệt đơn ${targetOrder?.code ?? ""}`.trim(),
+        message: "Đơn thuốc đã được Dược sĩ kiểm duyệt và chuyển kho chuẩn bị giao cho Shipper.",
+        orderId,
+        targetScreen: "buyer-tracking-4d",
+      })
       showToast("Đã duyệt bán & đẩy chuyến giao cho Shipper")
       setNavDirection(-1)
       setScreen("pharmacist-queue")
     },
-    [showToast]
+    [orders, pushNotification, showToast]
   )
 
   const rejectOrderPharmacist = useCallback(
@@ -564,16 +647,25 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
 
   const requestRequotePharmacist = useCallback(
     (orderId: string) => {
+      const targetOrder = orders.find((o) => o.id === orderId)
       setOrders((prev) =>
         prev.map((order) =>
           order.id === orderId ? { ...order, status: "REVISED_PENDING" } : order
         )
       )
+      pushNotification({
+        role: "buyer",
+        kind: "pharmacist_confirm",
+        title: `Dược sĩ nhờ bạn xác nhận lại đơn ${targetOrder?.code ?? ""}`.trim(),
+        message: "Đơn thuốc có cập nhật báo giá mới từ Dược sĩ, mời bạn xem và xác nhận.",
+        orderId,
+        targetScreen: "buyer-quote-4a",
+      })
       showToast("Đã gửi yêu cầu xác nhận lại giá cho khách hàng")
       setNavDirection(-1)
       setScreen("pharmacist-queue")
     },
-    [showToast]
+    [orders, pushNotification, showToast]
   )
 
   const advanceShipperStep = useCallback(
@@ -698,6 +790,9 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     setReturns(INITIAL_RETURNS)
     setSuccessModal(null)
     setOriginalRxOpen(false)
+    setHasUnreadBuyerChat(true)
+    setHasUnreadPharmacistChat(true)
+    setNotifications(INITIAL_NOTIFICATIONS)
     setHistory([])
     setNavDirection(-1)
     setScreen(defaultHomeForRole(role))
@@ -730,6 +825,12 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       successModal,
       originalRxOpen,
       toastMessage,
+      hasUnreadBuyerChat,
+      hasUnreadPharmacistChat,
+      notifications,
+      pushNotification,
+      markNotificationRead,
+      markAllNotificationsRead,
       loginAs,
       switchRole,
       logout,
@@ -782,6 +883,12 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
       successModal,
       originalRxOpen,
       toastMessage,
+      hasUnreadBuyerChat,
+      hasUnreadPharmacistChat,
+      notifications,
+      pushNotification,
+      markNotificationRead,
+      markAllNotificationsRead,
       loginAs,
       switchRole,
       logout,

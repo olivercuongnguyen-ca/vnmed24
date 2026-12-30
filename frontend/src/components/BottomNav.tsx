@@ -16,8 +16,15 @@ const HIDE_BOTTOM_NAV: ScreenId[] = [
 ]
 
 export function BottomNav() {
-  const { role, screen, navigate, revisedOrderSent, setInventoryFilter, setBuyerOrderFilter } =
-    useDemoApp()
+  const {
+    role,
+    screen,
+    navigate,
+    setInventoryFilter,
+    setBuyerOrderFilter,
+    hasUnreadBuyerChat,
+    hasUnreadPharmacistChat,
+  } = useDemoApp()
 
   if (HIDE_BOTTOM_NAV.includes(screen)) return null
 
@@ -39,7 +46,7 @@ export function BottomNav() {
         id: "pharmacist-consult-10",
         label: "Tư vấn",
         icon: "chat",
-        badge: true,
+        badge: hasUnreadPharmacistChat,
         matchScreens: ["pharmacist-consult-10"],
       },
       {
@@ -94,7 +101,10 @@ export function BottomNav() {
                     variant={active ? "default" : "muted"}
                   />
                   {item.badge && (
-                    <span className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-1" />
+                    <span
+                      data-testid="pharmacist-consult-unread-dot"
+                      className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-1"
+                    />
                   )}
                 </span>
                 <span
@@ -126,6 +136,7 @@ export function BottomNav() {
     screen === "buyer-quote-4a" ||
     screen === "buyer-quote-4b" ||
     screen === "buyer-tracking-4d"
+  const buyerIsChat = screen === "buyer-chat-list"
   const buyerIsProfile = screen === "buyer-profile"
 
   return (
@@ -191,16 +202,25 @@ export function BottomNav() {
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
-          onClick={() =>
-            navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", "order-092")
-          }
-          className="relative flex flex-col items-center gap-1 py-1 text-on-surface-muted hover:text-secondary cursor-pointer"
+          onClick={() => navigate("buyer-chat-list")}
+          className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+            buyerIsChat
+              ? "text-secondary bg-secondary-container/75"
+              : "text-on-surface-muted hover:text-secondary"
+          }`}
         >
           <span className="relative inline-flex">
-            <AppIcon name="chat" size={24} variant="muted" />
-            <span className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-0.5" />
+            <AppIcon name="chat" size={24} variant={buyerIsChat ? "default" : "muted"} />
+            {hasUnreadBuyerChat && (
+              <span
+                data-testid="buyer-chat-unread-dot"
+                className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-0.5"
+              />
+            )}
           </span>
-          <span className="text-[11px] leading-none font-medium">Chat</span>
+          <span className={`text-[11px] leading-none ${buyerIsChat ? "font-bold" : "font-medium"}`}>
+            Chat
+          </span>
         </motion.button>
 
         <motion.button

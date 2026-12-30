@@ -10,6 +10,7 @@ export type ScreenId =
   | "buyer-quote-4b"
   | "buyer-tracking-4d"
   | "buyer-ai-rag"
+  | "buyer-chat-list"
   | "buyer-chat-9a"
   | "buyer-chat-9b"
   | "pharmacist-queue"
@@ -26,7 +27,32 @@ export type StockStatus = "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK" | "SUBSTITUT
 
 export type InventoryFilter = "all" | "alerts" | "in_stock"
 
-export type BuyerOrderFilter = "all" | "pending" | "delivering" | "delivered" | "cancelled"
+export type BuyerOrderFilter =
+  | "all"
+  | "buyer_confirm"
+  | "pharmacist_approval"
+  | "delivering"
+  | "delivered"
+  | "cancelled"
+
+export type NotificationKind =
+  | "ai_confirm"
+  | "pharmacist_confirm"
+  | "order_approved"
+  | "delivery"
+  | "pharmacist_task"
+
+export interface AppNotification {
+  id: string
+  role: UserRole
+  kind: NotificationKind
+  title: string
+  message: string
+  orderId?: string
+  targetScreen: ScreenId
+  time: string
+  read: boolean
+}
 
 export type ConsultStage = "URGENT" | "IN_PROGRESS" | "COMPLETED"
 

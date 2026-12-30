@@ -89,7 +89,7 @@ function MenuRow({
 }
 
 export function BuyerProfileScreen() {
-  const { navigate, switchRole, logout, showToast, revisedOrderSent } = useDemoApp()
+  const { navigate, switchRole, logout, showToast } = useDemoApp()
   const account = DEMO_ACCOUNTS.buyer
 
   const [activeSheet, setActiveSheet] = useState<ProfileSheet>(null)
@@ -175,9 +175,7 @@ export function BuyerProfileScreen() {
               iconBg="#CCFBF1"
               icon={<AppIcon name="chat" size={20} />}
               title="Chat với dược sĩ"
-              onClick={() =>
-                navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", "order-092")
-              }
+              onClick={() => navigate("buyer-chat-list")}
             />
             <MenuRow
               iconBg="#DBEAFE"

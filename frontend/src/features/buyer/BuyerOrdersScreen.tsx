@@ -1,5 +1,13 @@
 import { useEffect, useRef } from "react"
-import { ClipboardPlus, Pill, RotateCcw } from "lucide-react"
+import {
+  AlertCircle,
+  ChevronRight,
+  ClipboardPlus,
+  Pill,
+  RotateCcw,
+  Sparkles,
+  Stethoscope,
+} from "lucide-react"
 import { motion } from "framer-motion"
 import { useDemoApp } from "../../context/DemoAppContext"
 import { calcOrderTotal, formatVnd } from "../../mocks/demoData"
@@ -29,16 +37,27 @@ export function BuyerOrdersScreen() {
   }, [filter])
 
   const buyerOrders = orders.filter((o) => o.customerName === "Nguyễn Văn Minh")
+  const buyerConfirmCount = buyerOrders.filter(
+    (o) =>
+      o.status === "PENDING_CONFIRM" ||
+      o.status === "REVISED_PENDING" ||
+      o.status === "OUT_OF_STOCK_BLOCKED"
+  ).length
+  const pharmacistApprovalCount = buyerOrders.filter(
+    (o) => o.status === "PENDING_APPROVAL"
+  ).length
   const cancelledCount = buyerOrders.filter((o) => o.status === "CANCELLED").length
 
   const filtered = buyerOrders.filter((o) => {
-    if (filter === "pending") {
+    if (filter === "buyer_confirm") {
       return (
         o.status === "PENDING_CONFIRM" ||
-        o.status === "PENDING_APPROVAL" ||
         o.status === "OUT_OF_STOCK_BLOCKED" ||
         o.status === "REVISED_PENDING"
       )
+    }
+    if (filter === "pharmacist_approval") {
+      return o.status === "PENDING_APPROVAL"
     }
     if (filter === "delivering") {
       return o.status === "PICKING" || o.status === "DELIVERING"
@@ -54,10 +73,23 @@ export function BuyerOrdersScreen() {
 
   const tabs: { id: BuyerOrderFilter; label: string; count?: number }[] = [
     { id: "all", label: "Tất cả" },
-    { id: "pending", label: "Đang chờ" },
+    {
+      id: "buyer_confirm",
+      label: "Chờ bạn duyệt",
+      count: buyerConfirmCount > 0 ? buyerConfirmCount : undefined,
+    },
+    {
+      id: "pharmacist_approval",
+      label: "Chờ dược sĩ",
+      count: pharmacistApprovalCount > 0 ? pharmacistApprovalCount : undefined,
+    },
     { id: "delivering", label: "Đang giao" },
     { id: "delivered", label: "Đã giao" },
-    { id: "cancelled", label: "Đã hủy", count: cancelledCount > 0 ? cancelledCount : undefined },
+    {
+      id: "cancelled",
+      label: "Đã hủy",
+      count: cancelledCount > 0 ? cancelledCount : undefined,
+    },
   ]
 
   return (
@@ -126,6 +158,44 @@ export function BuyerOrdersScreen() {
                     Xem tất cả đơn
                   </motion.button>
                 </>
+              ) : filter === "buyer_confirm" ? (
+                <>
+                  <div className="flex flex-col gap-1">
+                    <h2 className="text-[15px] font-bold text-[#1E293B]">
+                      Không có đơn nào đang chờ bạn duyệt mua
+                    </h2>
+                    <p className="text-[12.5px] leading-relaxed text-[#5B697E]">
+                      Đơn thuốc sau khi AI đọc xong hoặc được Dược sĩ điều chỉnh sẽ hiển thị tại đây để bạn xác nhận.
+                    </p>
+                  </div>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => setFilter("all")}
+                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-[#00A896]/40 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-bold transition-colors cursor-pointer"
+                  >
+                    Xem tất cả đơn
+                  </motion.button>
+                </>
+              ) : filter === "pharmacist_approval" ? (
+                <>
+                  <div className="flex flex-col gap-1">
+                    <h2 className="text-[15px] font-bold text-[#1E293B]">
+                      Không có đơn nào đang chờ Dược sĩ duyệt
+                    </h2>
+                    <p className="text-[12.5px] leading-relaxed text-[#5B697E]">
+                      Sau khi bạn bấm xác nhận đặt mua, đơn sẽ chuyển sang đây để Dược sĩ kiểm duyệt trước khi giao Shipper.
+                    </p>
+                  </div>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => setFilter("all")}
+                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-[#00A896]/40 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-bold transition-colors cursor-pointer"
+                  >
+                    Xem tất cả đơn
+                  </motion.button>
+                </>
               ) : (
                 <>
                   <div className="flex flex-col gap-1">
@@ -170,6 +240,41 @@ export function BuyerOrdersScreen() {
                   }
                 }
 
+                const pendingHint =
+                  order.status === "PENDING_CONFIRM"
+                    ? {
+                        className:
+                          "bg-[#FFFBEB] border-[#FDE68A]/80 text-[#B45309]",
+                        Icon: Sparkles,
+                        text: "AI đã đọc đơn • Chờ bạn duyệt mua",
+                        showArrow: true,
+                      }
+                    : order.status === "REVISED_PENDING"
+                    ? {
+                        className:
+                          "bg-[#F0FDFA] border-[#99F6E4]/80 text-[#00897B]",
+                        Icon: Stethoscope,
+                        text: "Dược sĩ đã sửa • Chờ bạn chốt đơn",
+                        showArrow: true,
+                      }
+                    : order.status === "OUT_OF_STOCK_BLOCKED"
+                    ? {
+                        className:
+                          "bg-[#FEF2F2] border-[#FECACA]/80 text-[#DC2626]",
+                        Icon: AlertCircle,
+                        text: "Hết thuốc • Chờ bạn đổi hoặc bỏ",
+                        showArrow: true,
+                      }
+                    : order.status === "PENDING_APPROVAL"
+                    ? {
+                        className:
+                          "bg-[#EEF2FF] border-[#C7D2FE]/80 text-[#4338CA]",
+                        Icon: Stethoscope,
+                        text: "Đã đặt mua • Chờ Dược sĩ duyệt giao",
+                        showArrow: false,
+                      }
+                    : null
+
                 const cardBody = (
                   <>
                     {/* Row 1: Order code + Pastel StatusBadge */}
@@ -194,6 +299,21 @@ export function BuyerOrdersScreen() {
                         </p>
                       </div>
                     </div>
+
+                    {/* Explicit clarity strip distinguishing buyer vs pharmacist pending step */}
+                    {pendingHint && (
+                      <div
+                        className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-[11.5px] font-medium leading-snug ${pendingHint.className}`}
+                      >
+                        <span className="inline-flex items-center gap-1.5 min-w-0">
+                          <pendingHint.Icon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{pendingHint.text}</span>
+                        </span>
+                        {pendingHint.showArrow && (
+                          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                        )}
+                      </div>
+                    )}
 
                     {/* Row 3: Footer (Updated time + Bold Medical Blue Total) */}
                     <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
