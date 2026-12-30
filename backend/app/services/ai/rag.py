@@ -180,7 +180,7 @@ BOUNDARY = "Tư vấn không tra giá, tồn kho hay tạo đơn. Hãy dùng m�
 class LocalRag:
     def prepare(self, payload: DrugQAInput) -> Prepared | DrugQAResult:
         q = retrieval.normalize_question(payload.query)
-        referral = answer_policy.referral(q)
+        referral = answer_policy.referral(q, payload.query)
         if referral == answer_policy.URGENT:
             return result("REFER_PHARMACIST",referral)
         if payload.order_id is not None or payload.order_drug_names or ORDER.search(q):
@@ -336,7 +336,9 @@ class LocalRag:
                     if multi:
                         intent += " — trả đủ các chủ đề, mỗi chủ đề một câu ngắn kèm trích dẫn riêng."
                     elif extra:
-                        intent += " — thêm chi tiết có căn cứ, mỗi câu chỉ một ý với trích dẫn riêng."
+                        intent += " — đúng hai câu, mỗi câu một ý có trích dẫn riêng, giữ điều kiện của từng ý."
+                    elif "storage" in required:
+                        intent += " — đúng một câu dưới 150 ký tự về một dạng thuốc có nhiệt độ rõ nhất, giữ đủ điều kiện của dạng đó, không dùng dấu chấm phẩy."
                     else:
                         intent += " — chỉ một ý chính, đúng một câu dưới 120 ký tự, kèm một câu trích nguyên văn liền mạch."
                 except consult.LunaUnavailable as exc:

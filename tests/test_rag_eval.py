@@ -42,7 +42,8 @@ def corpus():
     def add(key, name, topic="storage", extra=""):
         data = knowledge.Publication(
             ingredient=name, names=["Mẫu Lam"] if name == "Paracetamol" else [],
-            content=f"Mẫu giả lập [{key}] {extra}".strip(), topic=topic, verified=True)
+            content=("Paracetamol là thuốc mẫu trong bộ kiểm thử." if key == "use"
+                     else f"Mẫu giả lập [{key}] {extra}".strip()), topic=topic, verified=True)
         doc = knowledge.publish(draft, data, staff)["document_id"]
         with engine.connect() as db:
             row = db.execute(text("""
@@ -105,7 +106,12 @@ def test_rag_case(case, corpus, monkeypatch):
         assert (content in result.answer) == (key in actual)
     for i, citation in enumerate(result.citations, 1):
         assert citation.page_ref == "P5"
-        assert f"[{i}]\n{corpus[citation.chunk_id][1]}" in result.answer
+        if case.get("definition"):
+            # Definitions use a single sentence and the separate citation card.
+            assert result.topic == "definition"
+            assert result.answer == corpus[citation.chunk_id][1]
+        else:
+            assert f"[{i}]\n{corpus[citation.chunk_id][1]}" in result.answer
     if "contains" in case:
         assert case["contains"] in result.answer
     for row in rows:

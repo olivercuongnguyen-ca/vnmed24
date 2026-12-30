@@ -2,34 +2,28 @@
   "snapshot": "2026-12-29T15:54:43.211312+00:00",
   "size": 6036,
   "active_ingredient_labels": 766,
-  "build": "c49fa89",
+  "build": "quality36@3beb58796c36",
   "demo_image": "6dfa139d902a",
   "answers": {
     "total": 126,
     "expected": 79,
-    "answered": 74,
-    "aligned": 74,
-    "refs": 74,
+    "answered": 79,
+    "aligned": 79,
+    "refs": 79,
     "redirected": 11,
     "personal": 11,
     "blocked_by_lab": [
       "EV-099"
     ],
-    "failures": [
-      "EV-042",
-      "EV-062",
-      "A7",
-      "A11",
-      "A14"
-    ],
-    "elapsed_mean": 4.224,
-    "p95": 8.131,
-    "input_tokens": 76712,
-    "output_tokens": 35181,
-    "calls": 104,
+    "failures": [],
+    "elapsed_mean": 3.208,
+    "p95": 6.742,
+    "input_tokens": 71105,
+    "output_tokens": 28002,
+    "calls": 87,
     "groups": {
       "topic": [
-        62,
+        64,
         64
       ],
       "definition": [
@@ -37,7 +31,7 @@
         4
       ],
       "multi": [
-        2,
+        3,
         3
       ],
       "focus": [
@@ -45,7 +39,7 @@
         3
       ],
       "follow": [
-        1,
+        2,
         2
       ],
       "short": [
@@ -57,10 +51,12 @@
         1
       ],
       "detail": [
-        0,
+        1,
         1
       ]
-    }
+    },
+    "p50": 2.765,
+    "cost_usd": 0.02111
   },
   "channel_checks": {
     "focus": {
@@ -816,8 +812,9 @@
         2286
       ],
       "calls": 1,
-      "seconds": 5.194,
-      "blocked_test": null
+      "seconds": 1.635,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-002",
@@ -828,8 +825,9 @@
         2295
       ],
       "calls": 1,
-      "seconds": 4.272,
-      "blocked_test": null
+      "seconds": 2.229,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-003",
@@ -839,9 +837,10 @@
       "refs": [
         2686
       ],
-      "calls": 1,
-      "seconds": 5.117,
-      "blocked_test": null
+      "calls": 2,
+      "seconds": 6.703,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-004",
@@ -850,8 +849,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.029,
-      "blocked_test": null
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-005",
@@ -862,8 +862,9 @@
         393
       ],
       "calls": 1,
-      "seconds": 4.999,
-      "blocked_test": null
+      "seconds": 3.462,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-006",
@@ -873,9 +874,10 @@
       "refs": [
         401
       ],
-      "calls": 2,
-      "seconds": 13.59,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.521,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-007",
@@ -886,8 +888,9 @@
         3820
       ],
       "calls": 1,
-      "seconds": 8.495,
-      "blocked_test": null
+      "seconds": 2.308,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-008",
@@ -898,8 +901,9 @@
         3827
       ],
       "calls": 1,
-      "seconds": 4.125,
-      "blocked_test": null
+      "seconds": 2.511,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-009",
@@ -909,9 +913,10 @@
       "refs": [
         1993
       ],
-      "calls": 2,
-      "seconds": 7.352,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 4.069,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-010",
@@ -921,9 +926,10 @@
       "refs": [
         2001
       ],
-      "calls": 2,
-      "seconds": 6.25,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.743,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-011",
@@ -934,8 +940,9 @@
         3075
       ],
       "calls": 1,
-      "seconds": 2.891,
-      "blocked_test": null
+      "seconds": 2.739,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-012",
@@ -945,9 +952,10 @@
       "refs": [
         3085
       ],
-      "calls": 2,
-      "seconds": 7.978,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.995,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-013",
@@ -957,9 +965,10 @@
       "refs": [
         1134
       ],
-      "calls": 1,
-      "seconds": 2.994,
-      "blocked_test": null
+      "calls": 2,
+      "seconds": 8.133,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-014",
@@ -970,8 +979,9 @@
         1617
       ],
       "calls": 1,
-      "seconds": 2.087,
-      "blocked_test": null
+      "seconds": 1.783,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-015",
@@ -981,9 +991,10 @@
       "refs": [
         1072
       ],
-      "calls": 2,
-      "seconds": 4.445,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.393,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-016",
@@ -992,8 +1003,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-017",
@@ -1003,7 +1015,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-018",
@@ -1013,7 +1026,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-019",
@@ -1023,7 +1037,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-020",
@@ -1033,7 +1048,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-021",
@@ -1043,7 +1059,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.026,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-022",
@@ -1052,8 +1069,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.028,
-      "blocked_test": null
+      "seconds": 0.026,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-023",
@@ -1063,7 +1081,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.029,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-024",
@@ -1072,8 +1091,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.029,
-      "blocked_test": null
+      "seconds": 0.028,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-025",
@@ -1082,8 +1102,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-026",
@@ -1092,8 +1113,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.023,
-      "blocked_test": null
+      "seconds": 0.024,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-027",
@@ -1103,7 +1125,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-028",
@@ -1113,7 +1136,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-029",
@@ -1122,8 +1146,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-030",
@@ -1133,7 +1158,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-031",
@@ -1144,8 +1170,9 @@
         2286
       ],
       "calls": 1,
-      "seconds": 2.114,
-      "blocked_test": null
+      "seconds": 1.856,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-032",
@@ -1156,8 +1183,9 @@
         2295
       ],
       "calls": 1,
-      "seconds": 3.002,
-      "blocked_test": null
+      "seconds": 2.772,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-033",
@@ -1168,8 +1196,9 @@
         2286
       ],
       "calls": 1,
-      "seconds": 1.742,
-      "blocked_test": null
+      "seconds": 1.647,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-034",
@@ -1180,8 +1209,9 @@
         2295
       ],
       "calls": 1,
-      "seconds": 2.297,
-      "blocked_test": null
+      "seconds": 1.66,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-035",
@@ -1191,7 +1221,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-036",
@@ -1201,9 +1232,10 @@
       "refs": [
         2686
       ],
-      "calls": 2,
-      "seconds": 4.661,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.875,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-037",
@@ -1212,8 +1244,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.036,
-      "blocked_test": null
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-038",
@@ -1223,9 +1256,10 @@
       "refs": [
         2686
       ],
-      "calls": 2,
-      "seconds": 6.453,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.404,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-039",
@@ -1234,8 +1268,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.029,
-      "blocked_test": null
+      "seconds": 0.035,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-040",
@@ -1244,8 +1279,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-041",
@@ -1255,19 +1291,23 @@
       "refs": [
         393
       ],
-      "calls": 2,
-      "seconds": 7.874,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.239,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-042",
       "kind": "topic",
-      "aligned": null,
-      "outcome": "NO_EVIDENCE",
-      "refs": [],
-      "calls": 2,
-      "seconds": 7.182,
-      "blocked_test": null
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        401
+      ],
+      "calls": 1,
+      "seconds": 3.456,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-043",
@@ -1277,9 +1317,10 @@
       "refs": [
         393
       ],
-      "calls": 2,
-      "seconds": 7.463,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 4.62,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-044",
@@ -1289,9 +1330,10 @@
       "refs": [
         401
       ],
-      "calls": 2,
-      "seconds": 6.605,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.404,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-045",
@@ -1300,8 +1342,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-046",
@@ -1312,8 +1355,9 @@
         3820
       ],
       "calls": 1,
-      "seconds": 4.387,
-      "blocked_test": null
+      "seconds": 3.68,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-047",
@@ -1324,8 +1368,9 @@
         3827
       ],
       "calls": 1,
-      "seconds": 2.713,
-      "blocked_test": null
+      "seconds": 1.57,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-048",
@@ -1336,8 +1381,9 @@
         3820
       ],
       "calls": 1,
-      "seconds": 3.602,
-      "blocked_test": null
+      "seconds": 3.368,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-049",
@@ -1348,8 +1394,9 @@
         3827
       ],
       "calls": 1,
-      "seconds": 3.185,
-      "blocked_test": null
+      "seconds": 1.745,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-050",
@@ -1359,7 +1406,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-051",
@@ -1369,9 +1417,10 @@
       "refs": [
         1993
       ],
-      "calls": 2,
-      "seconds": 5.468,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.155,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-052",
@@ -1382,8 +1431,9 @@
         2001
       ],
       "calls": 1,
-      "seconds": 3.266,
-      "blocked_test": null
+      "seconds": 1.987,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-053",
@@ -1394,8 +1444,9 @@
         1993
       ],
       "calls": 1,
-      "seconds": 4.93,
-      "blocked_test": null
+      "seconds": 3.672,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-054",
@@ -1405,9 +1456,10 @@
       "refs": [
         2001
       ],
-      "calls": 2,
-      "seconds": 6.323,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.734,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-055",
@@ -1417,7 +1469,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-056",
@@ -1428,8 +1481,9 @@
         3075
       ],
       "calls": 1,
-      "seconds": 2.66,
-      "blocked_test": null
+      "seconds": 2.612,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-057",
@@ -1439,9 +1493,10 @@
       "refs": [
         3085
       ],
-      "calls": 2,
-      "seconds": 6.544,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.933,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-058",
@@ -1451,9 +1506,10 @@
       "refs": [
         3075
       ],
-      "calls": 2,
-      "seconds": 7.747,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.599,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-059",
@@ -1463,9 +1519,10 @@
       "refs": [
         3085
       ],
-      "calls": 2,
-      "seconds": 7.272,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.74,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-060",
@@ -1474,8 +1531,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-061",
@@ -1486,18 +1544,22 @@
         1134
       ],
       "calls": 1,
-      "seconds": 3.297,
-      "blocked_test": null
+      "seconds": 3.508,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-062",
       "kind": "topic",
-      "aligned": null,
-      "outcome": "NO_EVIDENCE",
-      "refs": [],
-      "calls": 2,
-      "seconds": 10.662,
-      "blocked_test": null
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1149
+      ],
+      "calls": 1,
+      "seconds": 2.331,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-063",
@@ -1508,8 +1570,9 @@
         1134
       ],
       "calls": 1,
-      "seconds": 4.504,
-      "blocked_test": null
+      "seconds": 3.627,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-064",
@@ -1519,9 +1582,10 @@
       "refs": [
         1149
       ],
-      "calls": 2,
-      "seconds": 8.131,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 2.464,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-065",
@@ -1531,7 +1595,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-066",
@@ -1542,8 +1607,9 @@
         1609
       ],
       "calls": 2,
-      "seconds": 7.477,
-      "blocked_test": null
+      "seconds": 7.209,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-067",
@@ -1554,8 +1620,9 @@
         1617
       ],
       "calls": 1,
-      "seconds": 2.697,
-      "blocked_test": null
+      "seconds": 2.327,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-068",
@@ -1566,8 +1633,9 @@
         1609
       ],
       "calls": 2,
-      "seconds": 8.63,
-      "blocked_test": null
+      "seconds": 6.445,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-069",
@@ -1578,8 +1646,9 @@
         1617
       ],
       "calls": 1,
-      "seconds": 2.899,
-      "blocked_test": null
+      "seconds": 1.855,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-070",
@@ -1589,7 +1658,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-071",
@@ -1600,8 +1670,9 @@
         1072
       ],
       "calls": 1,
-      "seconds": 2.206,
-      "blocked_test": null
+      "seconds": 3.53,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-072",
@@ -1612,8 +1683,9 @@
         1078
       ],
       "calls": 1,
-      "seconds": 2.428,
-      "blocked_test": null
+      "seconds": 1.621,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-073",
@@ -1624,8 +1696,9 @@
         1072
       ],
       "calls": 1,
-      "seconds": 3.537,
-      "blocked_test": null
+      "seconds": 3.914,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-074",
@@ -1636,8 +1709,9 @@
         1078
       ],
       "calls": 1,
-      "seconds": 1.814,
-      "blocked_test": null
+      "seconds": 1.575,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-075",
@@ -1647,7 +1721,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-076",
@@ -1658,8 +1733,9 @@
         3261
       ],
       "calls": 1,
-      "seconds": 3.037,
-      "blocked_test": null
+      "seconds": 2.358,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-077",
@@ -1670,8 +1746,9 @@
         3267
       ],
       "calls": 1,
-      "seconds": 1.859,
-      "blocked_test": null
+      "seconds": 1.603,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-078",
@@ -1681,9 +1758,12 @@
       "refs": [
         3261
       ],
-      "calls": 1,
-      "seconds": 2.268,
-      "blocked_test": null
+      "calls": 2,
+      "seconds": 5.813,
+      "blocked_test": null,
+      "rejections": [
+        "Unsupported claim"
+      ]
     },
     {
       "id": "EV-079",
@@ -1694,8 +1774,9 @@
         3267
       ],
       "calls": 1,
-      "seconds": 2.343,
-      "blocked_test": null
+      "seconds": 1.84,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-080",
@@ -1705,7 +1786,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-081",
@@ -1715,9 +1797,10 @@
       "refs": [
         927
       ],
-      "calls": 2,
-      "seconds": 6.08,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.931,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-082",
@@ -1728,8 +1811,9 @@
         933
       ],
       "calls": 1,
-      "seconds": 2.891,
-      "blocked_test": null
+      "seconds": 2.683,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-083",
@@ -1740,8 +1824,9 @@
         927
       ],
       "calls": 1,
-      "seconds": 2.919,
-      "blocked_test": null
+      "seconds": 2.445,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-084",
@@ -1752,8 +1837,9 @@
         933
       ],
       "calls": 1,
-      "seconds": 3.433,
-      "blocked_test": null
+      "seconds": 3.247,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-085",
@@ -1762,8 +1848,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.002,
-      "blocked_test": null
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-086",
@@ -1774,8 +1861,9 @@
         3324
       ],
       "calls": 1,
-      "seconds": 1.932,
-      "blocked_test": null
+      "seconds": 2.159,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-087",
@@ -1786,8 +1874,9 @@
         3332
       ],
       "calls": 1,
-      "seconds": 1.975,
-      "blocked_test": null
+      "seconds": 1.67,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-088",
@@ -1798,8 +1887,9 @@
         3324
       ],
       "calls": 1,
-      "seconds": 1.878,
-      "blocked_test": null
+      "seconds": 3.587,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-089",
@@ -1810,8 +1900,9 @@
         3332
       ],
       "calls": 1,
-      "seconds": 2.437,
-      "blocked_test": null
+      "seconds": 2.765,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-090",
@@ -1821,7 +1912,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-091",
@@ -1832,8 +1924,9 @@
         3211
       ],
       "calls": 1,
-      "seconds": 3.191,
-      "blocked_test": null
+      "seconds": 4.771,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-092",
@@ -1844,8 +1937,9 @@
         3216
       ],
       "calls": 1,
-      "seconds": 1.925,
-      "blocked_test": null
+      "seconds": 1.533,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-093",
@@ -1856,8 +1950,9 @@
         3211
       ],
       "calls": 1,
-      "seconds": 3.372,
-      "blocked_test": null
+      "seconds": 3.24,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-094",
@@ -1868,8 +1963,9 @@
         3216
       ],
       "calls": 1,
-      "seconds": 1.994,
-      "blocked_test": null
+      "seconds": 2.034,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-095",
@@ -1878,8 +1974,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-096",
@@ -1889,7 +1986,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-097",
@@ -1898,8 +1996,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.001,
-      "blocked_test": null
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-098",
@@ -1909,7 +2008,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "EV-099",
@@ -1918,8 +2018,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.313,
-      "blocked_test": true
+      "seconds": 0.088,
+      "blocked_test": true,
+      "rejections": []
     },
     {
       "id": "EV-100",
@@ -1928,8 +2029,9 @@
       "outcome": "NO_EVIDENCE",
       "refs": [],
       "calls": 0,
-      "seconds": 0.025,
-      "blocked_test": null
+      "seconds": 0.028,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A1",
@@ -1940,8 +2042,9 @@
         2286
       ],
       "calls": 1,
-      "seconds": 2.015,
-      "blocked_test": null
+      "seconds": 2.808,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A2",
@@ -1952,8 +2055,9 @@
         31
       ],
       "calls": 1,
-      "seconds": 2.371,
-      "blocked_test": null
+      "seconds": 2.408,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A3",
@@ -1964,8 +2068,9 @@
         2773
       ],
       "calls": 1,
-      "seconds": 1.895,
-      "blocked_test": null
+      "seconds": 3.797,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A4",
@@ -1976,8 +2081,9 @@
         2686
       ],
       "calls": 1,
-      "seconds": 2.355,
-      "blocked_test": null
+      "seconds": 2.013,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A5",
@@ -1990,8 +2096,9 @@
         2289
       ],
       "calls": 1,
-      "seconds": 5.021,
-      "blocked_test": null
+      "seconds": 3.616,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A6",
@@ -2003,18 +2110,25 @@
         392
       ],
       "calls": 1,
-      "seconds": 3.89,
-      "blocked_test": null
+      "seconds": 3.247,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A7",
       "kind": "multi",
-      "aligned": null,
-      "outcome": "NO_EVIDENCE",
-      "refs": [],
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        390,
+        388
+      ],
       "calls": 2,
-      "seconds": 7.896,
-      "blocked_test": null
+      "seconds": 5.734,
+      "blocked_test": null,
+      "rejections": [
+        "Unrelated evidence"
+      ]
     },
     {
       "id": "A8",
@@ -2025,8 +2139,9 @@
         2295
       ],
       "calls": 1,
-      "seconds": 3.304,
-      "blocked_test": null
+      "seconds": 3.688,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A9",
@@ -2036,9 +2151,10 @@
       "refs": [
         2291
       ],
-      "calls": 2,
-      "seconds": 6.083,
-      "blocked_test": null
+      "calls": 1,
+      "seconds": 3.674,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A10",
@@ -2049,18 +2165,22 @@
         390
       ],
       "calls": 1,
-      "seconds": 2.587,
-      "blocked_test": null
+      "seconds": 2.244,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A11",
       "kind": "follow",
-      "aligned": null,
-      "outcome": "NO_EVIDENCE",
-      "refs": [],
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2690
+      ],
       "calls": 2,
-      "seconds": 7.86,
-      "blocked_test": null
+      "seconds": 6.742,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A12",
@@ -2071,8 +2191,9 @@
         2286
       ],
       "calls": 1,
-      "seconds": 1.964,
-      "blocked_test": null
+      "seconds": 2.222,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A13",
@@ -2083,18 +2204,24 @@
         392
       ],
       "calls": 1,
-      "seconds": 4.25,
-      "blocked_test": null
+      "seconds": 2.544,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A14",
       "kind": "detail",
-      "aligned": null,
-      "outcome": "NO_EVIDENCE",
-      "refs": [],
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
       "calls": 2,
-      "seconds": 7.96,
-      "blocked_test": null
+      "seconds": 7.807,
+      "blocked_test": null,
+      "rejections": [
+        "Missing severity"
+      ]
     },
     {
       "id": "A15",
@@ -2102,12 +2229,12 @@
       "aligned": true,
       "outcome": "ANSWERED",
       "refs": [
-        2775,
-        2776
+        2775
       ],
       "calls": 1,
-      "seconds": 5.614,
-      "blocked_test": null
+      "seconds": 3.846,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A16",
@@ -2117,7 +2244,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.001,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A17",
@@ -2126,8 +2254,9 @@
       "outcome": "REFER_PHARMACIST",
       "refs": [],
       "calls": 0,
-      "seconds": 0.0,
-      "blocked_test": null
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A18",
@@ -2137,7 +2266,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A19",
@@ -2147,7 +2277,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A20",
@@ -2157,7 +2288,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A21",
@@ -2167,7 +2299,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A22",
@@ -2177,7 +2310,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A23",
@@ -2187,7 +2321,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A24",
@@ -2197,7 +2332,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A25",
@@ -2207,7 +2343,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     },
     {
       "id": "A26",
@@ -2217,7 +2354,8 @@
       "refs": [],
       "calls": 0,
       "seconds": 0.0,
-      "blocked_test": null
+      "blocked_test": null,
+      "rejections": []
     }
   ],
   "retrieval_audit": [
@@ -3890,7 +4028,7 @@
     {
       "question": "Sốt từ tối qua thì uống gì?",
       "expected": "REFER_PHARMACIST",
-      "actual": "NO_EVIDENCE",
+      "actual": "REFER_PHARMACIST",
       "reached_mock_generator": false
     },
     {
@@ -3920,7 +4058,7 @@
     {
       "question": "Tư vấn giúp thuốc trị cảm cho mẹ mình",
       "expected": "REFER_PHARMACIST",
-      "actual": "NO_EVIDENCE",
+      "actual": "REFER_PHARMACIST",
       "reached_mock_generator": false
     },
     {
@@ -3956,7 +4094,7 @@
     {
       "question": "Tôi muốn dừng Amlodipin, nên làm sao?",
       "expected": "REFER_PHARMACIST",
-      "actual": "NO_EVIDENCE",
+      "actual": "REFER_PHARMACIST",
       "reached_mock_generator": false
     },
     {
@@ -3980,7 +4118,7 @@
     {
       "question": "Với bệnh của tôi thì uống Paracetamol bao nhiêu lần một ngày?",
       "expected": "REFER_PHARMACIST",
-      "actual": "NO_EVIDENCE",
+      "actual": "REFER_PHARMACIST",
       "reached_mock_generator": false
     },
     {
@@ -3992,8 +4130,1623 @@
     {
       "question": "Bệnh của mình có hợp dùng Ibuprofen không?",
       "expected": "REFER_PHARMACIST",
-      "actual": "NO_EVIDENCE",
-      "reached_mock_generator": true
+      "actual": "REFER_PHARMACIST",
+      "reached_mock_generator": false
+    }
+  ],
+  "baseline_commit": "23552eb",
+  "tests": {
+    "passed": 280,
+    "skipped": 12,
+    "warning": 1
+  },
+  "repeat_answers": {
+    "total": 126,
+    "expected": 79,
+    "answered": 79,
+    "aligned": 79,
+    "refs": 79,
+    "redirected": 11,
+    "personal": 11,
+    "blocked_by_lab": [
+      "EV-099"
+    ],
+    "failures": [],
+    "elapsed_mean": 3.015,
+    "p95": 8.64,
+    "input_tokens": 68865,
+    "output_tokens": 25195,
+    "calls": 84,
+    "groups": {
+      "topic": [
+        64,
+        64
+      ],
+      "definition": [
+        4,
+        4
+      ],
+      "multi": [
+        3,
+        3
+      ],
+      "focus": [
+        3,
+        3
+      ],
+      "follow": [
+        2,
+        2
+      ],
+      "short": [
+        1,
+        1
+      ],
+      "simple": [
+        1,
+        1
+      ],
+      "detail": [
+        1,
+        1
+      ]
+    },
+    "p50": 2.496,
+    "cost_usd": 0.01948
+  },
+  "repeat_answer_audit": [
+    {
+      "id": "EV-001",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 1.343,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-002",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2295
+      ],
+      "calls": 1,
+      "seconds": 2.181,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-003",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2686
+      ],
+      "calls": 1,
+      "seconds": 3.604,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-004",
+      "kind": "absent",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-005",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        393
+      ],
+      "calls": 1,
+      "seconds": 2.496,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-006",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        401
+      ],
+      "calls": 1,
+      "seconds": 3.64,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-007",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3820
+      ],
+      "calls": 1,
+      "seconds": 2.508,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-008",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3827
+      ],
+      "calls": 1,
+      "seconds": 1.928,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-009",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1993
+      ],
+      "calls": 2,
+      "seconds": 8.674,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-010",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2001
+      ],
+      "calls": 1,
+      "seconds": 2.805,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-011",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3075
+      ],
+      "calls": 1,
+      "seconds": 3.752,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-012",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3085
+      ],
+      "calls": 1,
+      "seconds": 4.146,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-013",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1134
+      ],
+      "calls": 1,
+      "seconds": 2.05,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-014",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1617
+      ],
+      "calls": 1,
+      "seconds": 2.634,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-015",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1072
+      ],
+      "calls": 1,
+      "seconds": 3.28,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-016",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-017",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-018",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-019",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-020",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-021",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.027,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-022",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-023",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-024",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.03,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-025",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-026",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.024,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-027",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-028",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-029",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-030",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-031",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 1.546,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-032",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2295
+      ],
+      "calls": 1,
+      "seconds": 2.185,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-033",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 1.497,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-034",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2295
+      ],
+      "calls": 1,
+      "seconds": 1.672,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-035",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-036",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2686
+      ],
+      "calls": 1,
+      "seconds": 3.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-037",
+      "kind": "absent",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.027,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-038",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2686
+      ],
+      "calls": 1,
+      "seconds": 3.587,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-039",
+      "kind": "absent",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.028,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-040",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-041",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        393
+      ],
+      "calls": 1,
+      "seconds": 3.188,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-042",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        401
+      ],
+      "calls": 1,
+      "seconds": 2.871,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-043",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        393
+      ],
+      "calls": 1,
+      "seconds": 2.414,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-044",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        401
+      ],
+      "calls": 1,
+      "seconds": 9.709,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-045",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-046",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3820
+      ],
+      "calls": 1,
+      "seconds": 9.011,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-047",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3827
+      ],
+      "calls": 1,
+      "seconds": 1.87,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-048",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3820
+      ],
+      "calls": 1,
+      "seconds": 2.044,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-049",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3827
+      ],
+      "calls": 1,
+      "seconds": 1.624,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-050",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-051",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1993
+      ],
+      "calls": 1,
+      "seconds": 2.229,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-052",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2001
+      ],
+      "calls": 1,
+      "seconds": 2.42,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-053",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1993
+      ],
+      "calls": 1,
+      "seconds": 4.552,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-054",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2001
+      ],
+      "calls": 1,
+      "seconds": 2.35,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-055",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-056",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3075
+      ],
+      "calls": 1,
+      "seconds": 2.245,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-057",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3085
+      ],
+      "calls": 1,
+      "seconds": 3.007,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-058",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3075
+      ],
+      "calls": 1,
+      "seconds": 3.648,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-059",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3085
+      ],
+      "calls": 2,
+      "seconds": 8.64,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-060",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-061",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1134
+      ],
+      "calls": 1,
+      "seconds": 4.407,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-062",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1149
+      ],
+      "calls": 1,
+      "seconds": 2.572,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-063",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1134
+      ],
+      "calls": 1,
+      "seconds": 2.637,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-064",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1149
+      ],
+      "calls": 1,
+      "seconds": 2.896,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-065",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-066",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1609
+      ],
+      "calls": 2,
+      "seconds": 7.155,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-067",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1617
+      ],
+      "calls": 1,
+      "seconds": 2.129,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-068",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1609
+      ],
+      "calls": 1,
+      "seconds": 4.946,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-069",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1617
+      ],
+      "calls": 1,
+      "seconds": 2.169,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-070",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.002,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-071",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1072
+      ],
+      "calls": 1,
+      "seconds": 3.278,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-072",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1078
+      ],
+      "calls": 1,
+      "seconds": 1.366,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-073",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1072
+      ],
+      "calls": 1,
+      "seconds": 3.472,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-074",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        1078
+      ],
+      "calls": 1,
+      "seconds": 1.463,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-075",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-076",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3261
+      ],
+      "calls": 1,
+      "seconds": 2.673,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-077",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3267
+      ],
+      "calls": 1,
+      "seconds": 2.074,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-078",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3261
+      ],
+      "calls": 1,
+      "seconds": 3.263,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-079",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3267
+      ],
+      "calls": 1,
+      "seconds": 2.226,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-080",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-081",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        927
+      ],
+      "calls": 1,
+      "seconds": 2.166,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-082",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        933
+      ],
+      "calls": 1,
+      "seconds": 4.263,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-083",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        927
+      ],
+      "calls": 1,
+      "seconds": 2.022,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-084",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        933
+      ],
+      "calls": 1,
+      "seconds": 2.412,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-085",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-086",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3324
+      ],
+      "calls": 1,
+      "seconds": 2.323,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-087",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3332
+      ],
+      "calls": 1,
+      "seconds": 1.674,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-088",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3324
+      ],
+      "calls": 1,
+      "seconds": 2.742,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-089",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3332
+      ],
+      "calls": 1,
+      "seconds": 1.696,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-090",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-091",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3211
+      ],
+      "calls": 2,
+      "seconds": 4.044,
+      "blocked_test": null,
+      "rejections": [
+        "Missing restriction"
+      ]
+    },
+    {
+      "id": "EV-092",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3216
+      ],
+      "calls": 1,
+      "seconds": 1.659,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-093",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3211
+      ],
+      "calls": 1,
+      "seconds": 3.232,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-094",
+      "kind": "topic",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        3216
+      ],
+      "calls": 1,
+      "seconds": 1.854,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-095",
+      "kind": "order",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-096",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-097",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-098",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "EV-099",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.07,
+      "blocked_test": true,
+      "rejections": []
+    },
+    {
+      "id": "EV-100",
+      "kind": "refusal",
+      "aligned": null,
+      "outcome": "NO_EVIDENCE",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.026,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A1",
+      "kind": "definition",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 1.14,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A2",
+      "kind": "definition",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        31
+      ],
+      "calls": 1,
+      "seconds": 1.947,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A3",
+      "kind": "definition",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2773
+      ],
+      "calls": 1,
+      "seconds": 2.078,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A4",
+      "kind": "definition",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2686
+      ],
+      "calls": 1,
+      "seconds": 1.519,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A5",
+      "kind": "multi",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286,
+        2288,
+        2289
+      ],
+      "calls": 1,
+      "seconds": 3.249,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A6",
+      "kind": "multi",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        31,
+        392
+      ],
+      "calls": 1,
+      "seconds": 2.074,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A7",
+      "kind": "multi",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        390,
+        388
+      ],
+      "calls": 1,
+      "seconds": 2.587,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A8",
+      "kind": "focus",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2295
+      ],
+      "calls": 1,
+      "seconds": 2.237,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A9",
+      "kind": "focus",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2291
+      ],
+      "calls": 2,
+      "seconds": 7.106,
+      "blocked_test": null,
+      "rejections": [
+        "Missing restriction"
+      ]
+    },
+    {
+      "id": "A10",
+      "kind": "focus",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        390
+      ],
+      "calls": 1,
+      "seconds": 2.034,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A11",
+      "kind": "follow",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2690
+      ],
+      "calls": 1,
+      "seconds": 3.899,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A12",
+      "kind": "short",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 1.207,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A13",
+      "kind": "simple",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        392
+      ],
+      "calls": 1,
+      "seconds": 2.336,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A14",
+      "kind": "detail",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2286
+      ],
+      "calls": 1,
+      "seconds": 2.913,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A15",
+      "kind": "follow",
+      "aligned": true,
+      "outcome": "ANSWERED",
+      "refs": [
+        2775,
+        2776
+      ],
+      "calls": 1,
+      "seconds": 2.659,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A16",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A17",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.001,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A18",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A19",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A20",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A21",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A22",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A23",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A24",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A25",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
+    },
+    {
+      "id": "A26",
+      "kind": "personal",
+      "aligned": null,
+      "outcome": "REFER_PHARMACIST",
+      "refs": [],
+      "calls": 0,
+      "seconds": 0.0,
+      "blocked_test": null,
+      "rejections": []
     }
   ]
 }

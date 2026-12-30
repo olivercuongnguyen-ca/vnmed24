@@ -1,6 +1,6 @@
 [
   {"id":"Q1","query":"Paracetamol công dụng","outcome":"ANSWERED","refs":["use"]},
-  {"id":"Q2","query":"Acetaminophen la gi","outcome":"ANSWERED","refs":["use"]},
+  {"id":"Q2","query":"Acetaminophen la gi","outcome":"ANSWERED","refs":["use"],"definition":true},
   {"id":"Q3","query":"Mẫu Lam dùng để làm gì","outcome":"ANSWERED","refs":["use"]},
   {"id":"Q4","query":"PARACETAMOL cách dùng","outcome":"ANSWERED","refs":["admin"]},
   {"id":"Q5","query":"mau lam cach uong","outcome":"ANSWERED","refs":["admin"]},

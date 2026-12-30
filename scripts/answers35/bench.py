@@ -77,8 +77,19 @@ def main():
             for k in ("prompt_tokens","completion_tokens"):
                 r[k]+=client.last_usage.get(k,0)
 
+    validate = consult.validate
+
+    def observe_validation(*args):
+        try:
+            return validate(*args)
+        except ValueError as exc:
+            # Keep fixed validator categories only, never provider output.
+            reason = str(exc) if type(exc) is ValueError else "Malformed JSON"
+            current.get()["rejections"].append(reason)
+            raise
+
     def run(case):
-        r=dict(case,calls=0,prompt_tokens=0,completion_tokens=0)
+        r=dict(case,calls=0,prompt_tokens=0,completion_tokens=0,rejections=[])
         current.set(r)
         start=time.monotonic()
         out=rag.LocalRag().answer(rag.DrugQAInput(**case))
@@ -95,7 +106,10 @@ def main():
                           and (case["kind"] not in ("definition","short") or len(re.findall(r"\[\d+\]",out.answer))==1))
         return r
 
+    if "--diagnose" in sys.argv:
+        cases = [c for c in cases if c["id"] in {"EV-042","EV-062","A7","A11","A14"}]
     with (patch.object(intent,"classify",classify),patch.object(rag,"active",allowed),
+          patch.object(consult,"validate",observe_validation),
           patch.object(consult.OpenAIGroundedGenerator,"generate_consult",observe),
           ThreadPoolExecutor(max_workers=2) as workers):
         rows=list(workers.map(run,cases))

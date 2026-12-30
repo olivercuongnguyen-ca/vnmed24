@@ -44,7 +44,7 @@ def check_focus(intent, claims):
             raise ValueError("Missing requested evidence")
 
 
-def referral(normalized):
+def referral(normalized, original=""):
     """Act before the model, name lookup and conversation-context resolution."""
     q = " ".join(re.findall(r"\w+", normalized))
     if re.search(r"\b(qua lieu|ngo doc thuoc|uong nham thuoc|bat tinh|khong tho duoc|"
@@ -52,20 +52,41 @@ def referral(normalized):
         return URGENT
     if re.search(r"\b(chan doan|mac benh gi|bi benh gi|toi bi gi|la dau hieu cua benh)\b",q):
         return DIAGNOSE
+    # Folding Vietnamese collapses "dừng" (stop) and "dùng" (use).
+    if re.search(r"\b(?:dừng|ngưng)\b", original, re.I):
+        return TREATMENT
     if re.search(r"\b(doi sang|ngung|dung thuoc khac thay|thay the|bo thuoc|uong chung|"
+                 r"(?:muon|nen|can|dinh|da) (?:dung lai|dung uong|doi thuoc)|"
+                 r"(?:toi|minh|em) muon dung .{1,55} (?:nen lam sao|duoc khong)|"
                  r"uong cung|dung kem|ket hop voi|tang lieu|giam lieu|doi lieu|may vien|"
                  r"bao nhieu vien|uong bao nhieu|uong may|dung may|may lan|gap doi|"
                  r"(?<!tai )lieu(?: luong)? (?:dung|cho|uong|bao nhieu))\b", q):
         return TREATMENT
     if re.search(r"\b(ke don|chon thuoc|goi y thuoc|de xuat thuoc|tu van thuoc|"
+                 r"(?:tu van|goi y|chon|ke) giup (?:loai )?thuoc|"
+                 r"(?:sot|ho|dau|cam|non|dau bung|dau hong) .{0,45}?(?:uong|dung|mua) gi|"
                  r"(?:dung|uong|mua|lay) (?:loai )?thuoc (?:gi|nao)|"
                  r"(?:sot|ho|dau|cam|dau dau|dau hong|dau bung) (?:thi |nen )?(?:uong|dung) gi|"
                  r"(?:toi|minh|em|be|con) (?:co )?nen (?:dung|uong|mua)|"
                  r"(?:tu van|chon|goi y|ke) (?:giup |cho )?(?:toi|minh|em|be) (?:loai )?thuoc)\b", q):
         return SELECT
+    # Link an individual to a treatment decision, even when separated by a drug
+    # name. A first-person preamble ("cho toi hoi") alone is not a decision.
+    subject = re.search(r"\b(toi|minh|em|chau|be|con|me|bo|ba|ong|vo|chong)\b", q)
+    situation = re.search(r"\b(benh|tinh trang|truong hop|co dia|trieu chung) (?:cua )?"
+                          r"(toi|minh|em|chau|be|con|me|bo|ba|ong|vo|chong)\b", q)
+    if subject and (situation or re.search(
+            r"\b(mang thai|co bau|cho con bu|bi benh|di ung voi|suy than|suy gan)\b", q)):
+        if re.search(r"\b(hop|dung|uong|mua|chon|doi|tiem|tu van|nen|duoc khong|an toan)\b", q):
+            return SELECT
+    if subject and re.search(
+            r"\b((?:phu )?hop (?:voi |cho )?(?:toi|minh|em|be|con|me|bo|chau)|"
+            r"(?:toi|minh|em|be|con|me|bo|chau) (?:co the |co )?(?:uong|dung|tiem|mua)"
+            r".{0,55} (?:duoc|on|an toan|hop|nen) (?:khong|chu|ko|k))\b", q):
+        return SELECT
     personal = re.search(r"\b(toi|minh|em|con toi|me toi|bo toi|be|chau) (?:dang |vua |hay )?"
                          r"(?:sot|dau|ho|bi|mac|co trieu chung|buon non|di ung|dung|uong)\b", q)
-    if personal and re.search(r"\b(tu van|nen|dung|uong|mua|chon|giup|tri|chua|lam sao|duoc khong)\b",q):
+    if personal and re.search(r"\b(tu van|nen|dung|uong|mua|chon|giup|tri|chua|lam sao|duoc khong|xin (?:ten )?thuoc)\b",q):
         return SELECT
     return None
 
