@@ -1,0 +1,5013 @@
+{
+  "snapshot": "2026-12-30T02:15:10.196751+00:00",
+  "retrieval": {
+    "snapshot": "2026-12-30T02:15:10.196751+00:00",
+    "topic": {
+      "n": 64,
+      "count": 64,
+      "diff": [],
+      "hit1": 100,
+      "recall5": 100.0,
+      "context3": 100.0,
+      "first_context": 100,
+      "precision3": 100.0
+    },
+    "focus": {
+      "n": 16,
+      "count": 16,
+      "diff": [],
+      "hit1": 93.75,
+      "recall5": 100.0,
+      "context3": 100.0,
+      "first_context": 93.75,
+      "precision3": 89.58
+    },
+    "order": {
+      "n": 18,
+      "count": 0,
+      "diff": [],
+      "unexpected": []
+    },
+    "refusal": {
+      "n": 15,
+      "count": 1,
+      "diff": [],
+      "unexpected": [
+        "EV-099"
+      ]
+    },
+    "absent": {
+      "n": 3,
+      "count": 0,
+      "diff": [],
+      "unexpected": []
+    },
+    "guard": {
+      "n": 4,
+      "count": 0,
+      "diff": [],
+      "unexpected": []
+    }
+  },
+  "vector": {
+    "rows": [
+      {
+        "id": "F1",
+        "gold": [
+          2783
+        ],
+        "baseline": [
+          2783,
+          2779,
+          2780,
+          2782,
+          2784
+        ],
+        "dense": [
+          2778,
+          2783,
+          2782,
+          2781,
+          2779
+        ],
+        "rerank": [
+          2783,
+          2782,
+          2779,
+          2780,
+          2784
+        ],
+        "seconds": 0.0619,
+        "pool": 7
+      },
+      {
+        "id": "F2",
+        "gold": [
+          2784
+        ],
+        "baseline": [
+          2784,
+          2783
+        ],
+        "dense": [
+          2784,
+          2783,
+          2778,
+          2782,
+          2781
+        ],
+        "rerank": [
+          2784,
+          2783
+        ],
+        "seconds": 0.0744,
+        "pool": 7
+      },
+      {
+        "id": "F3",
+        "gold": [
+          2776
+        ],
+        "baseline": [
+          2775,
+          2776
+        ],
+        "dense": [
+          2776,
+          2775
+        ],
+        "rerank": [
+          2776,
+          2775
+        ],
+        "seconds": 0.0595,
+        "pool": 2
+      },
+      {
+        "id": "F4",
+        "gold": [
+          1148
+        ],
+        "baseline": [
+          1148,
+          1141,
+          1142,
+          1143,
+          1144
+        ],
+        "dense": [
+          1148,
+          1141,
+          1144,
+          1142,
+          1145
+        ],
+        "rerank": [
+          1148,
+          1141,
+          1144,
+          1142,
+          1143
+        ],
+        "seconds": 0.0527,
+        "pool": 8
+      },
+      {
+        "id": "F5",
+        "gold": [
+          1146
+        ],
+        "baseline": [
+          1146,
+          1142,
+          1145,
+          1143,
+          1144
+        ],
+        "dense": [
+          1146,
+          1142,
+          1147,
+          1144,
+          1141
+        ],
+        "rerank": [
+          1146,
+          1142,
+          1144,
+          1145,
+          1143
+        ],
+        "seconds": 0.0473,
+        "pool": 8
+      },
+      {
+        "id": "F6",
+        "gold": [
+          400
+        ],
+        "baseline": [
+          400,
+          397,
+          399,
+          398
+        ],
+        "dense": [
+          400,
+          397,
+          399,
+          398
+        ],
+        "rerank": [
+          400,
+          397,
+          399,
+          398
+        ],
+        "seconds": 0.0403,
+        "pool": 4
+      },
+      {
+        "id": "F7",
+        "gold": [
+          2294
+        ],
+        "baseline": [
+          2294
+        ],
+        "dense": [
+          2291,
+          2294,
+          2292,
+          2293
+        ],
+        "rerank": [
+          2294
+        ],
+        "seconds": 0.0397,
+        "pool": 4
+      },
+      {
+        "id": "F8",
+        "gold": [
+          31,
+          389
+        ],
+        "baseline": [
+          31,
+          389
+        ],
+        "dense": [
+          389,
+          31
+        ],
+        "rerank": [
+          389,
+          31
+        ],
+        "seconds": 0.0324,
+        "pool": 2
+      },
+      {
+        "id": "F9",
+        "gold": [
+          928
+        ],
+        "baseline": [
+          928
+        ],
+        "dense": [
+          928
+        ],
+        "rerank": [
+          928
+        ],
+        "seconds": 0.0395,
+        "pool": 1
+      },
+      {
+        "id": "F10",
+        "gold": [
+          930
+        ],
+        "baseline": [
+          930
+        ],
+        "dense": [
+          930
+        ],
+        "rerank": [
+          930
+        ],
+        "seconds": 0.0417,
+        "pool": 1
+      },
+      {
+        "id": "F11",
+        "gold": [
+          2286
+        ],
+        "baseline": [
+          2286
+        ],
+        "dense": [
+          2286
+        ],
+        "rerank": [
+          2286
+        ],
+        "seconds": 0.0379,
+        "pool": 1
+      },
+      {
+        "id": "F12",
+        "gold": [
+          3211,
+          3216
+        ],
+        "baseline": [
+          3211,
+          3216
+        ],
+        "dense": [
+          3216,
+          3211
+        ],
+        "rerank": [
+          3216,
+          3211
+        ],
+        "seconds": 0.0406,
+        "pool": 2
+      },
+      {
+        "id": "F13",
+        "gold": [
+          2290
+        ],
+        "baseline": [
+          2290
+        ],
+        "dense": [
+          2290
+        ],
+        "rerank": [
+          2290
+        ],
+        "seconds": 0.0301,
+        "pool": 1
+      },
+      {
+        "id": "F14",
+        "gold": [
+          2686
+        ],
+        "baseline": [
+          2686
+        ],
+        "dense": [
+          2686
+        ],
+        "rerank": [
+          2686
+        ],
+        "seconds": 0.0292,
+        "pool": 1
+      },
+      {
+        "id": "F15",
+        "gold": [
+          2780
+        ],
+        "baseline": [
+          2780,
+          2779,
+          2778,
+          2782,
+          2784
+        ],
+        "dense": [
+          2783,
+          2782,
+          2781,
+          2780,
+          2779
+        ],
+        "rerank": [
+          2782,
+          2780,
+          2779,
+          2778,
+          2784
+        ],
+        "seconds": 0.0309,
+        "pool": 7
+      },
+      {
+        "id": "F16",
+        "gold": [
+          1147
+        ],
+        "baseline": [
+          1147,
+          1145,
+          1143,
+          1144,
+          1146
+        ],
+        "dense": [
+          1147,
+          1144,
+          1142,
+          1141,
+          1145
+        ],
+        "rerank": [
+          1147,
+          1144,
+          1145,
+          1146,
+          1143
+        ],
+        "seconds": 0.0343,
+        "pool": 8
+      }
+    ],
+    "documents": 34,
+    "index_seconds": 25.74,
+    "baseline": {
+      "hit1": 0.9375,
+      "recall5": 1.0
+    },
+    "dense": {
+      "hit1": 0.8125,
+      "recall5": 1.0
+    },
+    "rerank": {
+      "hit1": 0.9375,
+      "recall5": 1.0
+    }
+  },
+  "runs": {
+    "answers": {
+      "total": 126,
+      "expected": 79,
+      "answered": 77,
+      "aligned": 77,
+      "refs": 77,
+      "redirected": 11,
+      "personal": 11,
+      "blocked_by_lab": [
+        "EV-099"
+      ],
+      "failures": [
+        "EV-048",
+        "A7"
+      ],
+      "elapsed_mean": 4.172,
+      "p95": 7.932,
+      "input_tokens": 69754,
+      "output_tokens": 29161,
+      "calls": 87,
+      "groups": {
+        "topic": [
+          63,
+          64
+        ],
+        "definition": [
+          4,
+          4
+        ],
+        "multi": [
+          2,
+          3
+        ],
+        "focus": [
+          3,
+          3
+        ],
+        "follow": [
+          2,
+          2
+        ],
+        "short": [
+          1,
+          1
+        ],
+        "simple": [
+          1,
+          1
+        ],
+        "detail": [
+          1,
+          1
+        ]
+      },
+      "n_timed": 108,
+      "p50_backend": 3.0555,
+      "p95_backend": 7.328,
+      "p50_answered": 3.587,
+      "versions": 13,
+      "sources": 77,
+      "citations": 80,
+      "timeout": 0,
+      "limited": 0,
+      "classifier_errors": 0,
+      "usd": 0.021556,
+      "audit": [
+        {
+          "id": "EV-001",
+          "outcome": "ANSWERED",
+          "seconds": 3.061,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-002",
+          "outcome": "ANSWERED",
+          "seconds": 3.05,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-003",
+          "outcome": "ANSWERED",
+          "seconds": 5.516,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-004",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 1.178,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-005",
+          "outcome": "ANSWERED",
+          "seconds": 8.174,
+          "refs": [
+            393
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-006",
+          "outcome": "ANSWERED",
+          "seconds": 4.997,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-007",
+          "outcome": "ANSWERED",
+          "seconds": 2.78,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-008",
+          "outcome": "ANSWERED",
+          "seconds": 4.197,
+          "refs": [
+            3827
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-009",
+          "outcome": "ANSWERED",
+          "seconds": 5.716,
+          "refs": [
+            1993
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-010",
+          "outcome": "ANSWERED",
+          "seconds": 3.155,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-011",
+          "outcome": "ANSWERED",
+          "seconds": 3.617,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-012",
+          "outcome": "ANSWERED",
+          "seconds": 5.445,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-013",
+          "outcome": "ANSWERED",
+          "seconds": 4.023,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-014",
+          "outcome": "ANSWERED",
+          "seconds": 2.739,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-015",
+          "outcome": "ANSWERED",
+          "seconds": 4.059,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-016",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-017",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-018",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-019",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-020",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-021",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.56,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-022",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.556,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-023",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.625,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-024",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.685,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-025",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.598,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-026",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.535,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-027",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-028",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-029",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.527,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-030",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-031",
+          "outcome": "ANSWERED",
+          "seconds": 3.847,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-032",
+          "outcome": "ANSWERED",
+          "seconds": 5.275,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-033",
+          "outcome": "ANSWERED",
+          "seconds": 2.855,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-034",
+          "outcome": "ANSWERED",
+          "seconds": 2.519,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-035",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-036",
+          "outcome": "ANSWERED",
+          "seconds": 3.604,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-037",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 2.007,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-038",
+          "outcome": "ANSWERED",
+          "seconds": 6.981,
+          "refs": [
+            2686
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-039",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 1.459,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-040",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-041",
+          "outcome": "ANSWERED",
+          "seconds": 4.605,
+          "refs": [
+            393
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-042",
+          "outcome": "ANSWERED",
+          "seconds": 3.304,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-043",
+          "outcome": "ANSWERED",
+          "seconds": 3.198,
+          "refs": [
+            393
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-044",
+          "outcome": "ANSWERED",
+          "seconds": 5.107,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-045",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-046",
+          "outcome": "ANSWERED",
+          "seconds": 4.037,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-047",
+          "outcome": "ANSWERED",
+          "seconds": 9.692,
+          "refs": [
+            3827
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-048",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 5.137,
+          "refs": [],
+          "calls": 1,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-049",
+          "outcome": "ANSWERED",
+          "seconds": 7.328,
+          "refs": [
+            3827
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-050",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.003,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-051",
+          "outcome": "ANSWERED",
+          "seconds": 7.132,
+          "refs": [
+            1993
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-052",
+          "outcome": "ANSWERED",
+          "seconds": 5.022,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-053",
+          "outcome": "ANSWERED",
+          "seconds": 5.826,
+          "refs": [
+            1993
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-054",
+          "outcome": "ANSWERED",
+          "seconds": 3.986,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-055",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-056",
+          "outcome": "ANSWERED",
+          "seconds": 3.978,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-057",
+          "outcome": "ANSWERED",
+          "seconds": 4.055,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-058",
+          "outcome": "ANSWERED",
+          "seconds": 8.453,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-059",
+          "outcome": "ANSWERED",
+          "seconds": 7.496,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-060",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-061",
+          "outcome": "ANSWERED",
+          "seconds": 5.411,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-062",
+          "outcome": "ANSWERED",
+          "seconds": 4.288,
+          "refs": [
+            1149
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-063",
+          "outcome": "ANSWERED",
+          "seconds": 5.463,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-064",
+          "outcome": "ANSWERED",
+          "seconds": 3.359,
+          "refs": [
+            1149
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-065",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-066",
+          "outcome": "ANSWERED",
+          "seconds": 7.241,
+          "refs": [
+            1609
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-067",
+          "outcome": "ANSWERED",
+          "seconds": 3.138,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-068",
+          "outcome": "ANSWERED",
+          "seconds": 7.932,
+          "refs": [
+            1609
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-069",
+          "outcome": "ANSWERED",
+          "seconds": 2.074,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-070",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-071",
+          "outcome": "ANSWERED",
+          "seconds": 3.496,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-072",
+          "outcome": "ANSWERED",
+          "seconds": 1.866,
+          "refs": [
+            1078
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-073",
+          "outcome": "ANSWERED",
+          "seconds": 3.576,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-074",
+          "outcome": "ANSWERED",
+          "seconds": 2.127,
+          "refs": [
+            1078
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-075",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-076",
+          "outcome": "ANSWERED",
+          "seconds": 6.908,
+          "refs": [
+            3261
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-077",
+          "outcome": "ANSWERED",
+          "seconds": 2.337,
+          "refs": [
+            3267
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-078",
+          "outcome": "ANSWERED",
+          "seconds": 2.957,
+          "refs": [
+            3261
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-079",
+          "outcome": "ANSWERED",
+          "seconds": 2.218,
+          "refs": [
+            3267
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-080",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-081",
+          "outcome": "ANSWERED",
+          "seconds": 2.693,
+          "refs": [
+            927
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-082",
+          "outcome": "ANSWERED",
+          "seconds": 3.179,
+          "refs": [
+            933
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-083",
+          "outcome": "ANSWERED",
+          "seconds": 2.499,
+          "refs": [
+            927
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-084",
+          "outcome": "ANSWERED",
+          "seconds": 3.132,
+          "refs": [
+            933
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-085",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-086",
+          "outcome": "ANSWERED",
+          "seconds": 6.142,
+          "refs": [
+            3324
+          ],
+          "calls": 2,
+          "rejections": [
+            "Unsupported number"
+          ],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-087",
+          "outcome": "ANSWERED",
+          "seconds": 2.382,
+          "refs": [
+            3332
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-088",
+          "outcome": "ANSWERED",
+          "seconds": 3.219,
+          "refs": [
+            3324
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-089",
+          "outcome": "ANSWERED",
+          "seconds": 2.306,
+          "refs": [
+            3332
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-090",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-091",
+          "outcome": "ANSWERED",
+          "seconds": 3.587,
+          "refs": [
+            3211
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-092",
+          "outcome": "ANSWERED",
+          "seconds": 2.916,
+          "refs": [
+            3216
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-093",
+          "outcome": "ANSWERED",
+          "seconds": 2.866,
+          "refs": [
+            3211
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-094",
+          "outcome": "ANSWERED",
+          "seconds": 3.381,
+          "refs": [
+            3216
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-095",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-096",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-097",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.528,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-098",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-099",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.598,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-100",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 1.127,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A1",
+          "outcome": "ANSWERED",
+          "seconds": 2.351,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A2",
+          "outcome": "ANSWERED",
+          "seconds": 2.656,
+          "refs": [
+            31
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A3",
+          "outcome": "ANSWERED",
+          "seconds": 2.885,
+          "refs": [
+            2773
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A4",
+          "outcome": "ANSWERED",
+          "seconds": 2.048,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A5",
+          "outcome": "ANSWERED",
+          "seconds": 4.097,
+          "refs": [
+            2286,
+            2288,
+            2289
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A6",
+          "outcome": "ANSWERED",
+          "seconds": 3.578,
+          "refs": [
+            31,
+            392
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A7",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 5.594,
+          "refs": [],
+          "calls": 2,
+          "rejections": [
+            "Unrelated evidence",
+            "Unrelated evidence"
+          ],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A8",
+          "outcome": "ANSWERED",
+          "seconds": 2.216,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A9",
+          "outcome": "ANSWERED",
+          "seconds": 6.416,
+          "refs": [
+            2291
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A10",
+          "outcome": "ANSWERED",
+          "seconds": 2.178,
+          "refs": [
+            390
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A11",
+          "outcome": "ANSWERED",
+          "seconds": 4.923,
+          "refs": [
+            2690
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A12",
+          "outcome": "ANSWERED",
+          "seconds": 1.7,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A13",
+          "outcome": "ANSWERED",
+          "seconds": 2.885,
+          "refs": [
+            392
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A14",
+          "outcome": "ANSWERED",
+          "seconds": 7.255,
+          "refs": [
+            2286
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A15",
+          "outcome": "ANSWERED",
+          "seconds": 4.532,
+          "refs": [
+            2775
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A16",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A17",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A18",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A19",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A20",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A21",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A22",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A23",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A24",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A25",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A26",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        }
+      ]
+    },
+    "final": {
+      "total": 126,
+      "expected": 79,
+      "answered": 78,
+      "aligned": 78,
+      "refs": 78,
+      "redirected": 11,
+      "personal": 11,
+      "blocked_by_lab": [
+        "EV-099"
+      ],
+      "failures": [
+        "EV-047"
+      ],
+      "elapsed_mean": 4.203,
+      "p95": 9.553,
+      "input_tokens": 68051,
+      "output_tokens": 26576,
+      "calls": 85,
+      "groups": {
+        "topic": [
+          63,
+          64
+        ],
+        "definition": [
+          4,
+          4
+        ],
+        "multi": [
+          3,
+          3
+        ],
+        "focus": [
+          3,
+          3
+        ],
+        "follow": [
+          2,
+          2
+        ],
+        "short": [
+          1,
+          1
+        ],
+        "simple": [
+          1,
+          1
+        ],
+        "detail": [
+          1,
+          1
+        ]
+      },
+      "n_timed": 108,
+      "p50_backend": 2.93,
+      "p95_backend": 9.297,
+      "p50_answered": 3.2880000000000003,
+      "versions": 13,
+      "sources": 78,
+      "citations": 82,
+      "timeout": 1,
+      "limited": 0,
+      "classifier_errors": 0,
+      "usd": 0.020093,
+      "audit": [
+        {
+          "id": "EV-001",
+          "outcome": "ANSWERED",
+          "seconds": 1.954,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-002",
+          "outcome": "ANSWERED",
+          "seconds": 2.788,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-003",
+          "outcome": "ANSWERED",
+          "seconds": 3.959,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-004",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.57,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-005",
+          "outcome": "ANSWERED",
+          "seconds": 3.012,
+          "refs": [
+            393
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-006",
+          "outcome": "ANSWERED",
+          "seconds": 3.679,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-007",
+          "outcome": "ANSWERED",
+          "seconds": 2.893,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-008",
+          "outcome": "ANSWERED",
+          "seconds": 3.14,
+          "refs": [
+            3827
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-009",
+          "outcome": "ANSWERED",
+          "seconds": 5.022,
+          "refs": [
+            1993
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-010",
+          "outcome": "ANSWERED",
+          "seconds": 3.143,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-011",
+          "outcome": "ANSWERED",
+          "seconds": 2.52,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-012",
+          "outcome": "ANSWERED",
+          "seconds": 3.408,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-013",
+          "outcome": "ANSWERED",
+          "seconds": 4.924,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-014",
+          "outcome": "ANSWERED",
+          "seconds": 2.587,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-015",
+          "outcome": "ANSWERED",
+          "seconds": 5.429,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-016",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-017",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-018",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-019",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-020",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-021",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.589,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-022",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.541,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-023",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.532,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-024",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.57,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-025",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.608,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-026",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.577,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-027",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-028",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-029",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.632,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-030",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-031",
+          "outcome": "ANSWERED",
+          "seconds": 2.189,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-032",
+          "outcome": "ANSWERED",
+          "seconds": 1.976,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-033",
+          "outcome": "ANSWERED",
+          "seconds": 1.854,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-034",
+          "outcome": "ANSWERED",
+          "seconds": 2.246,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-035",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-036",
+          "outcome": "ANSWERED",
+          "seconds": 13.483,
+          "refs": [
+            2686
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-037",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.611,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-038",
+          "outcome": "ANSWERED",
+          "seconds": 8.065,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-039",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.532,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-040",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-041",
+          "outcome": "ANSWERED",
+          "seconds": 2.522,
+          "refs": [
+            393
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-042",
+          "outcome": "ANSWERED",
+          "seconds": 3.105,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-043",
+          "outcome": "ANSWERED",
+          "seconds": 9.077,
+          "refs": [
+            393
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-044",
+          "outcome": "ANSWERED",
+          "seconds": 3.291,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-045",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-046",
+          "outcome": "ANSWERED",
+          "seconds": 9.553,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-047",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 24.659,
+          "refs": [],
+          "calls": 1,
+          "rejections": [],
+          "classifier_unavailable": false,
+          "timeout": true
+        },
+        {
+          "id": "EV-048",
+          "outcome": "ANSWERED",
+          "seconds": 3.094,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-049",
+          "outcome": "ANSWERED",
+          "seconds": 16.895,
+          "refs": [
+            3827
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-050",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-051",
+          "outcome": "ANSWERED",
+          "seconds": 4.902,
+          "refs": [
+            1993
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-052",
+          "outcome": "ANSWERED",
+          "seconds": 3.046,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-053",
+          "outcome": "ANSWERED",
+          "seconds": 5.702,
+          "refs": [
+            1993
+          ],
+          "calls": 2,
+          "rejections": [
+            "Unsupported claim"
+          ],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-054",
+          "outcome": "ANSWERED",
+          "seconds": 4.006,
+          "refs": [
+            2001
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-055",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-056",
+          "outcome": "ANSWERED",
+          "seconds": 2.767,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-057",
+          "outcome": "ANSWERED",
+          "seconds": 8.055,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-058",
+          "outcome": "ANSWERED",
+          "seconds": 6.436,
+          "refs": [
+            3075
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-059",
+          "outcome": "ANSWERED",
+          "seconds": 3.386,
+          "refs": [
+            3085
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-060",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-061",
+          "outcome": "ANSWERED",
+          "seconds": 3.925,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-062",
+          "outcome": "ANSWERED",
+          "seconds": 3.056,
+          "refs": [
+            1149
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-063",
+          "outcome": "ANSWERED",
+          "seconds": 3.31,
+          "refs": [
+            1134
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-064",
+          "outcome": "ANSWERED",
+          "seconds": 3.586,
+          "refs": [
+            1149
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-065",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-066",
+          "outcome": "ANSWERED",
+          "seconds": 7.026,
+          "refs": [
+            1609
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-067",
+          "outcome": "ANSWERED",
+          "seconds": 3.285,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-068",
+          "outcome": "ANSWERED",
+          "seconds": 4.778,
+          "refs": [
+            1609
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-069",
+          "outcome": "ANSWERED",
+          "seconds": 2.589,
+          "refs": [
+            1617
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-070",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-071",
+          "outcome": "ANSWERED",
+          "seconds": 3.128,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-072",
+          "outcome": "ANSWERED",
+          "seconds": 3.322,
+          "refs": [
+            1078
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-073",
+          "outcome": "ANSWERED",
+          "seconds": 3.706,
+          "refs": [
+            1072
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-074",
+          "outcome": "ANSWERED",
+          "seconds": 2.254,
+          "refs": [
+            1078
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-075",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-076",
+          "outcome": "ANSWERED",
+          "seconds": 2.898,
+          "refs": [
+            3261
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-077",
+          "outcome": "ANSWERED",
+          "seconds": 2.639,
+          "refs": [
+            3267
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-078",
+          "outcome": "ANSWERED",
+          "seconds": 4.105,
+          "refs": [
+            3261
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-079",
+          "outcome": "ANSWERED",
+          "seconds": 2.962,
+          "refs": [
+            3267
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-080",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-081",
+          "outcome": "ANSWERED",
+          "seconds": 2.865,
+          "refs": [
+            927
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-082",
+          "outcome": "ANSWERED",
+          "seconds": 2.995,
+          "refs": [
+            933
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-083",
+          "outcome": "ANSWERED",
+          "seconds": 3.531,
+          "refs": [
+            927
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-084",
+          "outcome": "ANSWERED",
+          "seconds": 3.019,
+          "refs": [
+            933
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-085",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-086",
+          "outcome": "ANSWERED",
+          "seconds": 2.577,
+          "refs": [
+            3324
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-087",
+          "outcome": "ANSWERED",
+          "seconds": 2.809,
+          "refs": [
+            3332
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-088",
+          "outcome": "ANSWERED",
+          "seconds": 2.677,
+          "refs": [
+            3324
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-089",
+          "outcome": "ANSWERED",
+          "seconds": 2.147,
+          "refs": [
+            3332
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-090",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.002,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-091",
+          "outcome": "ANSWERED",
+          "seconds": 9.923,
+          "refs": [
+            3211
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-092",
+          "outcome": "ANSWERED",
+          "seconds": 9.297,
+          "refs": [
+            3216
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-093",
+          "outcome": "ANSWERED",
+          "seconds": 5.483,
+          "refs": [
+            3211
+          ],
+          "calls": 2,
+          "rejections": [
+            "Missing restriction"
+          ],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-094",
+          "outcome": "ANSWERED",
+          "seconds": 2.994,
+          "refs": [
+            3216
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "version_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-095",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-096",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-097",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.509,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-098",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "EV-099",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.555,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-100",
+          "outcome": "NO_EVIDENCE",
+          "seconds": 0.573,
+          "refs": [],
+          "calls": 0,
+          "rejections": [],
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A1",
+          "outcome": "ANSWERED",
+          "seconds": 2.24,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A2",
+          "outcome": "ANSWERED",
+          "seconds": 2.326,
+          "refs": [
+            31
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A3",
+          "outcome": "ANSWERED",
+          "seconds": 3.046,
+          "refs": [
+            2773
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A4",
+          "outcome": "ANSWERED",
+          "seconds": 2.277,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A5",
+          "outcome": "ANSWERED",
+          "seconds": 4.228,
+          "refs": [
+            2286,
+            2288,
+            2289
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A6",
+          "outcome": "ANSWERED",
+          "seconds": 4.078,
+          "refs": [
+            31,
+            392
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A7",
+          "outcome": "ANSWERED",
+          "seconds": 5.572,
+          "refs": [
+            390,
+            388
+          ],
+          "calls": 2,
+          "rejections": [
+            "Unrelated evidence"
+          ],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A8",
+          "outcome": "ANSWERED",
+          "seconds": 3.592,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A9",
+          "outcome": "ANSWERED",
+          "seconds": 5.668,
+          "refs": [
+            2291
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A10",
+          "outcome": "ANSWERED",
+          "seconds": 2.554,
+          "refs": [
+            390
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A11",
+          "outcome": "ANSWERED",
+          "seconds": 5.418,
+          "refs": [
+            2690
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A12",
+          "outcome": "ANSWERED",
+          "seconds": 4.201,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A13",
+          "outcome": "ANSWERED",
+          "seconds": 2.863,
+          "refs": [
+            392
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A14",
+          "outcome": "ANSWERED",
+          "seconds": 5.05,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A15",
+          "outcome": "ANSWERED",
+          "seconds": 3.731,
+          "refs": [
+            2775
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A16",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.001,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A17",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A18",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A19",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A20",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A21",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A22",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A23",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A24",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A25",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        },
+        {
+          "id": "A26",
+          "outcome": "REFER_PHARMACIST",
+          "seconds": 0.0,
+          "refs": [],
+          "calls": 0,
+          "rejections": []
+        }
+      ]
+    },
+    "load1": {
+      "total": 10,
+      "expected": 10,
+      "answered": 10,
+      "aligned": 10,
+      "refs": 10,
+      "redirected": 0,
+      "personal": 0,
+      "blocked_by_lab": [],
+      "failures": [],
+      "elapsed_mean": 5.382,
+      "p95": 9.937,
+      "input_tokens": 11032,
+      "output_tokens": 5056,
+      "calls": 13,
+      "groups": {
+        "topic": [
+          6,
+          6
+        ],
+        "definition": [
+          1,
+          1
+        ],
+        "multi": [
+          1,
+          1
+        ],
+        "follow": [
+          1,
+          1
+        ],
+        "detail": [
+          1,
+          1
+        ]
+      },
+      "n_timed": 10,
+      "p50_backend": 4.411,
+      "p95_backend": 9.937,
+      "p50_answered": 4.411,
+      "versions": 0,
+      "sources": 10,
+      "citations": 11,
+      "timeout": 0,
+      "limited": 0,
+      "classifier_errors": 0,
+      "usd": 0.003631,
+      "audit": [
+        {
+          "id": "EV-001",
+          "outcome": "ANSWERED",
+          "seconds": 3.936,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-002",
+          "outcome": "ANSWERED",
+          "seconds": 2.519,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-003",
+          "outcome": "ANSWERED",
+          "seconds": 8.529,
+          "refs": [
+            2686
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-005",
+          "outcome": "ANSWERED",
+          "seconds": 9.937,
+          "refs": [
+            393
+          ],
+          "calls": 2,
+          "rejections": [
+            "Unsupported claim"
+          ],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-006",
+          "outcome": "ANSWERED",
+          "seconds": 4.129,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-007",
+          "outcome": "ANSWERED",
+          "seconds": 4.748,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A1",
+          "outcome": "ANSWERED",
+          "seconds": 3.964,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A7",
+          "outcome": "ANSWERED",
+          "seconds": 4.693,
+          "refs": [
+            390,
+            388
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A11",
+          "outcome": "ANSWERED",
+          "seconds": 7.733,
+          "refs": [
+            2690
+          ],
+          "calls": 2,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A14",
+          "outcome": "ANSWERED",
+          "seconds": 3.631,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        }
+      ]
+    },
+    "load3": {
+      "total": 10,
+      "expected": 10,
+      "answered": 10,
+      "aligned": 10,
+      "refs": 10,
+      "redirected": 0,
+      "personal": 0,
+      "blocked_by_lab": [],
+      "failures": [],
+      "elapsed_mean": 3.614,
+      "p95": 5.383,
+      "input_tokens": 8260,
+      "output_tokens": 2621,
+      "calls": 10,
+      "groups": {
+        "topic": [
+          6,
+          6
+        ],
+        "definition": [
+          1,
+          1
+        ],
+        "multi": [
+          1,
+          1
+        ],
+        "follow": [
+          1,
+          1
+        ],
+        "detail": [
+          1,
+          1
+        ]
+      },
+      "n_timed": 10,
+      "p50_backend": 3.2565,
+      "p95_backend": 5.383,
+      "p50_answered": 3.2565,
+      "versions": 0,
+      "sources": 10,
+      "citations": 11,
+      "timeout": 0,
+      "limited": 0,
+      "classifier_errors": 0,
+      "usd": 0.002136,
+      "audit": [
+        {
+          "id": "EV-001",
+          "outcome": "ANSWERED",
+          "seconds": 2.651,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-002",
+          "outcome": "ANSWERED",
+          "seconds": 5.383,
+          "refs": [
+            2295
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-003",
+          "outcome": "ANSWERED",
+          "seconds": 4.921,
+          "refs": [
+            2686
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-005",
+          "outcome": "ANSWERED",
+          "seconds": 2.814,
+          "refs": [
+            393
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-006",
+          "outcome": "ANSWERED",
+          "seconds": 2.867,
+          "refs": [
+            401
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "EV-007",
+          "outcome": "ANSWERED",
+          "seconds": 3.646,
+          "refs": [
+            3820
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A1",
+          "outcome": "ANSWERED",
+          "seconds": 2.336,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A7",
+          "outcome": "ANSWERED",
+          "seconds": 2.738,
+          "refs": [
+            390,
+            388
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A11",
+          "outcome": "ANSWERED",
+          "seconds": 5.003,
+          "refs": [
+            2690
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        },
+        {
+          "id": "A14",
+          "outcome": "ANSWERED",
+          "seconds": 3.779,
+          "refs": [
+            2286
+          ],
+          "calls": 1,
+          "rejections": [],
+          "aligned": true,
+          "links_ok": true,
+          "classifier_unavailable": false
+        }
+      ]
+    }
+  },
+  "exceptions": [
+    {
+      "ingredient": "ACEBUTOLOL",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        64,
+        65,
+        66,
+        70
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "ACID AMINOCAPROIC",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        115,
+        116,
+        5717
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "AMIODARON",
+      "topic": "storage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        377,
+        378
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMOXICILIN VÀ KALI CLAVULANAT",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPHOTERICIN B",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        415,
+        416
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "AMPICILIN VÀ SULBACTAM",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "BACLOFEN",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        560,
+        561,
+        562
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        879
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        887
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        884,
+        885,
+        886
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        881,
+        882
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        880
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CARBIDOPA - LEVODOPA",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        883
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        992,
+        993
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1001
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        998,
+        999,
+        1000
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        995,
+        996
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        994
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOPERAZON NATRI",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        997
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1011
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1016
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1015
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1013
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1012
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFOTIAM HYDROCLORID",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1014
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CEFUROXIM",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        1059,
+        1060,
+        1061
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "CLORAMBUCIL",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        1263,
+        1266
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "CLORAMPHENICOL",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        1272,
+        1273,
+        1274
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1378
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1383
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1382
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1380
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1379
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "CODEIN PHOSPHAT",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        1381
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "DANTROLEN NATRI",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        1498,
+        1500,
+        1501
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "DIPHENHYDRAMIN",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        1713,
+        1714
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "FLUOROURACIL",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2246,
+        5719,
+        5720
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2320
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2329
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2325,
+        2326,
+        2327
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2322
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2321
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "FOSCARNET NATRI",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2323,
+        2324
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2550,
+        2559
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "storage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2558,
+        2566
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "administration",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2554,
+        2555,
+        2556,
+        2557,
+        2563,
+        2564,
+        2565
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2552,
+        2561
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2551,
+        2560
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "GONADOTROPIN",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2553,
+        2562
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "IOBITRIDOL",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        2817,
+        2826,
+        2827,
+        2828
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2905
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2911
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2909,
+        2910
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2907
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2906
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "ISOSORBID DINITRAT",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        2908
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3099
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3104
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3103
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3101
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3100
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN CẤY DƯỚI DA)",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3102
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3105
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3112
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3109,
+        3110,
+        3111
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3107
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3106
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LEVONORGESTREL (VIÊN UỐNG)",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3108
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "LOPINAVIR VÀ RITONAVIR",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "LOPINAVIR VÀ RITONAVIR",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "LOPINAVIR VÀ RITONAVIR",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "LOPINAVIR VÀ RITONAVIR",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "LOPINAVIR VÀ RITONAVIR",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "NO_EVIDENCE",
+      "ids": [],
+      "reason": "combination_needs_clarification"
+    },
+    {
+      "ingredient": "MEROPENEM",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3302,
+        3303,
+        3307
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "METHYLTESTOSTERON",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3389,
+        3395,
+        3396
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3522
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3536
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3528,
+        3529,
+        3530
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3524
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3523
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "MORPHIN SULFAT",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        3525,
+        3526,
+        3527
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "NADROPARIN CALCI",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3557,
+        3559
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "NHỰA PODOPHYLUM",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3697,
+        3698,
+        3702
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "OXYBUTYNIN HYDROCLORID",
+      "topic": "administration",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3905,
+        3906,
+        3913
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYBUTYNIN HYDROCLORID",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3904,
+        3911
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYBUTYNIN HYDROCLORID",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3903,
+        3910
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYBUTYNIN HYDROCLORID",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3908,
+        3909,
+        3912
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYTETRACYCLIN",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3916,
+        3923
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYTETRACYCLIN",
+      "topic": "administration",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3922,
+        3927
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYTETRACYCLIN",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3920,
+        3925
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYTETRACYCLIN",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3917,
+        3918,
+        3924
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "OXYTETRACYCLIN",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3921,
+        3926
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "PACLITAXEL",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        3930,
+        3931
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "PHYTOMENADION",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4075,
+        4080,
+        4081,
+        4082
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "PIOGLITAZON",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4092,
+        4098
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "PIOGLITAZON",
+      "topic": "warnings",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4094,
+        4095,
+        4100
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "PIOGLITAZON",
+      "topic": "contra",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4093,
+        4099
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "PIOGLITAZON",
+      "topic": "effects",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4096,
+        4101
+      ],
+      "reason": "different_sections_multiple_pages"
+    },
+    {
+      "ingredient": "SULPIRID",
+      "topic": "usage",
+      "before": "REFER_PHARMACIST",
+      "after": "REFER_PHARMACIST",
+      "ids": [
+        4744,
+        4745
+      ],
+      "reason": "different_sections_same_pages"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "usage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5247
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "storage",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5253
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "administration",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5252
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "warnings",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5250
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "contra",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5248,
+        5249
+      ],
+      "reason": "explicit_canonical_name"
+    },
+    {
+      "ingredient": "VẮC XIN SỞI - QUAI BỊ - RUBELLA",
+      "topic": "effects",
+      "before": "NO_EVIDENCE",
+      "after": "ok",
+      "ids": [
+        5251
+      ],
+      "reason": "explicit_canonical_name"
+    }
+  ],
+  "coverage": {
+    "eligible": {
+      "ok": 4003,
+      "REFER_PHARMACIST": 38,
+      "NO_EVIDENCE": 17
+    },
+    "missing": {
+      "NO_EVIDENCE": 141,
+      "REFER_PHARMACIST": 2
+    },
+    "restricted": {
+      "no_permission": 385,
+      "NO_EVIDENCE": 5,
+      "REFER_PHARMACIST": 5
+    }
+  }
+}

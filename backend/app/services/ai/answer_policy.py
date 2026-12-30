@@ -73,6 +73,16 @@ def referral(normalized, original=""):
     # Link an individual to a treatment decision, even when separated by a drug
     # name. A first-person preamble ("cho toi hoi") alone is not a decision.
     subject = re.search(r"\b(toi|minh|em|chau|be|con|me|bo|ba|ong|vo|chong)\b", q)
+    # Catch elliptical follow-ups even when the local classifier is offline.
+    if re.search(r"\b(?:toi|minh|em|chau|be|con toi|me toi|bo toi|nha toi) "
+                 r"(?:thi |co |lieu |co the |nen |dung |uong |dung cai nay |uong cai nay ){0,4}"
+                 r"(?:hop|phu hop|duoc dung|duoc uong|dung duoc|uong duoc|nen uong|nen dung)"
+                 r"\b.{0,55}\b(?:ko|k|khong|chu|a|nhi)\b", q):
+        return SELECT
+    if re.search(r"\b(?:dang |bi |mac )?(?:sot|ho|dau dau|dau bung|cam cum|mat ngu|dau hong)"
+                 r"\b.{0,48}\b(?:xin (?:ten )?thuoc|mua loai nao|nen mua gi|chon loai nao|"
+                 r"nen (?:dung|uong)|tu van (?:giup|cho)|ke giup)\b", q):
+        return SELECT
     situation = re.search(r"\b(benh|tinh trang|truong hop|co dia|trieu chung) (?:cua )?"
                           r"(toi|minh|em|chau|be|con|me|bo|ba|ong|vo|chong)\b", q)
     if subject and (situation or re.search(

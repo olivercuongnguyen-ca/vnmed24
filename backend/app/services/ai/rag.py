@@ -131,7 +131,7 @@ def retrieve(question, ingredient, topics, names):
     with engine.connect() as db:
         rows = db.execute(text("""
             WITH hits AS (
-              SELECT chunk_id,document_id,document_title,section_title,content,page_ref,topic,source_name,
+              SELECT chunk_id,document_id,document_title,section_title,content,page_ref,topic,source_name,version,
                      metadata->'external_allowed' = 'true'::jsonb AS external_allowed,
                      metadata->>'section' AS section,metadata->>'part' AS part,
                      CASE WHEN :q='' THEN 0 ELSE ts_rank_cd(to_tsvector('simple',metadata->>'search'),
@@ -229,7 +229,7 @@ class LocalRag:
                 return result("NO_EVIDENCE","Mình hỗ trợ tra cứu thông tin thuốc. Bạn muốn hỏi về thuốc nào?")
             return result("NO_EVIDENCE", MISSING + (" "+BOUNDARY if trade else ""))
         if len(candidates)!=1:
-            return result("NO_EVIDENCE","Hãy hỏi từng thuốc và ghi rõ tên hoặc dạng thuốc cần tra.")
+            return result("NO_EVIDENCE","Bạn muốn tra thuốc nào? Hãy ghi rõ tên đầy đủ, dạng thuốc và từng hoạt chất cần tra.")
         ingredient, names = next(iter(candidates.items()))
         rest = q
         for name in sorted(names,key=len,reverse=True):
@@ -334,7 +334,10 @@ class LocalRag:
                     if attempt:
                         return result("NO_EVIDENCE",str(exc))
                     if multi:
-                        intent += " — trả đủ các chủ đề, mỗi chủ đề một câu ngắn kèm trích dẫn riêng."
+                        intent += (" — trả đủ các chủ đề, mỗi chủ đề một câu ngắn kèm trích dẫn riêng. "
+                                   "Mỗi câu chọn một ý tiêu biểu và giữ sát từ ngữ của một đoạn liên tục. "
+                                   "Không liệt kê thêm ví dụ ngoài câu trích. Với chống chỉ định ngắn, "
+                                   "dùng dạng 'Chống chỉ định: …' rồi giữ nguyên cụm từ và điều kiện trong nguồn.")
                     elif extra:
                         intent += " — đúng hai câu, mỗi câu một ý có trích dẫn riêng, giữ điều kiện của từng ý."
                     elif "storage" in required:
@@ -362,8 +365,12 @@ class LocalRag:
         if not active(chosen):
             return result("NO_EVIDENCE",MISSING)
         parts = [answer]
+        show_version = re.search(r"\b(phien ban|nam xuat ban|ban nam nao|nam nao|doi chieu nguon)\b",
+                                 retrieval.normalize_question(payload.query))
         refs = []
         for i,row in enumerate(chosen,1):
+            if show_version and row.get("version"):
+                parts.append(f"[{i}] {row['source_name']} · {row['page_ref']} · Phiên bản {row['version']}")
             refs.append(DrugQACitation(chunk_id=row["chunk_id"],document_title=row["document_title"],
                         section_title=row["section_title"],page_ref=row["page_ref"],
                         similarity_score=row["cosine"] or 0.0))

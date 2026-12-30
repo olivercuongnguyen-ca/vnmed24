@@ -31,13 +31,29 @@ def match_names(query, labels):
     candidates = {}
     # Only ignore a lab analyte in an explicit test phrase, never a standalone drug name.
     query = re.sub(r"\bxet nghiem glucose\b", " ", query)
+    spans = {}
     for label, names in labels:
         for name in names:
             aliases = {name}
             if name in ALIASES:
                 aliases.add(ALIASES[name])
-            if any(word_match(a, query) for a in aliases):
+            matches = [m.span() for a in aliases if word_match(a,query)
+                       for m in re.finditer(r"(?<!\w)"+re.escape(a)+r"(?!\w)",query)]
+            if matches:
                 candidates.setdefault(label, set()).update(aliases)
+                spans.setdefault(label, []).extend(matches)
+    # A full canonical salt or form disambiguates nested names only inside
+    # that same phrase. Keep separate mentions and combinations ambiguous.
+    if len(candidates)>1:
+        for label in candidates:
+            canonical = fold(label)
+            if re.search(r"\bva\b|[+/]",canonical):
+                continue
+            hit = word_match(canonical, query)
+            if hit and all(hit.start() <= a and b <= hit.end() and
+                           (other == label or (a,b) != hit.span())
+                           for other,items in spans.items() for a,b in items):
+                return {label:candidates[label]}
     return candidates
 
 

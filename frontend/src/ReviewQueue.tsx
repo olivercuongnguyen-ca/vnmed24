@@ -51,6 +51,9 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
   const [note,setNote]=useState("")
   const [decision,setDecision]=useState<Decision>("")
   const [verified,setVerified]=useState(false)
+  const [quality,setQuality]=useState<{item:Item,body:string,warnings:string[]}>()
+  const [qualityError,setQualityError]=useState(false)
+  const [retry,setRetry]=useState(0)
   const initial=item&&initialDraft(item)
   const dirty=initial&&(initial.body!==body||initial.note!==note||initial.ref!==ref||initial.decision!==decision)
   const proposed=item?.suggested_notes[ref]||""
@@ -76,8 +79,21 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
   const alt=item?.alternatives.find(a=>a.key===ref)
   const needsSource=!!item?.alternatives.length&&!alt
   const canReview=item?.publishable&&item.state!=="published"&&item.ai?.verdict!=="REFERENCE_ONLY"
+  const current=quality?.item===item&&quality?.body===body?quality:undefined
+  useEffect(()=>{
+    setQuality(undefined);setQualityError(false)
+    if(!item||!canReview||body.trim().length<10||body.length>1500)return
+    let live=true
+    const timer=setTimeout(()=>{
+      request("knowledge/drafts/"+item.id+"/quality",{content:body})
+        .then(warnings=>{if(live)setQuality({item,body,warnings})})
+        .catch(()=>{if(live)setQualityError(true)})
+    },350)
+    return ()=>{live=false;clearTimeout(timer)}
+  },[item,body,canReview,request,retry])
   const blocker=needsSource?"Chọn một nguồn đối chiếu để điền ghi chú.":
     body.trim().length<10||body.length>1500?"Nội dung tiếng Việt cần từ 10 đến 1.500 ký tự.":
+    !current?(qualityError?"Chưa kiểm tra được nội dung. Bạn vẫn có thể lưu nháp.":"Đang kiểm tra chất lượng đoạn…"):
     !note.trim()?"Điền kết quả đối chiếu hoặc dùng ghi chú đề xuất.":
     note.length>1000?"Rút gọn ghi chú còn tối đa 1.000 ký tự.":
     item?.needs_decision&&!decision?"Chọn cách xử lý trước khi ký.":""
@@ -109,7 +125,8 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
     if(!item||busy||!canReview||blocker||!verified)return
     const s=item.source
     await request(base+s.spans[0].id+"/publish",{ingredient:s.title,topic:item.topic,content:body,verified,
-      monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision})
+      monograph:s.article,section:s.key,review_id:item.id,revision:item.revision,resolution:note,reference:ref,decision,
+      quality_checked:!!current?.warnings.length&&verified})
     const position=result.items.find(r=>r.id===item.id)?.position??1
     setItem(undefined)
     setMsg("Đã duyệt "+s.title+" và đưa vào kho tri thức chuẩn.")
@@ -180,6 +197,12 @@ export function ReviewQueue({request,refresh,showLibrary}:Props){
           <label>Nội dung tiếng Việt · {body.length}/1500
             <textarea rows={8} value={body} maxLength={1500} required minLength={10} onChange={e=>changeBody(e.target.value)}/>
           </label>
+          {canReview&&current&&current.warnings.length>0&&<div className="waiting" role="alert">
+            <strong>Kiểm tra trước khi ký</strong>
+            <ul>{current.warnings.map(w=><li key={w}>{w}</li>)}</ul>
+            Chỉ xác nhận bên dưới sau khi đối chiếu lại các cảnh báo với bản gốc.
+          </div>}
+          {canReview&&qualityError&&<button type="button" onClick={()=>setRetry(n=>n+1)}>Kiểm tra lại nội dung</button>}
           <div className="actions">
             <button type="button" onClick={()=>void run(()=>save(false))}>Lưu nháp</button>
             <button type="button" onClick={()=>void run(()=>save(true))}>Yêu cầu sửa</button>

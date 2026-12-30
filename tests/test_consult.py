@@ -84,6 +84,12 @@ def test_review_access_citations_and_withdrawal(sessions):
     assert staff.delete(path).status_code == 200
     assert buyer.get(url).status_code == 404
     assert buyer.post(QA,json=query).json()["outcome"] == "NO_EVIDENCE"
+    assert publish(staff,key,content="Bản thay thế cho kiểm thử bảo quản.").status_code==201
+    current = buyer.post(QA,json={"query":"Bảo quản Paracetamol kèm mã phiên bản nguồn?"}).json()
+    new_id = current["citations"][0]["chunk_id"]
+    latest = buyer.get(SOURCE+str(new_id)).json()
+    assert buyer.get(url).status_code==404
+    assert all(latest[k] in current["answer"] for k in ("source_name","version","page_ref"))
 
 
 def test_scope_conflicts_and_model_failure(sessions, monkeypatch):
@@ -150,10 +156,14 @@ def test_dual_review(sessions):
         assert buyer.get(path).status_code==403
         assert staff.get(REVIEW+"/review-queue").json()["total"]==1
         assert staff.get(path).json()["source"]["body"]=="Synthetic only"
+        invalid={"content":"sdfd11212213"}
+        assert buyer.post(path+"/quality",json=invalid).status_code==403
+        assert staff.post(path+"/quality",json=invalid).json()
         edit=dict(content="Synthetic sample only",revision=1)
         assert staff.put(path,json=edit).json()=={"revision":2}
         assert staff.put(path,json=edit).status_code==409
         args=dict(review_id=rid,revision=2,monograph="demo",section="s",content=edit["content"])
+        assert publish(staff,key,topic="usage",resolution="test",**{**args,**invalid}).status_code==422
         assert publish(staff,key,**args).status_code==422
         assert publish(staff,key,topic="usage",**args).status_code==422
         doc=publish(staff,key,topic="usage",resolution="Synthetic",**args).json()["document_id"]

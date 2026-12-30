@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from io import BytesIO
 import os
+import re
 from threading import Lock
 from typing import Literal
 from uuid import uuid4
@@ -39,6 +40,41 @@ class Publication(BaseModel):
     revision: int | None = None
     resolution: str = Field(default="",max_length=1000)
     reference: str = Field(default="",max_length=100)
+    quality_checked: StrictBool = False
+
+
+class QualityCheck(BaseModel):
+    content: str = Field(max_length=1500)
+
+
+def review_warnings(db, original, ingredient, topic, content):
+    body = " ".join(content.split())
+    warnings = []
+    if not re.search(r"[^\W\d_]{2,}\s+[^\W\d_]{2,}", body) or re.search(r"(.)\1{6}", body):
+        warnings.append("Có chuỗi bất thường. Kiểm tra ký tự nhập thử hoặc lỗi nhận dạng.")
+    size = len(" ".join(original.split()))
+    if size and (len(body) * 3 < size or len(body) > 3 * size):
+        warnings.append(f"Độ dài thay đổi nhiều so với bản gốc ({size} → {len(body)} ký tự).")
+    duplicate = db.scalar(text(r"""
+        SELECT chunk_id FROM rag.active WHERE active_ingredient=:name AND topic=:topic
+        AND lower(regexp_replace(trim(content), '\s+', ' ', 'g'))=lower(:body)
+        ORDER BY chunk_id LIMIT 1
+    """),dict(name=ingredient,topic=topic,body=body))
+    if duplicate is not None:
+        warnings.append(f"Nội dung trùng đoạn đang công bố #{duplicate}. Kiểm tra lại mục và trang.")
+    return warnings
+
+
+@router.post("/drafts/{rid}/quality")
+def check_quality(rid:int, data:QualityCheck):
+    with engine.connect() as db:
+        row = db.execute(text("""
+            SELECT r.original,r.topic,m.title FROM rag.review r
+            JOIN rag.monographs m ON m.key=r.article WHERE r.id=:rid
+        """),dict(rid=rid)).first()
+        if not row:
+            raise HTTPException(404,"Không tìm thấy đoạn.")
+        return review_warnings(db,row.original,row.title,row.topic,data.content)
 
 
 @router.get("")
@@ -360,6 +396,9 @@ def publish(key:int, data:Publication, user=Depends(staff)):
                 raise HTTPException(422,"Chọn cách xử lý khác biệt trước khi ký.")
             if requires_review and not data.resolution:
                 raise HTTPException(422,"Dùng ghi chú đề xuất hoặc bổ sung kết quả đối chiếu.")
+            warnings=review_warnings(db,r.original,article["title"],r.topic,data.content)
+            if warnings and not data.quality_checked:
+                raise HTTPException(422," ".join(warnings)+" Hãy kiểm tra và xác nhận cảnh báo trước khi ký.")
             provenance.update(review_id=r.id,part=r.part,reference=data.reference)
         elif row["ref"].startswith("dtqg:") and (row["version"]=="2018" or db.scalar(
                 text("SELECT EXISTS(SELECT 1 FROM rag.review)"))):
