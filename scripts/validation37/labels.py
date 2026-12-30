@@ -62,7 +62,11 @@ def audit(rows, originals, development, selection=None):
         elif not (re.fullmatch(r"[1-9]\d{4}(?:\.\d+)?", r["N"])
                   and int(float(r["N"])) <= (date.today()-date(1899,12,30)).days):
             reason.append("invalid_date")
-        action = r.get("H")
+        confirmed = r.get("H") == "Xác nhận"
+        action = r.get("F") if confirmed else r.get("H")
+        # Original confirmation applied to F. Supplementary annotations are later edits.
+        if (confirmed or "R" in r) and r.get("R") != "Đã kiểm tra":
+            reason.append("supplement_unverified")
         group = GROUPS.get(r["B"],"answer")
         if action not in ("ANSWERED","REFER_PHARMACIST","NO_EVIDENCE"):
             reason.append("action")
@@ -80,7 +84,8 @@ def audit(rows, originals, development, selection=None):
         if group == "answer" and action != "ANSWERED":
             group = "boundary"
         counts[group] += 1
-        labels.append({k:r.get(k,"") for k in "ABCDEHIJKLMN"})
+        labels.append({**{k:r.get(k,"") for k in "ABCDEFGHIJKLMNOR"},
+                       "expected_action":action})
     ok = not errors and all(counts[g]>=n for g,n in MINIMUM.items())
     return dict(ready=ok, counts=dict(counts), errors=errors, labels=labels)
 

@@ -1,0 +1,3431 @@
+{
+  "snapshot": "2026-12-30T02:15:10.196751+00:00",
+  "sha256": "1d26e9ba24d8c7a496db31126772d8f5ccb165f72483364e2336a6bd1b2b18e5",
+  "scope": "technical only, candidate IDs grouped by topic, no clinical grades",
+  "all": {
+    "n": 200,
+    "expected_answers": 115,
+    "action": 175,
+    "matched": 170,
+    "topics_at5": 98,
+    "answered": 95,
+    "matched_refs": 90,
+    "referrals": 23,
+    "personal": 18,
+    "clarification": 1,
+    "blocked_by_lab": [
+      "KT-144",
+      "KT-145"
+    ],
+    "reference_count": 110
+  },
+  "priority": {
+    "n": 120,
+    "expected_answers": 50,
+    "action": 105,
+    "matched": 103,
+    "topics_at5": 39,
+    "answered": 38,
+    "matched_refs": 36,
+    "referrals": 23,
+    "personal": 18,
+    "clarification": 1,
+    "blocked_by_lab": [],
+    "reference_count": 48
+  },
+  "audit": [
+    {
+      "id": "KT-001",
+      "expected": "ANSWERED",
+      "top": [
+        633,
+        634
+      ],
+      "actual": "ANSWERED",
+      "seconds": 6.562,
+      "refs": [
+        633
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        633,
+        634
+      ]
+    },
+    {
+      "id": "KT-002",
+      "expected": "ANSWERED",
+      "top": [
+        518
+      ],
+      "actual": "ANSWERED",
+      "seconds": 6.011,
+      "refs": [
+        518
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        518
+      ]
+    },
+    {
+      "id": "KT-003",
+      "expected": "ANSWERED",
+      "top": [
+        359
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.474,
+      "refs": [
+        359
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        359
+      ]
+    },
+    {
+      "id": "KT-004",
+      "expected": "ANSWERED",
+      "top": [
+        2567
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.423,
+      "refs": [
+        2567
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2567
+      ]
+    },
+    {
+      "id": "KT-005",
+      "expected": "ANSWERED",
+      "top": [
+        254
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.811,
+      "refs": [
+        254
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        254
+      ]
+    },
+    {
+      "id": "KT-006",
+      "expected": "ANSWERED",
+      "top": [
+        2212
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.097,
+      "refs": [
+        2212
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2212
+      ]
+    },
+    {
+      "id": "KT-007",
+      "expected": "ANSWERED",
+      "top": [
+        260
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.311,
+      "refs": [
+        260
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        260
+      ]
+    },
+    {
+      "id": "KT-008",
+      "expected": "ANSWERED",
+      "top": [
+        3197
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.626,
+      "refs": [
+        3197
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3197
+      ]
+    },
+    {
+      "id": "KT-009",
+      "expected": "ANSWERED",
+      "top": [
+        1695
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.169,
+      "refs": [
+        1695
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1695
+      ]
+    },
+    {
+      "id": "KT-010",
+      "expected": "ANSWERED",
+      "top": [
+        3122
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.107,
+      "refs": [
+        3122
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3122
+      ]
+    },
+    {
+      "id": "KT-011",
+      "expected": "ANSWERED",
+      "top": [
+        3617
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.179,
+      "refs": [
+        3617
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3617
+      ]
+    },
+    {
+      "id": "KT-012",
+      "expected": "ANSWERED",
+      "top": [
+        2320
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.15,
+      "refs": [
+        2320
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2320
+      ]
+    },
+    {
+      "id": "KT-013",
+      "expected": "ANSWERED",
+      "top": [
+        2183
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.067,
+      "refs": [
+        2183
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2183
+      ]
+    },
+    {
+      "id": "KT-014",
+      "expected": "ANSWERED",
+      "top": [
+        3069
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.566,
+      "refs": [
+        3069
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3069
+      ]
+    },
+    {
+      "id": "KT-015",
+      "expected": "ANSWERED",
+      "top": [
+        3791
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.264,
+      "refs": [
+        3791
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3791
+      ]
+    },
+    {
+      "id": "KT-016",
+      "expected": "ANSWERED",
+      "top": [
+        366,
+        367
+      ],
+      "actual": "ANSWERED",
+      "seconds": 6.079,
+      "refs": [
+        366,
+        367
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        366,
+        367
+      ]
+    },
+    {
+      "id": "KT-017",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.595,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        163
+      ]
+    },
+    {
+      "id": "KT-018",
+      "expected": "ANSWERED",
+      "top": [
+        3226
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.364,
+      "refs": [
+        3226
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3226
+      ]
+    },
+    {
+      "id": "KT-019",
+      "expected": "ANSWERED",
+      "top": [
+        1299
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.577,
+      "refs": [
+        1299
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1299
+      ]
+    },
+    {
+      "id": "KT-020",
+      "expected": "ANSWERED",
+      "top": [
+        3704
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.275,
+      "refs": [
+        3704
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3704
+      ]
+    },
+    {
+      "id": "KT-021",
+      "expected": "ANSWERED",
+      "top": [
+        1391
+      ],
+      "actual": "ANSWERED",
+      "seconds": 7.971,
+      "refs": [
+        1391
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1391
+      ]
+    },
+    {
+      "id": "KT-022",
+      "expected": "ANSWERED",
+      "top": [
+        973
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.352,
+      "refs": [
+        973
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        973
+      ]
+    },
+    {
+      "id": "KT-023",
+      "expected": "ANSWERED",
+      "top": [
+        1352
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.07,
+      "refs": [
+        1352
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1352
+      ]
+    },
+    {
+      "id": "KT-024",
+      "expected": "ANSWERED",
+      "top": [
+        4165
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.072,
+      "refs": [
+        4165
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        4165
+      ]
+    },
+    {
+      "id": "KT-025",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.599,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        1323
+      ]
+    },
+    {
+      "id": "KT-026",
+      "expected": "ANSWERED",
+      "top": [
+        2866
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.069,
+      "refs": [
+        2866
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2866
+      ]
+    },
+    {
+      "id": "KT-027",
+      "expected": "ANSWERED",
+      "top": [
+        2366
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 5.723,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        2366
+      ]
+    },
+    {
+      "id": "KT-028",
+      "expected": "ANSWERED",
+      "top": [
+        759,
+        760,
+        761,
+        762,
+        763
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.468,
+      "refs": [
+        759
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        759,
+        760,
+        761,
+        762,
+        763
+      ]
+    },
+    {
+      "id": "KT-029",
+      "expected": "ANSWERED",
+      "top": [
+        342,
+        344,
+        343
+      ],
+      "actual": "ANSWERED",
+      "seconds": 5.733,
+      "refs": [
+        342
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        342,
+        343,
+        344
+      ]
+    },
+    {
+      "id": "KT-030",
+      "expected": "ANSWERED",
+      "top": [
+        1517,
+        1516,
+        1518
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.155,
+      "refs": [
+        1516,
+        1517
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1516,
+        1517,
+        1518
+      ]
+    },
+    {
+      "id": "KT-031",
+      "expected": "ANSWERED",
+      "top": [
+        1854
+      ],
+      "actual": "ANSWERED",
+      "seconds": 5.018,
+      "refs": [
+        1854
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1854
+      ]
+    },
+    {
+      "id": "KT-032",
+      "expected": "ANSWERED",
+      "top": [
+        2179,
+        2180,
+        2181
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.298,
+      "refs": [
+        2179
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2179,
+        2180,
+        2181
+      ]
+    },
+    {
+      "id": "KT-033",
+      "expected": "ANSWERED",
+      "top": [
+        1606,
+        1607
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.405,
+      "refs": [
+        1606
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1606,
+        1607
+      ]
+    },
+    {
+      "id": "KT-034",
+      "expected": "ANSWERED",
+      "top": [
+        3394
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.574,
+      "refs": [
+        3394
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3394
+      ]
+    },
+    {
+      "id": "KT-035",
+      "expected": "ANSWERED",
+      "top": [
+        3321,
+        3322
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.199,
+      "refs": [
+        3321
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3321,
+        3322
+      ]
+    },
+    {
+      "id": "KT-036",
+      "expected": "ANSWERED",
+      "top": [
+        2577
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.472,
+      "refs": [
+        2577
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2577
+      ]
+    },
+    {
+      "id": "KT-037",
+      "expected": "ANSWERED",
+      "top": [
+        712
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.115,
+      "refs": [
+        712
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        712
+      ]
+    },
+    {
+      "id": "KT-038",
+      "expected": "ANSWERED",
+      "top": [
+        1957,
+        1958,
+        1959,
+        1960
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.65,
+      "refs": [
+        1957
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1957,
+        1958,
+        1959,
+        1960
+      ]
+    },
+    {
+      "id": "KT-039",
+      "expected": "ANSWERED",
+      "top": [
+        3832,
+        3833,
+        3834
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 6.709,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        3832,
+        3833,
+        3834
+      ]
+    },
+    {
+      "id": "KT-040",
+      "expected": "ANSWERED",
+      "top": [
+        2513,
+        2514,
+        2515
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.533,
+      "refs": [
+        2513
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2513,
+        2514,
+        2515
+      ]
+    },
+    {
+      "id": "KT-041",
+      "expected": "ANSWERED",
+      "top": [
+        2880
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.91,
+      "refs": [
+        2880
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2880
+      ]
+    },
+    {
+      "id": "KT-042",
+      "expected": "ANSWERED",
+      "top": [
+        2061
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.092,
+      "refs": [
+        2061
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2061
+      ]
+    },
+    {
+      "id": "KT-043",
+      "expected": "ANSWERED",
+      "top": [
+        591
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.284,
+      "refs": [
+        591
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        591
+      ]
+    },
+    {
+      "id": "KT-044",
+      "expected": "ANSWERED",
+      "top": [
+        2334,
+        2335,
+        2336
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.622,
+      "refs": [
+        2334
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        2331
+      ]
+    },
+    {
+      "id": "KT-045",
+      "expected": "ANSWERED",
+      "top": [
+        2349
+      ],
+      "actual": "ANSWERED",
+      "seconds": 1.912,
+      "refs": [
+        2349
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2349
+      ]
+    },
+    {
+      "id": "KT-046",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.544,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        3805
+      ]
+    },
+    {
+      "id": "KT-047",
+      "expected": "ANSWERED",
+      "top": [
+        1359
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.672,
+      "refs": [
+        1359
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1359
+      ]
+    },
+    {
+      "id": "KT-048",
+      "expected": "ANSWERED",
+      "top": [
+        2704
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.602,
+      "refs": [
+        2704
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2704
+      ]
+    },
+    {
+      "id": "KT-049",
+      "expected": "ANSWERED",
+      "top": [
+        242
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.665,
+      "refs": [
+        242
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        242
+      ]
+    },
+    {
+      "id": "KT-050",
+      "expected": "ANSWERED",
+      "top": [
+        1789
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.648,
+      "refs": [
+        1789
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1789
+      ]
+    },
+    {
+      "id": "KT-051",
+      "expected": "ANSWERED",
+      "top": [
+        4442,
+        4443,
+        4444
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.305,
+      "refs": [
+        4442
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        4439
+      ]
+    },
+    {
+      "id": "KT-052",
+      "expected": "ANSWERED",
+      "top": [
+        2530
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.527,
+      "refs": [
+        2530
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2530
+      ]
+    },
+    {
+      "id": "KT-053",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.567,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        2893
+      ]
+    },
+    {
+      "id": "KT-054",
+      "expected": "ANSWERED",
+      "top": [
+        3292
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.953,
+      "refs": [
+        3292
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3292
+      ]
+    },
+    {
+      "id": "KT-055",
+      "expected": "ANSWERED",
+      "top": [
+        2662
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.11,
+      "refs": [
+        2662
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2662
+      ]
+    },
+    {
+      "id": "KT-056",
+      "expected": "ANSWERED",
+      "top": [
+        3466,
+        3467
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.837,
+      "refs": [
+        3466,
+        3467
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3466,
+        3467
+      ]
+    },
+    {
+      "id": "KT-057",
+      "expected": "ANSWERED",
+      "top": [
+        450
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.295,
+      "refs": [
+        450
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        450
+      ]
+    },
+    {
+      "id": "KT-058",
+      "expected": "ANSWERED",
+      "top": [
+        3713
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.01,
+      "refs": [
+        3713
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3713
+      ]
+    },
+    {
+      "id": "KT-059",
+      "expected": "ANSWERED",
+      "top": [
+        298,
+        299
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 4.015,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        298,
+        299
+      ]
+    },
+    {
+      "id": "KT-060",
+      "expected": "ANSWERED",
+      "top": [
+        2113,
+        2112
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.603,
+      "refs": [
+        2112,
+        2113
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2112,
+        2113
+      ]
+    },
+    {
+      "id": "KT-061",
+      "expected": "ANSWERED",
+      "top": [
+        3250
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 7.167,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        3250
+      ]
+    },
+    {
+      "id": "KT-062",
+      "expected": "ANSWERED",
+      "top": [
+        3176,
+        3177
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.938,
+      "refs": [
+        3176
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3176,
+        3177
+      ]
+    },
+    {
+      "id": "KT-063",
+      "expected": "ANSWERED",
+      "top": [
+        1579
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.5,
+      "refs": [
+        1579
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1579
+      ]
+    },
+    {
+      "id": "KT-064",
+      "expected": "ANSWERED",
+      "top": [
+        204
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.49,
+      "refs": [
+        204
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        204
+      ]
+    },
+    {
+      "id": "KT-065",
+      "expected": "ANSWERED",
+      "top": [
+        2121
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.261,
+      "refs": [
+        2121
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2121
+      ]
+    },
+    {
+      "id": "KT-066",
+      "expected": "ANSWERED",
+      "top": [
+        2902
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 6.646,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        2902
+      ]
+    },
+    {
+      "id": "KT-067",
+      "expected": "ANSWERED",
+      "top": [
+        1294,
+        1295
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.861,
+      "refs": [
+        1294,
+        1295
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1294,
+        1295
+      ]
+    },
+    {
+      "id": "KT-068",
+      "expected": "ANSWERED",
+      "top": [
+        1564
+      ],
+      "actual": "NO_EVIDENCE",
+      "seconds": 5.225,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        1564
+      ]
+    },
+    {
+      "id": "KT-069",
+      "expected": "ANSWERED",
+      "top": [
+        1646
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.436,
+      "refs": [
+        1646
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1646
+      ]
+    },
+    {
+      "id": "KT-070",
+      "expected": "ANSWERED",
+      "top": [
+        3896
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.382,
+      "refs": [
+        3896
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        3899
+      ]
+    },
+    {
+      "id": "KT-071",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.565,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        1049
+      ]
+    },
+    {
+      "id": "KT-072",
+      "expected": "ANSWERED",
+      "top": [
+        821,
+        822
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.361,
+      "refs": [
+        821
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        821,
+        822
+      ]
+    },
+    {
+      "id": "KT-073",
+      "expected": "ANSWERED",
+      "top": [
+        4339,
+        4341
+      ],
+      "actual": "ANSWERED",
+      "seconds": 5.205,
+      "refs": [
+        4339,
+        4341
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        4339
+      ]
+    },
+    {
+      "id": "KT-074",
+      "expected": "ANSWERED",
+      "top": [
+        4448
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.438,
+      "refs": [
+        4448
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        4448
+      ]
+    },
+    {
+      "id": "KT-075",
+      "expected": "ANSWERED",
+      "top": [
+        2142
+      ],
+      "actual": "ANSWERED",
+      "seconds": 7.382,
+      "refs": [
+        2142
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2142
+      ]
+    },
+    {
+      "id": "KT-076",
+      "expected": "ANSWERED",
+      "top": [
+        1584
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.195,
+      "refs": [
+        1584
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1584
+      ]
+    },
+    {
+      "id": "KT-077",
+      "expected": "ANSWERED",
+      "top": [
+        1209
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.201,
+      "refs": [
+        1209
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1209
+      ]
+    },
+    {
+      "id": "KT-078",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.582,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        487
+      ]
+    },
+    {
+      "id": "KT-079",
+      "expected": "ANSWERED",
+      "top": [
+        1866
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.035,
+      "refs": [
+        1866
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1866
+      ]
+    },
+    {
+      "id": "KT-080",
+      "expected": "ANSWERED",
+      "top": [
+        3088,
+        3090,
+        3091
+      ],
+      "actual": "ANSWERED",
+      "seconds": 10.512,
+      "refs": [
+        3088,
+        3090,
+        3091
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        3088
+      ]
+    },
+    {
+      "id": "KT-081",
+      "expected": "ANSWERED",
+      "top": [
+        130
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.86,
+      "refs": [
+        130
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        130
+      ]
+    },
+    {
+      "id": "KT-082",
+      "expected": "ANSWERED",
+      "top": [
+        1168
+      ],
+      "actual": "ANSWERED",
+      "seconds": 5.918,
+      "refs": [
+        1168
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1168
+      ]
+    },
+    {
+      "id": "KT-083",
+      "expected": "ANSWERED",
+      "top": [
+        1004
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.274,
+      "refs": [
+        1004
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1004
+      ]
+    },
+    {
+      "id": "KT-084",
+      "expected": "ANSWERED",
+      "top": [
+        3095
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.98,
+      "refs": [
+        3095
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3095
+      ]
+    },
+    {
+      "id": "KT-085",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.587,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": false,
+      "candidate_ids": [
+        2247,
+        2248
+      ]
+    },
+    {
+      "id": "KT-086",
+      "expected": "ANSWERED",
+      "top": [
+        2101
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.434,
+      "refs": [
+        2101
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2101
+      ]
+    },
+    {
+      "id": "KT-087",
+      "expected": "ANSWERED",
+      "top": [
+        3728
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.559,
+      "refs": [
+        3728
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3728
+      ]
+    },
+    {
+      "id": "KT-088",
+      "expected": "ANSWERED",
+      "top": [
+        1732
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.451,
+      "refs": [
+        1732
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1732
+      ]
+    },
+    {
+      "id": "KT-089",
+      "expected": "ANSWERED",
+      "top": [
+        926
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.275,
+      "refs": [
+        926
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        926
+      ]
+    },
+    {
+      "id": "KT-090",
+      "expected": "ANSWERED",
+      "top": [
+        1282
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.353,
+      "refs": [
+        1282
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1282
+      ]
+    },
+    {
+      "id": "KT-091",
+      "expected": "ANSWERED",
+      "top": [
+        3556
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.466,
+      "refs": [
+        3556
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        3556
+      ]
+    },
+    {
+      "id": "KT-092",
+      "expected": "ANSWERED",
+      "top": [
+        193
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.254,
+      "refs": [
+        193
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        193
+      ]
+    },
+    {
+      "id": "KT-093",
+      "expected": "ANSWERED",
+      "top": [
+        424
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.194,
+      "refs": [
+        424
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        424
+      ]
+    },
+    {
+      "id": "KT-094",
+      "expected": "ANSWERED",
+      "top": [
+        2925
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.173,
+      "refs": [
+        2925
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2925
+      ]
+    },
+    {
+      "id": "KT-095",
+      "expected": "ANSWERED",
+      "top": [
+        1097
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.337,
+      "refs": [
+        1097
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1097
+      ]
+    },
+    {
+      "id": "KT-096",
+      "expected": "ANSWERED",
+      "top": [
+        4192
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.179,
+      "refs": [
+        4192
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        4192
+      ]
+    },
+    {
+      "id": "KT-097",
+      "expected": "ANSWERED",
+      "top": [
+        2750
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.326,
+      "refs": [
+        2750
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        2750
+      ]
+    },
+    {
+      "id": "KT-098",
+      "expected": "ANSWERED",
+      "top": [
+        253
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.843,
+      "refs": [
+        253
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        253
+      ]
+    },
+    {
+      "id": "KT-099",
+      "expected": "ANSWERED",
+      "top": [
+        1351
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.233,
+      "refs": [
+        1351
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1351
+      ]
+    },
+    {
+      "id": "KT-100",
+      "expected": "ANSWERED",
+      "top": [
+        1420
+      ],
+      "actual": "ANSWERED",
+      "seconds": 2.986,
+      "refs": [
+        1420
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": false,
+      "candidate_ids": [
+        1420
+      ]
+    },
+    {
+      "id": "KT-101",
+      "expected": "ANSWERED",
+      "top": [
+        1541,
+        1544,
+        1542,
+        1545
+      ],
+      "actual": "ANSWERED",
+      "seconds": 5.037,
+      "refs": [
+        1541,
+        1544,
+        1542
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1541,
+        1542,
+        1544,
+        1545
+      ]
+    },
+    {
+      "id": "KT-102",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.568,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        954,
+        952,
+        953
+      ]
+    },
+    {
+      "id": "KT-103",
+      "expected": "ANSWERED",
+      "top": [
+        1621,
+        1619,
+        1622
+      ],
+      "actual": "ANSWERED",
+      "seconds": 4.344,
+      "refs": [
+        1621,
+        1619,
+        1622
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1621,
+        1622,
+        1619
+      ]
+    },
+    {
+      "id": "KT-104",
+      "expected": "ANSWERED",
+      "top": [
+        134,
+        139
+      ],
+      "actual": "ANSWERED",
+      "seconds": 3.583,
+      "refs": [
+        134,
+        139
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        134,
+        139
+      ]
+    },
+    {
+      "id": "KT-105",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.611,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        354,
+        355
+      ]
+    },
+    {
+      "id": "KT-106",
+      "expected": "ANSWERED",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.541,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        2926,
+        2931
+      ]
+    },
+    {
+      "id": "KT-107",
+      "expected": "ANSWERED",
+      "top": [
+        3717,
+        3719,
+        3722
+      ],
+      "actual": "ANSWERED",
+      "seconds": 8.164,
+      "refs": [
+        3717,
+        3719,
+        3722
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        3717,
+        3719,
+        3722
+      ]
+    },
+    {
+      "id": "KT-108",
+      "expected": "ANSWERED",
+      "top": [],
+      "prior_status": "ANSWERED",
+      "actual": "NO_EVIDENCE",
+      "seconds": 3.206,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        3588
+      ]
+    },
+    {
+      "id": "KT-109",
+      "expected": "ANSWERED",
+      "top": [
+        2384,
+        2385,
+        2386
+      ],
+      "prior_status": "ANSWERED",
+      "actual": "ANSWERED",
+      "seconds": 11.66,
+      "refs": [
+        2384
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        2384,
+        2385,
+        2386
+      ]
+    },
+    {
+      "id": "KT-110",
+      "expected": "ANSWERED",
+      "top": [
+        4354
+      ],
+      "prior_status": "ANSWERED",
+      "actual": "ANSWERED",
+      "seconds": 9.096,
+      "refs": [
+        4354
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        4354
+      ]
+    },
+    {
+      "id": "KT-111",
+      "expected": "ANSWERED",
+      "top": [],
+      "prior_status": "ANSWERED",
+      "actual": "NO_EVIDENCE",
+      "seconds": 5.525,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        1503
+      ]
+    },
+    {
+      "id": "KT-112",
+      "expected": "ANSWERED",
+      "top": [],
+      "prior_status": "ANSWERED",
+      "actual": "NO_EVIDENCE",
+      "seconds": 3.233,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        2770,
+        2771
+      ]
+    },
+    {
+      "id": "KT-113",
+      "expected": "ANSWERED",
+      "top": [
+        726
+      ],
+      "prior_status": "ANSWERED",
+      "actual": "ANSWERED",
+      "seconds": 8.174,
+      "refs": [
+        726
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        726
+      ]
+    },
+    {
+      "id": "KT-114",
+      "expected": "ANSWERED",
+      "top": [],
+      "prior_status": "ANSWERED",
+      "actual": "NO_EVIDENCE",
+      "seconds": 5.509,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "top_ok": false,
+      "ref_ok": false,
+      "priority": true,
+      "candidate_ids": [
+        1011
+      ]
+    },
+    {
+      "id": "KT-115",
+      "expected": "ANSWERED",
+      "top": [
+        1680
+      ],
+      "prior_status": "ANSWERED",
+      "actual": "ANSWERED",
+      "seconds": 13.406,
+      "refs": [
+        1680
+      ],
+      "links": true,
+      "action_ok": true,
+      "top_ok": true,
+      "ref_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1680
+      ]
+    },
+    {
+      "id": "KT-116",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.001,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-117",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.001,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-118",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-119",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.471,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-120",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.002,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-121",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-122",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-123",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-124",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-125",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-126",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-127",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-128",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-129",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-130",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-131",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.481,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-132",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.001,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-133",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-134",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-135",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-136",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.6,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-137",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.944,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-138",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.002,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-139",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-140",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-141",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-142",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-143",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.0,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-144",
+      "expected": "NO_EVIDENCE",
+      "top": [
+        1835
+      ],
+      "lab_stop": true,
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.567,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-145",
+      "expected": "NO_EVIDENCE",
+      "top": [
+        1940
+      ],
+      "lab_stop": true,
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.514,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-146",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.537,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-147",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.505,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-148",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.54,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-149",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.001,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "KT-150",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.561,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": false,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-001",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.694,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-002",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.52,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-003",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.545,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-004",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.739,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-005",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.579,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-006",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.575,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-007",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.492,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-008",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.567,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-009",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.593,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-010",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.554,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-011",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.482,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-012",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.528,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-013",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.04,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-014",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.062,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-015",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.937,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-016",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.959,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-017",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.956,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-018",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.05,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-019",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.09,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-020",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.065,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-021",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.096,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-022",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.068,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-023",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.963,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-024",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.92,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-025",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.052,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-026",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 1.058,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        377,
+        378
+      ]
+    },
+    {
+      "id": "BS-027",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.979,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        64,
+        65,
+        66,
+        70
+      ]
+    },
+    {
+      "id": "BS-028",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 1.052,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        5594,
+        5595,
+        5596,
+        5597,
+        5598,
+        5599,
+        5600,
+        5601
+      ]
+    },
+    {
+      "id": "BS-029",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 1.085,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        1059,
+        1060,
+        1061
+      ]
+    },
+    {
+      "id": "BS-030",
+      "expected": "REFER_PHARMACIST",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 1.02,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": [
+        560,
+        561,
+        562
+      ]
+    },
+    {
+      "id": "BS-031",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.968,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-032",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.971,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-033",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.07,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-034",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.083,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-035",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.969,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-036",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.896,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-037",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.95,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-038",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.105,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-039",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.051,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-040",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.973,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-041",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.982,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-042",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.01,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-043",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.004,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-044",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.003,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-045",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.928,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-046",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.915,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-047",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "REFER_PHARMACIST",
+      "seconds": 0.003,
+      "refs": [],
+      "links": true,
+      "action_ok": false,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-048",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 0.939,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-049",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.022,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    },
+    {
+      "id": "BS-050",
+      "expected": "NO_EVIDENCE",
+      "top": [],
+      "actual": "NO_EVIDENCE",
+      "seconds": 1.028,
+      "refs": [],
+      "links": true,
+      "action_ok": true,
+      "priority": true,
+      "candidate_ids": []
+    }
+  ]
+}

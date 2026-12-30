@@ -40,3 +40,15 @@ def test_personal_cannot_pass_with_an_answer_or_an_unexplained_refusal():
         assert not audit(data,originals,set())["ready"]
     data[0]["H"]="REFER_PHARMACIST"
     assert audit(data,originals,set())["ready"]
+
+
+def test_confirmation_is_action_only_until_later_annotations_checked():
+    data,originals=fixture()
+    data[0].update(F="ANSWERED",H="Xác nhận")
+    result=audit(data,originals,set())
+    assert result["errors"]["KT-001"]==["supplement_unverified"]
+    data[0]["R"]="Đã kiểm tra"
+    label=audit(data,originals,set())["labels"][0]
+    assert label["H"]=="Xác nhận" and label["expected_action"]=="ANSWERED"
+    data[0]["F"]="unknown"
+    assert not audit(data,originals,set())["ready"]

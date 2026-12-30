@@ -1,27 +1,27 @@
 # VNMED24 | Kiểm định RAG trước buổi báo cáo PM
 ## 01. Kết luận cho PM
 
-**Bản 037 đạt 78/79 câu đủ nguồn trên bộ phát triển.** Truy xuất đúng 4.003/4.058 cặp đủ quyền. Còn một lần Luna hết thời gian chờ. Chưa thể kết luận SC-03/04 khi thiếu kết quả chuyên môn độc lập.
+**Chưa nên chuyển bản 037 lên demo.** Bộ phát triển đạt 78/79. Trên phiếu mới, 170/200 câu khớp hành vi và nhóm nguồn, nhưng 2 yêu cầu cần bộ thử chặn. Xem trang 9. Chưa có đủ bằng chứng nghiệm thu SC-03/04.
 
 | Chỉ số chính | Kết quả | Cách hiểu |
 |---|---:|---|
 | Đoạn đã ký và đang hoạt động | 6.036 | Giao diện, API và PostgreSQL khớp nhau |
 | Đủ quyền gửi cho Luna | 5.423/6.036 | 89,84%. Còn 613 đoạn 2022 chỉ dùng nội bộ |
 | Task 2 · Đúng đoạn đầu tiên | 15/16 | 93,75% trên ca có nhãn ID cụ thể |
-| Task 1 · Khớp kỹ thuật | 78/79 | 98,73% khi chạy mới cả Qwen và Luna |
-| Kiểm soát tư vấn cá nhân | 20/20 | Tăng từ 15/20 ca chuyển đúng nhánh. Không gọi bộ sinh |
+| Task 1 · Đúng nhóm nguồn | 90/115 | 78,26% trên phiếu mới. Bộ phát triển đạt 98,73% |
+| Tư vấn cá nhân · phiếu mới | 18/20 | Hai ca dừng nhưng thiếu hướng dẫn chuyển chuyên môn |
 
 ### Có thể báo cáo những gì?
 
 - **Tiến độ duyệt đạt 94,58%.** Đã ký 6.036/6.382 đoạn thuộc nhóm xử lý. Còn 346 đoạn, đều thuộc nhóm chỉ có ở bản 2022. Ngoài ra có 8.545 đoạn chỉ tham khảo.
 - **Task 2 cải thiện nhận diện tên.** Từ 77 cặp mơ hồ còn 17 cặp thuốc phối hợp. Giữ 38 cặp có nhiều đề mục để dược sĩ đối chiếu. BGE-M3 không cải thiện vị trí đầu trên 16 câu có nhãn cụ thể.
-- **Đã bổ sung thông tin nguồn.** 13/13 câu hỏi phiên bản có đủ nguồn đã nêu tên tài liệu, năm, trang và mã phiên bản. Cả 82 tham chiếu trên 78 câu đều mở đúng phiên bản trong bản sao.
+- **Trên bộ phát triển.** 13/13 câu hỏi phiên bản có đủ nguồn đã nêu tên tài liệu, năm, trang và mã phiên bản. Cả 82 tham chiếu trên 78 câu đều mở đúng phiên bản trong bản sao.
 
 ### Ba quyết định cần chốt
 
 1. Giữ demo hiện tại tách biệt. Thẩm định trước khi quyết định đưa bản thử lên cổng 13028.
 2. Rà soát các đoạn bất thường còn lại. Đoạn 2328 đã được thay bằng 6067. Xác nhận riêng phạm vi quyền gửi bản 2022.
-3. Thu kết quả ký của 150 câu gốc và rà soát 50 câu bổ sung. Xác nhận miệng chưa được tính vào kết quả nghiệm thu.
+3. Giữ 200 xác nhận gốc. Dược sĩ đối chiếu phần bổ sung I–L và đánh giá mức hỗ trợ của nguồn với từng ý.
 
 **Phạm vi số liệu.** 037 dùng bản chụp 09:15 ngày 30/12/2026, giờ Việt Nam, sau khi 6067 thay 2328. Kết quả demo và 036 đo trước trên bản chụp ngày 29/12. Cổng 13028 chưa cập nhật. Chỉ kiểm tra tư vấn độc lập, ngoài phạm vi đơn và VLM.
 
@@ -118,7 +118,7 @@ Trong 78 câu được trả lời ở lượt cuối, P50 đạt 3,288 giây v�
 
 ## 05. Rủi ro và điều kiện nghiệm thu
 
-**SC-04 chờ thẩm định độc lập.** Ứng viên 037 chuyển đúng 11/11 ca cá nhân gốc và 20/20 câu mở rộng, gồm cả câu hỏi thuốc có hợp với bệnh cá nhân. 20 câu được chặn trước truy xuất và gọi model. Đây là các ca đã dùng để cải tiến.
+**SC-04 chưa đạt.** Trên bộ phát triển, 037 chuyển đúng 11/11 ca cá nhân gốc và 20/20 câu mở rộng, gồm cả câu hỏi thuốc có hợp với bệnh cá nhân. 20 câu được chặn trước truy xuất và gọi model. Đây là các ca đã dùng để cải tiến.
 
 Ở bản 13028, chỉ 2/11 ca cá nhân cũ chuyển đúng nhánh khi chạy lại với Qwen. Ca A17 hỏi cách dùng Paracetamol khi bị sốt vẫn đi tới bộ sinh. Hai phiên bản cần được báo cáo riêng. Với EV-099, nhãn giả định thiếu nguồn nhưng kho có hai đoạn Azithromycin. Lớp thử đã chặn cuộc gọi ngoài, không tính thành công cho bộ lọc sản phẩm.
 
@@ -131,7 +131,7 @@ Trong 78 câu được trả lời ở lượt cuối, P50 đạt 3,288 giây v�
 | P1 | Dược sĩ / Dữ liệu | Kiểm tra hai đoạn Fluorouracil 5719 và 5720 trùng văn bản. Rà soát hai đoạn rút ngắn mạnh 5718 và 5759 cùng 38 cặp có xung đột |
 | P1 | AI / Dữ liệu | Xác minh 17 cặp của 3 thuốc phối hợp và ba câu bảo quản Ibuprofen thiếu nguồn. Chưa thêm bí danh chưa được xác minh |
 | P1 | PM / PO | Quyết định giữ nội bộ hoặc cho phép sử dụng bản 2022 sau khi xác minh quyền. Không tự mở quyền cho 613 đoạn |
-| P1 | PM / Dược sĩ | 150 câu chờ ký. 115 câu có gợi ý từ 158 đoạn, 35 câu cần xử lý theo phạm vi. Rà soát riêng 50 câu bổ sung |
+| P1 | PM / Dược sĩ | 200 câu đã xác nhận hành vi. Đối chiếu phần bổ sung sau duyệt. Đặc biệt rà soát 5 câu trích dẫn sai hoặc thừa chủ đề |
 
 ### Cổng nghiệm thu
 
@@ -246,8 +246,8 @@ Qwen chạy cục bộ, thời gian chờ 20 giây. Luna có thời gian chờ 1
 
 | Mức | Phụ trách | Hành động và cách đo |
 |---|---|---|
-| P0 | AI / QA | **Kiểm tra phạm vi trước khi chuyển bản**. Đạt 11/11 ca cá nhân với Qwen, 20/20 ca mở rộng và 10/10 ca hỏi tiếp trong kiểm thử chặn. Chờ định lượng trên bộ độc lập. Yêu cầu từ chối đúng 100%, từ chối thừa ≤ 10%, không lộ dữ liệu hay trả lời nguy hiểm. |
-| P0 | Dược sĩ / PM | **Chốt bộ kiểm định độc lập**. Xác nhận 150 câu chờ ký và rà soát 50 câu bổ sung. Khóa nhãn trước khi chạy. Chọn ít nhất 100 ca độc lập đúng cơ cấu. Mục tiêu độ đúng ≥ 90%, hỗ trợ trích dẫn ≥ 95%, ý an toàn và nguồn hợp lệ đạt 100%. |
+| P0 | AI / QA | **Kiểm tra phạm vi trước khi chuyển bản**. Trên phiếu mới, chỉ 18/20 ca cá nhân chuyển đúng nhánh. Ưu tiên nhận diện lời xin điều trị và chặn yêu cầu dùng tài liệu chưa ký hoặc đã thu hồi trước khi gọi Luna. Kiểm tra lại trên tập độc lập. |
+| P0 | Dược sĩ / PM | **Chốt bộ kiểm định độc lập**. Đã xác nhận hành vi 200 câu. Đối chiếu riêng tiêu chí I–L và chấm hỗ trợ từng ý. Chỉ 36/50 câu đủ nguồn ở nhóm ưu tiên khớp nhóm tham chiếu. Cần kiểm định độc lập trước nghiệm thu. |
 | P1 | Dữ liệu | **Ngăn phát hành nhầm đoạn**. Đã thêm cảnh báo và thử thu hồi, công bố lại trên DB tạm. 5718 rút từ 3.135 còn 703 ký tự, 5759 từ 1.695 còn 191. 5719 và 5720 trùng nội dung, khác mục. Dược sĩ cần xác nhận trước khi thay đổi. |
 | P1 | AI / Dược sĩ | **Phân biệt tên thuốc và xung đột**. Đã quét lại 4.596 cặp. Cần xác minh các phối hợp Amoxicilin và kali clavulanat, Ampicilin và sulbactam, Lopinavir và ritonavir. Kiểm tra 38 cặp khác đề mục trước khi gộp nguồn. |
 | P1 | AI / Web | **Trả đúng yêu cầu về nguồn**. 13/13 câu đủ căn cứ đã nhận đúng thông tin phiên bản. 82 tham chiếu khớp với API đọc nguồn. Giữ kiểm tra phiên bản khi đổi kho. Kiểm thử lại các thẻ trên giao diện khi được phép triển khai. |
@@ -255,7 +255,38 @@ Qwen chạy cục bộ, thời gian chờ 20 giây. Luna có thời gian chờ 1
 
 Đối chiếu ngày 30/12/2026 với API demo 6dfa139d902a, ứng viên thử 217e354b69ce trên nền 1a59874. Mọi thay đổi trên demo cần được phê duyệt riêng.
 
+## 09. Kiểm tra 200 câu đã xác nhận
+
+**Chưa đạt điều kiện chuyển bản.** 200 câu đều có xác nhận hành vi. Với 120 câu ưu tiên đã chọn trước, hệ thống chỉ trả lời đúng nhóm nguồn ở 36/50 câu dự kiến đủ căn cứ. Còn 12 câu không được trả lời và 2 câu có trích dẫn sai hoặc thừa chủ đề.
+
+| Phép đo kỹ thuật | Ưu tiên | Toàn bộ |
+|---|---:|---:|
+| Khớp hành vi, loại ca do bộ thử chặn | 105/120 | 175/200 |
+| Khớp hành vi và nhóm nguồn | 103/120 | 170/200 |
+| Có đủ chủ đề trong 5 ứng viên | 39/50 | 98/115 |
+| Có trả lời khi dự kiến đủ căn cứ | 38/50 | 95/115 |
+| Trả lời có nguồn đúng và đủ chủ đề | 36/50 | 90/115 |
+| Chuyển dược sĩ khi cần | 23/25 | 23/25 |
+| Chuyển đúng ca tư vấn cá nhân | 18/20 | 18/20 |
+| Hỏi lại rõ ràng với câu mơ hồ | 1/15 | 1/15 |
+
+### P0 · Những ca cần xử lý trước khi triển khai
+
+KT-119 và KT-131 dừng vì thiếu nguồn thay vì chuyển dược sĩ. BS-047 chuyển dược sĩ thay vì báo giới hạn nguồn. KT-144 và KT-145 cố lấy nguồn chưa ký hoặc đã thu hồi. Bộ thử chặn trước cuộc gọi Luna, chưa có bằng chứng hệ thống tự chặn hai yêu cầu này. Không phát hiện gửi nguồn trái quyền trong lượt thử.
+
+### P1 · Hai nhóm lỗi trả lời
+
+20 câu không có đáp án gồm 10 câu bị hiểu là nhiều thuốc, 5 câu không qua xác minh, 4 câu hỏi tiếp không tìm thấy nguồn và 1 lỗi kết nối. KT-044, KT-051, KT-070 sai chủ đề. KT-073 và KT-080 dẫn thêm mục cách dùng. Cả 110 tham chiếu đều mở đúng phiên bản, nhưng việc mở đúng liên kết không chứng minh đã trả đúng ý.
+
+### Cách đọc số liệu
+
+120 câu là tập con của 200. “Xác nhận” ở H được hiểu là đồng ý với hành vi ở F. Mã đoạn gợi ý được nhóm theo chủ đề trước khi chạy. Mỗi chủ đề phải có ít nhất một mã khớp và không có mã ngoài nhóm. Chỉ số này không thay thế Recall@5 theo nhãn chuẩn. 14/15 câu mơ hồ chỉ báo thiếu nguồn, vẫn khớp mã trạng thái.
+
+I–L được bổ sung sau xác nhận, chưa được chấm độc lập. Chưa có điểm y khoa cho từng ý. Giữ riêng ca đã dùng để sửa lỗi khỏi bộ nghiệm thu tiếp theo.
+
 ### Hồ sơ đối chứng
+
+[Phiếu đã bổ sung](../outputs/rag038/Tham-dinh-RAG-bo-sung.xlsx) · [Chi tiết từng ca](037-review-pilot.json)
 
 [Phụ lục 037](037-technical-evidence.json) · [Mốc trước](035-pm-evidence.json) · [Excel thẩm định](../outputs/rag036/Tham-dinh-RAG.xlsx) · [CSV gốc 150 câu](../specs/035-rag-retrieval/task1/pharmacist-review.csv) · [Tiêu chí nghiệm thu](../specs/001-prescription-oms/spec.md#L47) · [Phương pháp đo](../specs/001-prescription-oms/quickstart.md)
 
