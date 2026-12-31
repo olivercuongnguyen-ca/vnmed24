@@ -201,13 +201,13 @@ export function HeroCarousel() {
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
-        className="relative aspect-[1493/640] w-full overflow-hidden rounded-[18px] bg-[#E6F7F5] shadow-[0_10px_28px_rgba(0,168,150,0.2)] touch-pan-y"
+        className="relative isolate aspect-[1493/640] w-full overflow-hidden rounded-2xl bg-transparent shadow-xs touch-pan-y"
       >
         <div
           onTransitionEnd={handleTransitionEnd}
-          className="flex h-full w-full"
+          className="flex h-full w-full gap-4"
           style={{
-            transform: `translate3d(calc(${-trackIndex * 100}% + ${dragOffset}px), 0, 0)`,
+            transform: `translate3d(calc(${-trackIndex * 100}% + ${-trackIndex * 16 + dragOffset}px), 0, 0)`,
             transition: animated
               ? `transform ${TRANSITION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
               : "none",
@@ -224,7 +224,7 @@ export function HeroCarousel() {
                 aria-hidden={isClone || undefined}
                 tabIndex={isClone ? -1 : 0}
                 onClick={() => handleTap(item.onAction)}
-                className="relative block h-full w-full shrink-0 basis-full cursor-pointer overflow-hidden border-0 bg-transparent p-0"
+                className="relative block h-full w-full shrink-0 basis-full cursor-pointer overflow-hidden rounded-2xl border-0 bg-transparent p-0"
               >
                 <img
                   src={item.image}

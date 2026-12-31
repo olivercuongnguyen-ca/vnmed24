@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
 import { AppBottomSheet } from "./AppBottomSheet"
 
 export const DEFAULT_REJECT_REASONS = [
@@ -67,30 +66,28 @@ export function RejectReasonBottomSheet({
       heightClass="max-h-[82dvh]"
       footer={
         <div className="flex items-center gap-2.5">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={onClose}
-            className="w-[38%] shrink-0 h-11 rounded-xl bg-[#F4F8FB] border border-[#E2E8F0] text-[#1E293B] text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer transition-colors"
+            className="w-[38%] shrink-0 h-11 rounded-xl bg-[#F4F8FB] border border-slate-200/80 text-[#1E293B] text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
           >
             {cancelLabel}
-          </motion.button>
-          <motion.button
+          </button>
+          <button
             type="button"
-            whileTap={canSubmit ? { scale: 0.97 } : undefined}
             disabled={!canSubmit}
             onClick={() => {
               if (!canSubmit) return
               onConfirm(trimmed)
             }}
-            className={`flex-1 h-11 rounded-xl text-[13.5px] font-bold transition-colors ${
+            className={`flex-1 h-11 rounded-xl text-[13.5px] font-semibold transition-[transform,background-color] duration-150 ${
               canSubmit
-                ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs cursor-pointer"
+                ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white cursor-pointer active:scale-[0.98]"
                 : "bg-slate-200 text-slate-400 cursor-not-allowed"
             }`}
           >
             {confirmLabel}
-          </motion.button>
+          </button>
         </div>
       }
     >
@@ -107,20 +104,19 @@ export function RejectReasonBottomSheet({
                 (p) => p.toLowerCase() === chip.toLowerCase()
               )
               return (
-                <motion.button
+                <button
                   key={chip}
                   type="button"
-                  whileTap={{ scale: 0.96 }}
                   aria-pressed={active}
                   onClick={() => handleToggleChip(chip)}
-                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer text-left ${
+                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium border active:scale-[0.98] transition-[transform,background-color,border-color] duration-150 cursor-pointer text-left ${
                     active
                       ? "bg-[#FEF2F2] border-[#EF4444] text-[#DC2626]"
-                      : "bg-[#F4F8FB] border-[#E2E8F0] text-[#1E293B] hover:border-[#00A896]/50"
+                      : "bg-[#F4F8FB] border-slate-200/80 text-[#1E293B] hover:border-[#00A896]/50"
                   }`}
                 >
                   {chip}
-                </motion.button>
+                </button>
               )
             })}
           </div>

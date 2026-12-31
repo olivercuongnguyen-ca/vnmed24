@@ -1,6 +1,5 @@
 import { useState } from "react"
 import { Check, Phone, Sparkles } from "lucide-react"
-import { motion } from "framer-motion"
 import { ConfirmBottomSheet } from "../../components/ConfirmModal"
 import { StatusBadge, orderStatusToBadge } from "../../components/StatusBadge"
 import { SubHeader } from "../../components/TopHeader"
@@ -68,14 +67,14 @@ export function OrderTrackingScreen() {
         rightSlot={<StatusBadge variant={badge.variant} label={badge.label} />}
       />
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)]">
+      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--nav-h)+var(--sab)+32px)]">
         <div className="app-container px-4 md:px-6 pt-3.5 md:pt-5 flex flex-col gap-3.5 md:grid md:grid-cols-2 md:items-start md:gap-4 shrink-0">
           {/* Horizontal 5-Step Soft Stepper */}
-          <section className="shrink-0 h-auto min-h-fit md:col-span-2 bg-white rounded-[20px] border border-[#E2E8F0] p-4 shadow-card flex flex-col gap-4">
+          <section className="shrink-0 h-auto min-h-fit md:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
               <h2 className="text-[14.5px] font-bold text-[#00529B]">{stepHeadline}</h2>
               {currentStep < 5 && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#00A896] border border-[#00A896]/25 text-[11px] font-semibold tabular-nums">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#00897B] border border-[#00A896]/25 text-[11px] leading-4 font-semibold tabular-nums">
                   Dự kiến ~{order.etaMinutes ?? "10–15 phút"}
                 </span>
               )}
@@ -85,10 +84,10 @@ export function OrderTrackingScreen() {
               {/* Connector track */}
               <div
                 aria-hidden="true"
-                className="absolute top-[15px] left-[10%] right-[10%] h-[2.5px] rounded-full bg-[#E2E8F0]"
+                className="absolute top-[15px] left-[10%] right-[10%] h-[2px] rounded-full bg-slate-200"
               >
                 <div
-                  className="h-full rounded-full bg-[#00A896] transition-all duration-300"
+                  className="h-full rounded-full bg-[#00A896] transition-all duration-200"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -100,28 +99,28 @@ export function OrderTrackingScreen() {
                   return (
                     <li key={step.num} className="flex flex-col items-center gap-1.5 min-w-0">
                       <span
-                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                           completed
                             ? "bg-[#00A896] text-white"
                             : active
                             ? "bg-[#F0FDFA] ring-4 ring-[#00A896]/20 border border-[#00A896]"
-                            : "bg-white border-2 border-[#E2E8F0]"
+                            : "bg-white border-2 border-slate-200"
                         }`}
                       >
                         {completed ? (
-                          <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                         ) : active ? (
-                          <span className="w-2 h-2 rounded-full bg-[#00A896] animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-[#00A896]" />
                         ) : (
                           <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
                         )}
                       </span>
                       <span
-                        className={`text-[10px] leading-tight text-center ${
+                        className={`text-[10.5px] leading-tight text-center ${
                           active
-                            ? "font-bold text-[#00A896]"
+                            ? "font-semibold text-[#00897B]"
                             : completed
-                            ? "font-semibold text-[#1E293B]"
+                            ? "font-medium text-[#1E293B]"
                             : "font-medium text-slate-400"
                         }`}
                       >
@@ -136,7 +135,7 @@ export function OrderTrackingScreen() {
 
           <div className="flex flex-col gap-3.5 min-w-0">
             {/* Shipper Info Strip */}
-            <section className="shrink-0 h-auto min-h-fit bg-[#EFF6FF] rounded-[20px] border border-[#00529B]/10 px-4 py-3 flex items-center justify-between gap-2.5">
+            <section className="shrink-0 h-auto min-h-fit bg-[#EFF6FF] rounded-2xl border border-[#00529B]/15 px-4 py-3 flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-[#00529B] text-white flex items-center justify-center text-[12px] font-bold shrink-0">
                   PH
@@ -150,49 +149,46 @@ export function OrderTrackingScreen() {
                   </p>
                 </div>
               </div>
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.92 }}
                 onClick={() => showToast("Đang gọi Shipper Phạm Hùng (Demo)")}
                 aria-label="Gọi cho Shipper"
-                className="w-10 h-10 rounded-full bg-white text-[#00A896] border border-[#00A896]/30 flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
+                className="w-10 h-10 rounded-full bg-white text-[#00A896] border border-[#00A896]/30 flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
-                <Phone className="w-4 h-4" />
-              </motion.button>
+                <Phone className="w-4 h-4" strokeWidth={1.75} />
+              </button>
             </section>
 
             {/* Bottom Actions */}
             <section className="shrink-0 h-auto min-h-fit flex flex-col gap-2 pb-2">
               {isCancelDisabled && (
-                <p className="text-[11.5px] text-[#5B697E] italic text-center">
+                <p className="text-[11.5px] text-[#5B697E] text-center">
                   Không thể hủy khi đơn đang ở trạng thái {badge.label}.
                 </p>
               )}
               <div className="flex items-center gap-2.5">
-                <motion.button
+                <button
                   type="button"
-                  whileTap={!isCancelDisabled ? { scale: 0.97 } : undefined}
                   disabled={isCancelDisabled}
                   onClick={() => setCancelOpen(true)}
-                  className="w-[34%] shrink-0 h-11 rounded-xl btn-destructive-outline text-[13px] font-bold cursor-pointer"
+                  className="w-[34%] shrink-0 h-11 rounded-xl btn-destructive-outline text-[13px] font-semibold cursor-pointer active:scale-[0.98]"
                 >
                   Hủy đơn
-                </motion.button>
-                <motion.button
+                </button>
+                <button
                   type="button"
-                  whileTap={{ scale: 0.97 }}
                   onClick={() => navigate("buyer-ai-rag")}
-                  className="flex-1 h-11 rounded-xl bg-[#F0FDFA] border border-[#00A896]/40 text-[#00A896] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#00A896]/10 transition-colors"
+                  className="flex-1 h-11 rounded-xl bg-[#F0FDFA] border border-[#00A896]/40 text-[#00897B] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#00A896]/10 active:scale-[0.98] transition-[transform,background-color] duration-150"
                 >
-                  <Sparkles className="w-4 h-4 text-[#00A896]" />
+                  <Sparkles className="w-4 h-4 text-[#00A896]" strokeWidth={1.75} />
                   <span>Hỏi AI về đơn này</span>
-                </motion.button>
+                </button>
               </div>
             </section>
           </div>
 
           {/* Order Items & Price Summary */}
-          <section className="shrink-0 h-auto min-h-fit bg-white rounded-[20px] border border-[#E2E8F0] p-4 shadow-card flex flex-col gap-3">
+          <section className="shrink-0 h-auto min-h-fit bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col gap-3">
             <h2 className="text-[15px] font-semibold text-[#1E293B] pb-2 border-b border-slate-100">
               Chi tiết thuốc ({order.items.length})
             </h2>
@@ -227,7 +223,7 @@ export function OrderTrackingScreen() {
                           </p>
                         )}
                       </div>
-                      <span className="font-mono text-[13.5px] font-semibold text-[#00529B] tabular-nums shrink-0">
+                      <span className="text-[14px] font-semibold text-[#00529B] tabular-nums shrink-0">
                         {formatVnd(item.price)}
                       </span>
                     </div>
@@ -238,26 +234,26 @@ export function OrderTrackingScreen() {
 
             {order.revisionNote && (
               <div className="bg-[#F0FDFA] border border-[#00A896]/25 rounded-xl px-3 py-2.5 text-[12px] leading-relaxed text-[#005047]">
-                <strong className="text-[#00A896]">Ghi chú Dược sĩ:</strong> {order.revisionNote}
+                <strong className="text-[#00897B]">Ghi chú Dược sĩ:</strong> {order.revisionNote}
               </div>
             )}
 
             <div className="bg-[#F4F8FB] rounded-xl p-3 flex flex-col gap-1.5 text-[12px]">
               <div className="flex items-center justify-between">
                 <span className="text-[#5B697E]">Tạm tính tiền thuốc</span>
-                <span className="font-mono text-[#1E293B] tabular-nums">
+                <span className="text-[#1E293B] font-medium tabular-nums">
                   {formatVnd(subtotal)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[#5B697E]">Phí giao hàng cố định</span>
-                <span className="font-mono text-[#1E293B] tabular-nums">
+                <span className="text-[#1E293B] font-medium tabular-nums">
                   {formatVnd(order.shippingFee)}
                 </span>
               </div>
-              <div className="pt-1.5 border-t border-[#E2E8F0] flex items-center justify-between">
+              <div className="pt-1.5 border-t border-slate-200/80 flex items-center justify-between">
                 <span className="text-[13px] font-semibold text-[#1E293B]">Tổng thanh toán</span>
-                <span className="font-mono text-[16px] font-bold text-[#00529B] tabular-nums">
+                <span className="text-[16px] font-bold text-[#00529B] tabular-nums">
                   {formatVnd(total)}
                 </span>
               </div>

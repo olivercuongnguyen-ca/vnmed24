@@ -1,24 +1,32 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
-  AlertCircle,
+  ChevronLeft,
   ChevronRight,
   ClipboardPlus,
-  Pill,
   RotateCcw,
-  Sparkles,
-  Stethoscope,
 } from "lucide-react"
-import { motion } from "framer-motion"
-import { useDemoApp } from "../../context/DemoAppContext"
-import { calcOrderTotal, formatVnd } from "../../mocks/demoData"
-import type { BuyerOrderFilter } from "../../types/pharmacy"
-import {
-  StatusBadge,
-  orderStatusCardInteractive,
-  orderStatusLeftBorder,
-  orderStatusToBadge,
-} from "../../components/StatusBadge"
+import { OrderCard } from "../../components/OrderCard"
 import { SubHeader } from "../../components/TopHeader"
+import { useDemoApp } from "../../context/DemoAppContext"
+import type { BuyerOrderFilter, OrderStatus } from "../../types/pharmacy"
+
+const ORDERS_PAGE_SIZE = 10
+
+function isFinishedOrder(status: OrderStatus): boolean {
+  return status === "DELIVERED" || status === "CANCELLED" || status === "REJECTED"
+}
+
+function buildPaginationRange(current: number, total: number): (number | "...")[] {
+  if (total <= 5) return Array.from({ length: total }, (_, idx) => idx + 1)
+  const pages: (number | "...")[] = [1]
+  if (current > 3) pages.push("...")
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  for (let p = start; p <= end; p++) pages.push(p)
+  if (current < total - 2) pages.push("...")
+  pages.push(total)
+  return pages
+}
 
 export function BuyerOrdersScreen() {
   const {
@@ -31,7 +39,13 @@ export function BuyerOrdersScreen() {
   } = useDemoApp()
   const tabRefs = useRef<Map<BuyerOrderFilter, HTMLButtonElement | null>>(new Map())
   const pillBarRef = useRef<HTMLDivElement | null>(null)
+  const listScrollRef = useRef<HTMLElement | null>(null)
   const hasMountedFilterRef = useRef(false)
+  const [currentPage, setCurrentPage] = useState(1)
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filter])
 
   useEffect(() => {
     const container = pillBarRef.current
@@ -85,6 +99,22 @@ export function BuyerOrdersScreen() {
     return true
   })
 
+  const sorted = [...filtered].sort(
+    (a, b) => Number(isFinishedOrder(a.status)) - Number(isFinishedOrder(b.status))
+  )
+  const totalItems = sorted.length
+  const totalPages = Math.max(1, Math.ceil(totalItems / ORDERS_PAGE_SIZE))
+  const safePage = Math.min(currentPage, totalPages)
+  const startIndex = (safePage - 1) * ORDERS_PAGE_SIZE
+  const paginatedOrders = sorted.slice(startIndex, startIndex + ORDERS_PAGE_SIZE)
+  const pageRange = buildPaginationRange(safePage, totalPages)
+
+  const goToPage = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage))
+    setCurrentPage(clamped)
+    listScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
   const tabs: { id: BuyerOrderFilter; label: string; count?: number }[] = [
     { id: "all", label: "Tất cả" },
     {
@@ -119,42 +149,44 @@ export function BuyerOrdersScreen() {
           {tabs.map((tab) => {
             const active = filter === tab.id
             return (
-              <motion.button
+              <button
                 key={tab.id}
                 ref={(el) => {
                   tabRefs.current.set(tab.id, el)
                 }}
                 type="button"
-                whileTap={{ scale: 0.97 }}
                 onClick={() => setFilter(tab.id)}
-                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer inline-flex items-center gap-1.5 active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-150 ${
                   active
-                    ? "bg-[#00A896] text-white shadow-sm"
-                    : "bg-white border border-[#E2E8F0] text-[#5B697E] hover:border-[#00A896]/40"
+                    ? "bg-[#00A896] text-white border border-[#00A896]"
+                    : "bg-white border border-slate-200/80 text-[#5B697E] hover:border-[#00A896]/40"
                 }`}
               >
                 <span>{tab.label}</span>
                 {typeof tab.count === "number" && (
                   <span
-                    className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10.5px] leading-none font-bold tabular-nums inline-flex items-center justify-center ${
+                    className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10.5px] leading-none font-semibold tabular-nums inline-flex items-center justify-center ${
                       active ? "bg-white/25 text-white" : "bg-slate-100 text-[#5B697E]"
                     }`}
                   >
                     {tab.count}
                   </span>
                 )}
-              </motion.button>
+              </button>
             )
           })}
         </div>
       </div>
 
-      <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--sab)+96px)]">
+      <main
+        ref={listScrollRef}
+        className="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-[calc(var(--nav-h)+var(--sab)+32px)]"
+      >
         <div className="app-container px-4 md:px-6 py-1.5 flex flex-col gap-3">
           {filtered.length === 0 ? (
-            <div className="shrink-0 h-auto min-h-fit mt-6 md:max-w-md md:mx-auto w-full bg-white rounded-[20px] border border-[#E2E8F0] shadow-card px-6 py-10 flex flex-col items-center text-center gap-3.5">
-              <div className="w-16 h-16 rounded-full bg-[#F0FDFA] flex items-center justify-center">
-                <ClipboardPlus className="w-8 h-8 text-[#00A896]" strokeWidth={1.6} />
+            <div className="shrink-0 h-auto min-h-fit mt-6 md:max-w-md md:mx-auto w-full bg-white rounded-2xl border border-slate-200/80 px-6 py-10 flex flex-col items-center text-center gap-3.5">
+              <div className="w-14 h-14 rounded-full bg-[#F0FDFA] flex items-center justify-center">
+                <ClipboardPlus className="w-7 h-7 text-[#00A896]" strokeWidth={1.75} />
               </div>
               {filter === "cancelled" ? (
                 <>
@@ -166,14 +198,13 @@ export function BuyerOrdersScreen() {
                       Các đơn thuốc bạn hủy trước khi giao sẽ hiển thị tại đây để bạn có thể đặt lại nhanh.
                     </p>
                   </div>
-                  <motion.button
+                  <button
                     type="button"
-                    whileTap={{ scale: 0.97 }}
                     onClick={() => setFilter("all")}
-                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-[#00A896]/40 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-bold transition-colors cursor-pointer"
+                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-slate-200/80 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
                   >
                     Xem tất cả đơn
-                  </motion.button>
+                  </button>
                 </>
               ) : filter === "buyer_confirm" ? (
                 <>
@@ -185,14 +216,13 @@ export function BuyerOrdersScreen() {
                       Đơn thuốc sau khi AI đọc xong hoặc được Dược sĩ điều chỉnh sẽ hiển thị tại đây để bạn xác nhận.
                     </p>
                   </div>
-                  <motion.button
+                  <button
                     type="button"
-                    whileTap={{ scale: 0.97 }}
                     onClick={() => setFilter("all")}
-                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-[#00A896]/40 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-bold transition-colors cursor-pointer"
+                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-slate-200/80 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
                   >
                     Xem tất cả đơn
-                  </motion.button>
+                  </button>
                 </>
               ) : filter === "pharmacist_approval" ? (
                 <>
@@ -204,14 +234,13 @@ export function BuyerOrdersScreen() {
                       Sau khi bạn bấm xác nhận đặt mua, đơn sẽ chuyển sang đây để Dược sĩ kiểm duyệt trước khi giao Shipper.
                     </p>
                   </div>
-                  <motion.button
+                  <button
                     type="button"
-                    whileTap={{ scale: 0.97 }}
                     onClick={() => setFilter("all")}
-                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-[#00A896]/40 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-bold transition-colors cursor-pointer"
+                    className="mt-1 h-11 px-5 rounded-xl bg-white border border-slate-200/80 hover:bg-[#F0FDFA] text-[#00897B] text-[13px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
                   >
                     Xem tất cả đơn
-                  </motion.button>
+                  </button>
                 </>
               ) : (
                 <>
@@ -223,178 +252,138 @@ export function BuyerOrdersScreen() {
                       Chụp ảnh đơn thuốc để AI đọc nhanh và nhận báo giá từ Dược sĩ VNMED24.
                     </p>
                   </div>
-                  <motion.button
+                  <button
                     type="button"
-                    whileTap={{ scale: 0.97 }}
                     onClick={() => navigate("buyer-camera")}
-                    className="mt-1 h-11 px-5 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13px] font-bold shadow-sm transition-colors cursor-pointer"
+                    className="mt-1 h-11 px-5 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
                   >
                     Chụp đơn thuốc ngay
-                  </motion.button>
+                  </button>
                 </>
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
-              {filtered.map((order) => {
-                const badge = orderStatusToBadge(order.status)
-                const total = calcOrderTotal(order)
-                const leftBorder = orderStatusLeftBorder(order.status)
-                const interactiveTone = orderStatusCardInteractive(order.status)
-                const isCancelled = order.status === "CANCELLED"
+            <div className="flex flex-col gap-3 shrink-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 shrink-0">
+                {paginatedOrders.map((order) => {
+                  const isCancelled = order.status === "CANCELLED"
+                  const isFinished = isFinishedOrder(order.status)
 
-                const handleOpenOrder = () => {
-                  if (isCancelled) {
-                    reorderCancelledOrder(order.id)
-                  } else if (order.status === "OUT_OF_STOCK_BLOCKED") {
-                    navigate("buyer-quote-4b", order.id)
-                  } else if (order.status === "REVISED_PENDING") {
-                    navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", order.id)
-                  } else if (order.status === "PENDING_CONFIRM") {
-                    navigate("buyer-quote-4a", order.id)
-                  } else {
-                    navigate("buyer-tracking-4d", order.id)
+                  const handleOpenOrder = () => {
+                    if (isCancelled) {
+                      reorderCancelledOrder(order.id)
+                    } else if (order.status === "OUT_OF_STOCK_BLOCKED") {
+                      navigate("buyer-quote-4b", order.id)
+                    } else if (order.status === "REVISED_PENDING") {
+                      navigate(revisedOrderSent ? "buyer-chat-9b" : "buyer-chat-9a", order.id)
+                    } else if (order.status === "PENDING_CONFIRM") {
+                      navigate("buyer-quote-4a", order.id)
+                    } else {
+                      navigate("buyer-tracking-4d", order.id)
+                    }
                   }
-                }
 
-                const pendingHint =
-                  order.status === "PENDING_CONFIRM"
-                    ? {
-                        className:
-                          "bg-[#FFFBEB] border-[#FDE68A]/80 text-[#B45309]",
-                        Icon: Sparkles,
-                        text: "AI đã đọc đơn • Chờ bạn duyệt mua",
-                        showArrow: true,
-                      }
-                    : order.status === "REVISED_PENDING"
-                    ? {
-                        className:
-                          "bg-[#F0FDFA] border-[#99F6E4]/80 text-[#00897B]",
-                        Icon: Stethoscope,
-                        text: "Dược sĩ đã sửa • Chờ bạn chốt đơn",
-                        showArrow: true,
-                      }
-                    : order.status === "OUT_OF_STOCK_BLOCKED"
-                    ? {
-                        className:
-                          "bg-[#FEF2F2] border-[#FECACA]/80 text-[#DC2626]",
-                        Icon: AlertCircle,
-                        text: "Hết thuốc • Chờ bạn đổi hoặc bỏ",
-                        showArrow: true,
-                      }
-                    : order.status === "PENDING_APPROVAL"
-                    ? {
-                        className:
-                          "bg-[#EEF2FF] border-[#C7D2FE]/80 text-[#4338CA]",
-                        Icon: Stethoscope,
-                        text: "Đã đặt mua • Chờ Dược sĩ duyệt giao",
-                        showArrow: false,
-                      }
-                    : null
-
-                const cardBody = (
-                  <>
-                    {/* Row 1: Order code + Pastel StatusBadge */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[12px] font-medium text-slate-400 tabular-nums">
-                        {order.code}
-                      </span>
-                      <StatusBadge variant={badge.variant} label={badge.label} />
-                    </div>
-
-                    {/* Row 2: 40x40 Thumbnail + Summary + Item count */}
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-[12px] bg-[#F0FDFA] flex items-center justify-center shrink-0">
-                        <Pill className="w-5 h-5 text-[#00A896]" strokeWidth={1.8} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-semibold text-[#1E293B] truncate">
-                          {order.summaryLabel}
-                        </p>
-                        <p className="text-[12px] text-[#5B697E] tabular-nums mt-0.5">
-                          {order.items.length} loại thuốc
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Explicit clarity strip distinguishing buyer vs pharmacist pending step */}
-                    {pendingHint && (
-                      <div
-                        className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-[11.5px] font-medium leading-snug ${pendingHint.className}`}
-                      >
-                        <span className="inline-flex items-center gap-1.5 min-w-0">
-                          <pendingHint.Icon className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">{pendingHint.text}</span>
-                        </span>
-                        {pendingHint.showArrow && (
-                          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-                        )}
-                      </div>
-                    )}
-
-                    {/* Row 3: Footer (Updated time + Bold Medical Blue Total) */}
-                    <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
-                      <span className="text-[11.5px] text-[#5B697E] tabular-nums truncate">
-                        {order.createdAt}
-                      </span>
-                      <span className="font-mono text-[15px] font-bold text-[#00529B] tabular-nums shrink-0">
-                        {formatVnd(total)}
-                      </span>
-                    </div>
-
-                    {/* Row 4: Explicit reorder CTA for cancelled orders */}
-                    {isCancelled && (
-                      <motion.button
-                        type="button"
-                        whileTap={{ scale: 0.97 }}
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          reorderCancelledOrder(order.id)
-                        }}
-                        className="w-full h-9 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[12.5px] font-bold inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                        <span>Đặt lại đơn</span>
-                      </motion.button>
-                    )}
-                  </>
-                )
-
-                const cardClassName = `shrink-0 h-auto min-h-fit w-full text-left bg-white rounded-[20px] border border-[#E2E8F0] border-l-[3px] ${leftBorder} ${interactiveTone} p-4 shadow-card select-none touch-manipulation transition-all duration-150 flex flex-col gap-3 cursor-pointer`
-
-                if (isCancelled) {
                   return (
-                    <motion.div
+                    <OrderCard
                       key={order.id}
-                      role="button"
-                      tabIndex={0}
-                      whileTap={{ scale: 0.985 }}
-                      onClick={handleOpenOrder}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault()
-                          handleOpenOrder()
-                        }
-                      }}
-                      className={cardClassName}
-                    >
-                      {cardBody}
-                    </motion.div>
+                      order={order}
+                      variant="detailed"
+                      isFinished={isFinished}
+                      dataOrderCode={order.code}
+                      dataOrderFinished={isFinished ? "true" : "false"}
+                      onOpen={handleOpenOrder}
+                      actionSlot={
+                        isCancelled ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              reorderCancelledOrder(order.id)
+                            }}
+                            className="w-full h-10 rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:border-[#00A896] hover:text-[#00897B] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-150"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                            <span>Đặt lại đơn</span>
+                          </button>
+                        ) : undefined
+                      }
+                    />
                   )
-                }
+                })}
+              </div>
 
-                return (
-                  <motion.button
-                    key={order.id}
-                    type="button"
-                    whileTap={{ scale: 0.97 }}
-                    onClick={handleOpenOrder}
-                    className={cardClassName}
+              {/* Pagination bar (10 orders per page) */}
+              <div
+                data-testid="orders-pagination"
+                className="bg-white rounded-2xl border border-slate-200/80 px-4 py-3 flex flex-col gap-2.5"
+              >
+                <p className="text-[12px] text-[#5B697E] text-center tabular-nums">
+                  Hiển thị <strong>{startIndex + 1}–{startIndex + paginatedOrders.length}</strong> /{" "}
+                  <strong>{totalItems}</strong> đơn hàng • Trang{" "}
+                  <strong>{safePage}/{totalPages}</strong>
+                </p>
+
+                {totalPages > 1 && (
+                  <nav
+                    aria-label="Phân trang đơn hàng"
+                    className="flex items-center justify-center gap-1.5 flex-wrap"
                   >
-                    {cardBody}
-                  </motion.button>
-                )
-              })}
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => goToPage(safePage - 1)}
+                      aria-label="Trang trước"
+                      className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center transition-[transform,background-color,border-color] duration-150 ${
+                        safePage <= 1
+                          ? "bg-slate-50 border-slate-200/80 text-slate-300 cursor-not-allowed"
+                          : "bg-[#F4F8FB] border-slate-200/80 text-[#1E293B] hover:border-[#00A896]/50 cursor-pointer active:scale-[0.98]"
+                      }`}
+                    >
+                      <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+                    </button>
+
+                    {pageRange.map((entry, idx) =>
+                      entry === "..." ? (
+                        <span
+                          key={`ellipsis-${idx}`}
+                          className="px-1 text-[12px] text-slate-400 select-none"
+                        >
+                          …
+                        </span>
+                      ) : (
+                        <button
+                          key={entry}
+                          type="button"
+                          onClick={() => goToPage(entry)}
+                          aria-label={`Trang ${entry}`}
+                          aria-current={safePage === entry ? "page" : undefined}
+                          className={`min-w-[36px] h-9 px-2.5 rounded-xl text-[12.5px] tabular-nums cursor-pointer active:scale-[0.98] transition-[transform,background-color,border-color] duration-150 ${
+                            safePage === entry
+                              ? "bg-[#00A896] text-white font-semibold border border-[#00A896]"
+                              : "bg-[#F4F8FB] border border-slate-200/80 text-[#1E293B] font-medium hover:border-[#00A896]/50"
+                          }`}
+                        >
+                          {entry}
+                        </button>
+                      )
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() => goToPage(safePage + 1)}
+                      aria-label="Trang sau"
+                      className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center transition-[transform,background-color,border-color] duration-150 ${
+                        safePage >= totalPages
+                          ? "bg-slate-50 border-slate-200/80 text-slate-300 cursor-not-allowed"
+                          : "bg-[#F4F8FB] border-slate-200/80 text-[#1E293B] hover:border-[#00A896]/50 cursor-pointer active:scale-[0.98]"
+                      }`}
+                    >
+                      <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+                    </button>
+                  </nav>
+                )}
+              </div>
             </div>
           )}
         </div>

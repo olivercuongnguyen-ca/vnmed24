@@ -32,12 +32,12 @@ const PAGE_VARIANTS = {
     }
   },
   center: (custom: PageTransitionCustom) => ({
-    x: "0%",
+    x: 0,
     opacity: 1,
     zIndex: custom.topLayer ? 55 : 20,
     transition: {
-      duration: custom.kind === "tab" ? 0.34 : 0.36,
-      ease: [0.22, 1, 0.36, 1] as const,
+      duration: 0.2,
+      ease: [0.2, 0, 0, 1] as const,
     },
   }),
   exit: (custom: PageTransitionCustom) => {
@@ -48,8 +48,8 @@ const PAGE_VARIANTS = {
         opacity: 0.96,
         zIndex: 10,
         transition: {
-          duration: 0.34,
-          ease: [0.22, 1, 0.36, 1] as const,
+          duration: 0.2,
+          ease: [0.2, 0, 0, 1] as const,
         },
       }
     }
@@ -58,8 +58,8 @@ const PAGE_VARIANTS = {
       opacity: isForward ? 0.88 : 1,
       zIndex: custom.topLayer ? 55 : isForward ? 10 : 20,
       transition: {
-        duration: 0.36,
-        ease: [0.22, 1, 0.36, 1] as const,
+        duration: 0.2,
+        ease: [0.2, 0, 0, 1] as const,
       },
     }
   },
@@ -91,7 +91,6 @@ function ScreenRouter() {
     screen,
     navDirection,
     navTransitionKind,
-    navTransitionId,
     successModal,
     closeSuccessModal,
     navigate,
@@ -201,20 +200,6 @@ function ScreenRouter() {
         )}
       </AnimatePresence>
 
-      {/* Subtle top progress bar on every page load / navigation */}
-      <motion.div
-        key={`page-progress-${navTransitionId}`}
-        aria-hidden="true"
-        initial={{ scaleX: 0, opacity: 0.95 }}
-        animate={{ scaleX: [0, 0.72, 1], opacity: [0.95, 1, 0] }}
-        transition={{ duration: 0.42, times: [0, 0.55, 1], ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed ${
-          showTopHeader
-            ? "top-[calc(var(--preview-status-bar-h)+var(--sat)+var(--header-h)-1px)]"
-            : "top-[calc(var(--preview-status-bar-h)+var(--sat))]"
-        } left-0 right-0 h-[2px] origin-left z-[58] pointer-events-none bg-gradient-to-r from-[#00A896] to-[#0077B6]`}
-      />
-
       {/* Two-layer simultaneous slide stage */}
       <div
         data-testid="page-transition-stage"
@@ -229,16 +214,14 @@ function ScreenRouter() {
             animate="center"
             exit="exit"
             data-screen={screen}
-            className={`absolute inset-0 w-full h-full flex flex-col overflow-hidden will-change-transform ${
+            className={`absolute inset-0 flex flex-col overflow-hidden ${
               showTopHeader
                 ? "pt-[calc(var(--preview-status-bar-h)+var(--sat)+var(--header-h))]"
                 : ""
             } ${
               isCameraScreen
                 ? "bg-[#070D14]"
-                : navDirection === 1
-                  ? "bg-[#F4F8FB] shadow-[-14px_0_32px_rgba(15,23,42,0.12)]"
-                  : "bg-[#F4F8FB] shadow-[14px_0_32px_rgba(15,23,42,0.12)]"
+                : "bg-[#F4F8FB]"
             }`}
           >
             {renderScreen()}
@@ -296,7 +279,7 @@ function ScreenRouter() {
                 : "top-[calc(var(--preview-status-bar-h)+var(--sat)+60px)]"
             } left-4 right-4 z-[60] pointer-events-none flex justify-center`}
           >
-            <div className="px-4 py-2 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-semibold shadow-lg text-center">
+            <div className="px-4 py-2 rounded-full bg-slate-900 text-white text-[12px] font-medium shadow-sm text-center">
               {toastMessage}
             </div>
           </motion.div>

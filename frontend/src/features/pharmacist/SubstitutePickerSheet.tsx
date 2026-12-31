@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react"
 import { CheckCircle2, Search } from "lucide-react"
-import { motion } from "framer-motion"
 import { AppBottomSheet } from "../../components/AppBottomSheet"
 import { StatusBadge } from "../../components/StatusBadge"
 import { ALPHA_CHOAY_SUBSTITUTES, formatVnd } from "../../mocks/demoData"
@@ -44,7 +43,7 @@ export function SubstitutePickerSheet({
       onClose={onClose}
       title="Chọn thuốc tương tự thay thế"
       badge={
-        <span className="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] text-[11px] font-semibold">
+        <span className="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] text-[11px] leading-4 font-semibold">
           Thay cho: {replacedDrugName} (Hết hàng)
         </span>
       }
@@ -64,32 +63,34 @@ export function SubstitutePickerSheet({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Lý do đổi thuốc gửi khách..."
-              className="w-full h-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[12.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
+              className="w-full h-10 rounded-xl border border-slate-200/80 bg-[#F4F8FB] px-3 text-[12.5px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
             />
           </div>
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={() => {
               onConfirm(picked, note)
               onClose()
             }}
-            className="w-full h-12 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[14px] font-bold shadow-xs transition-colors cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#00A896] hover:bg-[#00897B] text-white text-[13.5px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
           >
             Xác nhận đổi thuốc
-          </motion.button>
+          </button>
         </div>
       }
     >
       <div className="flex flex-col gap-3">
         <div className="relative flex items-center">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+          <Search
+            className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"
+            strokeWidth={1.75}
+          />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm tên thuốc hoặc hoạt chất..."
-            className="w-full h-10 rounded-xl border border-[#E2E8F0] bg-[#F4F8FB] pl-10 pr-3 text-[13px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
+            className="w-full h-10 rounded-xl border border-slate-200/80 bg-[#F4F8FB] pl-10 pr-3 text-[13px] text-[#1E293B] placeholder:text-slate-400 focus:border-[#00A896] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A896]/15"
           />
         </div>
 
@@ -97,16 +98,15 @@ export function SubstitutePickerSheet({
           {filtered.map((item) => {
             const active = item.id === pickedId
             return (
-              <motion.button
+              <button
                 key={item.id}
                 type="button"
-                whileTap={{ scale: 0.97 }}
                 aria-pressed={active}
                 onClick={() => setPickedId(item.id)}
-                className={`w-full text-left rounded-[18px] p-3.5 flex items-start justify-between gap-2.5 transition-all cursor-pointer ${
+                className={`w-full text-left rounded-2xl p-4 flex items-start justify-between gap-2.5 cursor-pointer active:scale-[0.98] transition-[transform,background-color,border-color] duration-150 ${
                   active
-                    ? "border-[1.5px] border-[#00A896] bg-[#F0FDFA] shadow-xs"
-                    : "border border-[#E2E8F0] bg-white hover:border-[#00A896]/40"
+                    ? "border-[1.5px] border-[#00A896] bg-[#F0FDFA]"
+                    : "border border-slate-200/80 bg-white hover:border-slate-300"
                 }`}
               >
                 <div className="flex flex-col gap-1 min-w-0">
@@ -125,15 +125,15 @@ export function SubstitutePickerSheet({
                 </div>
                 <div className="flex flex-col items-end justify-between gap-2 shrink-0">
                   {active ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#00A896]" />
+                    <CheckCircle2 className="w-5 h-5 text-[#00A896]" strokeWidth={1.75} />
                   ) : (
-                    <span className="w-5 h-5 rounded-full border-2 border-[#E2E8F0] inline-block" />
+                    <span className="w-5 h-5 rounded-full border-2 border-slate-300 inline-block" />
                   )}
-                  <span className="font-mono text-[14px] font-bold text-[#00529B] tabular-nums">
+                  <span className="text-[14.5px] font-bold text-[#00529B] tabular-nums">
                     {formatVnd(item.price)}
                   </span>
                 </div>
-              </motion.button>
+              </button>
             )
           })}
         </div>

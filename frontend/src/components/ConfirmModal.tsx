@@ -47,34 +47,32 @@ export function ConfirmModal({
           <motion.section
             role="dialog"
             aria-modal="true"
-            initial={{ opacity: 0, scale: 0.9, y: 10 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 8 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="relative z-10 w-full max-w-[340px] bg-surface-card rounded-3xl p-6 shadow-[0_20px_50px_rgba(15,23,42,0.22)] flex flex-col gap-4"
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="relative z-10 w-full max-w-[340px] bg-white rounded-2xl border border-slate-200/80 p-5 shadow-lg flex flex-col gap-4"
           >
             <div className="text-center flex flex-col gap-1.5">
-              <h2 className="text-[18px] font-bold text-on-surface">{title}</h2>
+              <h2 className="text-[17px] font-bold text-on-surface">{title}</h2>
               <p className="text-[13px] leading-relaxed text-on-surface-muted">{description}</p>
             </div>
 
             <div className="flex items-center gap-2.5 pt-1">
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex-1 h-11 rounded-xl bg-surface border border-outline-variant text-on-surface text-[13px] font-semibold hover:bg-slate-100 cursor-pointer"
+                className="flex-1 h-11 rounded-xl bg-[#F4F8FB] border border-slate-200/80 text-on-surface text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
                 {cancelLabel}
-              </motion.button>
-              <motion.button
+              </button>
+              <button
                 type="button"
-                whileTap={{ scale: 0.96 }}
                 onClick={onConfirm}
-                className="flex-1 h-11 rounded-xl btn-destructive-outline text-[13px] font-bold cursor-pointer"
+                className="flex-1 h-11 rounded-xl btn-destructive-outline text-[13.5px] font-semibold cursor-pointer active:scale-[0.98]"
               >
                 {confirmLabel}
-              </motion.button>
+              </button>
             </div>
           </motion.section>
         </div>
@@ -101,22 +99,20 @@ export function ConfirmBottomSheet({
       heightClass="max-h-[55dvh]"
       footer={
         <div className="flex items-center gap-2.5">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={onClose}
-            className="flex-1 h-11 rounded-xl bg-[#F4F8FB] border border-[#E2E8F0] text-[#1E293B] text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer"
+            className="flex-1 h-11 rounded-xl bg-[#F4F8FB] border border-slate-200/80 text-[#1E293B] text-[13.5px] font-semibold hover:bg-slate-100 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
           >
             {cancelLabel}
-          </motion.button>
-          <motion.button
+          </button>
+          <button
             type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={onConfirm}
-            className="flex-1 h-11 rounded-xl btn-destructive-outline text-[13.5px] font-bold cursor-pointer"
+            className="flex-1 h-11 rounded-xl btn-destructive-outline text-[13.5px] font-semibold cursor-pointer active:scale-[0.98]"
           >
             {confirmLabel}
-          </motion.button>
+          </button>
         </div>
       }
     >
@@ -158,36 +154,31 @@ export function OrderSuccessModal({
           <motion.section
             role="dialog"
             aria-modal="true"
-            initial={{ opacity: 0, scale: 0.88, y: 14 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 10 }}
-            transition={{ type: "spring", stiffness: 360, damping: 26 }}
-            className="relative z-10 w-full max-w-[348px] bg-surface-card rounded-3xl p-6 shadow-[0_20px_50px_rgba(15,23,42,0.22)] flex flex-col items-center text-center gap-4"
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="relative z-10 w-full max-w-[348px] bg-white rounded-2xl border border-slate-200/80 p-5 shadow-lg flex flex-col items-center text-center gap-4"
           >
-            <motion.div
-              initial={{ scale: 0.4, rotate: -15 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 20, delay: 0.08 }}
-              className="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center"
-            >
-              <CheckCircle2 className="w-9 h-9 text-secondary" strokeWidth={2.2} />
-            </motion.div>
+            <div className="w-14 h-14 rounded-full bg-[#F0FDFA] border border-[#00A896]/20 flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-[#00A896]" strokeWidth={1.75} />
+            </div>
 
             <div className="flex flex-col gap-1.5">
-              <h2 className="text-[20px] font-bold text-primary">Đặt đơn thành công!</h2>
+              <h2 className="text-[18px] font-bold text-[#00529B]">Đặt đơn thành công!</h2>
               <p className="text-[12.5px] leading-relaxed text-on-surface-muted">
                 Mã đơn{" "}
-                <span className="font-mono font-semibold text-primary tabular-nums">
+                <span className="font-mono font-semibold text-[#00529B] tabular-nums">
                   {payload.orderCode}
                 </span>{" "}
                 đã được gửi sang Dược sĩ để kiểm duyệt lần cuối trước khi giao hàng.
               </p>
             </div>
 
-            <div className="w-full rounded-2xl bg-surface border border-outline-variant p-3.5 flex flex-col gap-2.5 text-left">
+            <div className="w-full rounded-2xl bg-[#F4F8FB] border border-slate-200/80 p-3.5 flex flex-col gap-2.5 text-left">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[12px] text-on-surface-muted">Trạng thái:</span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 text-[11px] font-semibold">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#00897B] border border-[#00A896]/25 text-[11px] leading-4 font-semibold">
                   Chờ Dược sĩ duyệt
                 </span>
               </div>
@@ -197,13 +188,13 @@ export function OrderSuccessModal({
                   {payload.itemCount} loại thuốc
                 </span>
               </div>
-              <div className="pt-2 border-t border-outline-variant flex items-baseline justify-between gap-2">
+              <div className="pt-2 border-t border-slate-200/80 flex items-baseline justify-between gap-2">
                 <span className="text-[12px] text-on-surface-muted">Tổng thanh toán:</span>
                 <div className="text-right">
-                  <span className="font-mono text-[17px] font-bold text-primary tabular-nums block">
+                  <span className="text-[17px] font-bold text-[#00529B] tabular-nums block">
                     {formatVnd(payload.total)}
                   </span>
-                  <span className="text-[11px] text-on-surface-muted italic tabular-nums block">
+                  <span className="text-[11px] text-on-surface-muted tabular-nums block">
                     (đã gồm {formatVnd(payload.shippingFee)} ship)
                   </span>
                 </div>
@@ -211,22 +202,20 @@ export function OrderSuccessModal({
             </div>
 
             <div className="w-full flex flex-col gap-2 pt-0.5">
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.97 }}
                 onClick={onViewDetail}
-                className="w-full h-12 rounded-xl bg-primary hover:bg-primary-mid text-white text-[14px] font-bold shadow-sm cursor-pointer transition-colors"
+                className="w-full h-11 rounded-xl bg-[#00529B] hover:bg-[#004482] text-white text-[13.5px] font-semibold cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
                 Xem chi tiết đơn hàng
-              </motion.button>
-              <motion.button
+              </button>
+              <button
                 type="button"
-                whileTap={{ scale: 0.97 }}
                 onClick={onGoHome}
-                className="w-full h-11 rounded-xl bg-white border border-slate-300 text-slate-600 text-[13px] font-semibold hover:bg-surface cursor-pointer transition-colors"
+                className="w-full h-11 rounded-xl bg-white border border-slate-200/80 text-slate-600 text-[13px] font-semibold hover:bg-[#F4F8FB] cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
                 Về trang chủ
-              </motion.button>
+              </button>
             </div>
           </motion.section>
         </div>

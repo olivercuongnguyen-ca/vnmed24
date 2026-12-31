@@ -17,17 +17,15 @@ export function CameraFab() {
             <motion.button
               key="camera-fab"
               type="button"
-              initial={{ scale: 0.82, opacity: 0, y: 12 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.82, opacity: 0, y: 12 }}
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.04 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               onClick={() => navigate("buyer-camera")}
               aria-label="Chụp đơn thuốc"
-              className="pointer-events-auto absolute bottom-[calc(var(--sab)+84px)] right-4 md:right-6 w-14 h-14 rounded-[16px] bg-primary hover:bg-primary-mid shadow-[0_8px_22px_rgba(0,82,155,0.34)] flex items-center justify-center cursor-pointer active:scale-95"
+              className="pointer-events-auto absolute bottom-[calc(var(--nav-h)+var(--sab)+16px)] right-4 md:right-6 w-14 h-14 rounded-2xl bg-[#00529B] hover:bg-[#004482] shadow-md flex items-center justify-center cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
             >
-              <AppIcon name="camera" size={28} variant="white" />
+              <AppIcon name="camera" size={26} variant="white" />
             </motion.button>
           )}
         </AnimatePresence>

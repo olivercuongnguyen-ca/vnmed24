@@ -10,18 +10,18 @@ const OVERLAY_VARIANTS = {
 }
 
 const BACKDROP_VARIANTS = {
-  closed: { opacity: 0, transition: { duration: 0.34, ease: [0.4, 0, 0.2, 1] as const } },
-  open: { opacity: 1, transition: { duration: 0.26, ease: "easeOut" as const } },
+  closed: { opacity: 0, transition: { duration: 0.18, ease: "easeOut" as const } },
+  open: { opacity: 1, transition: { duration: 0.18, ease: "easeOut" as const } },
 }
 
 const SHEET_VARIANTS = {
   closed: {
     y: "100%",
-    transition: { duration: 0.36, ease: [0.4, 0, 0.2, 1] as const },
+    transition: { duration: 0.2, ease: [0.2, 0, 0, 1] as const },
   },
   open: {
     y: 0,
-    transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.22, ease: [0.2, 0, 0, 1] as const },
   },
 }
 
@@ -117,7 +117,7 @@ export function AppBottomSheet({
             {/* White Rounded Sheet Card */}
             <div
               data-sheet-card="true"
-              className="flex-1 min-h-0 bg-white rounded-t-[28px] shadow-[0_-12px_36px_rgba(15,23,42,0.22)] flex flex-col overflow-hidden"
+              className="flex-1 min-h-0 bg-white rounded-t-[24px] border-t border-slate-200/80 shadow-lg flex flex-col overflow-hidden"
             >
               {/* Header (also draggable) */}
               <header
@@ -135,16 +135,15 @@ export function AppBottomSheet({
                   )}
                   {badge}
                 </div>
-                <motion.button
+                <button
                   type="button"
-                  whileTap={{ scale: 0.9 }}
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={onClose}
                   aria-label="Đóng"
-                  className="w-8 h-8 rounded-full bg-[#F4F8FB] hover:bg-slate-200/70 flex items-center justify-center text-[#5B697E] shrink-0 cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#F4F8FB] border border-slate-200/80 hover:bg-slate-200/60 flex items-center justify-center text-[#5B697E] shrink-0 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
                 >
-                  <X className="w-4 h-4" />
-                </motion.button>
+                  <X className="w-4 h-4" strokeWidth={1.75} />
+                </button>
               </header>
 
               {/* Scrollable Body */}

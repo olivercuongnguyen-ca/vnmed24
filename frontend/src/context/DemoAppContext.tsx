@@ -111,7 +111,7 @@ interface DemoAppContextValue {
   navigate: (nextScreen: ScreenId, orderId?: string) => void
   goBack: () => void
   setInventoryFilter: (filter: InventoryFilter) => void
-  openInventoryAlerts: () => void
+  openInventoryAlerts: (targetFilter?: InventoryFilter) => void
   setBuyerOrderFilter: (filter: BuyerOrderFilter) => void
   openCancelledOrders: () => void
   setOriginalRxOpen: (open: boolean) => void
@@ -438,10 +438,13 @@ export function DemoAppProvider({ children }: { children: ReactNode }) {
     [showToast]
   )
 
-  const openInventoryAlerts = useCallback(() => {
-    setInventoryFilter("alerts")
-    navigate("pharmacist-inventory")
-  }, [navigate])
+  const openInventoryAlerts = useCallback(
+    (targetFilter?: InventoryFilter) => {
+      setInventoryFilter(targetFilter ?? "alerts")
+      navigate("pharmacist-inventory")
+    },
+    [navigate]
+  )
 
   const openCancelledOrders = useCallback(() => {
     setBuyerOrderFilter("cancelled")

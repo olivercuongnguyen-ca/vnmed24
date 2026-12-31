@@ -1,7 +1,6 @@
 import { useState } from "react"
 import type { ReactNode } from "react"
 import { ArrowLeft, Bell, CheckCheck, ChevronRight, Sparkles, Stethoscope, Truck } from "lucide-react"
-import { motion } from "framer-motion"
 import { useDemoApp } from "../context/DemoAppContext"
 import type { NotificationKind } from "../types/pharmacy"
 import { AppBottomSheet } from "./AppBottomSheet"
@@ -58,8 +57,8 @@ export function TopHeader() {
   } = useDemoApp()
   const [notifOpen, setNotifOpen] = useState(false)
 
-  const roleNotifications = notifications.filter((n) => n.role === role)
-  const unreadCount = roleNotifications.filter((n) => !n.read).length
+  const unreadNotifications = notifications.filter((n) => n.role === role && !n.read)
+  const unreadCount = unreadNotifications.length
 
   const handleGoHome = () => {
     if (role === "pharmacist") navigate("pharmacist-queue")
@@ -69,14 +68,13 @@ export function TopHeader() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 w-full pt-[calc(var(--preview-status-bar-h)+var(--sat))] z-50 bg-white border-b border-teal-100/80 shadow-[0_2px_10px_rgba(0,168,150,0.06)]">
+      <header className="fixed top-0 left-0 -right-[2px] pt-[calc(var(--preview-status-bar-h)+var(--sat))] z-50 bg-white border-b border-slate-200/80">
         <div className="app-container h-[var(--header-h)] px-4 md:px-6 flex items-center justify-between">
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.96 }}
             onClick={handleGoHome}
             aria-label="Về trang chủ VNMED24"
-            className="flex items-center cursor-pointer shrink-0"
+            className="flex items-center cursor-pointer shrink-0 active:scale-[0.98] transition-transform duration-150"
           >
             <img
               src="/assets/vnmed24-logo.png"
@@ -86,14 +84,13 @@ export function TopHeader() {
               decoding="sync"
               className="w-[150px] h-[72px] object-contain -my-1.5 select-none [image-rendering:-webkit-optimize-contrast]"
             />
-          </motion.button>
+          </button>
 
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.92 }}
             onClick={() => setNotifOpen(true)}
             aria-label="Thông báo"
-            className="relative w-10 h-10 rounded-full bg-white shadow-[0_2px_10px_rgba(0,168,150,0.12)] border border-slate-100 flex items-center justify-center shrink-0 cursor-pointer"
+            className="relative w-10 h-10 rounded-full bg-white border border-slate-200/80 hover:bg-slate-50 flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
           >
             <AppIcon name="bell" size={22} />
             {unreadCount > 0 && (
@@ -104,7 +101,7 @@ export function TopHeader() {
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
-          </motion.button>
+          </button>
         </div>
       </header>
 
@@ -126,26 +123,29 @@ export function TopHeader() {
               onClick={() => markAllNotificationsRead(role)}
               className="self-end inline-flex items-center gap-1 text-[12px] font-semibold text-[#00897B] hover:text-[#00529B] cursor-pointer transition-colors"
             >
-              <CheckCheck className="w-3.5 h-3.5" />
+              <CheckCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               <span>Đánh dấu đã đọc tất cả</span>
             </button>
           )}
 
-          {roleNotifications.length === 0 ? (
-            <div className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 text-center">
+          {unreadNotifications.length === 0 ? (
+            <div className="bg-[#F4F8FB] rounded-2xl border border-slate-200/80 p-6 flex flex-col items-center gap-2 text-center">
+              <span className="w-10 h-10 rounded-full bg-[#F0FDFA] text-[#00A896] flex items-center justify-center">
+                <CheckCheck className="w-5 h-5" strokeWidth={1.75} />
+              </span>
               <p className="text-[13px] font-medium text-[#5B697E]">
-                Chưa có thông báo nào.
+                Không có thông báo chưa đọc nào.
               </p>
             </div>
           ) : (
-            roleNotifications.map((notif) => {
+            unreadNotifications.map((notif) => {
               const meta = NOTIF_META[notif.kind]
               const Icon = meta.Icon
               return (
-                <motion.button
+                <button
                   key={notif.id}
+                  data-testid="notification-item"
                   type="button"
-                  whileTap={{ scale: 0.985 }}
                   onClick={() => {
                     markNotificationRead(notif.id)
                     setNotifOpen(false)
@@ -157,22 +157,18 @@ export function TopHeader() {
                         : notif.targetScreen
                     navigate(nextScreen, notif.orderId)
                   }}
-                  className={`w-full text-left rounded-2xl border p-3.5 flex items-start gap-3 transition-colors cursor-pointer ${
-                    notif.read
-                      ? "bg-white border-[#E2E8F0]/80 opacity-85 hover:opacity-100"
-                      : "bg-[#F4F8FB] border-[#00A896]/25 hover:border-[#00A896]/50"
-                  }`}
+                  className="w-full text-left rounded-2xl border border-slate-200/80 p-3.5 flex items-start gap-3 transition-[transform,background-color,border-color] duration-150 cursor-pointer bg-[#F4F8FB] hover:border-[#00A896]/40 active:scale-[0.98]"
                 >
                   <span
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${meta.iconBg}`}
                   >
-                    <Icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
+                    <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} />
                   </span>
 
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] leading-tight font-semibold whitespace-nowrap ${meta.tagClass}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10.5px] leading-4 font-semibold whitespace-nowrap ${meta.tagClass}`}
                       >
                         {meta.tag}
                       </span>
@@ -194,8 +190,8 @@ export function TopHeader() {
                     </p>
                   </div>
 
-                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 self-center" />
-                </motion.button>
+                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 self-center" strokeWidth={1.75} />
+                </button>
               )
             })
           )}
@@ -234,25 +230,24 @@ export function SubHeader({
       className={`shrink-0 sticky top-0 z-30 border-b ${
         dark
           ? "bg-camera-bg border-white/10 text-on-camera"
-          : "bg-white/95 backdrop-blur-md border-slate-100 text-on-surface"
+          : "bg-white border-slate-200/80 text-on-surface"
       }`}
     >
       <div className="app-container px-4 md:px-6 py-2.5 flex items-center justify-between gap-2">
       <div className="flex items-center gap-2.5 min-w-0">
         {onBack && (
-          <motion.button
+          <button
             type="button"
-            whileTap={{ scale: 0.92 }}
             onClick={onBack}
             aria-label="Quay lại"
-            className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150 ${
               dark
                 ? "bg-white/15 hover:bg-white/25 text-white"
-                : "bg-[#F4F8FB] border border-[#E2E8F0] hover:bg-[#F0FDFA] text-[#00529B]"
+                : "bg-[#F4F8FB] border border-slate-200/80 hover:bg-[#F0FDFA] text-[#00529B]"
             }`}
           >
-            <ArrowLeft className="w-5 h-5" />
-          </motion.button>
+            <ArrowLeft className="w-5 h-5" strokeWidth={1.75} />
+          </button>
         )}
         {leftSlot}
         <div className="min-w-0">

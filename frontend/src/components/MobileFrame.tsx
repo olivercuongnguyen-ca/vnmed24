@@ -308,7 +308,7 @@ export function MobileFrame({
           ? `relative w-full max-w-[440px] h-[min(900px,calc(100dvh-76px))] rounded-[44px] ring-[8px] ring-slate-900 shadow-2xl overflow-clip flex flex-col [transform:translate3d(0,0,0)] ${
               dark ? "bg-[#070D14]" : "bg-surface"
             }`
-          : `relative w-full h-[100dvh] min-h-full overflow-clip flex flex-col ${
+          : `fixed top-0 bottom-0 left-0 -right-[2px] overflow-clip flex flex-col ${
               dark ? "bg-[#070D14]" : "bg-surface"
             }`
       }

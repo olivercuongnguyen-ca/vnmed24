@@ -75,30 +75,32 @@ export function BottomNav() {
         initial={{ y: "100%", opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: "100%", opacity: 0 }}
-        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
         aria-label="Điều hướng Dược sĩ"
-        className="fixed bottom-0 left-0 right-0 w-full min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-1.5 md:px-6 pt-2 pb-[var(--sab)] z-50 will-change-transform"
+        className="fixed bottom-0 left-0 -right-[2px] min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-slate-200/80 pb-[var(--sab)] z-50"
       >
-        <div className="grid grid-cols-5 items-center pb-2 md:max-w-[560px] md:mx-auto">
+        <div className="app-container px-1.5 md:px-6 pt-2 pb-2 grid grid-cols-5 items-center">
           {items.map((item) => {
             const active = item.matchScreens.includes(screen)
             return (
-              <motion.button
+              <button
                 key={item.id}
                 type="button"
-                whileTap={{ scale: 0.94 }}
                 onClick={() => {
                   if (item.id === "pharmacist-inventory") {
                     setInventoryFilter("all")
                   }
                   navigate(item.id)
                 }}
-                className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+                className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer active:scale-[0.98] transition-[transform,background-color,color] duration-150 ${
                   active
-                    ? "text-secondary bg-secondary-container/75"
-                    : "text-on-surface-muted hover:text-secondary"
+                    ? "text-[#00A896] bg-[#F0FDFA]"
+                    : "text-on-surface-muted hover:text-[#00A896]"
                 }`}
               >
+                {active && (
+                  <span className="absolute -top-2 w-7 h-0.5 rounded-full bg-[#00A896]" />
+                )}
                 <span className="relative inline-flex items-center justify-center w-6 h-6">
                   <AppIcon
                     name={item.icon}
@@ -108,25 +110,18 @@ export function BottomNav() {
                   {item.badge && (
                     <span
                       data-testid="pharmacist-consult-unread-dot"
-                      className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-1"
+                      className="w-2 h-2 rounded-full bg-[#DC2626] border border-white absolute -top-0.5 -right-1"
                     />
                   )}
                 </span>
                 <span
                   className={`text-[10.5px] leading-none whitespace-nowrap ${
-                    active ? "font-bold" : "font-medium"
+                    active ? "font-semibold" : "font-medium"
                   }`}
                 >
                   {item.label}
                 </span>
-                {active && (
-                  <motion.span
-                    layoutId="pharm-nav-indicator"
-                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                    className="absolute -top-2 w-8 h-0.5 rounded-full bg-secondary"
-                  />
-                )}
-              </motion.button>
+              </button>
             )
           })}
         </div>
@@ -134,7 +129,6 @@ export function BottomNav() {
     )
   }
 
-  // Buyer bottom navigation (pure white + center elevated gradient "Hỏi AI")
   const buyerIsHome = screen === "buyer-home"
   const buyerIsOrders =
     screen === "buyer-orders" ||
@@ -150,112 +144,108 @@ export function BottomNav() {
       initial={{ y: "100%", opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: "100%", opacity: 0 }}
-      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       aria-label="Điều hướng chính"
-      className="fixed bottom-0 left-0 right-0 w-full min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-outline-variant shadow-[0_-4px_18px_rgba(0,168,150,0.08)] px-2 md:px-6 pt-2 pb-[var(--sab)] z-50 will-change-transform"
+      className="fixed bottom-0 left-0 -right-[2px] min-h-[calc(var(--nav-h)+var(--sab))] bg-white border-t border-slate-200/80 pb-[var(--sab)] z-50"
     >
-      <div className="grid grid-cols-5 items-end pb-2 md:max-w-[560px] md:mx-auto">
-        <motion.button
+      <div className="app-container px-2 md:px-6 pt-2 pb-2 grid grid-cols-5 items-end">
+        <button
           type="button"
-          whileTap={{ scale: 0.94 }}
           onClick={() => navigate("buyer-home")}
-          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer active:scale-[0.98] transition-[transform,background-color,color] duration-150 ${
             buyerIsHome
-              ? "text-secondary bg-secondary-container/75"
-              : "text-on-surface-muted hover:text-secondary"
+              ? "text-[#00A896] bg-[#F0FDFA]"
+              : "text-on-surface-muted hover:text-[#00A896]"
           }`}
         >
-          <AppIcon name="home" size={24} variant={buyerIsHome ? "default" : "muted"} />
-          <span className={`text-[11px] leading-none ${buyerIsHome ? "font-bold" : "font-medium"}`}>
+          <AppIcon name="home" size={23} variant={buyerIsHome ? "default" : "muted"} />
+          <span className={`text-[10.5px] leading-none whitespace-nowrap ${buyerIsHome ? "font-semibold" : "font-medium"}`}>
             Trang chủ
           </span>
-        </motion.button>
+        </button>
 
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.94 }}
           onClick={() => {
             setBuyerOrderFilter("all")
             navigate("buyer-orders")
           }}
-          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer active:scale-[0.98] transition-[transform,background-color,color] duration-150 ${
             buyerIsOrders
-              ? "text-secondary bg-secondary-container/75"
-              : "text-on-surface-muted hover:text-secondary"
+              ? "text-[#00A896] bg-[#F0FDFA]"
+              : "text-on-surface-muted hover:text-[#00A896]"
           }`}
         >
           <AppIcon
             name="order-clipboard"
-            size={24}
+            size={23}
             variant={buyerIsOrders ? "default" : "muted"}
           />
-          <span className={`text-[11px] leading-none ${buyerIsOrders ? "font-bold" : "font-medium"}`}>
+          <span className={`text-[10.5px] leading-none whitespace-nowrap ${buyerIsOrders ? "font-semibold" : "font-medium"}`}>
             Đơn hàng
           </span>
-        </motion.button>
+        </button>
 
-        {/* Elevated Center Gradient "Hỏi AI" Button with subtle glow */}
-        <div className="flex flex-col items-center -mt-7">
-          <motion.button
+        {/* Flat Center "Hỏi AI" Button */}
+        <div className="flex flex-col items-center -mt-5">
+          <button
             type="button"
-            whileTap={{ scale: 0.92 }}
-            whileHover={{ scale: 1.04 }}
             onClick={() => navigate("buyer-ai-rag")}
             aria-label="Hỏi AI Dược thư"
-            className="w-14 h-14 rounded-full bg-ai-gradient border-[3px] border-white ai-fab-glow flex items-center justify-center cursor-pointer"
+            className="w-[52px] h-[52px] rounded-full bg-[#00A896] hover:bg-[#00897B] border-2 border-white shadow-sm flex items-center justify-center cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
           >
-            <AppIcon name="ai-robot" size={30} variant="white" />
-          </motion.button>
-          <span className="text-[11px] leading-none font-bold text-secondary mt-1.5">Hỏi AI</span>
+            <AppIcon name="ai-robot" size={28} variant="white" />
+          </button>
+          <span className="text-[10.5px] leading-none font-semibold text-[#00A896] mt-1 whitespace-nowrap">
+            Hỏi AI
+          </span>
         </div>
 
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.94 }}
           onClick={() => navigate("buyer-chat-list")}
-          className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+          className={`relative flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer active:scale-[0.98] transition-[transform,background-color,color] duration-150 ${
             buyerIsChat
-              ? "text-secondary bg-secondary-container/75"
-              : "text-on-surface-muted hover:text-secondary"
+              ? "text-[#00A896] bg-[#F0FDFA]"
+              : "text-on-surface-muted hover:text-[#00A896]"
           }`}
         >
           <span className="relative inline-flex">
-            <AppIcon name="chat" size={24} variant={buyerIsChat ? "default" : "muted"} />
+            <AppIcon name="chat" size={23} variant={buyerIsChat ? "default" : "muted"} />
             {hasUnreadBuyerChat && (
               <span
                 data-testid="buyer-chat-unread-dot"
-                className="w-2 h-2 rounded-full bg-error border border-white absolute -top-0.5 -right-0.5"
+                className="w-2 h-2 rounded-full bg-[#DC2626] border border-white absolute -top-0.5 -right-0.5"
               />
             )}
           </span>
-          <span className={`text-[11px] leading-none ${buyerIsChat ? "font-bold" : "font-medium"}`}>
+          <span className={`text-[10.5px] leading-none whitespace-nowrap ${buyerIsChat ? "font-semibold" : "font-medium"}`}>
             Chat
           </span>
-        </motion.button>
+        </button>
 
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.94 }}
           onClick={() => navigate("buyer-profile")}
-          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 rounded-xl cursor-pointer active:scale-[0.98] transition-[transform,background-color,color] duration-150 ${
             buyerIsProfile
-              ? "text-secondary bg-secondary-container/75"
-              : "text-on-surface-muted hover:text-secondary"
+              ? "text-[#00A896] bg-[#F0FDFA]"
+              : "text-on-surface-muted hover:text-[#00A896]"
           }`}
         >
           <AppIcon
             name="profile"
-            size={24}
+            size={23}
             variant={buyerIsProfile ? "default" : "muted"}
           />
           <span
-            className={`text-[11px] leading-none whitespace-nowrap ${
-              buyerIsProfile ? "font-bold" : "font-medium"
+            className={`text-[10.5px] leading-none whitespace-nowrap ${
+              buyerIsProfile ? "font-semibold" : "font-medium"
             }`}
           >
             Hồ Sơ
           </span>
-        </motion.button>
+        </button>
       </div>
     </motion.nav>
   )

@@ -25,7 +25,7 @@ export type ScreenId =
 
 export type StockStatus = "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK" | "SUBSTITUTED"
 
-export type InventoryFilter = "all" | "alerts" | "in_stock"
+export type InventoryFilter = "all" | "alerts" | "out_of_stock" | "low_stock" | "in_stock"
 
 export type BuyerOrderFilter =
   | "all"

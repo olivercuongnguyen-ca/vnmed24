@@ -41,15 +41,15 @@ export function PopupModal({
             className="absolute inset-0 bg-slate-950/45"
           />
 
-          {/* Centered Spring Scale Popup */}
+          {/* Centered Popup */}
           <motion.section
             role="dialog"
             aria-modal="true"
-            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 8 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="relative z-10 w-full max-w-[360px] md:max-w-[440px] max-h-[82%] bg-surface-card rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.28)] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="relative z-10 w-full max-w-[360px] md:max-w-[440px] max-h-[82%] bg-white rounded-2xl border border-slate-200/80 shadow-lg flex flex-col overflow-hidden"
           >
             <header className="px-5 pt-4 pb-3 flex items-start justify-between gap-2 shrink-0 border-b border-slate-100">
               <div className="min-w-0">
@@ -60,15 +60,14 @@ export function PopupModal({
                   <p className="text-[12px] text-on-surface-muted mt-0.5">{subtitle}</p>
                 )}
               </div>
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.9 }}
                 onClick={onClose}
                 aria-label="Đóng"
-                className="w-8 h-8 rounded-full bg-surface hover:bg-outline-variant/60 flex items-center justify-center text-on-surface-muted shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#F4F8FB] border border-slate-200/80 hover:bg-slate-200/60 flex items-center justify-center text-on-surface-muted shrink-0 cursor-pointer active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
-                <X className="w-4 h-4" />
-              </motion.button>
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              </button>
             </header>
 
             <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-4">
