@@ -74,6 +74,10 @@ export function BuyerOrdersScreen() {
   const pharmacistApprovalCount = buyerOrders.filter(
     (o) => o.status === "PENDING_APPROVAL"
   ).length
+  const deliveringCount = buyerOrders.filter(
+    (o) => o.status === "PICKING" || o.status === "DELIVERING"
+  ).length
+  const deliveredCount = buyerOrders.filter((o) => o.status === "DELIVERED").length
   const cancelledCount = buyerOrders.filter((o) => o.status === "CANCELLED").length
 
   const filtered = buyerOrders.filter((o) => {
@@ -127,8 +131,16 @@ export function BuyerOrdersScreen() {
       label: "Chờ dược sĩ",
       count: pharmacistApprovalCount > 0 ? pharmacistApprovalCount : undefined,
     },
-    { id: "delivering", label: "Đang giao" },
-    { id: "delivered", label: "Đã giao" },
+    {
+      id: "delivering",
+      label: "Đang giao",
+      count: deliveringCount > 0 ? deliveringCount : undefined,
+    },
+    {
+      id: "delivered",
+      label: "Đã giao",
+      count: deliveredCount > 0 ? deliveredCount : undefined,
+    },
     {
       id: "cancelled",
       label: "Đã hủy",
