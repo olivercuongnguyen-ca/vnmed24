@@ -1,8 +1,8 @@
 # VNMED24 – TÀI LIỆU & QUY ƯỚC CHẤT LƯỢNG (PO MASTER PACK)
 **Phạm vi:** BRD · PRD · SRS · RFP/RFC · MVP · INVEST  
 **Dự án:** VNMED24 (Core Platform + Vietnamese Drug Information RAG Assistant)  
-**Phiên bản:** 1.0 (Tổng hợp & chuẩn hóa từ toàn bộ tài liệu hiện có)  
-**Ngày lập:** 24/12/2026  
+**Phiên bản:** 1.1 (Đồng bộ theo `DOC-US-01 v1.3`)  
+**Ngày lập:** 24/12/2026 (Cập nhật đồng bộ: 31/12/2026)  
 **Người lập:** Product Owner (kiêm BA) – Nguyễn Hải Anh  
 **Trạng thái:** Bản nháp chờ PM (Nguyễn Hoàng Cương), Minh (Software), Thắng (Data Science) và chuyên gia dược/pháp lý xác nhận
 
@@ -25,7 +25,7 @@ Tài liệu này tổng hợp và chuẩn hóa từ 9 tài liệu gốc trong wo
 
 | Hạng mục | Khác biệt trong tài liệu nguồn | Quy ước chuẩn dùng cho MVP hiện tại |
 | :--- | :--- | :--- |
-| Thời gian & Phạm vi | `Tab 1` mô tả 12 tuần / 10 Epic / 24 US (có kho, NCC, tài chính); bộ v3.0 thống nhất 6 tuần / 6 Epic / 14 US | **6 tuần (28/12/2026 – 05/02/2027), 6 Epic, 14 User Story (M-01 đến M-14)**, 2 vai trò (Khách hàng, Dược sĩ). Các hạng mục OMS/kho/NCC/tài chính thuộc Phase 02–03 |
+| Thời gian & Phạm vi | `Tab 1` mô tả 12 tuần / 10 Epic / 24 US; bản `DOC-US-01 v1.3` (25/12/2026) chốt **16 User Story (`M-01` – `M-16`: 9 P0, 5 P1, 2 P2)** | **6 tuần (28/12/2026 – 05/02/2027), 6 Epic, 16 User Story (`M-01` – `M-16`)**, **3 vai trò** (`Customer` – P0, `Pharmacist` – P0, `Shipper` – P1). Luồng hoàn trả (`return_requests`) đẩy sang Phase 2; loại bỏ `partners` / trần giá `+30%` |
 | Thời gian AI Extraction | `Tab 1`: ≤15s/ảnh (≤60s tạo đơn nháp); `DOC-MVP-01` & `DOC-16`: ≤30s/ảnh | **≤30s/ảnh** cho MVP (chốt lại sau benchmark Sprint 02; mục tiêu dài hạn ≤15s/ảnh) |
 | Độ trễ RAG (P95) | `DOC-MVP-01` & `v3.0`: ≤10s; `DOC-16`: ≤15s (timeout 30s) | **P95 ≤10s (mục tiêu), ngưỡng tối đa chấp nhận ≤15s, timeout nội bộ 30s, public chat 35s** (chốt sau benchmark Sprint 02) |
 | Core API P95 | `Tab 1`: ≤1s (sandbox) / ≤500ms (prod); `DOC-16`: ≤500ms | **≤500ms** (không tính AI/upload) |
@@ -77,29 +77,31 @@ Tài liệu này tổng hợp và chuẩn hóa từ 9 tài liệu gốc trong wo
 - **Nguyên tắc vàng:** *"AI hỗ trợ xử lý và tra cứu dữ liệu; con người kiểm soát và chịu trách nhiệm đối với quyết định chuyên môn."*
 
 ### 2.2. Đối tượng người dùng & Ma trận phân quyền (MVP)
-Chỉ có **2 vai trò** (tài khoản tạo sẵn, không có màn hình quản trị):
-- **Khách hàng (Customer):** Đăng nhập, gửi/bổ sung ảnh đơn thuốc, xem/xác nhận/hủy báo giá, hủy đơn trước `SHIPPING`, theo dõi đơn, tra cứu thuốc bằng RAG.
-- **Dược sĩ (Pharmacist):** Đăng nhập, xem đơn nháp AI, chỉnh sửa/duyệt/từ chối/yêu cầu bổ sung, lập báo giá, cập nhật trạng thái giao hàng, tra cứu thuốc bằng RAG. *(Trong MVP, dược sĩ kiêm việc báo giá và cập nhật giao hàng.)*
+Có **3 vai trò** (theo `DOC-US-01 v1.3`, tài khoản tạo sẵn, không có màn hình quản trị):
+- **Khách hàng (`Customer` – P0):** Đăng nhập (`POST /api/v1/sessions`, `HttpOnly cookie`), gửi/bổ sung ảnh hoặc tệp `PDF` đơn thuốc, xem/xác nhận báo giá dự kiến (`PROVISIONAL`) hoặc báo giá điều chỉnh (`REVISED`), chuyển đơn hết hàng sang chat Dược sĩ (`M-15`), hủy báo giá/đơn trước `SHIPPING`, theo dõi đơn, tra cứu thuốc bằng RAG.
+- **Dược sĩ (`Pharmacist` – P0):** Đăng nhập, xem đơn nháp AI + cờ tồn kho nội bộ (`medicines`), chỉnh sửa/duyệt/từ chối/yêu cầu bổ sung, tư vấn đổi thuốc tương tự trong chat (`M-15`), nhận cảnh báo & nhập bổ sung kho (`M-16`), chuẩn bị hàng (`PREPARING`), tra cứu thuốc bằng RAG.
+- **Nhân viên giao hàng (`Shipper` – P1):** Đăng nhập, nhận chuyến và lấy hàng tại **Kho nhà thuốc** (01 điểm duy nhất), cập nhật tiến độ `SHIPPING` → `COMPLETED` (`M-09`).
 
-### 2.3. Phạm vi chức năng (6 Epic – 14 User Story)
+### 2.3. Phạm vi chức năng (6 Epic – 16 User Story theo `DOC-US-01 v1.3`)
 
 | Epic | Tên Epic | User Story | Ưu tiên | Sprint |
 | :--- | :--- | :--- | :--- | :--- |
-| EP-01 | Authentication & Access Control | M-01: Đăng nhập & phân quyền | P0 | S01 |
-| EP-02 | Prescription Submission & AI | M-02: Gửi ảnh; M-03: AI trích xuất | P0 | S02 |
-| EP-03 | Pharmacist Verification | M-04: Kiểm tra & duyệt; M-05: Từ chối / yêu cầu bổ sung | P0 | S03 |
-| EP-04 | Quotation & Confirmation | M-06: Lập báo giá; M-07: Xác nhận báo giá | P0 | S04 |
-| EP-05 | Order Management & Tracking | M-08: Hủy đơn; M-09: Cập nhật giao hàng; M-10: Theo dõi đơn | P0 | S05 |
-| EP-06 | Vietnamese Drug Information RAG Assistant | M-11: Tra cứu tiếng Việt; M-12: Trích dẫn nguồn; M-13: Từ chối an toàn & làm rõ; M-14: Ngữ cảnh đơn đã xác minh & tích hợp | P0 đề xuất | S02–S05 |
+| EP-01 | Authentication & Access Control | M-01: Đăng nhập & phân quyền (3 vai trò) | P0 | S01 |
+| EP-02 | Prescription Submission & AI | M-02: Gửi ảnh/PDF (≤10MB); M-03: AI trích xuất & đọc kho nội bộ | P0 | S02 |
+| EP-03 | Pharmacist Verification | M-04: Kiểm tra & duyệt (split-screen); M-05: Từ chối / yêu cầu bổ sung (P2) | P0 / P2 | S03 |
+| EP-04 | Quotation & Confirmation | M-06: Báo giá kho nội bộ (ship `20.000 VNĐ`); M-07: Xác nhận báo giá (`idempotency_key`); M-15: Chuyển chat Dược sĩ khi hết hàng; M-16: Cảnh báo sắp hết hàng | P0 | S04 |
+| EP-05 | Order Management & Tracking | M-08: Hủy đơn (P2); M-09: Giao hàng & Shipper (P0/P1); M-10: Theo dõi đơn (P1) | P0 / P1 / P2 | S05 |
+| EP-06 | Vietnamese Drug Information RAG Assistant | M-11: Tra cứu tiếng Việt; M-12: Trích dẫn nguồn; M-13: Từ chối an toàn & làm rõ; M-14: Ngữ cảnh đơn đã xác minh (`APPROVED`) | P1 | S02–S05 |
 
 ### 2.4. Luồng nghiệp vụ chính (Core Platform & RAG)
-- **Happy Path (Core):** `Đăng nhập (M-01)` → `Gửi ảnh đơn (M-02)` → `AI trích xuất đơn nháp (M-03)` → `Dược sĩ đối chiếu & duyệt APPROVED (M-04)` → `Lập & gửi báo giá (M-06)` → `Khách xác nhận tạo 1 đơn hàng (M-07)` → `Cập nhật CONFIRMED → PREPARING → SHIPPING → COMPLETED (M-09)` → `Khách theo dõi (M-10)`.
+- **Happy Path (Core – `DOC-US-01 v1.3`):** `Đăng nhập (M-01)` → `Gửi ảnh/PDF đơn (M-02)` → `AI trích xuất + tra kho nội bộ & tạo báo giá dự kiến PROVISIONAL kèm ship 20.000 VNĐ (M-03, M-06)` → `Khách xác nhận dự kiến (M-07)` → `Dược sĩ đối chiếu & duyệt APPROVED (M-04)` (nếu sửa làm đổi giá thì gửi `REVISED` để khách xác nhận lại) → `Trừ kho 1 lần (SELECT ... FOR UPDATE) & chốt CONFIRMED` → `Dược sĩ chuẩn bị PREPARING → Shipper lấy tại Kho nhà thuốc & giao SHIPPING → COMPLETED (M-09)` → `Khách theo dõi (M-10)`.
 - **Exception Flows:**
-  - Ảnh lỗi/mờ → từ chối ở M-02 hoặc yêu cầu bổ sung ở M-05.
-  - Đơn không hợp lệ → từ chối kèm lý do bắt buộc ở M-05 (chặn M-06).
-  - AI lỗi/timeout → chuyển nhập liệu thủ công ở M-03.
-  - Khách hủy → hủy báo giá chưa xác nhận hoặc hủy đơn trước `SHIPPING` (M-08).
-- **RAG Flow:** `Câu hỏi tiếng Việt` → `Backend xác thực & kiểm tra quyền` → `Chuẩn hóa câu hỏi` → `Truy xuất KB đã duyệt` → `Kiểm tra bằng chứng` → `Sinh câu trả lời & kiểm tra an toàn/citation` → `ANSWERED / NEED_CLARIFICATION / REFUSED / ERROR`.
+  - Tệp lỗi/mờ/sai MIME hoặc >10MB → từ chối ở M-02 hoặc yêu cầu bổ sung ở M-05.
+  - Đơn có thuốc hết hàng → `OUT_OF_STOCK_BLOCKED`, khóa đặt tự động, bấm **"Chuyển qua Dược sĩ"** để đổi thuốc tương tự & gửi báo giá `REVISED` ngay trong chat (`M-15`), đồng thời bắn cảnh báo `inventory_alerts` (`M-16`).
+  - Đơn không hợp lệ → từ chối kèm lý do bắt buộc ở M-05 (chặn chốt bán).
+  - AI lỗi/timeout → chuyển nhập liệu thủ công ở M-03/M-04.
+  - Khách hủy → hủy báo giá chưa chốt bán (kể cả `REVISED`) hoặc hủy đơn trước `SHIPPING` (M-08).
+- **RAG Flow:** `Câu hỏi tiếng Việt` → `Backend xác thực & kiểm tra quyền` → `Chuẩn hóa câu hỏi` → `Truy xuất KB đã duyệt (pgvector)` → `Kiểm tra bằng chứng` → `Sinh câu trả lời & kiểm tra an toàn/citation` → `ANSWERED / NEED_CLARIFICATION / REFUSED / ERROR`.
 
 ### 2.5. Quy tắc nghiệp vụ bắt buộc (Core Business Rules)
 1. **Human-in-the-loop:** AI chỉ tạo đơn nháp, không tự suy đoán trường thiếu, không tự chuyển `APPROVED`.
@@ -110,9 +112,9 @@ Chỉ có **2 vai trò** (tài khoản tạo sẵn, không có màn hình quản
 6. **RAG Read-Only & Grounding:** RAG không được ghi dữ liệu đơn thuốc; chỉ truy xuất kho đã xác minh quyền sử dụng; bắt buộc trích dẫn hoặc từ chối an toàn; chống prompt injection.
 
 ### 2.6. Yêu cầu phi chức năng (NFR)
-- **Bảo mật:** HTTPS, Bearer Token (user) / Service Token (internal), phân quyền tại Backend (chống IDOR), không dùng dữ liệu bệnh nhân thật trong MVP, không lưu API key trong mã nguồn.
+- **Bảo mật:** HTTPS, chuẩn xác thực duy nhất `POST /api/v1/sessions` (`HttpOnly cookie`) / Service Token (internal), phân quyền tại Backend cho 3 vai trò (chống IDOR), không dùng dữ liệu bệnh nhân thật trong MVP, không lưu API key trong mã nguồn.
 - **Hiệu năng (đề xuất MVP):** Core API P95 ≤500ms; AI Extraction ≤30s/ảnh; RAG P95 ≤10s (tối đa chấp nhận ≤15s, timeout 30s).
-- **Giới hạn đầu vào:** Câu hỏi ≤2.000 ký tự; ảnh ≤10MB (`JPG`, `JPEG`, `PNG`); Rate limit 10 câu/phút/tài khoản.
+- **Giới hạn đầu vào & Cấu hình MVP:** Câu hỏi ≤2.000 ký tự; tệp đơn ≤10MB (**`JPG/JPEG`, `PNG`, `WEBP`, `PDF`**, kiểm tra MIME + magic bytes); phí ship cố định **`20.000 VNĐ`**; luồng hoàn trả (`return_requests`) thuộc Phase 2 (Out of Scope MVP); Rate limit 10 câu/phút/tài khoản.
 
 ---
 

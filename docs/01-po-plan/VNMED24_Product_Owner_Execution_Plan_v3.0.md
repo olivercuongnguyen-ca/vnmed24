@@ -6,17 +6,19 @@
 |---|---|
 | Dự án | VNMED24 |
 | Phiên bản tài liệu | 3.0 – Integrated Core Platform & RAG Assistant |
-| Ngày cập nhật | 23/12/2026 |
+| Ngày cập nhật | 31/12/2026 (Đồng bộ `DOC-US-01 v1.3`) |
 | Giai đoạn | Minimum Viable Product – MVP |
 | Thời gian triển khai | 6 tuần |
 | Phương pháp quản trị | Agile/Scrum |
 | Chu kỳ Sprint đề xuất | 1 tuần |
-| Phạm vi | 2 vai trò người dùng – 14 User Story (10 Core + 4 RAG đề xuất) |
+| Phạm vi | 3 vai trò (`Customer` – P0, `Pharmacist` – P0, `Shipper` – P1) – **16 User Story (`M-01` – `M-16`: 9 P0, 5 P1, 2 P2)** |
 | Nhân sự | 4 người: Nguyễn Hải Anh (PO), Nguyễn Hoàng Cương (PM), Hà Thắng (Data Science), Nguyễn Đức Minh (Software) |
 | Hợp phần | VNMED24 Core Platform và VNMED24 AI – RAG Assistant |
 | Môi trường | Web Application – Simulation |
 | Dữ liệu | Đơn thuốc và tài khoản giả lập; tài liệu thuốc tham chiếu đã xác minh quyền sử dụng và chất lượng |
-| Trạng thái tài liệu | Đề xuất chờ phê duyệt |
+| Trạng thái tài liệu | Đề xuất chờ phê duyệt (Đã đồng bộ `DOC-US-01 v1.3`) |
+
+> **Ghi chú đồng bộ `DOC-US-01 v1.3` (25/12/2026):** Nguồn sự thật duy nhất (Source of Truth) về phạm vi chức năng là `DOC-US-01 v1.3`: **16 User Story (`M-01` – `M-16`)**, bỏ hoàn toàn `partners`/trần giá `+30%`, vận hành trên 01 kho nội bộ duy nhất (`medicines`, `inventory_alerts`, `inventory_transactions`), bổ sung `M-15` (chuyển chat Dược sĩ khi hết hàng) & `M-16` (cảnh báo sắp hết hàng), thêm vai trò `Shipper` (P1), hỗ trợ `JPG/JPEG/PNG/WEBP/PDF` ≤10 MB, phí ship cố định `20.000 VNĐ`, chuẩn Auth `POST /api/v1/sessions` (`HttpOnly cookie`), và đẩy `return_requests` sang Phase 2.
 
 # I. TẦM NHÌN VÀ ĐỊNH HƯỚNG SẢN PHẨM
 
